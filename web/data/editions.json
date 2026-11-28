@@ -1,9 +1,8 @@
 {
   "contract": 3,
   "default": "ua",
-  "unlisted": ["us", "my"],
+  "unlisted": ["us", "ca", "my"],
   "editions": [
-    {"id": "ca", "name": "Canada", "emblem": "🍁"},
     {"id": "ua", "name": "Ukraine", "emblem": "🌻"}
   ]
 }

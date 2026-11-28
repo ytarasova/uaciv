@@ -427,7 +427,7 @@ class DefaultEditionTest(unittest.TestCase):
         self.assertIn('class="country-switcher"', html)
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text())
         ids = [entry["id"] for entry in index["editions"]]
-        self.assertIn("ca", ids)  # UACiv lists Ukraine and Canada; the US and Malaysia are unlisted
+        self.assertEqual(ids, ["ua"])  # UACiv offers Ukraine only; Canada, the US and Malaysia stay in the repo, unlisted
         # The switcher is the map menu (tests/test_map_menu.py), styled by its class.
         self.assertIn('<select id="country-picker" class="map-picker"', html)
         css = (ROOT / "web" / "css" / "style.css").read_text()

@@ -70,6 +70,8 @@ svg.icon { display: inline-block; flex: none; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff2cc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center / 10px 6px,
     linear-gradient(180deg, #435f7d, #253a50);
 }
+/* One map and nothing to switch to (main.js): the menu reads as the page's title. */
+.map-picker:disabled { cursor: default; opacity: 1; padding-right: 10px; background: linear-gradient(180deg, #354c66, #1d2d3f); border-color: var(--gold); }
 .map-picker option, .map-picker optgroup { color: #ead7a8; background: #172437; text-transform: none; letter-spacing: normal; font-weight: normal; }
 .map-picker optgroup { color: var(--gold); font-weight: 600; }
 .brand-sizer { position: absolute; visibility: hidden; white-space: nowrap; pointer-events: none; font: inherit; letter-spacing: inherit; text-transform: inherit; }
