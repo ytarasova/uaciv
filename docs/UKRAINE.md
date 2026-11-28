@@ -98,6 +98,34 @@ section, the City View tab and the advisor section are not shown.
 **Using the culture.** Click an oblast for its Culture section (each entry's badge opens its source), open a city's City
 View and its Culture tab ("Culture of Lviv Oblast"), or open the Culture advisor and pick a region.
 
+**Wonders by seven rules (28 November 2026).** The map's wonders grow from the 8 World Heritage properties to 159
+sites, each chosen by a published rule (`wonders.json` `rules`, the Culture advisor's "Wonders" list):
+
+* **World Heritage**: the 8 properties, as before.
+* **Tentative List**: Ukraine's 17 UNESCO Tentative List entries at 16 sites (the Sudak fortress stands for two), from
+  the Kamianets-Podilskyi canyon and castle to Derzhprom and the Trypillia settlements.
+* **Strict nature reserves**: the 5 biosphere reserves (a new wonder kind, `habitat`, on a teal plinth) and 19 nature
+  reserves of the Ministry of Environment's cadastre of 1 January 2025, ranked by area; Askania-Nova is shown with the
+  Tentative List, so 23.
+* **National nature parks**: the 20 largest by the cadastre's area, from Podilski Tovtry (261,316 ha) down.
+* **Monuments of national significance**: the 2 in each of the 27 regions with the most Wikipedia and sister-project
+  pages (Wikidata sitelinks), after the owner's review (Soviet and Russian imperial military memorials are left out;
+  see "Wonders" below). 54.
+* **Universities**: the 10 with the most full-time entrants in 2019 (Ministry of Education admissions data) and the
+  largest in each other region: 30, with Chernivtsi University shown as the World Heritage residence it occupies.
+* **Landmarks**: 8 hand-picked by this project and marked so: Khortytsia, the Lviv Opera, Pyrohiv, Pochaiv Lavra,
+  Khotyn Fortress, Lubart's Castle, the Independence Monument and the Pip Ivan observatory.
+
+Every wonder has a description written for this map and a drawing from the art kit; a new kit motif, **steppe**
+(feather grass and a kurgan with a stone idol), draws the steppe reserves. Engine: a wonder kind `habitat`, a rule's
+`measure_by` ("#3 by area"), a Tentative List entry's `metrics.submitted`, and a rule's own `title` and `tile` word in
+the Culture advisor (`docs/DATA_CONTRACTS.md`).
+
+**Using the wonders.** Turn on Wonders in the Map menu (it is on by default). Zoomed out, the top-ranked site of each
+rule shows first; zoom in for the rest. Hover a wonder for what it is, its rule and its figure (area, entrants, Wikipedia
+pages or the year UNESCO listed it). Open the Culture advisor for the seven lists: pick a kind (Nature, Biosphere
+reserves, Universities, Landmarks), hover a row to find it on the map, click it to fly there.
+
 **Using the roads, rail and metro.** Zoom to the region view to see the main roads and rail lines; zoom in further for
 regional roads and branch lines. Lines now run across the Dnipro on its bridges and on into the neighbouring countries
 to the map's edge. Zoom into Kyiv, Kharkiv, Dnipro or Kryvyi Rih (or open its City View) to see the metro lines in
@@ -155,6 +183,11 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [SSSU: Transport of Ukraine 2021, table 2.52](https://ukrstat.gov.ua/) | 2021 | CC BY 4.0 | Metro line widths |
 | [World Resources Institute: Global Power Plant Database](https://datasets.wri.org/datasets/global-power-plant-database) | v1.3.0 (no capacity year for Ukrainian plants) | CC BY 4.0 | Power plants |
 | [Wikidata contributors: UNESCO World Heritage properties in Ukraine](https://www.wikidata.org/) | Date retrieved (in the Almanac) | CC0 | World Heritage wonders |
+| [UNESCO World Heritage Centre: Tentative List of Ukraine](https://whc.unesco.org/en/tentativelists/state=ua) | As of 2026 | Facts as published by UNESCO | Tentative List wonders (ids, years, components) |
+| [Ministry of Environmental Protection and Natural Resources, via data.gov.ua: State cadastre of the nature reserve fund](https://data.gov.ua/dataset/b82cd3eb-7e9c-49cd-9f26-8fb28ab3dd4e) | 1 January 2025 (`dani2024.xlsx`) | CC BY 4.0 | Strict reserves and national nature parks, and their areas |
+| [Wikidata contributors: wonder sites and monuments of national significance](https://www.wikidata.org/) | Date retrieved (in the Almanac) | CC0 | Positions of the wonders; monuments and their sitelinks |
+| [Ministry of Culture and Strategic Communications: State Register of Immovable Monuments, national significance](https://mincult.gov.ua/kulturna-spadshchyna/derzhavnyy-reiestr-nerukhomykh-pam-iatok-ukrainy/) | Regional lists of 2023-2026 | CC BY 4.0 | The designation of the monument wonders |
+| [Ministry of Education and Science (EDEBO), via data.gov.ua: Admissions to higher education by specialty](https://data.gov.ua/dataset/caa6a9a2-16b9-491d-8a49-6fa64ef770ed) | 2019 admissions | Creative Commons Attribution (data.gov.ua) | University wonders |
 | [Ministry of Culture of Ukraine: National List of Intangible Cultural Heritage Elements of Ukraine](https://mincult.gov.ua/kulturna-spadshchyna/natsionalnyy-perelik-elementiv-nematerialnoi-kulturnoi-spadshchyny-ukrainy/) | Consolidated list, order of 25 September 2026 | CC BY 4.0 | Culture: the 129 elements and their regions |
 | [UNESCO: Intangible Cultural Heritage elements of Ukraine](https://ich.unesco.org/en/state/ukraine-UA), via data.unesco.org (dataset ich001) | Date retrieved (in the Almanac) | CC BY-SA 4.0 | Culture: the 7 elements on UNESCO's lists, their titles and years |
 | Regional picks, each citing its page (Ukrainian and English Wikipedia, Dzerkalo Tyzhnia, UNIAN, Ukrainer) | As each page states | Facts cited from each page, text written by this project | Culture of Kherson, Sevastopol, Khmelnytskyi and Kirovohrad |
@@ -330,7 +363,7 @@ Built by `pipeline/ukraine_layers.py`, reusing `malaysia_layers.py`'s shapefile 
 | Metro | OpenStreetMap, 1 January 2022; SSSU 2021 passengers | Route relations `route=subway`, and `route=light_rail` named "Швидкісний трамвай" (the Kryvyi Rih metro-tram; Kyiv's light-rail lines are tram lines). Both directions of a line are merged by `ref`; its member tracks are merged into polylines (simplified to 50 m) and its stops merged within 400 m. Each system is given to the nearest city; colours are the relation's `colour`, CSS names as hex. Line names in the national transliteration (`LINE_NAMES`) |
 | Airports | OurAirports; CFTS 2021 passengers | Every large, medium or small airport with an IATA code inside Ukraine's borders (31, Simferopol and Sevastopol-Belbek among them). OurAirports names Mykolaiv "[CLOSED]": it is left out. Names and towns OurAirports gives in Russian-style or old spellings are mapped to the national transliteration (`AIRPORT_NAMES`). `passengers` are CFTS's 2021 arrivals and departures for 11 airports (`AIRPORT_PAX`); `enplanements` is half of them, an estimate, as the Malaysia edition does. Size class (`hub`) by passengers: L 5 million or more, M 1 million, S 100,000, N under that or no figure. Crimea's airports have no Ukrainian figure after 2014 and get none |
 | Ports | USPA 2021 cargo; positions from OpenStreetMap | 18 seaports (`PORTS`): the nine USPA gives one by one, ranked by 2021 cargo in tonnes; Kherson, Berdiansk, Bilhorod-Dnistrovskyi and Skadovsk (4.35 million tonnes together, split unknown) and Crimea's five without a figure. Danube ports are typed `inland`. A port's position is its area in OpenStreetMap where it is mapped as one, else its harbour basin |
-| Wonders | UNESCO World Heritage via Wikidata (CC0) | The eight properties of Ukraine in alphabetical order of their short names (case-insensitive), not ranked, under UNESCO's names (`NAMES`: The Historic Centre of Odesa, Wooden Tserkvas…). Sub-items (527-001) and extensions (1133bis) are merged into their property. A hand table in `ukraine_layers.py` (`SERIAL_COMPONENTS`, each row citing the property's UNESCO page) places the three serial properties at one Ukrainian component: the Struve Geodetic Arc at the Staro-Nekrasivka point (Odesa Oblast), the Carpathian beech forests at the Uholka-Shyrokyi Luh massif (Zakarpattia), the wooden tserkvas at St George's Church, Drohobych (Lviv Oblast); the component is in the wonder's `metrics.component`. The Danube Delta, which Wikidata gives Ukraine as a country of, is Romania's property on UNESCO's list and is left out |
+| Wonders | Seven rules, see "Wonders" below | Built by `pipeline/ukraine_wonders.py`. World Heritage: the eight properties of Ukraine in alphabetical order of their short names (case-insensitive), not ranked, under UNESCO's names (`NAMES`: The Historic Centre of Odesa, Wooden Tserkvas…). Sub-items (527-001) and extensions (1133bis) are merged into their property. A hand table (`SERIAL_COMPONENTS`, each row citing the property's UNESCO page) places the three serial properties at one Ukrainian component: the Struve Geodetic Arc at the Staro-Nekrasivka point (Odesa Oblast), the Carpathian beech forests at the Uholka-Shyrokyi Luh massif (Zakarpattia), the wooden tserkvas at St George's Church, Drohobych (Lviv Oblast); the component is in the wonder's `metrics.component`. The Danube Delta, which Wikidata gives Ukraine as a country of, is Romania's property on UNESCO's list and is left out |
 
 **Snapping and topology** (`road_rail_links`, `Network`). Each line is sampled every 4 km onto links between
 neighbouring hex centres (`pipeline/build/infrastructure.py`'s `sample_cells` and `links_of`). OSM links are kept inside
@@ -478,6 +511,66 @@ Crimean Tatar heritage stays with Crimea.
 
 Wikipedia (CC BY-SA), Dzerkalo Tyzhnia, UNIAN and Ukrainer are cited for facts only; no text is copied.
 
+## Wonders (`wonders.json`)
+
+Built by `pipeline/ukraine_wonders.py`, called from `ukraine_layers.write_layers`. Seven rules, in this order; a site is
+shown once, under the first rule that holds it (by Wikidata item, by the item it is part of, `P361`, or by `PART_OF`).
+Each wonder's `metrics.qid` is its Wikidata item. Names are this project's English in the national transliteration
+(current official names: the Kyiv Aviation University, the State University of Trade and Economics), and every
+`description` is written here from the cited pages, never copied.
+
+1. **World Heritage** (8): as before; alphabetical.
+2. **Tentative List** (17 entries, 16 wonders): `TENTATIVE`. whc.unesco.org refuses scripts, so the ids, years and
+   Ukrainian components were read from each entry's page as the English Wikipedia list "List of World Heritage Sites in
+   Ukraine" cites it (facts only). Each is shown at one Wikidata item: the site, or for a multi-site entry one Ukrainian
+   component in `metrics.component` (the Crimean Astrophysical Observatory for the observatories, St Andrew's Church for
+   the Kyiv extension, Mangup for the cave towns, Chufut-Kale for Bakhchysarai's surroundings, Maidanetske for
+   Cucuteni-Trypillia, the castle for the Kamianets-Podilskyi canyon). 5117 and 5575 both nominate the Sudak fortress
+   (in Ukraine the Genoese trade-route entry names only Sudak): one wonder with `metrics.unesco_ids`. The year is
+   `metrics.submitted`.
+3. **Strict nature reserves** (24, 23 shown): `STRICT`, the 5 biosphere reserves (`kind: "habitat"`) and 19 nature
+   reserves of the cadastre (`dani2024.xlsx`, as of 1 January 2025; Crimea's and Sevastopol's sheets are as of 2014).
+   The cadastre has one sheet per region with different layouts and no coordinates: each reserve is found by a name
+   pattern in its regions' sheets, its area is the largest matching row's hectares in each, summed (the Black Sea
+   reserve's Mykolaiv part, the Ukrainian Steppe's Zaporizhzhia part). Positions from Wikidata items matched by hand from
+   the cadastre's names (Wikidata types reserves unevenly: Kaniv and Medobory are only "protected area"). Askania-Nova
+   is held by the Tentative List.
+4. **National nature parks** (20): `PARKS`, the parks of the cadastre down to 15,000 ha (a scan of every sheet found
+   no other park that large), ranked by area; the 20th has 21,311 ha. Nobel and Pushcha Radzivila (2019, 2022) are not
+   typed as parks in Wikidata; Pushcha Radzivila has no coordinates there and is placed at Rokytne, its forestry town
+   (OCHA gazetteer).
+5. **Monuments of national significance** (54): every Wikidata item with one of the register's seven designations
+   (`DESIGNATIONS`; the Ministry of Culture's register, CC BY 4.0, is the designation itself), with coordinates,
+   sitelinks and `P361`. Each item's region is the OCHA polygon its point falls in (Ostroh Castle is Rivne's, though
+   its hex is Khmelnytskyi's); the 2 per region with the most sitelinks are kept, ties to the older item.
+   `metrics.region_rank` is the rank in its region, `rank` the rank by sitelinks among the 54. Passed over: parts of an
+   earlier wonder (the wooden tserkvas of the World Heritage property, the Lavra's and St Sophia's buildings, St
+   George's Cathedral in Lviv, the Chersonese cathedral and necropolis, St Cyril's in Kyiv) and anything within 1.2 km
+   of Lviv's, 1.5 km of Odesa's and 2.5 km of Chernihiv's historic-centre wonders (`CENTRE_KM`: the Potemkin Stairs,
+   the Odesa Philharmonic, Chernihiv's cathedrals and Boldyni Hills). **The owner's review** (`EXCLUDED`, each with its
+   reason): the Duga radar (a Soviet military installation), "Legendary Tachanka" (a Soviet civil-war monument), the
+   Battle for Kyiv 1943 museum, the Hill of Glory in Cherkasy, Mius-Front, the Young Guard and "Ukraine to Liberators"
+   memorials, the Zaporizhzhia memorial to Soviet soldiers and Red Guard headquarters, and in Sevastopol the Brotherhood
+   cemetery's St Nicholas church, Catherine II's milestones, Grafska Wharf and the Historic Boulevard and Malakhov
+   Kurgan memorials. **Added** (`ADDED`): Kamianets-Podilskyi Castle, whose designation Wikidata lacks; it is the
+   Tentative List's canyon wonder. Every chosen monument has a hand entry (`MONUMENT_TEXT`): a new one stops the build
+   until it is reviewed.
+6. **Universities** (31, 30 shown): `UNIVERSITIES`. The Ministry's admissions open data (`OPENDATA_02_ENTRANT.csv`,
+   cp1251): full-time entrants of 2019 (state-funded and fee-paying) by institution, separate branches
+   (`university_parent_id`) left out. The 10 with the most, then the one with the most in each region they do not
+   cover. Crimea and Sevastopol have no figures since 2014. Each university's hex must be in the region the Ministry
+   files it in. The East Ukrainian University worked in Sievierodonetsk in 2019 (Wikidata's point is its old Luhansk
+   building): placed there from the OCHA gazetteer. Chernivtsi University's main building is the World Heritage
+   residence, so it is shown as that wonder.
+7. **Landmarks** (8, at most 12): `CURATED`, `curated: true`, "Hand-picked by this project", for famous places no rule
+   above catches. The Motherland Monument is Soviet and not picked; the Potemkin Stairs and the Odesa Opera are part of
+   Odesa's World Heritage centre, Sofiyivka and Derzhprom are on the Tentative List, and Swallow's Nest is one of
+   Crimea's two monuments.
+
+**On the map.** Wonders are drawn by the engine's existing rules: each on its own hex where it can (`model.js`
+`place`, nudged off city tiles), and zoomed out the lower `rank` of each rule wins a crowded spot, so the first of each
+list shows first. Kyiv holds 11 wonders; at the oblast view a few of them show, the rest from the city view in.
+
 ## Left out, and why
 
 * **Coal mines, oil and gas fields**: no open dataset gives their output with positions (OpenStreetMap has positions
@@ -488,8 +581,10 @@ Wikipedia (CC BY-SA), Dzerkalo Tyzhnia, UNIAN and Ukrainer are cited for facts o
 * **City View rows not published for cities**: how people get to work and where they were born (no open table below
   the nation); a Government plaza, Theater square, Aqueduct or Encampment district (no OpenStreetMap land use stands
   for them, and military land is never read); job counts for ports and airports (SSSU publishes transport as a whole).
-* **Parks, universities and landmarks** as wonders: no open ranking (no visitor numbers; Wikidata's student counts are
-  undated), and WDPA is not usable.
+* **Visitor numbers for parks and reserves**: none are open for 2019-2021, so parks and reserves rank by area.
+  Polygons of the reserves and parks: the cadastre has none, and WDPA is not usable; the wonders are points.
+* **Ramsar wetlands and Emerald sites**: the Ramsar service states no licence for its data, and the Emerald Network's
+  licence (Council of Europe) could not be confirmed.
 * **Ethnicity, language and religion lenses**: not in this first version.
 * **Crimean towns**: see "Cities".
 * **Household income, poverty, rent, home value**: not published by region as open data; the fields are null.
