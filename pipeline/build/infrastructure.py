@@ -382,7 +382,11 @@ def check(web_dir: Path) -> list[tuple[str, str]]:
         if ids and miss:
             out.append(("WARN", f"infrastructure.json cites sources missing from sources.json: {miss}"))
 
-    def bad_link(link, ncls):
+    def on_frame(v):
+        col, row = grid.col_row(v)
+        return col in (0, grid.cols - 1) or row in (0, grid.rows - 1)
+
+    def bad_link(link, ncls, degree):
         if not isinstance(link, list) or len(link) < 3:
             return "shape"
         a, b, c = link[:3]
@@ -392,15 +396,19 @@ def check(web_dir: Path) -> list[tuple[str, str]]:
             return "order/range"
         if b not in grid.neighbours(a):
             return "not neighbours"
-        if len(owner) == n and owner[a] < 0 and owner[b] < 0:
-            return "no US land end"
+        # A link may run abroad (owner -2: an edition that draws its neighbours' lines in the margin) or over water
+        # (owner -1: a bridge), but a line never stops in water short of the map's frame.
+        if len(owner) == n and owner[a] < 0 and owner[b] < 0 and any(
+                owner[v] == -1 and degree[v] < 2 and not on_frame(v) for v in (a, b)):
+            return "ends in water"
         if not 0 <= c < ncls:
             return "class"
         return None
 
     for key, ncls in (("roads", len(doc["road_classes"])), ("rail", len(doc.get("rail_tiers") or [0, 1]))):
         links = doc[key]
-        bad = [(l, why) for l in links if (why := bad_link(l, ncls))]
+        degree = Counter(v for l in links if isinstance(l, list) for v in l[:2] if isinstance(v, int))
+        bad = [(l, why) for l in links if (why := bad_link(l, ncls, degree))]
         pairs = [tuple(l[:2]) for l in links if isinstance(l, list)]
         dup = len(pairs) - len(set(pairs))
         if bad or dup:

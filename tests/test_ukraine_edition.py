@@ -516,6 +516,136 @@ class WonderTooltipTest(unittest.TestCase):
                 self.assertNotIn("order", rule["label"], "the label is about one wonder, not the list")
 
 
+class NetworkTest(unittest.TestCase):
+    """Roads, rail and metro (infrastructure.json, OpenStreetMap on 1 January 2022 with Natural Earth in the margin):
+    no line leads nowhere, the network holds together, the Kerch bridge is never drawn."""
+
+    # Roads are one network. Rail is two: the mainland's and Crimea's, whose branch lines across the Chonhar and
+    # Perekop isthmuses do not join up in OSM on 1 January 2022 (no Ukrainian train has run there since 2014). Pieces
+    # that never touch Ukraine are dropped by the pipeline.
+    MAX_COMPONENTS = {"roads": 1, "rail": 2}
+    METRO_CITIES = {"ua-kyiv": "subway", "ua-631202700100": "subway", "ua-120200100100": "subway",
+                    "ua-120601700100": "light_rail"}  # Kyiv, Kharkiv, Dnipro; the Kryvyi Rih metro-tram
+
+    @classmethod
+    def setUpClass(cls):
+        from pipeline.core.hexgrid import HexGrid
+
+        cls.infra, cls.world, cls.cities = load("infrastructure"), load("world"), load("cities")
+        g = cls.world["grid"]
+        cls.grid = HexGrid(g["radius"], g["cols"], g["rows"])
+        cls.owner, cls.water = cls.world["owner"], cls.world["water"]
+
+    def graph(self, layer):
+        adj = {}
+        for a, b, *_ in self.infra[layer]:
+            adj.setdefault(a, set()).add(b)
+            adj.setdefault(b, set()).add(a)
+        return adj
+
+    def test_every_dead_end_is_at_a_city_the_frame_or_the_coast(self):
+        grid = self.grid
+        city = {c for x in self.cities for c in x["footprint"]}
+        for layer in ("roads", "rail"):
+            bad = []
+            for cell, nb in self.graph(layer).items():
+                if len(nb) != 1 or cell in city:
+                    continue
+                col, row = grid.col_row(cell)
+                if col in (0, grid.cols - 1) or row in (0, grid.rows - 1):
+                    continue
+                if any(self.water[n] in (1, 2) for n in grid.neighbours(cell)):  # sea beside it (OCEAN, COAST)
+                    continue
+                bad.append(cell)
+            with self.subTest(layer=layer):
+                self.assertEqual(bad, [], f"{len(bad)} {layer} dead ends lead nowhere")
+
+    def test_roads_and_rail_hold_together(self):
+        for layer, most in self.MAX_COMPONENTS.items():
+            adj, seen, parts = self.graph(layer), set(), 0
+            for start in adj:
+                if start in seen:
+                    continue
+                parts += 1
+                stack = [start]
+                seen.add(start)
+                while stack:
+                    for v in adj[stack.pop()] - seen:
+                        seen.add(v)
+                        stack.append(v)
+            with self.subTest(layer=layer):
+                self.assertLessEqual(parts, most)
+
+    def test_every_link_joins_neighbours_inside_the_world(self):
+        n = self.grid.size
+        for layer in ("roads", "rail"):
+            pairs = [tuple(link[:2]) for link in self.infra[layer]]
+            self.assertEqual(len(pairs), len(set(pairs)), layer)
+            for a, b in pairs:
+                self.assertTrue(0 <= a < b < n, (layer, a, b))
+                self.assertIn(b, self.grid.neighbours(a), (layer, a, b))
+
+    def test_the_kerch_bridge_is_never_drawn(self):
+        """No road or rail link touches Russian land on the Taman peninsula: the foreign land within 4 hexes of Crimea,
+        across the Kerch Strait (Crimea has no other foreign land near it)."""
+        from pipeline.build.infrastructure import hex_distance
+
+        crimea = {i for i, s in enumerate(self.world["states"]) if s["abbr"] in (CRIMEA, SEVASTOPOL)}
+        ours = [c for c, o in enumerate(self.owner) if o in crimea]
+        taman = {c for c, o in enumerate(self.owner) if o == -2 and any(hex_distance(self.grid, c, k) <= 4 for k in ours)}
+        self.assertGreater(len(taman), 5, "the Taman peninsula is on the map")
+        for layer in ("roads", "rail"):
+            touching = [link for link in self.infra[layer] if link[0] in taman or link[1] in taman]
+            self.assertEqual(touching, [], layer)
+
+    def test_metro_lines_only_in_cities_that_have_one(self):
+        systems = {m["city"]: m for m in self.infra["metro"]}
+        self.assertEqual({c: m["kind"] for c, m in systems.items()}, self.METRO_CITIES)
+        where = {c["id"]: (c["x"], c["y"]) for c in self.cities}
+        for cid, m in systems.items():
+            with self.subTest(city=cid):
+                self.assertTrue(m["lines"])
+                for line in m["lines"]:
+                    self.assertRegex(line["colour"], r"^#[0-9a-f]{6}$")
+                    self.assertGreaterEqual(len(line["stations"]), 4)
+                    pts = [p for path in line["paths"] for p in zip(path[::2], path[1::2])] + list(
+                        zip(line["stations"][::2], line["stations"][1::2]))
+                    far = max(((x - where[cid][0]) ** 2 + (y - where[cid][1]) ** 2) ** 0.5 for x, y in pts)
+                    self.assertLess(far, 30, f"{line['ref']} runs {far:.0f} km from the city")
+        self.assertEqual({c: systems[c]["passengers"] for c in systems},
+                         {"ua-kyiv": 319_000_000, "ua-631202700100": 159_000_000, "ua-120200100100": 5_000_000,
+                          "ua-120601700100": None})
+        self.assertEqual(len(systems["ua-kyiv"]["lines"]), 3)
+        self.assertEqual(len(systems["ua-631202700100"]["lines"]), 3)
+
+    def test_airports_carry_2021_passengers_and_crimea_none(self):
+        airports = {a["id"]: a for a in self.infra["airports"]}
+        self.assertEqual(airports["KBP"]["passengers"], 9_433_000)
+        self.assertEqual(airports["KBP"]["year"], 2021)
+        self.assertEqual(sum(1 for a in airports.values() if a["passengers"]), 11)
+        for a in airports.values():
+            if a["state"] in (CRIMEA, SEVASTOPOL):
+                self.assertIsNone(a["passengers"], a["id"])
+                self.assertIsNone(a["enplanements"], a["id"])
+
+    def test_ports_carry_2021_cargo_and_crimea_none(self):
+        ports = {p["name"]: p for p in self.infra["ports"]}
+        self.assertEqual(ports["Pivdennyi"]["tons"], 53_470_000)
+        self.assertEqual(ports["Pivdennyi"]["rank"], 1)
+        self.assertEqual(sum(1 for p in ports.values() if p["tons"]), 9)
+        for p in ports.values():
+            if p["state"] in (CRIMEA, SEVASTOPOL):
+                self.assertIsNone(p["tons"], p["name"])
+
+    def test_openstreetmap_is_credited(self):
+        sources = {s["id"]: s for s in load("sources")}
+        self.assertEqual(sources["osm_transport"]["license"], "ODbL")
+        self.assertIn("osm_transport", self.infra["sources"])
+        credit = "© OpenStreetMap contributors, ODbL (openstreetmap.org/copyright)"
+        self.assertIn(credit, sources["osm_transport"]["description"])
+        self.assertIn(credit, load("text")["almanac.about"])
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))

@@ -3,11 +3,12 @@
 //
 //   makeLayers(model, on, {tips}) → [layer, …]   on = {roads, rail, hubs, military, wonders, trade} (booleans, read live)
 //
-// z slots (render/map.js Z): roads 55 and rail 56 (above rivers and borders, under city tiles), protected land 57 and
+// z slots (render/map.js Z): roads 55 and rail 56 (above rivers and borders, under city tiles), metro 62 (over city
+// tiles), protected land 57 and
 // restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
 // name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
-import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
+import { drawRoads, drawRail, drawMetro, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX, METRO_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
@@ -57,6 +58,17 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     draw(ctx, vp, w, o) {
       ctx.globalAlpha = lensAlpha(o);
       drawRail(ctx, m.net, vp, o);
+    },
+  };
+  // Metro lines go over the city tiles they run through (with the rail switch).
+  const metro = {
+    id: "metro", z: 62, minRpx: METRO_MIN_RPX,
+    visible: () => !!on.rail && m.metro.length > 0,
+    sig: ver,
+    draw(ctx, vp, w, o) {
+      ctx.globalAlpha = lensAlpha(o);
+      drawMetro(ctx, m.metro, vp, o);
+      ctx.globalAlpha = 1;
     },
   };
   const protectedLand = {
@@ -221,5 +233,5 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     o.world();
   }
 
-  return [roads, rail, protectedLand, restricted, hubs, forts, wonders, plates, trade];
+  return [roads, rail, metro, protectedLand, restricted, hubs, forts, wonders, plates, trade];
 }

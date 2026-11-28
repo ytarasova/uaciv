@@ -37,9 +37,31 @@ citizens, trade, military, disasters, ports, mines and oil and gas fields (see "
   source entries. Each yield and plant type has one line; the long caveats are said once. Vintages give the date
   retrieved. The browser tab reads "UACiv — Ukraine".
 
+**Roads, rail and metro from OpenStreetMap (28 November 2026).** Roads and rail now come from OpenStreetMap as it
+stood on 1 January 2022 (Geofabrik's snapshot, ODbL) instead of Natural Earth, so the lines join up and none leads
+nowhere: before, 93 road and 195 rail dead ends (45 and 48 at the land border, 32 and 13 by water where bridges were
+dropped, the rest snapping breaks), 14 road pieces; now every dead end is at a city, the frame or the coast, roads are
+one network, and rail two (the mainland and Crimea, whose lines across the isthmuses do not join up in OSM). The
+neighbours' main roads and rail are drawn in the margin from Natural Earth, so lines run on to the frame. New:
+
+* the Kyiv, Kharkiv and Dnipro metros and the Kryvyi Rih metro-tram, in their line colours, drawn wider for more
+  2021 passengers (SSSU: Kyiv 319 million, Kharkiv 159 million, Dnipro 5 million), from the region view in;
+* airports sized by 2021 passengers (CFTS: 11 airports, Boryspil 9.4 million);
+* 18 seaports, nine with USPA's 2021 cargo (Pivdennyi 53.5 million tonnes); Crimea's ports and airports are shown
+  without a figure.
+
+The Kerch bridge is never drawn. Engine: a generic `metro` layer (any edition may ship `infrastructure.json`
+`metro`; none must), drawn with the rail switch; `check()` accepts links abroad and over water.
+
 **What a visitor sees.** Open Culture for the wonders list, People for the population change, Energy and Commerce for
 the renamed plants and airports, and any Donbas city's banner for the shorter label. Almanac › Sources gives each
 source's method and retrieval date.
+
+**Using the roads, rail and metro.** Zoom to the region view to see the main roads and rail lines; zoom in further for
+regional roads and branch lines. Lines now run across the Dnipro on its bridges and on into the neighbouring countries
+to the map's edge. Zoom into Kyiv, Kharkiv, Dnipro or Kryvyi Rih (or open its City View) to see the metro lines in
+their colours, with a dot at each stop; the Map menu's Railroads switch shows or hides them with the rail. Hover an
+airport or a port for its 2021 passengers or cargo, and open Commerce to rank them.
 
 ## Rules
 
@@ -82,8 +104,12 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [NOAA NCEI (via ERDDAP): ETOPO1 Global Relief Model](https://www.ncei.noaa.gov/products/etopo-global-relief-model) | ETOPO1, 1 arc-minute | Public domain | Elevation, relief and water depth |
 | [Impact Observatory, Microsoft and Esri: Sentinel-2 10m Land Use/Land Cover](https://livingatlas.arcgis.com/landcover/) | Latest annual map | CC BY 4.0 | Terrain colours; Forest, Cropland and Built-up lenses |
 | [Natural Earth v5.1.2 (Ukraine point of view)](https://www.naturalearthdata.com/) | v5.1.2 | Public domain | Neighbouring land, lakes and rivers |
-| [Natural Earth v5.1.2 roads and railroads](https://www.naturalearthdata.com/) | v5.1.2 (1:10m) | Public domain | Roads and rail |
-| [OurAirports (David Megginson)](https://ourairports.com/data/) | Date retrieved (in the Almanac) | Public domain | Airports and their classes |
+| [OpenStreetMap contributors, via Geofabrik: Ukraine on 1 January 2022](https://download.geofabrik.de/europe/ukraine.html) | Snapshot of 1 January 2022 (`ukraine-220101.osm.pbf`) | ODbL | Roads, rail and metro |
+| [Natural Earth v5.1.2 roads and railroads](https://www.naturalearthdata.com/) | v5.1.2 (1:10m) | Public domain | The neighbours' roads and rail, in the margin |
+| [OurAirports (David Megginson)](https://ourairports.com/data/) | Date retrieved (in the Almanac) | Public domain | Airport positions and codes |
+| [CFTS, via Ukrainian Wikipedia: airport passengers](https://uk.wikipedia.org/wiki/Пасажиропотік_аеропортів_України) | 2021 | CC BY-SA 4.0 | Airport sizes |
+| [Ukrainian Sea Ports Authority, via UkrAgroConsult: seaport cargo](https://ukragroconsult.com/en/news/grain-is-a-leader-in-transshipment-volumes-in-ukrainian-seaports/) | 2021 | Facts as published by a state enterprise | Port sizes |
+| [SSSU: Transport of Ukraine 2021, table 2.52](https://ukrstat.gov.ua/) | 2021 | CC BY 4.0 | Metro line widths |
 | [World Resources Institute: Global Power Plant Database](https://datasets.wri.org/datasets/global-power-plant-database) | v1.3.0 (no capacity year for Ukrainian plants) | CC BY 4.0 | Power plants |
 | [Wikidata contributors: UNESCO World Heritage properties in Ukraine](https://www.wikidata.org/) | Date retrieved (in the Almanac) | CC0 | World Heritage wonders |
 
@@ -96,6 +122,12 @@ check it on the dataset page before publishing. The NBU states no licence for it
 mean rate as a fact, with attribution. The Ministry's list is an official act published on the Verkhovna Rada's portal; the portal states no
 licence, and the Law of Ukraine "On Copyright and Related Rights" does not extend copyright to official acts of state
 bodies, so the edition reads it and cites it. WDPA (Protected Planet) is not used: its terms forbid commercial use.
+OpenStreetMap is credited as ODbL asks: "Roads, rail and metro: © OpenStreetMap contributors, ODbL
+(openstreetmap.org/copyright)", in the Almanac and in the source's entry; the hex links derived from it are a derivative
+database under the same licence. CFTS asks for a link when its figures are reprinted, and the ports' press pages say
+the same: the figures are used as facts, each cited with its page. Pivdennyi's 53.47 million tonnes is USPA's own news
+title of January 2022 (archived on the Wayback Machine); the other eight ports are USPA's 11 January 2022 release as
+UkrAgroConsult quotes it.
 
 **Map.** Lambert azimuthal equal-area centred at 31.2°E 48.5°N (`+proj=laea +lat_0=48.5 +lon_0=31.2 +datum=WGS84`).
 Hexes have an 8 km radius: **3,568 land hexes** on a 119×100 grid (Ukraine is about 7.5% of the lower 48's area, so the
@@ -244,10 +276,31 @@ Built by `pipeline/ukraine_layers.py`, reusing `malaysia_layers.py`'s shapefile 
 
 | Layer | Source | Rule |
 |---|---|---|
-| Roads | Natural Earth 1:10m roads | Scale rank 8 or less, sampled every 4 km and snapped to hex-centre links; class 0 (main highway) is rank 5 or less, class 1 rank 6 to 8. Map art, not a survey |
-| Rail | Natural Earth 1:10m railroads | Sampled every 4 km and snapped to hex-centre links; tier 0 (main line) is rank 5 or less, as in the U.S. edition, the rest secondary lines |
-| Airports | OurAirports | Every large, medium or small airport with an IATA code inside Ukraine's borders (31, Simferopol and Sevastopol-Belbek among them). OurAirports names Mykolaiv "[CLOSED]": it is left out. Names and towns OurAirports gives in Russian-style or old spellings are mapped to the national transliteration (`AIRPORT_NAMES`: Kropyvnytskyi, Berdiansk, Ihor Sikorskyi, Havryshivka, Suprunivka, Kakhnivka; the Kamianets-Podilskyi airfield's town, which OurAirports gives as another place). **No passenger counts**: no open source gives 2021 passengers by airport, so the class is OurAirports' type (`hub` L, M, S) and the list is ordered by type, then name |
+| Roads | OpenStreetMap, 1 January 2022; Natural Earth 1:10m abroad | `highway=motorway`, `trunk`, `primary` and their `_link`s, classed by the official `ref`: class 0 a road with an М- or Н- ref (international or national), class 1 a Р- (regional) road or any other main road; a primary Т- (territorial) road is held back and used only to join the network. Abroad, Natural Earth roads of scale rank 5 or less (rank up to 8 held back) |
+| Rail | OpenStreetMap, 1 January 2022; Natural Earth 1:10m abroad | `railway=rail` with `usage=main` (tier 0); branch lines and lines without `usage` are held back and kept (tier 1) only to join the network. Sidings, yards and spurs (`service=*`) are left out. Abroad, Natural Earth rail of scale rank 5 or less (any rank held back) |
+| Metro | OpenStreetMap, 1 January 2022; SSSU 2021 passengers | Route relations `route=subway`, and `route=light_rail` named "Швидкісний трамвай" (the Kryvyi Rih metro-tram; Kyiv's light-rail lines are tram lines). Both directions of a line are merged by `ref`; its member tracks are merged into polylines (simplified to 50 m) and its stops merged within 400 m. Each system is given to the nearest city; colours are the relation's `colour`, CSS names as hex. Line names in the national transliteration (`LINE_NAMES`) |
+| Airports | OurAirports; CFTS 2021 passengers | Every large, medium or small airport with an IATA code inside Ukraine's borders (31, Simferopol and Sevastopol-Belbek among them). OurAirports names Mykolaiv "[CLOSED]": it is left out. Names and towns OurAirports gives in Russian-style or old spellings are mapped to the national transliteration (`AIRPORT_NAMES`). `passengers` are CFTS's 2021 arrivals and departures for 11 airports (`AIRPORT_PAX`); `enplanements` is half of them, an estimate, as the Malaysia edition does. Size class (`hub`) by passengers: L 5 million or more, M 1 million, S 100,000, N under that or no figure. Crimea's airports have no Ukrainian figure after 2014 and get none |
+| Ports | USPA 2021 cargo; positions from OpenStreetMap | 18 seaports (`PORTS`): the nine USPA gives one by one, ranked by 2021 cargo in tonnes; Kherson, Berdiansk, Bilhorod-Dnistrovskyi and Skadovsk (4.35 million tonnes together, split unknown) and Crimea's five without a figure. Danube ports are typed `inland`. A port's position is its area in OpenStreetMap where it is mapped as one, else its harbour basin |
 | Wonders | UNESCO World Heritage via Wikidata (CC0) | The eight properties of Ukraine in alphabetical order of their short names (case-insensitive), not ranked, under UNESCO's names (`NAMES`: The Historic Centre of Odesa, Wooden Tserkvas…). Sub-items (527-001) and extensions (1133bis) are merged into their property. A hand table in `ukraine_layers.py` (`SERIAL_COMPONENTS`, each row citing the property's UNESCO page) places the three serial properties at one Ukrainian component: the Struve Geodetic Arc at the Staro-Nekrasivka point (Odesa Oblast), the Carpathian beech forests at the Uholka-Shyrokyi Luh massif (Zakarpattia), the wooden tserkvas at St George's Church, Drohobych (Lviv Oblast); the component is in the wonder's `metrics.component`. The Danube Delta, which Wikidata gives Ukraine as a country of, is Romania's property on UNESCO's list and is left out |
+
+**Snapping and topology** (`road_rail_links`, `Network`). Each line is sampled every 4 km onto links between
+neighbouring hex centres (`pipeline/build/infrastructure.py`'s `sample_cells` and `links_of`). OSM links are kept inside
+Ukraine, across its land border and coast and over water (bridges: the Dnipro crossings); Natural Earth links only
+outside Ukraine. Then, in order: held-back lines join the pieces of the network (shortest first) and carry a dead end on
+to the network (a shortcut of 4 links or more) or to a city or the sea up to 12 hexes away; a dead end up to 3 hexes
+from the network (a gap of 2 hexes or less) is joined by a hex walk; lines ending in water or abroad short of the frame
+are cut back to their last junction; spurs under 3 hexes that end at no city, frame or coast are dropped; then any line
+that still ends nowhere is cut back (4 road and 15 rail links on 1 January 2022), and pieces that never touch Ukraine
+are dropped. A dead end is acceptable at a city's hexes, at the map's frame, or on land beside the sea.
+
+**The Kerch bridge is never drawn**: no line may touch Russian land on the Taman peninsula (the foreign land within 4
+hexes of Crimea), so a line across the strait breaks there and its stub over the water is cut back. OSM never gives a
+border: every hex keeps its owner from OCHA's regions.
+
+**Counts on 1 January 2022**: roads 3,368 links (2,082 class 0, 1,286 class 1; 1,275 of them in the margin), 1 piece;
+rail 1,756 links (1,368 main, 388 branch; 494 in the margin), 2 pieces (the mainland and Crimea: the branch lines across the Chonhar and Perekop
+isthmuses do not join up in the snapshot, part of the Chonhar track being `railway=disused`; Ukrainian trains to
+Crimea stopped in December 2014). `tests/test_ukraine_edition.py` `NetworkTest` holds these rules.
 
 The rule texts the visitor sees (`infrastructure.json` `rules`, `wonders.json` `rules[].text`) are one or two plain
 sentences; each wonders rule also has a short `label` for the wonder tooltip. The method above is kept here and in
@@ -255,9 +308,10 @@ the Almanac's source entries (`sources.json` descriptions), whose vintages give 
 
 ## Left out, and why
 
-* **Coal mines, oil and gas fields, ports**: no open dataset gives their output or tonnage with positions (OpenStreetMap
-  has positions without output; Global Energy Monitor's trackers sit behind a form; the Ukrainian Sea Ports Authority
-  publishes 2021 tonnage only in press releases). A list without a measure would be an arbitrary one.
+* **Coal mines, oil and gas fields**: no open dataset gives their output with positions (OpenStreetMap has positions
+  without output; Global Energy Monitor's trackers sit behind a form). A list without a measure would be an arbitrary
+  one.
+* **River ports**: no figures by port (SSSU gives national river freight only).
 * **City View districts and citizens, trade, military, disasters**: not built (`edition.json` `files` omits them). The
   engine renders without them.
 * **Parks, universities and landmarks** as wonders: no open ranking (no visitor numbers; Wikidata's student counts are
@@ -291,6 +345,12 @@ Each is the smallest choice the rules allow.
 * **Employees as the base for a share of residents**: the residents on 1 January 2022 (no `employed_population`), the
   nearest published count to the 2021 survey.
 * **Natural Earth "Ferry" features** are dropped from roads.
+* **The margin from Natural Earth, not OSM**: Geofabrik's 1 January 2022 extracts of the seven neighbours run to
+  several gigabytes (Russia alone is over 3 GB) for lines that only reach the frame 150 km out, and a bounded extract
+  would need a second tool or a live query that cannot be pinned. Natural Earth's 1:10m roads and railroads were
+  already downloaded and pinned; their main lines are enough for the margin.
+* **Metro as polylines**: `infrastructure.json` `metro` carries each line's track as map-km polylines and its stops,
+  not hex cells: at 8 km a metro is one to four hexes (Dnipro's is one), too few to draw its lines.
 * **ETOPO1** is read from NOAA's `upwell.pfeg.noaa.gov` ERDDAP: the `coastwatch` server Malaysia uses did not answer on
   27 November 2026. Same dataset (`etopo180`).
 * **OCHA COD-AB licence**: see "Data and map methods" (HDX could not be read by script at build time).
@@ -301,7 +361,7 @@ Each is the smallest choice the rules allow.
 uv run --group build python -m pipeline.ukraine
 ```
 
-The rebuild downloads public files without API keys and caches them under `data/raw/ukraine/` (about 380 MB, mostly the
-OCHA boundaries, the SSSU population series and Natural Earth's shapefiles); pass `--force` to refresh them, or
+The rebuild downloads public files without API keys and caches them under `data/raw/ukraine/` (about 1 GB, mostly
+OpenStreetMap's 678 MB snapshot, the OCHA boundaries, the SSSU population series and Natural Earth's shapefiles); pass `--force` to refresh them, or
 `--download-only` to fetch and stop. Publisher URLs, SHA-256 fingerprints and retrieval dates are logged in
 `data/raw/ukraine/manifest.json` and listed in the Almanac (`sources.json`).
