@@ -35,7 +35,7 @@ beside its neighbours, and on its own with a link to its reference photo and the
 5. Run the tests: `uv run python -m unittest discover -s tests`. `tests/js/kit.test.mjs` fails when a part is unknown,
    a colour is not a palette role, a shape leaves the box or a zoom tier has too many parts.
 
-The 21 motifs in the library are:
+The 22 motifs in the library are:
 
 | Id | Drawn from |
 | --- | --- |
@@ -58,6 +58,7 @@ The 21 motifs in the library are:
 | `university_red` | the Red Building of Kyiv University |
 | `monastery` | Pochaiv Lavra |
 | `cave_town` | Chufut-Kale |
+| `steppe` | Khomutovskyi Steppe, Ukrainian Steppe Nature Reserve |
 
 The ids name what a motif shows, not one place, so other wonders can use them.
 
@@ -89,6 +90,9 @@ Churches and domes are chosen first, then the tallest buildings, up to 7 buildin
 buildings from the OSM extract the roads pipeline downloads.
 
 ## Release notes
+
+- **Steppe** (feather grass and a kurgan with a stone idol), for the steppe nature reserves of the Ukraine
+  edition's wonders.
 
 - **Art kit.** Wonder motifs are now data: 31 parametric parts drawn in the map's style, and a shared motif library
   (`web/data/motifs.json`) that any edition can name.
