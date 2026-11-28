@@ -9,6 +9,15 @@ by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py` and 
 Run `uv run python -m pipeline serve` from the project root and open
 [the local site](http://127.0.0.1:8765/?country=ua).
 
+## Release notes
+
+**First version (27 November 2026).** Adds the `ua` edition and makes it this fork's default: the map (3,568 land hexes
+at 8 km), the 27 regions and 139 raions, 183 cities and towns, the five yields from SSSU's 2021 figures, ten lenses,
+48 power plants, roads, rail, 32 airports and 8 World Heritage properties. Engine: panels and the hex tooltip read a
+row's `population_year` (for Crimea's and Sevastopol's 2014 count). The world map now draws Ukraine and Russia from
+Natural Earth's Ukraine point of view, so Crimea is in Ukraine there too. Not yet built: City View districts and
+citizens, trade, military, disasters, ports, mines and oil and gas fields (see "Left out").
+
 ## Rules
 
 These are the owner's rules; `tests/test_ukraine_edition.py` has one test class for each.
