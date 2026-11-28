@@ -126,10 +126,10 @@ class TextKeysTest(unittest.TestCase):
         pedia = src("ui", "pedia.js")
         self.assertNotIn("count <i>residents</i> employed", pedia)
         self.assertNotIn("This copy extends it", pedia)
-        self.assertLessEqual({"almanac.yields_intro", "almanac.figures_heading", "almanac.credits"}, defaults_of(pedia))
+        self.assertLessEqual({"almanac.yields_intro", "almanac.figures_heading", "credits"}, defaults_of(pedia))
         helpjs = src("app", "help.js")
         self.assertNotIn("this copy adds", helpjs)
-        self.assertIn("help.credits", defaults_of(helpjs))
+        self.assertIn('rich("credits"', helpjs)
 
     def test_worker_wording_is_one_term(self):
         terms = src("app", "text.js")
@@ -138,6 +138,16 @@ class TextKeysTest(unittest.TestCase):
             text = src(*path.split("/"))
             self.assertNotIn("Employed residents, where they live", text, path)
             self.assertIn("TERMS.workers", text, path)
+
+    def test_a_text_pack_can_name_workers_and_regional_output(self):
+        terms = src("app", "text.js")
+        self.assertIn('TEXT["terms.workers"]', terms)
+        self.assertIn('TEXT["terms.gdp"]', terms)
+
+    def test_economy_headings_use_the_area_term(self):
+        economy = src("ext", "advisors", "views", "economy.js")
+        self.assertNotIn('"Metro economies on the map"', economy)
+        self.assertNotIn('"Leading metros"', economy)
 
     def test_lower_48_is_not_hard_coded(self):
         self.assertNotIn("Lower-48", src("ext", "advisors", "views", "people.js"))

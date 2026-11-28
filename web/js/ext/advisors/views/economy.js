@@ -69,7 +69,9 @@ export function mount(ctx) {
   });
 
   // --- map: metro GDP circles -----------------------------------------------------------------------------------
-  const mapBody = section(el, { title: "Metro economies on the map", note: "Each circle is a metro area: its area is the metro's GDP, its colour GDP per person. Hover a circle for numbers; click to open the metro." });
+  // Headings and notes in the edition's words for its areas and their output (TERMS.area, TERMS.gdp).
+  const AREA = TERMS.area.one, AREAS = TERMS.area.many, GDP = TERMS.gdp.regional, cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const mapBody = section(el, { title: `${cap(AREA)} economies on the map`, note: `Each circle is a ${AREA}: its area is the ${AREA}'s ${GDP}, its colour ${GDP} per person. Hover a circle for numbers; click to open the ${AREA}.` });
   const ppDomain = robustDomain(rows.filter((r) => r.v.population >= 100000).map((r) => r.v.gdp_pc), 0.03, true) || [30000, 120000];
   const ppColor = colorScale({ type: "seq", domain: ppDomain, ramp: RAMPS.gold });
   const gMax = Math.max(...rows.map((r) => r.v.gdp || 0));
@@ -90,7 +92,7 @@ export function mount(ctx) {
     + sizeLegend([1e10, 1e11, 1e12].filter((v) => v <= gMax), (v) => 30 * Math.sqrt(v / gMax) , money, "Circle area = GDP (at the home zoom)"));
 
   // --- leaders --------------------------------------------------------------------------------------------------
-  const lBody = section(el, { title: "Leading metros", note: `GDP per person ranks only metros of ${count3(METRO_MIN)}+ people (small areas with one big plant or mine swing wildly).` });
+  const lBody = section(el, { title: `Leading ${AREAS}`, note: `${GDP} per person ranks only ${AREAS} of ${count3(METRO_MIN)}+ people (small areas with one big plant or mine swing wildly).` });
   const big = rows.filter((r) => (r.v.population || 0) >= METRO_MIN);
   segmented(lBody, {
     label: "Rank by", value: "gdp",

@@ -103,7 +103,8 @@ lists Ukraine and Canada and keeps the US and Malaysia unlisted; the world map l
 - `workers`: who the worker yields and employed counts are (`employed resident`, `employee`): `one`, `many`, `Many`
   and `where`, how they are counted ("where they live", "where they work").
 - `gdp`: `regional`, what a region's or a city's output is called ("GDP", or "GRP" where the statistics office says
-  gross regional product). The national total keeps "GDP".
+  gross regional product). The national total keeps "GDP". A text pack can set both too, as `terms.workers` (an object with
+  `one`, `many`, `where`) and `terms.gdp` (a string); the pack wins over the manifest.
 
 `view` hints, all optional:
 

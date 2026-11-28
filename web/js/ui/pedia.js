@@ -8,7 +8,8 @@ defaults({
   "almanac.about": "<p>A real country drawn like a strategy game. Every tile, city and number comes from public data, listed under <i>Sources</i>.</p><h4>How it's built</h4><p>The country is cut into {cols}×{rows} hexes, each {hex_km} km corner to corner.</p>",
   "almanac.yields_intro": "<p>Civilization's yields mapped onto real measures. Job-based yields count {workers} in an industry, {where}. <b>Gold is {gdp}</b>: output per year, counted where the work is done.</p>",
   "almanac.figures_heading": "Amenities & housing",
-  "almanac.credits": "<h4>Credits</h4><p>Original project: <b>usaciv</b> by Andrej Karpathy (<a href=\"{original_url}\" target=\"_blank\">karpathy.ai/usaciv</a> · <a href=\"{announcement_url}\" target=\"_blank\">announcement</a>). Other countries are in the map menu at the top left.</p>",
+  // Inline text (no paragraph), shared by the Almanac's About page and the help's foot.
+  "credits": "Original project: <b>usaciv</b> by Andrej Karpathy (<a href=\"{original_url}\" target=\"_blank\">karpathy.ai/usaciv</a> · <a href=\"{announcement_url}\" target=\"_blank\">announcement</a>). Other countries are in the map menu at the top left.",
   "almanac.amenities": "<p>Rent ÷ income = median rent × 12 ÷ median household income: a rough affordability signal, not a household-level burden rate.</p>",
   "almanac.regions": "<p>Click a land hex to see its region. Its numbers are the region's own totals and medians, not the sum of its cities.</p>",
   "almanac.beyond_borders": "Neighbouring land is shaded for geographic context.",
@@ -26,7 +27,7 @@ const inkOn = (hex) => {
   try { return /^#[0-9a-f]{6}$/i.test(hex || "") && luminance(parseHex(hex)) > 0.4 ? "#1c1710" : "#f8f0d8"; } catch { return "#f8f0d8"; }
 };
 const CATEGORY = { energy: "Energy", mineral: "Minerals", agri: "Agriculture" };
-const credit = () => rich("almanac.credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL });
+const credit = () => `<h4>Credits</h4><p>${rich("credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL })}</p>`;
 // A lens's scale in its own format: "−13% to 4.6%", "$30K to $120K", with the unit once where the format leaves it out.
 function lensDomain(l) {
   const range = `${formatLensValue(l, l.domain[0])} to ${formatLensValue(l, l.domain[1])}`;

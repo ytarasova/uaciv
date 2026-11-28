@@ -1,10 +1,8 @@
 // Keyboard & mouse cheat-sheet.
 import { ANNOUNCEMENT_URL, ORIGINAL_URL } from "./project.js";
-import { TERMS, defaults, rich } from "./text.js";
+import { TERMS, rich } from "./text.js";
 
-defaults({
-  "help.credits": "Original project by Andrej Karpathy: <a href=\"{original_url}\" target=\"_blank\">karpathy.ai/usaciv</a> (<a href=\"{announcement_url}\" target=\"_blank\">announcement</a>). Other countries are in the map menu at the top left.",
-});
+// "credits" (its neutral wording is registered by ui/pedia.js) is the same line as the Almanac's.
 import { icon } from "../ui/icon.js";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
@@ -69,7 +67,7 @@ export function initHelp() {
     <p class="help-foot">Every number traces back to public data: open the <b>Almanac</b> for sources.
       The link in the address bar always reopens this exact view.
       Source code: <a href="usaciv-source.zip" download>usaciv-source.zip</a> (MIT; run it with uv, see its README).
-      ${rich("help.credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL })}</p>`;
+      ${rich("credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL })}</p>`;
 
   const close = () => {
     if (modal.hidden) return;
