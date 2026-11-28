@@ -595,7 +595,13 @@ class WonderRulesTest(unittest.TestCase):
         self.assertEqual(rules["landmark"]["label"], "Hand-picked by this project")
 
     def test_no_soviet_or_russian_imperial_monument(self):
-        from pipeline.ukraine_wonders import EXCLUDED
+        # Read the review table from the source: the pipeline module needs the build group (numpy), which the deploy's
+        # test step does not install.
+        import ast
+        src = (ROOT / "pipeline" / "ukraine_wonders.py").read_text(encoding="utf-8")
+        node = next(n for n in ast.parse(src).body if isinstance(n, ast.Assign)
+                    and any(getattr(t, "id", None) == "EXCLUDED" for t in n.targets))
+        EXCLUDED = ast.literal_eval(node.value)
 
         shown = {w["metrics"].get("qid") for w in self.wonders}
         for q in ("Q902605", "Q972731", "Q12100452", "Q4411424", *EXCLUDED):
