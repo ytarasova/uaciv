@@ -18,6 +18,7 @@ defaults({
 });
 import { resolveTables } from "../terrain.js";
 import { esc } from "../format.js";
+import { parseSafeUrl } from "../app/escape.js";
 import { parseHex, luminance } from "../color.js";
 import { icon, glyph } from "./icon.js";
 
@@ -25,6 +26,11 @@ const COVER_ICON = { forest_deciduous: "l-forest", forest_evergreen: "l-forest",
 // Glyph colour that reads on a resource medallion (dark on light faces such as nuclear yellow or silver).
 const inkOn = (hex) => {
   try { return /^#[0-9a-f]{6}$/i.test(hex || "") && luminance(parseHex(hex)) > 0.4 ? "#1c1710" : "#f8f0d8"; } catch { return "#f8f0d8"; }
+};
+// A source's homepage comes from sources.json: linked only when it is an http(s) address (parseSafeUrl).
+const homepageLink = (raw) => {
+  const url = parseSafeUrl(raw);
+  return url ? ` · <a href="${esc(url.href)}" target="_blank" rel="noopener">homepage</a>` : "";
 };
 const CATEGORY = { energy: "Energy", mineral: "Minerals", agri: "Agriculture" };
 const credit = () => `<h4>Credits</h4><p>${rich("credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL })}</p>`;
@@ -126,8 +132,7 @@ export function initPedia(data) {
       ${data.sources.map((s) => `
         <h4>${esc(s.title)}</h4>
         <p>${esc(s.description)}<br>
-        <span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} ·
-        <a href="${esc(s.homepage)}" target="_blank" rel="noopener">homepage</a></span></p>
+        <span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""}${homepageLink(s.homepage)}</span></p>
         <table>${(s.files || []).map((f) => `<tr><td><code>${esc(f.url)}</code></td><td class="muted" style="white-space:nowrap">${esc((f.retrieved || "").slice(0, 10))}<br>${((f.bytes || 0) / 1e6).toFixed(1)} MB</td></tr>`).join("")}</table>`).join("")}`,
   };
 
