@@ -13,12 +13,33 @@ Run `uv run python -m pipeline serve` from the project root and open
 
 **First version (27 November 2026).** Adds the `ua` edition and makes it this fork's default: the map (3,568 land hexes
 at 8 km), the 27 regions and 139 raions, 183 cities and towns, the five yields from SSSU's 2021 figures, ten lenses,
-48 power plants, roads, rail, 32 airports (31 since the text review: Mykolaiv is closed) and 8 World Heritage properties. The 26 cities of Donetsk and Luhansk
+48 power plants, roads, rail, 32 airports and 8 World Heritage properties. The 26 cities of Donetsk and Luhansk
 oblasts occupied since 2014 (by the Ministry for Reintegration's list, by KATOTTG code) have no economic figures, and
 the other cities there are apportioned on the government-controlled population. Engine: panels and the hex tooltip read a
 row's `population_year` (for Crimea's and Sevastopol's 2014 count). The world map now draws Ukraine and Russia from
 Natural Earth's Ukraine point of view, so Crimea is in Ukraine there too. Not yet built: City View districts and
 citizens, trade, military, disasters, ports, mines and oil and gas fields (see "Left out").
+
+**Text review (28 November 2026).** Fixes the edition's own data and words after a review of every visitor-facing text:
+
+* Ukraine's population change is −5.2% from 2011 to 2022, over the 25 regions with both years (it said −10.1%, as
+  SSSU's national 2011 total includes Crimea and Sevastopol and its 2022 total does not). The People advisor says so.
+* Names are in the national transliteration: power plants (Kyiv HPP, Zaporizhzhia NPP, Kremenchuk HPP, Middle Dnipro
+  HPP), airports (Kropyvnytskyi, Berdiansk, Ihor Sikorskyi) and the Kamianets-Podilskyi airfield's own town. Mykolaiv
+  airport, which OurAirports marks closed, is left out (31 airports).
+* Cities take their current official names from COD-AB v05, like the raions: Sheptytskyi (formerly Chervonohrad),
+  Samar, Shakhtarske, Pivdennoukrainsk, Pivdenne, Zlatopil, Siverskodonetsk, Sokolohirsk, Otamanivka.
+* Shorter city labels ("estimated from Donetsk Oblast figures by population share (government-controlled part only)";
+  "occupied since 2014: no economic figures"), Almanac paragraph on Donetsk and Luhansk, and advisor blurbs that only
+  promise what the edition has.
+* Wonders in alphabetical order under UNESCO's names (The Historic Centre of Odesa). Rule texts are one or two
+  sentences, each wonders rule has a short `label` for tooltips, and the method notes moved here and to the Almanac's
+  source entries. Each yield and plant type has one line; the long caveats are said once. Vintages give the date
+  retrieved. The browser tab reads "UACiv — Ukraine".
+
+**What a visitor sees.** Open Culture for the wonders list, People for the population change, Energy and Commerce for
+the renamed plants and airports, and any Donbas city's banner for the shorter label. Almanac › Sources gives each
+source's method and retrieval date.
 
 ## Rules
 
