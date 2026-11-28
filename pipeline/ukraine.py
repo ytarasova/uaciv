@@ -35,7 +35,7 @@ from shapely.geometry import shape
 
 from . import build_world_outlines
 from . import ukraine_economy as economy
-from . import ukraine_layers, ukraine_resources
+from . import ukraine_cityview, ukraine_layers, ukraine_resources
 from .build.lenses import percentile_domain
 from .build.world import (
     COAST,
@@ -100,7 +100,8 @@ source("sssu_population_2022", "Present population by region, raion and territor
                "225-chiselnist-naiavnogo-naselennia-za-otsinkoiu-po-regionakh-raionakh-teritorialnikh-gromadakh.xlsx"})
 source("sssu_population_series", "Population size and structure, 1989-2022", SSSU,
        f"{DATA_GOV}/7b2cffb7-28f9-488b-85c6-fe364a42adde", "Creative Commons Attribution (data.gov.ua)", "1989-2022",
-       ["Population change 2011-2022", "Children and older people", "Crimea and Sevastopol on 1 January 2014"],
+       ["Population change 2011-2022", "Children and older people", "Crimea and Sevastopol on 1 January 2014",
+        "Ages of Kyiv and of the oblasts (City View)"],
        "Present population on 1 January of each year and the permanent population by age, by region (SDMX). Crimea "
        "and Sevastopol end on 1 January 2014.", {
            "population_structure.json":
@@ -137,6 +138,7 @@ source("natural_earth", "Natural Earth v5.1.2 (Ukraine point of view)", "Natural
 economy.register_sources(source)
 ukraine_resources.register_inputs(source)
 ukraine_layers.register_inputs(source)
+ukraine_cityview.register_sources(source)
 
 TO_MAP = Transformer.from_crs(4326, PROJ, always_xy=True)
 FROM_MAP = Transformer.from_crs(PROJ, 4326, always_xy=True)
@@ -445,6 +447,7 @@ def build(radius):
     if national != sum(pop_regions.values()):
         raise ValueError("Ukraine's population is not the sum of its 25 published regions")
     places = city_sites(settlements, regions, state_data, grid, xy, owners, occupied)
+    ukraine_cityview.grow_footprints(places, grid, owners, ukraine_cityview.built_share(SOURCE_DIR, grid, xy))
     economy.add_ranks(state_data, places)
     cover_table = [{"id": 0, "key": "none", "name": "No cover sample"}] + [
         {"id": i, "key": key, "name": name, "color": color, "rule": "Dominant among Sentinel-2 land-cover samples."}
@@ -468,14 +471,15 @@ def build(radius):
     write("states", state_data)
     write("cities", places)
     published = [r for r, c in zip(state_data, regions) if c not in NO_DATA_SINCE_2014]
+    nation_row = {**econ.nation(published, national - sum(pop_regions[c] - n for c, n in controlled.items())),
+                  "population": national, "growth": economy.national_growth(series),
+                  "growth_years": [economy.GROWTH_START, POP_YEAR], "population_year": POP_YEAR}
     write("nation", {
         "country": "Ukraine", "year": POP_YEAR, "vintage": "SSSU estimates, 1 January 2022",
         "population_vintage": "SSSU present population, 1 January 2022 (Crimea and Sevastopol: 1 January 2014)",
-        "nation": {**econ.nation(published, national - sum(pop_regions[c] - n for c, n in controlled.items())),
-                   "population": national,
-                   "growth": economy.national_growth(series),
-                   "growth_years": [economy.GROWTH_START, POP_YEAR], "population_year": POP_YEAR},
-        "yields": economy.YIELDS, **econ.meta()})
+        "nation": nation_row, "yields": economy.YIELDS, **econ.meta()})
+    ukraine_cityview.write_city_view(write, SOURCE_DIR, grid, xy, places, state_data, nation_row,
+                                     econ.meta()["industries"])
     area_km2 = [s.area / 1e6 for s in raion_shapes]
     build_lenses(regions, raion_codes, raion_region, area_km2, pop_raions, state_data, ages, econ, county, owners, pct)
     write("counties", counties_table(regions, raion_codes, raion_region, raions_f, area_km2, pop_raions, econ, county,
@@ -620,8 +624,11 @@ def write(name, data):
 
 
 def download_inputs(force):
+    ukraine_cityview.fetch_buildings(SOURCE_ID, force)  # a query, not a download: cached like one
     for _, files in INPUTS.values():
         for name, url in files.items():
+            if name == ukraine_cityview.BUILDINGS_FILE:
+                continue
             download(SOURCE_ID, url, name, force=force, timeout=900,
                      expect_binary=name.endswith((".png", ".json", ".csv", ".zip", ".xlsx", ".shp", ".dbf", ".pbf")))
 

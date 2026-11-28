@@ -142,8 +142,9 @@ def register_sources(source):
                                          "dataset_default_integration_sssu_df_enterprise_labor_statistics_latest.json"})
     source("sssu_lfs", "Labour Force Survey, annual (ILO definitions)", SSSU,
            f"{DATA_GOV}/64f52dac-f2a8-4d84-9e26-294a92746828", licence, f"{ECON_YEAR} annual",
-           ["Unemployment"],
-           "ILO unemployment rate of the population aged 15-70 by region, 2015-2021. From 2015 without Crimea, "
+           ["Unemployment", "Education and occupations (City View)"],
+           "ILO unemployment rate of the population aged 15-70 by region, 2015-2021, and the population aged 15-70 "
+           "by education (by region) and occupation (Ukraine, urban and rural). From 2015 without Crimea, "
            "Sevastopol and part of Donetsk and Luhansk oblasts.", {
                "lfs_annual.json": f"{DATA_GOV}/64f52dac-f2a8-4d84-9e26-294a92746828/resource/"
                                   "d0938af7-2917-4c30-bf44-3a55b0081486/download/"
