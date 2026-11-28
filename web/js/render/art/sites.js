@@ -472,6 +472,8 @@ export const WONDER_KINDS = {
   natural: { name: "Natural wonder", ring: "#8fd07a", base: "#3f6a34", icon: "w-park" },
   university: { name: "Great university", ring: "#8fb8ec", base: "#2c4a78", icon: "w-university" },
   landmark: { name: "Landmark", ring: "#ecc46a", base: "#6a4a1c", icon: "w-landmark" },
+  // a biosphere reserve or other habitat protected for its wildlife (any edition's wonders.json may name it)
+  habitat: { name: "Biosphere reserve", ring: "#7ed4c0", base: "#24584e", icon: "w-park" },
 };
 
 /**
@@ -491,7 +493,7 @@ export const MOTIF_LABELS = {
   flight: "First flight", spike: "Golden spike", memorial: "Memorial arch",
   domes: "Onion domes", tserkva: "Wooden church", ruins: "Ancient ruins",
 };
-const FALLBACK = { natural: ["peak", "forest", "canyon"], university: ["hall", "redhall", "spire"], landmark: ["obelisk", "memorial", "rotunda"] };
+const FALLBACK = { natural: ["peak", "forest", "canyon"], habitat: ["forest", "coast", "peak"], university: ["hall", "redhall", "spire"], landmark: ["obelisk", "memorial", "rotunda"] };
 
 /**
  * A wonder tile: a raised round plinth with a gold rim (the wonder "seal"), and the wonder itself on top, drawn from

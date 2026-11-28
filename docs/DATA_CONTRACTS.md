@@ -860,6 +860,19 @@ or `listed` is not numbered. A rule may also carry `label`, one short line about
 the map shows in `metrics.component` ("Staro-Nekrasivka point, Odesa Oblast"); the tooltip and the Culture list
 print it.
 
+Further optional fields, any edition may use (the Ukrainian edition does):
+
+* `kind: "habitat"`: a biosphere reserve or other wildlife habitat, drawn on a teal plinth (`sites.js` `WONDER_KINDS`)
+  and listed by the Culture advisor as "Biosphere reserves". A rule allowing it lists it in `kinds`.
+* `rules[].measure_by`: the words after "#N by" in the tooltip when `measure_name` alone reads badly ("#3 by area",
+  then "41,000 hectares").
+* `metrics.submitted`: the year a Tentative List entry was submitted, printed for a `listed` rule as "submitted 2007"
+  (`metrics.inscribed` wins when both are set); `metrics.unesco_ids` when one wonder stands for several entries.
+* `rules[].title`: the heading the Culture advisor gives the rule (its own table names the U.S. rules);
+  `rules[].tile`: the word for the rule in the Wonders tile ("54 monuments"). When any rule has a `tile`, the tile
+  lists only the rules that have one.
+* `metrics.qid`: the wonder's Wikidata item; `metrics.region_rank`: a monument's rank within its region.
+
 ## sources.json
 
 A list of `{id, title, publisher, homepage, license, description, used_for, vintage, files: [{file, url, retrieved, sha256, bytes}]}`.

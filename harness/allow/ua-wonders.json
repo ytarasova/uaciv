@@ -1,0 +1,4 @@
+[
+  {"views": "ua/zoom-*", "kinds": ["pixels", "outline"], "reason": "the Ukraine edition's wonders grow from 8 World Heritage properties to 159 sites by seven rules: new wonder sprites on the map"},
+  {"views": "ua/advisor-culture", "kinds": ["text", "outline", "pixels"], "reason": "the Culture advisor lists the seven wonder rules, their counts and the Biosphere reserves kind"}
+]

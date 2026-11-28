@@ -1,5 +1,5 @@
 """Map layers for the Ukraine edition: infrastructure.json (roads, rail, metro, ports, airports) and wonders.json
-(UNESCO World Heritage). Called from pipeline/ukraine.py (`register_inputs` once, `write_layers` from build()).
+(built by pipeline/ukraine_wonders.py). Called from pipeline/ukraine.py (`register_inputs` once, `write_layers` from build()).
 
 Contracts: docs/DATA_CONTRACTS.md; the worked example is pipeline/malaysia_layers.py, whose shapefile readers and site
 placer are reused. Every point is kept by its position inside Ukraine's OCHA borders, never by a country code (rule 1,
@@ -15,11 +15,11 @@ import json
 import re
 from collections import Counter, deque
 from datetime import date
-from urllib.parse import quote
 
 import numpy as np
 
 from .build.infrastructure import hex_distance, hex_walk, links_of, sample_cells
+from . import ukraine_wonders
 from .malaysia_layers import EARTH, OURAIRPORTS_URL, RAIL_MAIN_SCALERANK, Places, dbf_rows, shp_lines
 
 HUBS = {"L": "5 million passengers or more in 2021", "M": "1 to 5 million passengers", "S": "100,000 to 1 million passengers",
@@ -120,50 +120,6 @@ def retrieved(source_dir, name):
     return retrieved_on(json.loads((source_dir / "manifest.json").read_text(encoding="utf-8"))[name]["retrieved"])
 
 
-# UNESCO World Heritage: Wikidata (CC0) lists the properties with a P17 of Ukraine. Fixes, each from the property's
-# UNESCO page (whc.unesco.org/en/list/<id>), placing a serial or transboundary property at one Ukrainian component:
-UNESCO_SPARQL = """SELECT ?i ?l ?c ?id ?inc WHERE { ?i p:P1435 ?st . ?st ps:P1435 wd:Q9259 . ?i wdt:P17 wd:Q212 .
- OPTIONAL { ?i wdt:P625 ?c } OPTIONAL { ?i wdt:P757 ?id } OPTIONAL { ?st pq:P580 ?inc }
- ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }"""
-UNESCO_URL = "https://query.wikidata.org/sparql?format=json&query=" + quote(UNESCO_SPARQL)
-UNESCO_FILE = "wikidata_unesco.json"
-SERIAL_COMPONENTS = {  # UNESCO id -> (component, lon, lat, short name); each from whc.unesco.org/en/list/<id>
-    "1187": ("Staro-Nekrasivka point, Odesa Oblast", 28.933, 45.333, "Struve Arc"),
-    "1133": ("Uholka-Shyrokyi Luh massif, Carpathian Biosphere Reserve, Zakarpattia Oblast", 23.625, 48.27,
-             "Carpathian beech forests"),
-    "1424": ("St George's Church, Drohobych, Lviv Oblast", 23.504, 49.35, "Wooden tserkvas"),
-}
-# UNESCO's own names where Wikidata's English label differs (whc.unesco.org/en/list/1703 and /1424).
-NAMES = {"1703": "The Historic Centre of Odesa", "1424": "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine"}
-SHORT = {"527": "Kyiv Sophia & Lavra", "865": "Old Town of Lviv", "1330": "Chernivtsi Residence",
-         "1411": "Tauric Chersonese", "1703": "Odesa centre"}
-# What each property looks like on the map: a motif of render/art/sites.js WONDER_MOTIFS, picked from what the site is.
-MOTIF = {"1411": "ruins", "1133": "forest", "527": "domes", "865": "quarter", "1330": "brickhall", "1187": "obelisk",
-         "1424": "tserkva", "1703": "quarter"}
-# What each property is, in this project's own words (facts from each property's UNESCO page,
-# whc.unesco.org/en/list/<id>; UNESCO's own descriptions are not copied). Shown in the wonder's tooltip.
-DESCRIPTION = {
-    "1411": "Ruins of a Greek city founded by Dorian settlers in the 5th century BC on the Heracles peninsula, with the "
-            "farmland around it still divided into the plots its citizens laid out.",
-    "1133": "Old-growth beech forest of the Carpathians, untouched since the last Ice Age; part of a property shared "
-            "by 18 European countries.",
-    "527": "Saint Sophia Cathedral, built in the 11th century under Yaroslav the Wise with its mosaics and frescoes, "
-           "and the Kyiv-Pechersk Lavra, the cave monastery founded in 1051.",
-    "865": "Lviv's old centre: a medieval trading town around Market Square, with Renaissance and Baroque houses and "
-           "the cathedrals of the Armenian, Catholic and Orthodox churches side by side.",
-    "1330": "The brick and coloured-tile residence the Czech architect Josef Hlávka built in 1864-1882 for the "
-            "Orthodox metropolitans of Bukovina; today the main building of Chernivtsi University.",
-    "1187": "A chain of survey points that Friedrich Georg Wilhelm Struve laid out in 1816-1855 across 2,820 km, from "
-            "Norway to the Black Sea, to measure the shape of the Earth.",
-    "1424": "Wooden churches of the Ukrainian and Polish Carpathians, built from the 16th to the 19th century in log, "
-            "with tiered roofs and domes; eight of the sixteen are in Ukraine.",
-    "1703": "The port city founded in 1794, laid out on a grid, with its Opera House, the Potemkin Stairs and streets "
-            "of 19th-century buildings; listed as World Heritage in Danger in 2023.",
-}
-NOT_UKRAINIAN = {"588": "Danube Delta: a property of Romania alone on UNESCO's list (Wikidata gives Ukraine as a country "
-                        "of the delta, not of the property)"}
-
-
 def register_inputs(source):
     source("osm_transport", "OpenStreetMap: Ukraine on 1 January 2022", "OpenStreetMap contributors, via Geofabrik",
            "https://www.openstreetmap.org/copyright", "ODbL", "Snapshot of 1 January 2022",
@@ -196,16 +152,6 @@ def register_inputs(source):
     source("sssu_transport", "Transport of Ukraine 2021: metro passengers", SSSU_TRANSPORT,
            "https://ukrstat.gov.ua/", "CC BY 4.0", "2021", ["Metro line widths"],
            "Passengers carried by the Kyiv, Kharkiv and Dnipro metros in 2021 (statistical yearbook, table 2.52).", {})
-    source("wikidata_unesco", "Wikidata: UNESCO World Heritage properties in Ukraine", "Wikidata contributors",
-           "https://www.wikidata.org/", "CC0", "Retrieved {retrieved}", ["World Heritage wonders"],
-           "Items with the heritage designation 'World Heritage Site' whose country is Ukraine, with UNESCO id, "
-           "inscription year and coordinates; parts and extensions of a property are merged into it, under UNESCO's "
-           "name. The three properties shared with other countries are each shown at one component in Ukraine, as "
-           "UNESCO's page for the property lists it: the Struve Geodetic Arc at the Staro-Nekrasivka point, the beech "
-           "forests at the Uholka-Shyrokyi Luh massif and the wooden tserkvas at St George's Church, Drohobych. The "
-           "Danube Delta, which Wikidata links to Ukraine, is Romania's property on UNESCO's list and is left out. The "
-           "Historic Centre of Odesa was inscribed in 2023, after the map's 2022 baseline.",
-           {UNESCO_FILE: UNESCO_URL})
 
 
 # -------------------------------------------------------------------------------------- infrastructure.json
@@ -601,69 +547,13 @@ def infrastructure_doc(source_dir, grid, xy, owners, water, crimea, places, wher
                 ports=ports, airports=airports, metro=metro_systems(xy, places, osm["routes"]), **links)
 
 
-# ----------------------------------------------------------------------------------------------- wonders.json
-def unesco_properties(source_dir):
-    """[(UNESCO id, name, lon, lat, inscribed, component or None)]: one per property, sub-items (527-001) and
-    extensions (1133bis) merged into their property, serial ones moved to their Ukrainian component."""
-    rows = json.loads((source_dir / UNESCO_FILE).read_text(encoding="utf8"))["results"]["bindings"]
-    props = {}
-    for b in rows:
-        uid = b.get("id", {}).get("value")
-        if not uid:
-            continue
-        base = re.match(r"\d+", uid).group()
-        if base in NOT_UKRAINIAN:
-            continue
-        lon, lat = map(float, re.findall(r"-?\d+\.?\d*", b["c"]["value"])) if "c" in b else (None, None)
-        year = int(b["inc"]["value"][:4]) if "inc" in b else None
-        main = uid == base
-        if base not in props or (main and not props[base][5]):
-            props[base] = [base, b["l"]["value"], lon, lat, year, main]
-    out = []
-    for base, name, lon, lat, year, _ in props.values():
-        component = None
-        if base in SERIAL_COMPONENTS:
-            component, lon, lat, _ = SERIAL_COMPONENTS[base]
-        if lon is None:
-            raise ValueError(f"UNESCO {base} {name}: no coordinates")
-        out.append((base, name, lon, lat, year, component))
-    return out
-
-
-def short_name(uid, name):
-    return SERIAL_COMPONENTS[uid][3] if uid in SERIAL_COMPONENTS else SHORT.get(uid, name)
-
-
-def wonders_doc(source_dir, where):
-    """The World Heritage wonders in alphabetical order of the names the list shows (`short`), not ranked."""
-    out = []
-    props = sorted(unesco_properties(source_dir), key=lambda p: short_name(p[0], p[1]).casefold())
-    for k, (uid, name, lon, lat, year, component) in enumerate(props, 1):
-        name = NAMES.get(uid, name)
-        at = where.place(lon, lat)
-        if at is None:
-            raise ValueError(f"{name} has no land hex within reach")
-        short = short_name(uid, name)
-        metrics = {"inscribed": year, "unesco_id": uid, **({"component": component} if component else {})}
-        out.append(dict(id=f"unesco-{uid}", name=name, short=short, kind="landmark" if uid != "1133" else "natural",
-                        rule="world_heritage", rank=k, metrics=metrics, motif=MOTIF[uid], description=DESCRIPTION[uid], **at, cells=None,
-                        curated=False))
-    print(f"    wonders: {len(out)} World Heritage properties")
-    return {
-        "version": 1, "vintage": {"world_heritage": "UNESCO World Heritage List, via Wikidata, retrieved "
-                                                    + retrieved(source_dir, UNESCO_FILE)},
-        "sources": ["wikidata_unesco"], "national": {},
-        "rules": [{"id": "world_heritage", "kind": "landmark", "kinds": ["natural", "landmark"],
-                   "listed": "UNESCO World Heritage Site",
-                   "label": f"One of Ukraine's {len(out)} World Heritage properties",
-                   "text": f"Ukraine's {len(out)} UNESCO World Heritage properties, in alphabetical order. Those "
-                           "shared with other countries are each shown at one site in Ukraine."}],
-        "wonders": out}
-
-
 def write_layers(write, source_dir, grid, xy, owners, water, states, county, counties, places, inside):
     """Build and write infrastructure.json and wonders.json."""
     where = Places(grid, xy, owners, states, county, counties, places)
     crimea = {k for k, s in enumerate(states) if s["abbr"] in ("CRI", "SEV")}
     write("infrastructure", infrastructure_doc(source_dir, grid, xy, owners, water, crimea, places, where, inside))
-    write("wonders", wonders_doc(source_dir, where))
+    def region_of(lon, lat):
+        k = inside([lon], [lat])[0]
+        return states[k]["abbr"] if k >= 0 else None
+
+    write("wonders", ukraine_wonders.wonders_doc(source_dir, where, region_of))

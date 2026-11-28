@@ -76,11 +76,11 @@ class BordersTest(unittest.TestCase):
     def test_point_layers_are_kept_by_position_not_country_code(self):
         airports = {a["id"]: a for a in load("infrastructure")["airports"]}
         self.assertEqual(airports["SIP"]["state"], CRIMEA, "Simferopol airport is in Crimea, Ukraine")
-        wonders = {w["metrics"]["unesco_id"]: w for w in load("wonders")["wonders"]}
+        wonders = {w["metrics"]["unesco_id"]: w for w in load("wonders")["wonders"] if w["rule"] == "world_heritage"}
         self.assertIn(wonders["1411"]["state"], (CRIMEA, SEVASTOPOL), "Tauric Chersonese")
         plants = [i for i in load("resources")["items"] if i["state"] == CRIMEA]
         self.assertTrue(plants, "WRI's Crimean solar parks are Ukrainian sites")
-        for name in ("ukraine_layers.py", "ukraine_resources.py"):
+        for name in ("ukraine_layers.py", "ukraine_resources.py", "ukraine_wonders.py"):
             text = (ROOT / "pipeline" / name).read_text(encoding="utf-8")
             self.assertNotRegex(text, r'iso_country"\]\s*==|\["country"\]\s*==', f"{name} filters by a country code")
 
@@ -488,12 +488,14 @@ class VisitorTextTest(unittest.TestCase):
                 self.assertNotRegex(s["vintage"], self.JARGON)
         self.assertNotRegex(json.dumps(load("wonders")["vintage"]), self.JARGON)
 
-    def test_wonders_are_in_alphabetical_order_of_their_short_names(self):
+    def test_listed_wonders_are_in_alphabetical_order_of_their_short_names(self):
         wonders = load("wonders")["wonders"]
-        shorts = [w["short"] for w in wonders]
-        self.assertEqual(shorts, sorted(shorts, key=str.casefold))
-        self.assertEqual([w["rank"] for w in wonders], list(range(1, len(wonders) + 1)))
-        names = {w["metrics"]["unesco_id"]: w["name"] for w in wonders}
+        for rule in ("world_heritage", "tentative", "landmark"):
+            listed = [w for w in wonders if w["rule"] == rule]
+            shorts = [w["short"] for w in listed]
+            self.assertEqual(shorts, sorted(shorts, key=str.casefold), rule)
+            self.assertEqual([w["rank"] for w in listed], list(range(1, len(listed) + 1)), rule)
+        names = {w["metrics"]["unesco_id"]: w["name"] for w in wonders if w["rule"] == "world_heritage"}
         self.assertEqual(names["1703"], "The Historic Centre of Odesa")
         for w in wonders:
             self.assertNotIn("whc.unesco.org", w["metrics"].get("component", ""), "the citation is in the pipeline")
@@ -533,6 +535,100 @@ class WonderTooltipTest(unittest.TestCase):
             with self.subTest(wonder=w["short"]):
                 self.assertTrue(60 <= len(t) <= 260, t)
                 self.assertNotRegex(t, r"(?i)wikidata|unesco id|pipeline|hex", "a description is about the site")
+
+class WonderRulesTest(unittest.TestCase):
+    """The seven wonder rules (docs/UKRAINE.md, "Wonders"): counts, one site per wonder, the owner's review."""
+
+    COUNTS = {"world_heritage": 8, "tentative": 16, "strict_reserve": 23, "national_park": 20, "university": 30}
+    KAMIANETS_CASTLE = "Q2375603"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load("wonders")
+        cls.wonders = cls.doc["wonders"]
+
+    def by_rule(self, rule):
+        return [w for w in self.wonders if w["rule"] == rule]
+
+    def test_counts_per_rule(self):
+        self.assertEqual([r["id"] for r in self.doc["rules"]], ["world_heritage", "tentative", "strict_reserve",
+                                                               "national_park", "monument", "university", "landmark"])
+        for rule, n in self.COUNTS.items():
+            self.assertEqual(len(self.by_rule(rule)), n, rule)
+        tentative = [i for w in self.by_rule("tentative") for i in w["metrics"].get("unesco_ids", [w["metrics"]["unesco_id"]])]
+        self.assertEqual(len(set(tentative)), 17, "all 17 Tentative List entries, Sudak standing for two")
+        self.assertEqual(sum(w["kind"] == "habitat" for w in self.by_rule("strict_reserve")), 4,
+                         "the biosphere reserves but Askania-Nova, which the Tentative List shows")
+        self.assertLessEqual(len(self.by_rule("landmark")), 12)
+        self.assertTrue(all(w["curated"] for w in self.by_rule("landmark")))
+        self.assertFalse(any(w["curated"] for w in self.wonders if w["rule"] != "landmark"))
+        self.assertTrue(140 <= len(self.wonders) <= 170, len(self.wonders))
+
+    def test_two_monuments_per_region(self):
+        from collections import Counter
+
+        per = Counter(w["state"] for w in self.by_rule("monument"))
+        self.assertEqual(set(per.values()), {2}, "two in each region")
+        self.assertEqual(len(self.by_rule("monument")), 2 * 27)
+        ranks = Counter(w["metrics"]["region_rank"] for w in self.by_rule("monument"))
+        self.assertEqual(ranks, {1: 27, 2: 27})
+        links = [w["metrics"]["sitelinks"] for w in self.by_rule("monument")]
+        self.assertEqual(links, sorted(links, reverse=True))
+
+    def test_ranked_rules_are_ranked_by_their_measure(self):
+        for rule in self.doc["rules"]:
+            if "measure" not in rule:
+                continue
+            values = [w["metrics"][rule["measure"]] for w in self.by_rule(rule["id"])]
+            self.assertEqual(values, sorted(values, reverse=True), rule["id"])
+            self.assertEqual([w["rank"] for w in self.by_rule(rule["id"])], list(range(1, len(values) + 1)))
+        self.assertEqual(self.by_rule("university")[0]["name"], "Taras Shevchenko National University of Kyiv")
+        self.assertEqual(self.by_rule("national_park")[0]["short"], "Podilski Tovtry")
+
+    def test_every_wonder_has_a_description_a_motif_and_a_labelled_rule(self):
+        rules = {r["id"]: r for r in self.doc["rules"]}
+        for w in self.wonders:
+            with self.subTest(wonder=w["id"]):
+                self.assertTrue(w["description"] and w["motif"])
+                self.assertTrue(rules[w["rule"]]["label"])
+                self.assertIn(w["kind"], rules[w["rule"]]["kinds"])
+        self.assertEqual(rules["landmark"]["label"], "Hand-picked by this project")
+
+    def test_no_soviet_or_russian_imperial_monument(self):
+        from pipeline.ukraine_wonders import EXCLUDED
+
+        shown = {w["metrics"].get("qid") for w in self.wonders}
+        for q in ("Q902605", "Q972731", "Q12100452", "Q4411424", *EXCLUDED):
+            self.assertNotIn(q, shown)
+
+    def test_kamianets_podilskyi_castle_is_a_wonder(self):
+        castle = [w for w in self.wonders if w["metrics"].get("qid") == self.KAMIANETS_CASTLE]
+        self.assertEqual(len(castle), 1)
+        self.assertEqual(castle[0]["state"], "KHM")
+
+    def test_one_wonder_per_site(self):
+        qids = [w["metrics"]["qid"] for w in self.wonders if "qid" in w["metrics"]]
+        self.assertEqual(len(qids), len(set(qids)), "no site under two rules")
+        points = [(w["x"], w["y"]) for w in self.wonders]
+        self.assertEqual(len(points), len(set(points)))
+        self.assertEqual(len({w["id"] for w in self.wonders}), len(self.wonders))
+
+    def test_every_wonder_stands_on_a_ukrainian_land_hex(self):
+        world = load("world")
+        abbrs = [s["abbr"] for s in world["states"]]
+        for w in self.wonders:
+            with self.subTest(wonder=w["id"]):
+                self.assertGreaterEqual(world["owner"][w["cell"]], 0, "a land hex of Ukraine")
+                self.assertIn(w["state"], abbrs, "its region is the OCHA region its point falls in")
+        crimea = [w for w in self.wonders if w["state"] in (CRIMEA, SEVASTOPOL)]
+        self.assertGreaterEqual(len(crimea), 15, "Crimea and Sevastopol are Ukraine's")
+
+    def test_the_engine_takes_the_habitat_kind_generically(self):
+        sites = (ROOT / "web" / "js" / "render" / "art" / "sites.js").read_text(encoding="utf-8")
+        self.assertRegex(sites, r"habitat: \{ name: ")
+        for path in (ROOT / "web" / "js").rglob("*.js"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"edition(Id)?\s*===?\s*[\"']ua", path.name)
+
 
 class NetworkTest(unittest.TestCase):
     """Roads, rail and metro (infrastructure.json, OpenStreetMap on 1 January 2022 with Natural Earth in the margin):
