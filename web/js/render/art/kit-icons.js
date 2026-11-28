@@ -52,8 +52,8 @@ const medal = (role, ...symbol) => [
 const ICONS = {
   resource: {
     wheat: { label: "Wheat", shapes: () => [
-      lines("M12 22V9M12 22Q9.5 17 7 12.5M12 22Q14.5 17 17 12.5", "straw-dark", 1, { wu: 1.3 }),
-      fill(ear(12, 10, 90, 5, 0.95), "straw"), fill(ear(7.2, 12.4, 120, 3, 0.85), "straw"), fill(ear(16.8, 12.4, 60, 3, 0.85), "straw"),
+      lines("M12 22V12M12 22Q9.5 18 7.4 14.2M12 22Q14.5 18 16.6 14.2", "straw-dark", 1, { wu: 1.3 }),
+      fill(ear(12, 12, 90, 4, 0.95), "straw"), fill(ear(7.2, 13.6, 118, 3, 0.8), "straw"), fill(ear(16.8, 13.6, 62, 3, 0.8), "straw"),
     ] },
     sunflower: { label: "Sunflower", shapes: () => [
       lines("M12 14V23", "foliage-dark", 1, { wu: 1.8 }), fill(leaf(15.6, 19.2, 6, 2.4, 30), "foliage"),

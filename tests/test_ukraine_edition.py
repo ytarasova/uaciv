@@ -391,12 +391,17 @@ class WonderMotifTest(unittest.TestCase):
         sites = (ROOT / "web" / "js" / "render" / "art" / "sites.js").read_text(encoding="utf-8")
         labels = re.search(r"export const MOTIF_LABELS = \{(.*?)\};", sites, re.S).group(1)
         painted = re.search(r"const MOTIF_PAINT = \{(.*?)\n\};", sites, re.S).group(1)
+        # a motif is a painter in sites.js or a kit spec in the shared library (render/art/kit.js)
+        specs = json.loads((ROOT / "web" / "data" / "motifs.json").read_text(encoding="utf-8"))["motifs"]
         for w in json.loads((DATA / "wonders.json").read_text(encoding="utf-8"))["wonders"]:
             with self.subTest(wonder=w["short"]):
+                if w["motif"] in specs:
+                    self.assertTrue(specs[w["motif"]]["parts"], "a spec with no parts")
+                    continue
                 self.assertRegex(labels, rf"\b{w['motif']}:", "no label for the motif")
                 self.assertRegex(painted, rf"\b{w['motif']}:", "no painter for the motif")
         model = (ROOT / "web" / "js" / "ext" / "layers" / "model.js").read_text(encoding="utf-8")
-        self.assertIn("if (x?.motif && MOTIF_LABELS[x.motif]) return x.motif;", model)
+        self.assertIn("if (x?.motif && (MOTIF_LABELS[x.motif] || motifSpec(x.motif))) return x.motif;", model)
 
 
 class NationalGrowthTest(unittest.TestCase):
