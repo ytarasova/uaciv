@@ -520,9 +520,10 @@ class NetworkTest(unittest.TestCase):
     """Roads, rail and metro (infrastructure.json, OpenStreetMap on 1 January 2022 with Natural Earth in the margin):
     no line leads nowhere, the network holds together, the Kerch bridge is never drawn."""
 
-    # Roads and rail each form one network; the only other pieces allowed are margin lines that run from the frame
-    # back to the frame without touching Ukraine's (Natural Earth's neighbours are not one network with OSM's).
-    MAX_COMPONENTS = {"roads": 3, "rail": 3}
+    # Roads are one network. Rail is two: the mainland's and Crimea's, whose branch lines across the Chonhar and
+    # Perekop isthmuses do not join up in OSM on 1 January 2022 (no Ukrainian train has run there since 2014). Pieces
+    # that never touch Ukraine are dropped by the pipeline.
+    MAX_COMPONENTS = {"roads": 1, "rail": 2}
     METRO_CITIES = {"ua-kyiv": "subway", "ua-631202700100": "subway", "ua-120200100100": "subway",
                     "ua-120601700100": "light_rail"}  # Kyiv, Kharkiv, Dnipro; the Kryvyi Rih metro-tram
 
