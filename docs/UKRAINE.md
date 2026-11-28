@@ -62,9 +62,9 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [Impact Observatory, Microsoft and Esri: Sentinel-2 10m Land Use/Land Cover](https://livingatlas.arcgis.com/landcover/) | Latest annual map | CC BY 4.0 | Terrain colours; Forest, Cropland and Built-up lenses |
 | [Natural Earth v5.1.2 (Ukraine point of view)](https://www.naturalearthdata.com/) | v5.1.2 | Public domain | Neighbouring land, lakes and rivers |
 | [Natural Earth v5.1.2 roads and railroads](https://www.naturalearthdata.com/) | v5.1.2 (1:10m) | Public domain | Roads and rail |
-| [OurAirports (David Megginson)](https://ourairports.com/data/) | As retrieved | Public domain | Airports and their classes |
+| [OurAirports (David Megginson)](https://ourairports.com/data/) | Date retrieved (in the Almanac) | Public domain | Airports and their classes |
 | [World Resources Institute: Global Power Plant Database](https://datasets.wri.org/datasets/global-power-plant-database) | v1.3.0 (no capacity year for Ukrainian plants) | CC BY 4.0 | Power plants |
-| [Wikidata contributors: UNESCO World Heritage properties in Ukraine](https://www.wikidata.org/) | Query result at build time | CC0 | World Heritage wonders |
+| [Wikidata contributors: UNESCO World Heritage properties in Ukraine](https://www.wikidata.org/) | Date retrieved (in the Almanac) | CC0 | World Heritage wonders |
 
 Licences are as each publisher's page states them. data.gov.ua gives SSSU's datasets "Creative Commons Attribution"
 (its CKAN `license_title`, linking the Open Definition's cc-by page); stat.gov.ua's footer says its content is under
@@ -223,10 +223,14 @@ Built by `pipeline/ukraine_layers.py`, reusing `malaysia_layers.py`'s shapefile 
 
 | Layer | Source | Rule |
 |---|---|---|
-| Roads | Natural Earth 1:10m roads | Scale rank 8 or less, snapped to hex links; class 0 (main highway) is rank 5 or less. Map art, not a survey |
-| Rail | Natural Earth 1:10m railroads | Tier 0 (main line) is rank 5 or less, the rest secondary lines |
+| Roads | Natural Earth 1:10m roads | Scale rank 8 or less, sampled every 4 km and snapped to hex-centre links; class 0 (main highway) is rank 5 or less, class 1 rank 6 to 8. Map art, not a survey |
+| Rail | Natural Earth 1:10m railroads | Sampled every 4 km and snapped to hex-centre links; tier 0 (main line) is rank 5 or less, as in the U.S. edition, the rest secondary lines |
 | Airports | OurAirports | Every large, medium or small airport with an IATA code inside Ukraine's borders (31, Simferopol and Sevastopol-Belbek among them). OurAirports names Mykolaiv "[CLOSED]": it is left out. Names and towns OurAirports gives in Russian-style or old spellings are mapped to the national transliteration (`AIRPORT_NAMES`: Kropyvnytskyi, Berdiansk, Ihor Sikorskyi, Havryshivka, Suprunivka, Kakhnivka; the Kamianets-Podilskyi airfield's town, which OurAirports gives as another place). **No passenger counts**: no open source gives 2021 passengers by airport, so the class is OurAirports' type (`hub` L, M, S) and the list is ordered by type, then name |
-| Wonders | UNESCO World Heritage via Wikidata (CC0) | The eight properties of Ukraine, ordered by name, not ranked. Sub-items (527-001) and extensions (1133bis) are merged into their property. A hand table in `ukraine_layers.py` (`SERIAL_COMPONENTS`, each row citing the property's UNESCO page) places the three serial properties at one Ukrainian component: the Struve Geodetic Arc at the Staro-Nekrasivka point (Odesa Oblast), the Carpathian beech forests at the Uholka-Shyrokyi Luh massif (Zakarpattia), the wooden tserkvas at St George's Church, Drohobych (Lviv Oblast). The Danube Delta, which Wikidata gives Ukraine as a country of, is Romania's property on UNESCO's list and is left out |
+| Wonders | UNESCO World Heritage via Wikidata (CC0) | The eight properties of Ukraine in alphabetical order of their short names (case-insensitive), not ranked, under UNESCO's names (`NAMES`: The Historic Centre of Odesa, Wooden Tserkvas…). Sub-items (527-001) and extensions (1133bis) are merged into their property. A hand table in `ukraine_layers.py` (`SERIAL_COMPONENTS`, each row citing the property's UNESCO page) places the three serial properties at one Ukrainian component: the Struve Geodetic Arc at the Staro-Nekrasivka point (Odesa Oblast), the Carpathian beech forests at the Uholka-Shyrokyi Luh massif (Zakarpattia), the wooden tserkvas at St George's Church, Drohobych (Lviv Oblast); the component is in the wonder's `metrics.component`. The Danube Delta, which Wikidata gives Ukraine as a country of, is Romania's property on UNESCO's list and is left out |
+
+The rule texts the visitor sees (`infrastructure.json` `rules`, `wonders.json` `rules[].text`) are one or two plain
+sentences; each wonders rule also has a short `label` for the wonder tooltip. The method above is kept here and in
+the Almanac's source entries (`sources.json` descriptions), whose vintages give the date each file was retrieved.
 
 ## Left out, and why
 
@@ -253,7 +257,8 @@ Each is the smallest choice the rules allow.
 * **Sevastopol as a city**: it is a region and a city, so it has a banner with its 2014 population and no figures; it is
   ranked by population with the 2022 cities.
 * **Odesa's historic centre** (inscribed 2023) is shown as a World Heritage property although it postdates the 2022
-  baseline: the baseline applies to statistics, and the rule text says when it was inscribed.
+  baseline: the baseline applies to statistics; the tooltip says "inscribed 2023" and the Almanac's source entry
+  says it postdates the baseline.
 * **Occupied before 2022**: the Ministry's current list (edition of 20 March 2025) read for units whose occupation
   began before 1 January 2022 and had not ended by then. It lists the 2014 raions whole, as the 2020 raion reform drew
   them along the 2014-2022 contact line. No machine-readable copy was found on data.gov.ua, so the pipeline reads the

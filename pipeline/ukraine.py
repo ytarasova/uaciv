@@ -120,9 +120,9 @@ source("etopo", "ETOPO1 Global Relief Model", "NOAA National Centers for Environ
            "relief.csv": "https://upwell.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude"
                          f"%5B({BBOX[1]}):1:({BBOX[3]})%5D%5B({BBOX[0]}):1:({BBOX[2]})%5D"})
 source("esri_cover", "Sentinel-2 10m Land Use/Land Cover", "Impact Observatory, Microsoft and Esri",
-       "https://livingatlas.arcgis.com/landcover/", "CC BY 4.0", "Latest annual map",
+       "https://livingatlas.arcgis.com/landcover/", "CC BY 4.0", "Latest annual map, retrieved {retrieved}",
        ["Terrain colours and symbols", "Forest, cropland and built-up shares"],
-       "The annual 10 m land-cover map, exported as one ~500 m image and grouped into the renderer's terrain classes.", {
+       "The annual 10 m land-cover map, exported as one ~500 m image and grouped into the map's terrain types.", {
            "landcover.png": "https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer/"
                             f"exportImage?bbox={','.join(map(str, BBOX))}&bboxSR=4326&imageSR=4326&size=4000,1774"
                             "&format=png&f=image"})
@@ -633,7 +633,8 @@ def record_provenance():
                 changed = True
             provenance.append({"file": name, "url": entry["url"], "retrieved": entry["retrieved"],
                                "sha256": entry["sha256"], "bytes": entry["bytes"]})
-        catalog.append(dict(info, files=provenance))
+        catalog.append(dict(info, files=provenance,
+                            vintage=info["vintage"].format(retrieved=ukraine_layers.retrieved_on(provenance[0]["retrieved"]))))
     if changed:
         atomic_write_text(manifest_path(SOURCE_ID), json.dumps(manifest, indent=2, sort_keys=True))
     return catalog
