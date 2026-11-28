@@ -3,7 +3,7 @@
 A Ukraine edition of EarthCiv: Ukraine within its internationally recognised borders, its 24 oblasts, the Autonomous
 Republic of Crimea and the two cities with the status of a region (Kyiv and Sevastopol), their 136 raions and 183
 cities and towns, as they were before the full-scale invasion: population on 1 January 2022, the economy in 2021. Built
-by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py` and `ukraine_layers.py`) into
+by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py`, `ukraine_layers.py` and `ukraine_cityview.py`) into
 `web/data/ua/`. This fork opens on it by default (`web/data/editions.json` `"default": "ua"`).
 
 Run `uv run python -m pipeline serve` from the project root and open
@@ -53,6 +53,26 @@ neighbours' main roads and rail are drawn in the margin from Natural Earth, so l
 The Kerch bridge is never drawn. Engine: a generic `metro` layer (any edition may ship `infrastructure.json`
 `metro`; none must), drawn with the rail switch; `check()` accepts links abroad and over water.
 
+**City View: city extents, districts and citizens (28 November 2026).** Cities now take the land their buildings
+cover: Kyiv 9 hexes, Dnipro 7, Kharkiv 6, Odesa, Donetsk and Lviv 5, Zaporizhzhia, Kryvyi Rih and Mykolaiv 4 (249 hexes in
+all; the 156 towns and smaller cities stay one hex). The City View's Districts and Citizens tabs are filled:
+
+* **Districts** are OpenStreetMap land use inside the city on 1 January 2022 (industrial land in 150 cities, shops and
+  offices in 59, universities and colleges in 45, airports in 35, stadiums in 18, ports in 4), each on the hex that
+  holds most of its land, with the city's estimated employees in the matching industries. Military land is never read.
+* **Citizens**: ages (the city's own for UNFPA's 30 cities and Kyiv, the oblast's mix for the other 125), education
+  (the oblast's, Labour Force Survey 2021) and occupations (Ukraine's urban mix). Sevastopol and the 26 cities occupied
+  since 2014 have neither tab's figures (rules 3 and 4).
+
+Engine: a district may carry the hex its data puts it on (`cell`) and its land (`area_km2`); `rule.positions: "real"`
+says so in the City View. A citizens row may carry a `note` (its basis). See "City View" below.
+
+**Using the City View.** Click a city's banner, then "City View" (or open a city panel's "City View" button). The map
+zooms to the city's hexes, outlined in its oblast's colour; each district's plaque stands on its hex. In the dock,
+Districts lists each district's land (km² and share of the city's hexes) and its estimated jobs, with the rule under
+"How districts are chosen"; Citizens shows rows of figures for ages, education and occupations, each line naming its
+basis ("Kharkiv's own", "Lviv Oblast's mix", "Ukraine's urban mix"). Hover or tap a figure for its share.
+
 **What a visitor sees.** Open Culture for the wonders list, People for the population change, Energy and Commerce for
 the renamed plants and airports, and any Donbas city's banner for the shorter label. Almanac › Sources gives each
 source's method and retrieval date.
@@ -94,17 +114,19 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | --- | --- | --- | --- |
 | [OCHA, from the State Scientific Production Enterprise Kartographia: Ukraine Subnational Administrative Boundaries (COD-AB)](https://data.humdata.org/dataset/cod-ab-ukr) | v05, valid from 1 September 2025 | CC BY-IGO | Oblast and raion of every hex; Ukraine's borders |
 | [SSSU, via data.gov.ua: Present population by region, raion and territorial hromada, 1 January 2022 (table 225)](https://data.gov.ua/dataset/cae08549-20f4-403d-9ce0-dd306ed9095c) | 1 January 2022 | Creative Commons Attribution (data.gov.ua) | Population of Ukraine, its regions, raions and cities; urban share |
-| [SSSU, via data.gov.ua: Population size and structure, 1989-2022 (SDMX)](https://data.gov.ua/dataset/7b2cffb7-28f9-488b-85c6-fe364a42adde) | 1989-2022 | Creative Commons Attribution (data.gov.ua) | Population change 2011-2022; children and older people; Crimea and Sevastopol on 1 January 2014 |
+| [SSSU, via data.gov.ua: Population size and structure, 1989-2022 (SDMX)](https://data.gov.ua/dataset/7b2cffb7-28f9-488b-85c6-fe364a42adde) | 1989-2022 | Creative Commons Attribution (data.gov.ua) | Population change 2011-2022; children and older people; Crimea and Sevastopol on 1 January 2014; ages of Kyiv and the oblasts (City View) |
 | [OCHA, from Kartographia: Ukraine settlements gazetteer (COD-GZ), admin level 4](https://data.humdata.org/dataset/cod-gz-ukr) | 5 March 2024 | CC BY-IGO | City positions and English names |
 | [SSSU, via data.gov.ua: Gross regional product at current prices](https://data.gov.ua/dataset/6e24b7d1-218f-4899-b187-19de3ad1ded6) | 2021 | Creative Commons Attribution (data.gov.ua) | Gold (GRP) |
 | [SSSU, via data.gov.ua: Enterprise Labour Survey](https://data.gov.ua/dataset/857e0f8d-c1d8-4fd2-a43b-5016e46435b1) | 2021 annual | Creative Commons Attribution (data.gov.ua) | Food, Production, Science and Culture (employees by KVED section); jobs by industry; average wage |
-| [SSSU, via data.gov.ua: Labour Force Survey, annual](https://data.gov.ua/dataset/64f52dac-f2a8-4d84-9e26-294a92746828) | 2021 annual | Creative Commons Attribution (data.gov.ua) | Unemployment |
+| [SSSU, via data.gov.ua: Labour Force Survey, annual](https://data.gov.ua/dataset/64f52dac-f2a8-4d84-9e26-294a92746828) | 2021 annual | Creative Commons Attribution (data.gov.ua) | Unemployment; education by oblast and occupations (City View) |
 | [Ministry for Reintegration of the Temporarily Occupied Territories, via the Verkhovna Rada's legislation portal: List of territories where hostilities are (were) conducted or temporarily occupied by the Russian Federation (order No. 309 of 22.12.2022), section II](https://zakon.rada.gov.ua/laws/show/z1668-22) | Edition of 20 March 2025 | No licence stated (an official act, which Ukrainian copyright law does not protect) | Which settlements were outside government control on 1 January 2022 |
 | [National Bank of Ukraine: official hryvnia rate](https://bank.gov.ua/en/markets/exchangerates) | 2021 | Cited as the National Bank of Ukraine's (no licence stated) | The 2021 dollar rate quoted in the Almanac |
 | [NOAA NCEI (via ERDDAP): ETOPO1 Global Relief Model](https://www.ncei.noaa.gov/products/etopo-global-relief-model) | ETOPO1, 1 arc-minute | Public domain | Elevation, relief and water depth |
 | [Impact Observatory, Microsoft and Esri: Sentinel-2 10m Land Use/Land Cover](https://livingatlas.arcgis.com/landcover/) | Latest annual map | CC BY 4.0 | Terrain colours; Forest, Cropland and Built-up lenses |
 | [Natural Earth v5.1.2 (Ukraine point of view)](https://www.naturalearthdata.com/) | v5.1.2 | Public domain | Neighbouring land, lakes and rivers |
-| [OpenStreetMap contributors, via Geofabrik: Ukraine on 1 January 2022](https://download.geofabrik.de/europe/ukraine.html) | Snapshot of 1 January 2022 (`ukraine-220101.osm.pbf`) | ODbL | Roads, rail and metro |
+| [OpenStreetMap contributors, via Geofabrik: Ukraine on 1 January 2022](https://download.geofabrik.de/europe/ukraine.html) | Snapshot of 1 January 2022 (`ukraine-220101.osm.pbf`) | ODbL | Roads, rail and metro; City View districts (land use) |
+| [Overture Maps Foundation, from OpenStreetMap contributors and Microsoft: buildings](https://docs.overturemaps.org/guides/buildings/) | Release 2026-11-18.0 | ODbL | City extents (footprints) |
+| [UNFPA, via HDX: Ukraine subnational population statistics (COD-PS)](https://data.humdata.org/dataset/cod-ps-ukr) | 1 January 2022 | CC BY (Creative Commons Attribution International) | Ages of 30 cities in the City View |
 | [Natural Earth v5.1.2 roads and railroads](https://www.naturalearthdata.com/) | v5.1.2 (1:10m) | Public domain | The neighbours' roads and rail, in the margin |
 | [OurAirports (David Megginson)](https://ourairports.com/data/) | Date retrieved (in the Almanac) | Public domain | Airport positions and codes |
 | [CFTS, via Ukrainian Wikipedia: airport passengers](https://uk.wikipedia.org/wiki/Пасажиропотік_аеропортів_України) | 2021 | CC BY-SA 4.0 | Airport sizes |
@@ -124,7 +146,9 @@ licence, and the Law of Ukraine "On Copyright and Related Rights" does not exten
 bodies, so the edition reads it and cites it. WDPA (Protected Planet) is not used: its terms forbid commercial use.
 OpenStreetMap is credited as ODbL asks: "Roads, rail and metro: © OpenStreetMap contributors, ODbL
 (openstreetmap.org/copyright)", in the Almanac and in the source's entry; the hex links derived from it are a derivative
-database under the same licence. CFTS asks for a link when its figures are reprinted, and the ports' press pages say
+database under the same licence. So are the City View's footprints (from Overture's buildings, which are ODbL as
+OpenStreetMap's derivative; Microsoft's footprints in it are CDLA Permissive 2.0 at their source) and districts, each
+credited in its Almanac entry. UNFPA's COD-PS is "Creative Commons Attribution International (CC BY)" on HDX. CFTS asks for a link when its figures are reprinted, and the ports' press pages say
 the same: the figures are used as facts, each cited with its page. Pivdennyi's 53.47 million tonnes is USPA's own news
 title of January 2022 (archived on the Wayback Machine); the other eight ports are USPA's 11 January 2022 release as
 UkrAgroConsult quotes it.
@@ -155,7 +179,8 @@ the gazetteer's (5 March 2024) as the former one in the `full` name: Sheptytskyi
 (formerly Novomoskovsk), Shakhtarske (formerly Pershotravensk), Pivdennoukrainsk, Pivdenne, Zlatopil, Siverskodonetsk,
 and the occupied Sokolohirsk (formerly Pervomaisk) and Otamanivka (formerly Molodohvardiisk).
 50,000 or more is a city (`metro`, 78 of them), the rest towns (`micro`). Kyiv and Sevastopol are added as the regions
-they are: Kyiv's footprint is its five hexes, Sevastopol's its one. That makes 183. Each banner takes the hex at its point
+they are: Kyiv's footprint starts from its five hexes, Sevastopol's from its one (see "City View" for how footprints
+grow). That makes 183. Each banner takes the hex at its point
 if that hex is its region's and free, else the nearest free hex of its region, so satellite towns of Kyiv sit on nearby
 Kyiv Oblast hexes.
 
@@ -306,14 +331,76 @@ The rule texts the visitor sees (`infrastructure.json` `rules`, `wonders.json` `
 sentences; each wonders rule also has a short `label` for the wonder tooltip. The method above is kept here and in
 the Almanac's source entries (`sources.json` descriptions), whose vintages give the date each file was retrieved.
 
+## City View (`cities.json` `footprint`, `districts.json`, `citizens.json`)
+
+Built by `pipeline/ukraine_cityview.py`.
+
+**City extents.** Overture's buildings (release 2026-11-18.0: OpenStreetMap's and Microsoft's footprints, 51
+million in the query's lon/lat window, neighbours' slivers included) are summed on a 0.01° grid by a DuckDB query that reads only the bounding-box columns (never the
+geometry; about 4 minutes), cached as `overture_buildings_grid.csv` with its own manifest entry, so a rebuild needs no
+query. A hex's built-up share is its buildings' box area over the hex's 166 km² (the median land hex: 0.5%; Kyiv's
+centre 29%). Each city, largest first, grows from its own hex (Kyiv's and Sevastopol's: their regions' hexes) onto
+touching land hexes of Ukraine with a built-up share of at least **2%**, densest first, at most **two rings** from its
+hex, never onto a hex another city holds (its own hex or a bigger city's), to at most **one hex per 100,000
+residents**. So footprints never cross the national border, never take a water hex (only `owner >= 0` hexes join),
+never overlap, and a town of under 150,000 stays one hex (Zakarpattia's dense villages would otherwise give Khust
+nine). Oblast borders are crossed: Kyiv's footprint takes four Kyiv Oblast hexes of its suburbs. The threshold and
+the cap were chosen so that the four largest cities reach 5-12 hexes:
+
+| City | Hexes | | City | Hexes |
+|---|---|---|---|---|
+| Kyiv | 9 | | Lviv | 5 |
+| Kharkiv | 6 | | Zaporizhzhia | 4 |
+| Odesa | 5 | | Kryvyi Rih | 4 |
+| Dnipro | 7 | | Mykolaiv | 4 |
+| Donetsk | 5 | | Mariupol | 3 |
+
+The footprint is read by the City View (its outline, the tiles' estimated residents: raion density × hex area), the
+advisors' city lenses (a city's figure on each of its hexes) and the power plants, airports and wonders tagged with
+the city they stand in (`cbsa`), all of which follow.
+
+**Districts.** Every OpenStreetMap area (closed way or multipolygon) in Geofabrik's 1 January 2022 extract is read with
+pyosmium and mapped to the engine's district ids, first match wins: `aeroway=aerodrome` with an IATA or ICAO code →
+Aerodrome; `industrial=port`, `landuse=port`, `landuse=harbour` or `harbour=yes` → Harbor; `amenity=university` or
+`college` → Campus; `leisure=stadium` → Entertainment complex; `landuse=industrial` → Industrial zone;
+`landuse=commercial` or `retail` → Commercial hub. Anything tagged `military` or `landuse=military` is never read. Each
+area is cut by the footprint's hexes and the pieces of one kind on one hex are merged (overlaps count once). A kind is
+a district when it covers at least 10 hectares of the footprint; up to five, largest first. Its `cell` is the hex holding
+most of that land, so the plaque stands there (`rule.positions: "real"`). Its jobs are the city's 2021 employees in the
+matching KVED sections (Industrial zone: mining and manufacturing; Commercial hub: trade, finance, real estate; Campus:
+education, professional and information; Entertainment complex: arts, sport and recreation), which are the oblast's by
+population share (rule 5; Kyiv's own); Harbor and Aerodrome have none, as SSSU publishes transport as a whole. No
+location quotient is given: the city's industry mix is its oblast's. The city type is the district whose share of the
+city's land is at least twice its share of all footprints' land (Odesa: Port city, its port land 22×), else none.
+Sevastopol and the cities occupied since 2014 have no row (rules 3 and 4).
+
+**Citizens.** Three rows, each with its basis in a `note`:
+
+| Row | Real | Estimated | Null |
+|---|---|---|---|
+| Age (child 0-14, young 15-34, midlife 35-64, elder 65+) | the city's own: UNFPA's 2022 file (from SSSU's projections) for its 30 cities of over 100,000, joined by p-code through OCHA's gazetteer; Kyiv's from SSSU (it is a region) | the oblast's mix (SSSU, 1 January 2022) for the other 125 cities | Sevastopol, the 26 cities occupied since 2014 |
+| Education (residents 15-70) | Kyiv's own (LFS 2021) | the oblast's mix by population share (the government-controlled part's in Donetsk and Luhansk) | as above |
+| Occupation (ISCO major groups 1-9) | none | Ukraine's urban mix (LFS 2021, national only), on the oblast's employed by population share | as above |
+| Commute, origins | none | none | every city: not published |
+
+Counts in a row are scaled to the city's 1 January 2022 population (age) or its share of the oblast (education,
+occupation); UNFPA's totals differ slightly from SSSU table 225 (Kharkiv 1,401,558 against 1,421,125), so only its mix is
+used. Education maps LFS's levels: primary or basic secondary → `less_than_hs`, complete general secondary →
+`high_school`, vocational and incomplete higher (junior specialist) → `some_college`, basic higher (bachelor's) →
+`bachelors`, complete higher (specialist or master's) → `graduate`. Only a city's own age row is compared with the
+nation (the ▲▼ marks): an oblast or national mix is no city's trait. UNFPA's rows for Crimea and Sevastopol (a 2022
+projection) are never read (rule 3).
+
 ## Left out, and why
 
 * **Coal mines, oil and gas fields**: no open dataset gives their output with positions (OpenStreetMap has positions
   without output; Global Energy Monitor's trackers sit behind a form). A list without a measure would be an arbitrary
   one.
 * **River ports**: no figures by port (SSSU gives national river freight only).
-* **City View districts and citizens, trade, military, disasters**: not built (`edition.json` `files` omits them). The
-  engine renders without them.
+* **Trade, military, disasters**: not built (`edition.json` `files` omits them). The engine renders without them.
+* **City View rows not published for cities**: how people get to work and where they were born (no open table below
+  the nation); a Government plaza, Theater square, Aqueduct or Encampment district (no OpenStreetMap land use stands
+  for them, and military land is never read); job counts for ports and airports (SSSU publishes transport as a whole).
 * **Parks, universities and landmarks** as wonders: no open ranking (no visitor numbers; Wikidata's student counts are
   undated), and WDPA is not usable.
 * **Ethnicity, language and religion lenses**: not in this first version.
@@ -324,6 +411,16 @@ the Almanac's source entries (`sources.json` descriptions), whose vintages give 
 
 Each is the smallest choice the rules allow.
 
+* **Engine change (City View)**: `ext/cityView/model.js` `placeDistricts` puts a district with a `cell` on that hex
+  (or in the row inside the city's own hex, when that is the city's), the rest as before; the dock and map key say the
+  positions are real when `districts.json` `rule.positions` is `"real"`. District cards show `area_km2` and
+  `area_share` when present; a citizens row's `note` follows its caption; the workforce row may have a `laborer`
+  category (ISCO 9); the Districts lead and the Explorer's district fields read their words from the text pack.
+  Other editions' files have none of these, so they show what they showed (harness diff: see the pull request).
+* **Footprints by buildings, not boundaries**: a city's hromada boundary is not in COD-AB, and Kyiv's region alone is
+  five hexes; built-up land gives each city its real size at the map's scale.
+* **Kyiv's ages from SSSU, not UNFPA**: Kyiv is a region, so its own SSSU figures are used (rule 5), the same series as
+  the age lenses.
 * **Engine change**: `web/js/app/years.js` `popYear()` reads a row's `population_year` before the end of `growth_years`,
   so Crimea's and Sevastopol's 2014 population is shown "in 2014" (rule 3) without a growth window. Generic: no edition
   id is compared (`tests/test_editions.py`). Used by the panels' population line and the hex tooltip.

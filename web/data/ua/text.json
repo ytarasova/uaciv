@@ -132,5 +132,156 @@
   "report.growth_source": "SSSU present population",
   "report.population.description": "SSSU present population on 1 January {year}. Ukraine's total is the 25 regions with figures; Crimea and Sevastopol show 1 January 2014.",
   "layers.port_source": "Source: Ukrainian Sea Ports Authority, 2021.",
-  "layers.port_no_figure": "No 2021 cargo figure of its own: Crimea's ports have none since 2014, and four small ports are published only together."
+  "layers.port_no_figure": "No 2021 cargo figure of its own: Crimea's ports have none since 2014, and four small ports are published only together.",
+  "cv.no_districts": "There are no district figures for {name}: SSSU has published none for it since 2014.",
+  "cv.districts_note": "{vintage}. Districts are land mapped in OpenStreetMap (© OpenStreetMap contributors, ODbL); job figures are estimates.",
+  "cv.districts_counting": "SSSU publishes employees by industry for oblasts, not cities, so a city's jobs are its oblast's 2021 employees (firms with 10 or more employees, counted where they work) by its share of the oblast's residents; Kyiv's are its own. Two cities of one oblast differ only in size: read a district's jobs as the oblast's industry scaled to the city.",
+  "cv.districts_jobs_lead": "{jobs} employees in 2021 (firms with 10 or more; estimates, except in Kyiv)",
+  "cv.spread_like": "Ukraine's",
+  "cv.legend_districts_source": "OpenStreetMap land use",
+  "cv.legend_districts_counted": "land",
+  "cv.district_land": "Land",
+  "citizens.none": "There are no citizen figures for {name}: SSSU has published none for it since 2014.",
+  "citizens.row_missing": "SSSU publishes no table of this for cities, so this row is left out.",
+  "citizens.median_age": "Median age, from five-year age groups (1 January 2022)",
+  "citizens.note": "{vintage}. Ages: the city's own for the 30 cities in UNFPA's file and for Kyiv, else its oblast's mix (SSSU), in five-year groups, so children are 0-14. Education: the oblast's mix of residents aged 15-70 (Labour Force Survey 2021), scaled to the city by its share of the oblast's residents. Occupations: Ukraine's urban mix, the same in every city. Ways to work and places of birth are not published for cities. Figures are rounded (largest remainder) so each row adds up; ▲▼ (ages of a city's own only) = at least 1.5× or at most 0.67× Ukraine's share.",
+  "citizens.short": {
+    "age": {
+      "child": "Under 15",
+      "young": "15–34",
+      "midlife": "35–64",
+      "elder": "65+"
+    },
+    "education": {
+      "less_than_hs": "Basic or less",
+      "high_school": "Secondary",
+      "some_college": "Vocational",
+      "bachelors": "Bachelor's",
+      "graduate": "Master's"
+    },
+    "workforce": {
+      "executive": "Managers",
+      "scholar": "Professionals",
+      "engineer": "Technicians",
+      "clerk": "Clerks",
+      "service": "Service & sales",
+      "farmer": "Farm",
+      "builder": "Trades",
+      "maker": "Operators",
+      "laborer": "Elementary"
+    }
+  },
+  "citizens.phrases": {
+    "age": {
+      "child": [
+        "is a child (under 15)",
+        "are children (under 15)"
+      ],
+      "young": [
+        "is aged 15–34",
+        "are aged 15–34"
+      ],
+      "midlife": [
+        "is aged 35–64",
+        "are aged 35–64"
+      ],
+      "elder": [
+        "is 65 or older",
+        "are 65 or older"
+      ]
+    },
+    "education": {
+      "less_than_hs": [
+        "finished basic secondary school or less",
+        "finished basic secondary school or less"
+      ],
+      "high_school": [
+        "finished general secondary school, and no more",
+        "finished general secondary school, and no more"
+      ],
+      "some_college": [
+        "has a vocational or junior specialist diploma",
+        "have a vocational or junior specialist diploma"
+      ],
+      "bachelors": [
+        "has a bachelor's degree",
+        "have a bachelor's degree"
+      ],
+      "graduate": [
+        "has a specialist or master's degree",
+        "have a specialist or master's degree"
+      ]
+    },
+    "workforce": {
+      "executive": [
+        "is a manager",
+        "are managers"
+      ],
+      "scholar": [
+        "is a professional (engineer, doctor, teacher, lawyer…)",
+        "are professionals (engineers, doctors, teachers, lawyers…)"
+      ],
+      "engineer": [
+        "is a technician or associate professional",
+        "are technicians or associate professionals"
+      ],
+      "clerk": [
+        "works as a clerk",
+        "work as clerks"
+      ],
+      "service": [
+        "works in service or sales",
+        "work in service or sales"
+      ],
+      "farmer": [
+        "is a skilled farm, forest or fishery worker",
+        "are skilled farm, forest or fishery workers"
+      ],
+      "builder": [
+        "works in a craft or trade",
+        "work in crafts or trades"
+      ],
+      "maker": [
+        "operates plant or machines, or assembles",
+        "operate plant or machines, or assemble"
+      ],
+      "laborer": [
+        "works in an elementary occupation",
+        "work in elementary occupations"
+      ]
+    }
+  },
+  "citizens.fields": [
+    [
+      "age",
+      "child",
+      "Children under 15"
+    ],
+    [
+      "age",
+      "young",
+      "Aged 15-34"
+    ],
+    [
+      "age",
+      "elder",
+      "Elders 65+"
+    ],
+    [
+      "education",
+      "graduate",
+      "Specialist or master's degree"
+    ],
+    [
+      "education",
+      "bachelors",
+      "Bachelor's degree"
+    ]
+  ],
+  "citizens.degree": "Not shown: education is the oblast's mix, not the city's own.",
+  "fields.district_jobs_label": "Jobs (estimated)",
+  "fields.district_jobs_unit": "employees of firms with 10+ employees, 2021",
+  "fields.district_jobs": "The city's 2021 employees ({vintage}): its oblast's by population share; Kyiv's own.",
+  "fields.city_type": "The city's badge: the district whose share of the city's land is at least twice its share in all the map's cities ({vintage}). Blank: none is.",
+  "fields.districts": "Districts of OpenStreetMap land use inside the city, largest first."
 }
