@@ -479,7 +479,7 @@ def build(radius):
         "population_vintage": "SSSU present population, 1 January 2022 (Crimea and Sevastopol: 1 January 2014)",
         "nation": nation_row, "yields": economy.YIELDS, **econ.meta()})
     ukraine_cityview.write_city_view(write, SOURCE_DIR, grid, xy, places, state_data, nation_row,
-                                     econ.meta()["industries"])
+                                     econ.meta()["industries"], resources)
     area_km2 = [s.area / 1e6 for s in raion_shapes]
     build_lenses(regions, raion_codes, raion_region, area_km2, pop_raions, state_data, ages, econ, county, owners, pct)
     write("counties", counties_table(regions, raion_codes, raion_region, raions_f, area_km2, pop_raions, econ, county,

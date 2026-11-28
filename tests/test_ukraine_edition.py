@@ -767,6 +767,41 @@ class CityViewTest(unittest.TestCase):
         odesa = next(c for c in self.cities if c["name"] == "Odesa")
         self.assertIn("harbor", {d["id"] for d in self.districts["cities"][odesa["id"]]["districts"]})
 
+    def test_one_district_per_hex_while_free_hexes_remain(self):
+        sites = {it["cell"] for it in load("resources")["items"]}
+        for cid, row in self.districts["cities"].items():
+            if not row:
+                continue
+            c = self.by_id[cid]
+            with self.subTest(city=c["name"]):
+                tiles = [d["cell"] for d in row["districts"] if d["cell"] != c["cell"]]
+                self.assertEqual(len(tiles), len(set(tiles)), "two districts on one hex")
+                self.assertFalse(set(tiles) & sites, "a district on a resource site")
+                free = set(c["footprint"]) - {c["cell"]} - sites - set(tiles)
+                if any(d["cell"] == c["cell"] for d in row["districts"]):
+                    self.assertEqual(free, set(), "in the city's own hex while a footprint hex is free")
+                for d in row["districts"]:
+                    self.assertIn(d["land_cell"], c["footprint"])
+                    if d["id"] == "aerodrome" and d["land_cell"] != c["cell"] and d["land_cell"] not in sites:
+                        self.assertEqual(d["cell"], d["land_cell"], "an airport stays where it is")
+        kyiv = self.districts["cities"]["ua-kyiv"]["districts"]
+        self.assertEqual(len({d["cell"] for d in kyiv}), len(kyiv), "Kyiv's districts each have a hex")
+
+    def test_placement_takes_the_land_hex_else_the_nearest_free_one(self):
+        from pipeline.core.hexgrid import HexGrid
+        from pipeline.ukraine_cityview import place_districts
+
+        grid = HexGrid(8, 6, 1)  # six hexes in a row; the city is hex 2
+        city = {"cell": 2, "footprint": [0, 1, 2, 3, 4]}
+        found = [{"id": "industrial_zone", "land_cell": 2}, {"id": "campus", "land_cell": 2},
+                 {"id": "aerodrome", "land_cell": 4}, {"id": "commercial_hub", "land_cell": 4}]
+        place_districts(found, city, grid, blocked={3})
+        cells = {d["id"]: d["cell"] for d in found}
+        self.assertEqual(cells["aerodrome"], 4, "first, on its own land")
+        self.assertEqual(cells["industrial_zone"], 1, "the city's hex is the banner's: the nearest free one")
+        self.assertEqual(cells["campus"], 0)
+        self.assertEqual(cells["commercial_hub"], 2, "no free hex left: the city's own row")
+
     def test_district_jobs_are_the_city_estimate(self):
         industries = {d["id"]: d["naics"] for d in self.districts["catalog"]}
         for cid, row in self.districts["cities"].items():

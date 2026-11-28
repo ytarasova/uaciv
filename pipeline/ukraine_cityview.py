@@ -180,8 +180,8 @@ BADGE_RATIO = 2.0
 DISTRICT_RULE = (
     "Each district is a kind of land OpenStreetMap mapped inside the city on 1 January 2022 (industry, shops and "
     f"offices, universities and colleges, stadiums, ports, airports) once it covers {MIN_AREA_KM2 * 100:g} hectares, "
-    f"shown on the hex holding most of it, up to {MAX_PER_CITY} per city, largest first, and the city type is the one "
-    f"whose share of the city's land is at least {BADGE_RATIO:g} times its share in all the map's cities. Jobs are the "
+    f"shown on or near the hex holding most of it (one district per hex), up to {MAX_PER_CITY} per city, largest "
+    f"first, and the city type is the one whose share of the city's land is at least {BADGE_RATIO:g} times its share in all the map's cities. Jobs are the "
     "city's 2021 employees in the matching industries, estimated from its oblast's figures by population share (Kyiv's "
     "are its own); ports and airports have none, as SSSU publishes no such split."
 )
@@ -269,9 +269,32 @@ def district_catalog():
     return out
 
 
-def districts_doc(places, land, grid, nation, industries):
+FIRST = ("aerodrome", "harbor")  # placed first: an airport or a port is where it is
+
+
+def place_districts(found, city, grid, blocked):
+    """Each district's `cell`, one district per hex, as a strategy game's district tiles. A footprint hex is free
+    unless it is the city's own (its banner), holds a resource site (`blocked`) or another district. Aerodrome and
+    Harbor come first, then the rest largest first; each takes its `land_cell` (the hex with most of its land) when
+    free, else the free hex nearest it (ties: nearest the city), and only when none is left the city's own hex (the
+    City View draws those in a row inside it)."""
+    free = {k for k in city["footprint"] if k != city["cell"] and k not in blocked}
+    centre = {k: grid.center(*grid.col_row(k)) for k in city["footprint"]}
+    for d in sorted(found, key=lambda d: d["id"] not in FIRST):
+        want = centre[d["land_cell"]]
+        if d["land_cell"] in free:
+            d["cell"] = d["land_cell"]
+        elif free:
+            d["cell"] = min(free, key=lambda k: (math.dist(centre[k], want), math.dist(centre[k], centre[city["cell"]]),
+                                                 k))
+        else:
+            d["cell"] = city["cell"]
+        free.discard(d["cell"])
+
+
+def districts_doc(places, land, grid, nation, industries, blocked=frozenset()):
     """districts.json: the land-use districts of every city with figures (Sevastopol and the cities occupied since
-    2014 are null, rule 3 and 4), each on its footprint hex with the most of its land."""
+    2014 are null, rule 3 and 4), each on a hex of its own (place_districts), on or near where its land is."""
     cat = district_catalog()
     by_id = {d["id"]: d for d in cat}
     hex_area = hex_km2(grid)
@@ -302,13 +325,14 @@ def districts_doc(places, land, grid, nation, industries):
                 continue
             jobs = by_id[kind]["naics"]
             emp = sum(c["jobs"][k] for k in jobs) if jobs else None
-            found.append({"id": kind, "cell": best[kind][1], "area_km2": round(per[kind], 2),
+            found.append({"id": kind, "cell": None, "land_cell": best[kind][1], "area_km2": round(per[kind], 2),
                           "area_share": round(per[kind] / land_km2, 4),
                           "ratio": round(per[kind] / land_km2 / national[kind], 2),
                           "emp": emp, "share": None if emp is None else round(emp / c["employed"], 4),
                           "lq": None, "avg_pay": None, "strength": None, "sub": None, "sub_lq": None, "sub_emp": None,
                           "sub_lower_bound": None, "via": "landuse", "suppressed": 0, "lower_bound": False})
         found = found[:MAX_PER_CITY]
+        place_districts(found, c, grid, blocked)
         top = max((d for d in found if d["ratio"] >= BADGE_RATIO), key=lambda d: (d["ratio"], d["area_km2"]),
                   default=None)
         badge = None
@@ -549,12 +573,13 @@ def citizens_doc(places, state_rows, nation_population, source_dir):
     }
 
 
-def write_city_view(write, source_dir, grid, xy, places, state_rows, nation, industries):
+def write_city_view(write, source_dir, grid, xy, places, state_rows, nation, industries, resources):
     from .ukraine_layers import OSM_FILE
 
     landuse = read_landuse(source_dir / OSM_FILE)
     land = landuse_by_cell(landuse, xy, grid, {k for c in places for k in c["footprint"]})
-    doc = districts_doc(places, land, grid, nation, industries)
+    sites = {it["cell"] for it in resources["items"] if it.get("cell") is not None}  # the City View's site hexes
+    doc = districts_doc(places, land, grid, nation, industries, sites)
     write("districts", doc)
     kinds = defaultdict(int)
     for row in doc["cities"].values():

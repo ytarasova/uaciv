@@ -496,7 +496,7 @@ Districts (fixed ids, in this order; NAICS 2022):
   disclosed county at all is null, never 0. Big single employers are often withheld (e.g. the University of Michigan in
   Ann Arbor, Penn State), so Campus undercounts some college towns.
 * **Positions** (optional): a district may carry `cell`, the footprint hex its data puts it on (Ukraine: the hex with
-  most of its OpenStreetMap land), and `area_km2` / `area_share` (its land, and that land ÷ the footprint's area). With
+  most of its OpenStreetMap land, `land_cell`, or the free hex nearest it, one district per hex), and `area_km2` / `area_share` (its land, and that land ÷ the footprint's area). With
   `rule.positions: "real"` the City View places each district on its `cell` (in the row inside the city's own hex when
   that is the city's) and says the positions are real; without it, positions are schematic (the free footprint hexes
   nearest the city). Ukraine's file has no location quotients (`lq: null`): its districts are land use, its jobs the

@@ -58,8 +58,8 @@ cover: Kyiv 9 hexes, Dnipro 7, Kharkiv 6, Odesa, Donetsk and Lviv 5, Zaporizhzhi
 all; the 156 towns and smaller cities stay one hex). The City View's Districts and Citizens tabs are filled:
 
 * **Districts** are OpenStreetMap land use inside the city on 1 January 2022 (industrial land in 150 cities, shops and
-  offices in 59, universities and colleges in 45, airports in 35, stadiums in 18, ports in 4), each on the hex that
-  holds most of its land, with the city's estimated employees in the matching industries. Military land is never read.
+  offices in 59, universities and colleges in 45, airports in 35, stadiums in 18, ports in 4), each on a hex of its
+  own, the one that holds most of its land or the free one nearest it, with the city's estimated employees in the matching industries. Military land is never read.
 * **Citizens**: ages (the city's own for UNFPA's 30 cities and Kyiv, the oblast's mix for the other 125), education
   (the oblast's, Labour Force Survey 2021) and occupations (Ukraine's urban mix). Sevastopol and the 26 cities occupied
   since 2014 have neither tab's figures (rules 3 and 4).
@@ -68,7 +68,8 @@ Engine: a district may carry the hex its data puts it on (`cell`) and its land (
 says so in the City View. A citizens row may carry a `note` (its basis). See "City View" below.
 
 **Using the City View.** Click a city's banner, then "City View" (or open a city panel's "City View" button). The map
-zooms to the city's hexes, outlined in its oblast's colour; each district's plaque stands on its hex. In the dock,
+zooms to the city's hexes, outlined in its oblast's colour; each district's plaque stands on a hex of
+its own, on or near its land. In the dock,
 Districts lists each district's land (km² and share of the city's hexes) and its estimated jobs, with the rule under
 "How districts are chosen"; Citizens shows rows of figures for ages, education and occupations, each line naming its
 basis ("Kharkiv's own", "Lviv Oblast's mix", "Ukraine's urban mix"). Hover or tap a figure for its share.
@@ -365,8 +366,12 @@ Aerodrome; `industrial=port`, `landuse=port`, `landuse=harbour` or `harbour=yes`
 `college` → Campus; `leisure=stadium` → Entertainment complex; `landuse=industrial` → Industrial zone;
 `landuse=commercial` or `retail` → Commercial hub. Anything tagged `military` or `landuse=military` is never read. Each
 area is cut by the footprint's hexes and the pieces of one kind on one hex are merged (overlaps count once). A kind is
-a district when it covers at least 10 hectares of the footprint; up to five, largest first. Its `cell` is the hex holding
-most of that land, so the plaque stands there (`rule.positions: "real"`). Its jobs are the city's 2021 employees in the
+a district when it covers at least 10 hectares of the footprint; up to five, largest first. Its `land_cell` is the hex holding
+most of that land; its `cell`, where the plaque stands (`rule.positions: "real"`), is that hex when it is free, else the
+free footprint hex nearest it (ties: nearest the city), one district per hex, as a strategy game's district tiles. A
+hex is free unless it is the city's own (its banner), holds a power plant, airport or wonder, or already has a
+district; Aerodrome and Harbor are placed first, then the rest largest first. Only when no free hex is left does a
+district join the row of badges inside the city's own hex. Its jobs are the city's 2021 employees in the
 matching KVED sections (Industrial zone: mining and manufacturing; Commercial hub: trade, finance, real estate; Campus:
 education, professional and information; Entertainment complex: arts, sport and recreation), which are the oblast's by
 population share (rule 5; Kyiv's own); Harbor and Aerodrome have none, as SSSU publishes transport as a whole. No
