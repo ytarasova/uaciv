@@ -15,7 +15,9 @@ folder. What v3 adds is a way for the data to say what it means, so the browser 
 * **Years on figures.** A figure from a year other than the file's main one carries that year next to it:
   `nation.json` `income_year` (the year incomes refer to), and in `cities.json` and `states.json`
   `unemployment_year`, `census_population` (the census-year population a census count divides by) and
-  `gdp_population` (the population in the GDP year). An edition whose figures come from several years sets
+  `gdp_population` (the population in the GDP year), and `population_year` where a row's population is from another
+  year than the end of `growth_years` (Ukraine: Crimea's and Sevastopol's last count, 1 January 2014; the panels
+  read it through `app/years.js` `popYear`). An edition whose figures come from several years sets
   `label_years` in its manifest, and every figure is shown with its year.
   * Where the employed counts (`employed`, `jobs`, the worker yields) come from a survey year rather than the census,
     `nation.json` `employed_year` gives that year and `employed_vintage` its source, and the national row, states and

@@ -133,6 +133,7 @@ Where editions differ in what their data means, the data says so, and the code f
 | `districts.json` `national.avg_pay` | pay columns are shown only when present | `ext/cityView/districts.js` |
 | `wonders.json` `rules[].measure`, `among` | what a wonder ranking measures, and among which sites | `ext/layers/tips.js` |
 | `nation.json` `income_year` | the year incomes refer to, when it is not the survey year | `ui/infoPanel.js`, `ext/cityView/screen.js` |
+| `cities.json`, `states.json` `population_year` | the year a row's population is from, when it is not the end of `growth_years` (Ukraine's Crimea: 2014) | `app/years.js`, `ui/infoPanel.js`, `ui/tooltip.js` |
 | `cities.json`, `states.json` `census_population`, `gdp_population` | the population a figure divides by, from the figure's own year | `ui/yieldReport.js`, `ui/infoPanel.js` |
 | `nation.json` `employed_year`, `employed_vintage`; rows' `employed_population` | the year and source of the employed counts when they are not the census's, and the population of that year | `app/years.js`, `ui/yieldReport.js`, `ui/infoPanel.js`, `ext/cityView/screen.js` |
 | `nation.json` national row `unemployment_by_year` | the nation's unemployment rate in each year an area's rate is from | `app/years.js`, `ui/yieldReport.js`, `ui/infoPanel.js`, `ext/advisors/views/prosperity.js` |
