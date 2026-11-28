@@ -397,6 +397,10 @@ figures sum exactly to its `figures` count), so the frontend only draws icons. A
 }
 ```
 
+* Optional, per row: `note`, a short phrase naming the row's basis where it is not the area's own count ("Lviv
+  Oblast's mix (Labour Force Survey 2021)"); the City View prints it after the row's caption. Ukraine's age rows also
+  carry `basis` (`"city"` or `"oblast"`). The workforce row may use `laborer` (ISCO 9, elementary occupations) besides
+  the U.S. keys.
 * `counts` are whole people (rounded estimates); `shares` = count ÷ `total`, 3 decimals; every category of a row is
   present (a category can be 0). A row is null when Census left the CBSA out of that table (2025: 15 cities have no
   C24010 row, 10 no C08301 row) — never zeros.
@@ -491,6 +495,12 @@ Districts (fixed ids, in this order; NAICS 2022):
   counties had a withheld part of that value, `lower_bound` = suppressed > 0 (the UI shows "≥"). A value with no
   disclosed county at all is null, never 0. Big single employers are often withheld (e.g. the University of Michigan in
   Ann Arbor, Penn State), so Campus undercounts some college towns.
+* **Positions** (optional): a district may carry `cell`, the footprint hex its data puts it on (Ukraine: the hex with
+  most of its OpenStreetMap land), and `area_km2` / `area_share` (its land, and that land ÷ the footprint's area). With
+  `rule.positions: "real"` the City View places each district on its `cell` (in the row inside the city's own hex when
+  that is the city's) and says the positions are real; without it, positions are schematic (the free footprint hexes
+  nearest the city). Ukraine's file has no location quotients (`lq: null`): its districts are land use, its jobs the
+  city's estimate (`via: "landuse"`, `rule.min_area_km2`, `rule.badge_ratio`).
 * Encampment here is QCEW NAICS 928110 (civilian DoD staff and state Guard employees). Uniformed troops come from
   military.json `cities`: the City View shows an Encampment when either file has one, with military.json's tier label.
 * QCEW leaves out the self-employed, most farm workers, railroads and uniformed military; jobs are counted where the

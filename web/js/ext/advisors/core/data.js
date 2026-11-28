@@ -38,6 +38,11 @@ export { LAND_KEYS };
 // Neutral wording for the Explorer's field notes; each edition's text pack gives its own sources and tables.
 defaults({
   "fields.population": "Residents ({vintage}).",
+  "fields.city_type": "The city's badge: named after its strongest district, by its speciality when one is at least 3× the national share of jobs ({vintage}). Blank: no district passes (a diversified economy).",
+  "fields.districts": "Industry districts the metro qualifies for, strongest first.",
+  "fields.district_jobs_label": "Jobs (QCEW)",
+  "fields.district_jobs_unit": "covered jobs, where the employer is",
+  "fields.district_jobs": "Annual average covered jobs, all ownerships, summed over member counties ({vintage}). Counted where the employer is, unlike the ACS figures (where people live).",
   "fields.growth": "Population change {years}.",
   "fields.gdp": "GDP, counted where the work is done.",
   "fields.gdp_pc": "GDP ÷ residents.",
@@ -467,10 +472,10 @@ function extendDistricts(data, d) {
     return;
   }
   metros.addFields([
-    F4("city_type", "City type", "text", { source: "bls_qcew", group: "Districts", description: `The city's badge: named after its strongest district, by its speciality when one is at least 3× the national share of jobs (${vint}). Blank: no district passes (a diversified economy).` }),
-    F4("districts", "Districts", "text", { source: "bls_qcew", group: "Districts", description: `Industry districts the metro qualifies for, strongest first. ${d.rule?.text || ""}` }),
+    F4("city_type", "City type", "text", { source: d.sources?.[0] || "bls_qcew", group: "Districts", description: txt("fields.city_type", { vintage: vint }) }),
+    F4("districts", "Districts", "text", { source: d.sources?.[0] || "bls_qcew", group: "Districts", description: `${txt("fields.districts")} ${d.rule?.text || ""}` }),
     F4("n_districts", "Number of districts", "int", { source: "bls_qcew", group: "Districts", description: "How many districts pass the rule (up to 5)." }),
-    F4("qcew_jobs", "Jobs (QCEW)", "int", { unit: "covered jobs, where the employer is", source: "bls_qcew", group: "Districts", description: `Annual average covered jobs, all ownerships, summed over member counties (${vint}). Counted where the employer is, unlike the ACS figures (where people live).` }),
+    F4("qcew_jobs", txt("fields.district_jobs_label"), "int", { unit: txt("fields.district_jobs_unit"), source: d.sources?.[0] || "bls_qcew", group: "Districts", description: txt("fields.district_jobs", { vintage: vint }) }),
     F4("qcew_pay", "Average pay (QCEW)", "usd", { unit: "$ per job per year", source: "bls_qcew", group: "Districts", description: `Average annual pay per covered job (${vint}).` }),
     F4("top_industry", "Most specialised industry", "text", { source: "bls_qcew", group: "Districts", description: "The detailed industry (of those this project fetches) with the highest location quotient and at least 1,000 jobs." }),
     F4("top_lq", "Its location quotient", "lq", { unit: "× the national share of jobs", source: "bls_qcew", group: "Districts", description: "Location quotient of the most specialised industry: its share of the metro's jobs ÷ its share of US jobs. A lower bound where BLS withheld some counties." }),

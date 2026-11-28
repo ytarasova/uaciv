@@ -27,6 +27,12 @@ defaults({
   "cv.districts_note": "{vintage}. ×N = location quotient.",
   "cv.lower_bound": "The publisher withheld part of this in {n} member {divisions}, so it is a lower bound.",
   "cv.lower_bound_row": "Lower bound: the publisher withheld it in {n} member {divisions}.",
+  "cv.districts_jobs_lead": "{jobs} jobs counted{counties}",
+  "cv.districts_on_map": "each district stands as a plaque on a metro hex near the city. The positions are schematic: they show what the metro specialises in, not where the jobs are.",
+  // rule.positions "real": each district has the hex its data puts it on (districts.json `cell`)
+  "cv.districts_on_map_real": "each district stands on the hex that holds most of its kind of land.",
+  "cv.district_land": "Land",
+  "cv.district_land_sub": "{share} of the {area}'s hexes",
 });
 const divisions = (n) => (n === 1 ? TERMS.division.one : TERMS.division.many);
 
@@ -131,6 +137,9 @@ function districtCard(d, row, ddata, mil) {
   const lb = !!d.lower_bound;
   const supTip = lb ? ` ${txt("cv.lower_bound", { n: d.suppressed, divisions: divisions(d.suppressed) })}` : "";
   const facts = [];
+  if (d.area_km2 != null) {
+    facts.push(`<div><span>${esc(txt("cv.district_land"))}</span><b>${d.area_km2 >= 10 ? Math.round(d.area_km2) : d.area_km2.toFixed(1)} km²</b><small>${d.area_share != null ? esc(txt("cv.district_land_sub", { share: pct(d.area_share, 1), area: AREA })) : ""}</small></div>`);
+  }
   if (d.emp != null) {
     facts.push(`<div><span>${JOBS(ddata)}</span><b>${ge(lb)}${compact(d.emp)}</b><small>${d.share != null ? `${pct(d.share, 1)} of the ${esc(AREA)}` : ""}</small></div>`);
   }
@@ -211,7 +220,7 @@ export function districtsHtml(m, ddata, mil) {
   } else {
     const cnt = row.counties ? ` from ${row.counties[0]} of ${row.counties[1]} member count${row.counties[1] === 1 ? "y" : "ies"}` : "";
     lead = `<p class="cv-lead">${b?.district ? `<b class="cv-type-l" style="--tc:${esc(b.color)}">${esc(b.label)}</b> · ${esc(b.text || "")}. ` : ""}${
-      int(row.emp)} jobs counted${esc(cnt)}${row.avg_pay != null ? `, average pay ${money(row.avg_pay)} (${esc(NATION.short)} ${money(ddata.national?.avg_pay)})` : ""}.</p>`;
+      esc(txt("cv.districts_jobs_lead", { jobs: int(row.emp), counties: cnt }))}${row.avg_pay != null ? `, average pay ${money(row.avg_pay)} (${esc(NATION.short)} ${money(ddata.national?.avg_pay)})` : ""}.</p>`;
   }
   const cards = list.length
     ? `<div class="cv-dcs">${list.map((d) => districtCard(d, row, ddata, mil)).join("")}</div>`
@@ -221,7 +230,7 @@ export function districtsHtml(m, ddata, mil) {
     ${cards}
     ${topTable(row, ddata)}
     <div class="cv-schematic">
-      <p><b>◆ On the map</b> each district stands as a plaque on a metro hex near the city. The positions are schematic: they show what the metro specialises in, not where the jobs are.</p>
+      <p><b>◆ On the map</b> ${esc(txt(ddata.rule?.positions === "real" ? "cv.districts_on_map_real" : "cv.districts_on_map"))}</p>
     </div>
     <details class="cv-more cv-rule"><summary>How districts are chosen</summary>
       <p>${esc(ddata.rule?.text || "")}</p>${milRule}

@@ -23,6 +23,10 @@ defaults({
   "cv.panel_link": "These are residents' industries. The {area}'s specialised districts are in the City View.",
   "cv.legend_districts_source": "industry counts",
   "cv.legend_districts_counted": "jobs",
+  "cv.legend_positions": "District positions are schematic",
+  // districts placed by their data (districts.json `cell`)
+  "cv.legend_positions_real": "Districts stand where their land is",
+  "cv.legend_note_real": "Each district stands on the {area}'s hex that holds most of its kind of land.",
 });
 
 const MODE = "city";
@@ -142,6 +146,7 @@ export async function install(app) {
         onDistricts: (list) => {
           if (cv.model !== m) return;
           placeDistricts(m, list);
+          updateLegend(m);
           app.requestDraw();
         },
       });
@@ -220,12 +225,13 @@ export async function install(app) {
     cv.legend.setAttribute("aria-label", `${m.city.name} metro on the map`);
     cv.legend.innerHTML = `
       <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} hex${n === 1 ? "" : "es"}</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="Map key">i</button></div>
-      <div class="cv-ml-sch">${icon("layers", "▦", { size: 11 })}District positions are schematic</div>
+      <div class="cv-ml-sch">${icon("layers", "▦", { size: 11 })}${esc(txt(m.realPositions ? "cv.legend_positions_real" : "cv.legend_positions"))}</div>
       <div class="cv-ml-body" id="cv-ml-body">
         <div class="cv-ml-r"><span class="cv-ml-pill">${icon("pop", "👥", { size: 11 })}≈</span>residents per hex <small>(density × area)</small></div>
         <div class="cv-ml-r"><span class="cv-ml-pill">${icon("l-developed", "▦", { size: 11 })}%</span>main land use</div>
         <div class="cv-ml-r"><span class="cv-ml-hex" aria-hidden="true"></span>districts: real specialisations <small>(${esc(txt("cv.legend_districts_source"))})</small></div>
-        <p class="cv-ml-n">The districts are real (industries with a high share of the ${esc(TERMS.area.one)}'s ${esc(txt("cv.legend_districts_counted"))}), but their positions are schematic: they are not where the jobs are.</p>
+        <p class="cv-ml-n">${m.realPositions ? esc(txt("cv.legend_note_real", { area: TERMS.area.one }))
+          : `The districts are real (industries with a high share of the ${esc(TERMS.area.one)}'s ${esc(txt("cv.legend_districts_counted"))}), but their positions are schematic: they are not where the jobs are.`}</p>
       </div>`;
     setLegendOpen(legendOpen ?? false);
   }

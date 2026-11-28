@@ -211,7 +211,9 @@ export function citizensHtml(m, data) {
       return s > 0 ? `<i style="flex:${s};background:${esc(CATEGORY_COLOR[rd.id]?.[k] || "#888")}" title="${esc(SHORT[rd.id]?.[k] || k)}: ${pct(s, 1)} ${NAT_IN}."></i>` : "";
     }).join("")}</div></div>` : "";
     const cap = `Each figure ≈ ${compact(per)} ${rd.noun[1]} · ${compact(row.total)} in all${rd.n && !row.figures ? " · rounded here" : ""}`;
-    const extra = rd.id === "age" && med != null ? ` · median age ${med.toFixed(1)}${usMed != null ? ` (${NAT} ${usMed.toFixed(1)})` : ""}` : "";
+    const extra = (rd.id === "age" && med != null ? ` · median age ${med.toFixed(1)}${usMed != null ? ` (${NAT} ${usMed.toFixed(1)})` : ""}` : "") +
+      // the row's own basis where the file gives one (citizens.json row `note`: "Lviv Oblast's mix")
+      (row.note ? ` · ${row.note}` : "");
     return `<div class="cv-cz-row" data-row="${rd.id}" style="--n:${n}">${head}
       <div class="cv-figs" role="group" aria-label="${esc(rd.title)}: ${keys.filter((k) => figs[k]).map((k) => `${figs[k]} of ${n} ${SHORT[rd.id]?.[k] || k}`).join(", ")}">${cells.join("")}</div>
       ${usBar}

@@ -192,19 +192,31 @@ export function buildModel(app, city) {
 }
 
 /**
- * Put the metro's districts on the map (schematic positions): the first ones on the free footprint hexes nearest
- * the city, the rest in a row inside the city's own hex. list = [{id, short, mapLq, color, icon, …}] (districts.js
- * cityDistricts). Sets m.districts, m.placed and m.inCity; the map layer reads them on its next frame.
+ * Put the metro's districts on the map. A district whose data gives a footprint hex (`cell`: where its land is)
+ * stands there, or in the row inside the city's own hex when that hex is the city's; the others (schematic) take
+ * the free footprint hexes nearest the city, then the row. list = [{id, short, mapLq, color, icon, cell?, …}]
+ * (districts.js cityDistricts). Sets m.districts, m.placed, m.inCity and m.realPositions (every district placed by
+ * its data); the map layer reads them on its next frame.
  */
 export function placeDistricts(m, list) {
   const ds = (list || []).map((d) => ({ ...d, lq: d.mapLq ?? null }));
   m.districts = ds;
   m.placed = [];
   m.inCity = [];
-  ds.forEach((d, k) => {
-    if (k < m.free.length) m.placed.push({ ...d, cell: m.free[k] });
+  const used = new Set();
+  const own = (d) => d.cell != null && m.mask.has(d.cell);
+  for (const d of ds) {
+    if (!own(d)) continue;
+    if (d.cell === m.city.cell || used.has(d.cell)) m.inCity.push(d);
+    else { used.add(d.cell); m.placed.push(d); }
+  }
+  const free = m.free.filter((c) => !used.has(c));
+  for (const d of ds) {
+    if (own(d)) continue;
+    if (free.length) m.placed.push({ ...d, cell: free.shift() });
     else m.inCity.push(d);
-  });
+  }
+  m.realPositions = ds.length > 0 && ds.every(own);
 }
 
 /** Population series [{year, value}] from pop_series (null years dropped). */
