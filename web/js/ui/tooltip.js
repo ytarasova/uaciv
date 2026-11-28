@@ -1,4 +1,5 @@
 import { LABEL_YEARS } from "../app/text.js";
+import { popYear } from "../app/years.js";
 import { esc, int, popShort, compact } from "../format.js";
 import { formatLensValue } from "./lenses.js";
 import { glyph } from "./icon.js";
@@ -45,8 +46,8 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
   const raw = w.raw;
   const lines = [];
   const city = w.cityByCell.get(i);
-  // An edition that labels years names the population's: the year that ends growth_years (a July 1 estimate).
-  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">· ${popShort(city.population)} people${LABEL_YEARS && city.growth_years ? ` (${esc(city.growth_years[1])})` : ""}</span>`);
+  // An edition that labels years names the population's (years.js popYear).
+  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">· ${popShort(city.population)} people${LABEL_YEARS && popYear(city) ? ` (${esc(popYear(city))})` : ""}</span>`);
 
   const wt = w.water[i];
   if (wt) {

@@ -1,9 +1,10 @@
 {
   "contract": 3,
-  "default": "us",
+  "default": "ua",
   "editions": [
     {"id": "us", "name": "United States", "emblem": "★"},
     {"id": "ca", "name": "Canada", "emblem": "🍁"},
-    {"id": "my", "name": "Malaysia", "emblem": "🌺"}
+    {"id": "my", "name": "Malaysia", "emblem": "🌺"},
+    {"id": "ua", "name": "Ukraine", "emblem": "🌻"}
   ]
 }

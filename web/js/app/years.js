@@ -7,6 +7,12 @@ defaults({
   "report.employed_period": "{year} Census",
 });
 
+/**
+ * The year a row's population is from: its own `population_year` where it gives one (a region whose last published
+ * count is older than the others', such as Crimea's 1 January 2014), else the year that ends `growth_years`.
+ */
+export const popYear = (o) => o?.population_year ?? o?.growth_years?.[1] ?? null;
+
 /** The year of the employed counts (employed, jobs, the worker yields): nation.json employed_year, else census_year. */
 export const employedYear = (nation) => nation?.employed_year ?? nation?.census_year ?? null;
 

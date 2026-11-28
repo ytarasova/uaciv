@@ -1,0 +1,80 @@
+{
+  "contract": 3,
+  "id": "ua",
+  "name": "Ukraine",
+  "emblem": "🌻",
+  "title": "EarthCiv — Ukraine",
+  "description": "Explore the oblasts, raions, terrain and cities of Ukraine, within its internationally recognised borders, on EarthCiv's interactive strategy map: population on 1 January 2022, the economy in 2021.",
+  "map_label": "Hex map of Ukraine",
+  "nation": {
+    "vs": "Ukraine",
+    "code": "UA",
+    "short": "Ukraine",
+    "the": "Ukraine",
+    "in": "in Ukraine",
+    "poss": "Ukraine's",
+    "the_poss": "Ukraine's",
+    "adj": "Ukrainian"
+  },
+  "currency": {
+    "code": "UAH",
+    "symbol": "₴",
+    "words": "hryvnias"
+  },
+  "label_years": true,
+  "terms": {
+    "region": {
+      "one": "Oblast or city",
+      "many": "Oblasts & cities",
+      "short": "Oblast",
+      "column": "Oblast",
+      "short_many": "Oblasts"
+    },
+    "division": {
+      "one": "raion",
+      "many": "raions",
+      "One": "Raion",
+      "Many": "Raions",
+      "short_many": "Raions"
+    },
+    "area": {
+      "one": "city",
+      "many": "cities",
+      "areas": "cities and towns",
+      "metro": "city",
+      "micro": "town",
+      "ranked": "cities and towns",
+      "metro_long": "City (50,000+ residents)",
+      "micro_long": "Town (20,000+ residents)",
+      "both": "Cities & towns"
+    }
+  },
+  "files": [
+    "world",
+    "cities",
+    "nation",
+    "states",
+    "lenses",
+    "resources",
+    "sources",
+    "counties",
+    "infrastructure",
+    "wonders"
+  ],
+  "text": "text.json",
+  "view": {
+    "banner_floor_scale": 0.1,
+    "emblem_color": "#0057b7"
+  },
+  "sources": {
+    "roles": {
+      "areas": "ocha_boundaries",
+      "population": "sssu_population_2022",
+      "growth": "sssu_population_series",
+      "gdp": "sssu_grp",
+      "cover": "esri_cover",
+      "power": "wri_plants",
+      "unemployment": "sssu_lfs"
+    }
+  }
+}
