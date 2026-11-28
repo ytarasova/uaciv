@@ -428,7 +428,8 @@ def culture_doc(source_dir, abbrs):
     thin = [a for a, entries in regions.items() if len(entries) < 2]
     if thin:
         raise ValueError(f"regions with fewer than two culture entries: {thin}")
-    return {"rule": RULE, "national": national, "regions": regions}
+    return {"rule": RULE, "sources": ["mcip_ich_list", "unesco_ich", "culture_picks"], "national": national,
+            "regions": regions}
 
 
 def write_culture(write, source_dir, abbrs):

@@ -4,6 +4,7 @@ import { esc, popShort } from "../format.js";
 import { countValued, ownYear } from "../app/slots.js";
 import { popYear } from "../app/years.js";
 import { isCapital } from "../world.js";
+import { cultureHtml } from "./culture.js";
 import { yieldGrid, amenities, censusGeography, hasGeography, industries, gdpRow, popLine, growthSpan, showPanel, yieldsTitle, censusTitle } from "./infoPanel.js";
 
 defaults({
@@ -13,7 +14,7 @@ defaults({
 
 /**
  * Opens the panel for state `idx` (index into world.json states / states.json).
- * ctx: {w, nation, states (states.json or null), cities, onClose, onPedia, onCity(city)}
+ * ctx: {w, nation, states (states.json or null), cities, culture (culture.json or null), onClose, onPedia, onCity(city)}
  */
 export function openStatePanel(idx, ctx) {
   const { w, nation } = ctx;
@@ -43,6 +44,7 @@ export function openStatePanel(idx, ctx) {
     : `<p class="muted">${esc(txt("panel.no_cities"))}</p>`;
 
   const hasEcon = st.population != null || st.yields;
+  const culture = cultureHtml(ctx.culture, abbr);
   showPanel({
     kind: "state",
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
@@ -57,6 +59,7 @@ export function openStatePanel(idx, ctx) {
       st.jobs && { title: LABEL_YEARS ? censusTitle("Top industries · where people work", nation) : "Top industries · where people work", html: industries(st, nation, 8) },
       // The year in the title is the nation's; a city counted in another year shows its own beside it.
       { title: LABEL_YEARS ? `Biggest cities · ${esc(nation.year ?? "")}` : "Biggest cities", html: cityRows },
+      culture && { title: esc(txt("culture.title")), html: culture },
     ],
     foot: rich("panel.region_foot", { count, vintage: nation.vintage ?? "", gdp_vintage: nation.gdp_vintage ?? "",
       population_vintage: nation.population_vintage ?? "", census_vintage: nation.census_vintage || nation.vintage || "",

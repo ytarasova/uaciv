@@ -46,7 +46,7 @@ async function loadJSON(name, optional = false) {
 
 // Optional data files (docs/DATA_CONTRACTS.md). Small map-layer files are fetched right after the first frame; the
 // others only when something asks for them (app.loadData(name)). A missing file (404) loads as null.
-const EAGER_DATA = ["infrastructure", "military", "wonders", "trade"];
+const EAGER_DATA = ["infrastructure", "military", "wonders", "trade", "culture"];
 const DATA_NAME = /^[a-z0-9_-]+$/;
 
 // render/snapshot.js draws a whole view into any canvas; optional, with a local fallback.
@@ -593,7 +593,7 @@ async function main() {
   }
 
   const panelCtx = () => ({
-    w, nation, states, cities,
+    w, nation, states, cities, culture: app.data.culture ?? null,
     onClose: () => clearSelection(),
     onPedia: () => pedia.open("Yields"),
     onState: (idx) => selectState(idx, { fly: true }),
@@ -1395,6 +1395,10 @@ async function main() {
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
   window.__app = app;
+  // A region panel opened before culture.json arrived (a #state= link) is redrawn with its Culture section.
+  events.on("data", ({ name }) => {
+    if (name === "culture" && state.selectedState != null && !state.selectedCity) app.panels.state(state.selectedState, panelCtx());
+  });
 
   // --- go --------------------------------------------------------------------------------------------------------
   renderTopbar(nation);
