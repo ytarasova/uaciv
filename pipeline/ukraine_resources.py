@@ -71,7 +71,7 @@ TYPES = {
 MINERAL_NOTE = ("Mines from OpenStreetMap (2022), sized by explored reserves (Derzhgeonadra, 2021) where a deposit "
                 "matches by name: derived, not output. No open dataset gives each mine's output.")
 MINERALS = {
-    "coal": ("Coal mine", "⛏️", "#4a4440", "Вугілля", ("coal",)),
+    "coal": ("Coal mine", "⛏️", "#9a9284", "Вугілля", ("coal",)),
     "iron_ore": ("Iron ore mine", "⛏️", "#9a4a2c", "Руди заліза", ("iron_ore", "iron")),
     "manganese": ("Manganese mine", "⛏️", "#6e5a7e", "Руди марганцю", ("manganese",)),
     "titanium": ("Titanium mine", "⛏️", "#8a94a6", None, ("titanium", "ilmenite", "rutile")),
@@ -358,6 +358,8 @@ NOT_A_MINE = re.compile(r"гран|пісок|піск|піщ|песч|глин|
                         r"кварц|камен|каменол|катакомб|торф|охров|вохр|доломіт|флюс|огнеуп|вогнетрив|копанк|покинут|"
                         r"заброш|недобуд|відвал|отвал|нелегал|контур|сервіс|сервис|СхідГЗК|ВостГОК|цех|завод|заправк|"
                         r"ДФ-|ствол|стовбур|шурф|вентиляц", re.I)
+# Zhovti Vody, inside the Kryvbas box: its mines are SkhidGZK's uranium workings, not iron ore.
+NOT_IN_BASIN = [(33.44, 48.32, 33.58, 48.40)]
 LATIN_LOOKALIKES = str.maketrans("iIaAeEoOcCpPxXyKkHMT", "іІаАеЕоОсСрРхХуКкНМТ")
 
 
@@ -400,7 +402,7 @@ def osm_mines(path):
         else:
             key = next((k for k, (w, s, e, n), words in BASINS if w <= lon <= e and s <= lat <= n
                         and re.search(words, name, re.I)), None)
-            if key is None:
+            if key is None or any(w <= lon <= e and s <= lat <= n for w, s, e, n in NOT_IN_BASIN):
                 continue
         out.append((key, name, round(lon, 5), round(lat, 5), shoelace_km2(pts)))
     return out
