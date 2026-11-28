@@ -41,7 +41,7 @@
     "Wonders are Ukraine's UNESCO World Heritage properties. The Struve Arc, the beech forests and the wooden tserkvas span several countries and are shown at one site in Ukraine.",
     "The Historic Centre of Odesa was inscribed in 2023, after the map's 2022 baseline."
   ],
-  "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there. In alphabetical order, not ranked.",
+  "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there.",
   "advisor.commerce.caveats": [
     "Roads and rail are Natural Earth's 1:10m lines: map art of an older alignment, not a survey.",
     "Airports are those with an IATA code inside Ukraine's borders (OurAirports), Crimea included, by type. No open source gives 2021 passengers by airport.",
