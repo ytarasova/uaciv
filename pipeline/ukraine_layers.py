@@ -90,7 +90,10 @@ LINE_NAMES = {("Kyiv", "M1"): "Sviatoshynsko-Brovarska line", ("Kyiv", "M2"): "O
               ("Kharkiv", "2"): "Saltivska line", ("Kharkiv", "3"): "Oleksiivska line",
               ("Dnipro", "1"): "Tsentralno-Zavodska line"}
 SSSU_TRANSPORT = "State Statistics Service of Ukraine (SSSU)"
-CSS_COLOURS = {"red": "#ff0000", "blue": "#0000ff", "green": "#008000"}
+# OSM tags metro colours as plain web colours (red, #00ff00); the map draws them in the systems' own signage tones
+# (Kyiv Metro's red, blue and green lines), which sit with the map's painted palette.
+CSS_COLOURS = {"red": "#d6402f", "#ff0000": "#d6402f", "blue": "#2f78c4", "#0000ff": "#2f78c4",
+               "green": "#3a9b52", "#008000": "#3a9b52", "#00ff00": "#3a9b52"}
 # The selection rules as a visitor reads them (Commerce). The method is in docs/UKRAINE.md.
 INFRA_RULES = {
     "roads": "Main roads from OpenStreetMap on 1 January 2022: the international and national highways (М, Н) and "
