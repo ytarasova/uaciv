@@ -25,8 +25,8 @@ defaults({
   "cv.legend_districts_counted": "jobs",
   "cv.legend_positions": "District positions are schematic",
   // districts placed by their data (districts.json `cell`)
-  "cv.legend_positions_real": "Districts stand where their land is",
-  "cv.legend_note_real": "Each district stands on the {area}'s hex that holds most of its kind of land.",
+  "cv.legend_positions_real": "Districts stand on or near the hex where their land is",
+  "cv.legend_note_real": "Each district stands on the {area}'s hex that holds most of its kind of land, or on the free hex nearest it: one district per hex.",
 });
 
 const MODE = "city";

@@ -30,7 +30,7 @@ defaults({
   "cv.districts_jobs_lead": "{jobs} jobs counted{counties}",
   "cv.districts_on_map": "each district stands as a plaque on a metro hex near the city. The positions are schematic: they show what the metro specialises in, not where the jobs are.",
   // rule.positions "real": each district has the hex its data puts it on (districts.json `cell`)
-  "cv.districts_on_map_real": "each district stands on the hex that holds most of its kind of land.",
+  "cv.districts_on_map_real": "each district stands on the hex that holds most of its kind of land, or on the free hex nearest it: one district per hex.",
   "cv.district_land": "Land",
   "cv.district_land_sub": "{share} of the {area}'s hexes",
 });
