@@ -196,7 +196,8 @@ class DonbasTest(unittest.TestCase):
         cities = [c for c in load("cities") if c["states"][0] in (DONETSK, LUHANSK)]
         self.assertTrue(cities)
         for c in cities:
-            self.assertIn("government-controlled part", c["full"], c["name"])
+            caveat = "occupied since 2014: no economic figures" if c.get("occupied_since") else "government-controlled part"
+            self.assertIn(caveat, c["full"], c["name"])
 
     def test_estimate_note_names_the_mixed_bases(self):
         from pipeline.ukraine_economy import estimate_note
@@ -213,14 +214,15 @@ class DonbasTest(unittest.TestCase):
             self.assertIsNone(donetsk[key], key)
         self.assertFalse(donetsk["estimated"])
         self.assertEqual(donetsk["occupied_since"], 2014)
-        self.assertIn("outside government control from 2014", donetsk["full"])
-        self.assertIn("cover only the government-controlled part", donetsk["full"])
+        self.assertEqual(donetsk["full"], "Donetsk, Donetsk Oblast · occupied since 2014: no economic figures")
         for name in ("Luhansk", "Makiivka", "Horlivka", "Alchevsk", "Debaltseve"):
             city = next(c for c in cities if c["name"] == name)
             self.assertTrue(all(v is None for v in city["yields"].values()), name)
 
     def test_same_name_cities_are_told_apart_by_code_not_name(self):
-        pervomaisk = {c["states"][0]: c for c in load("cities") if c["name"] == "Pervomaisk"}
+        # Luhansk Oblast's Pervomaisk is Sokolohirsk in COD-AB v05; Mykolaiv Oblast's keeps the name.
+        pervomaisk = {c["states"][0]: c for c in load("cities") if re.match(r"(Pervomaisk|\w+ \(formerly Pervomaisk\)),",
+                                                                               c["full"])}
         self.assertIn(LUHANSK, pervomaisk)
         self.assertTrue(all(v is None for v in pervomaisk[LUHANSK]["yields"].values()))
         others = [c for abbr, c in pervomaisk.items() if abbr != LUHANSK]
@@ -239,7 +241,8 @@ class DonbasTest(unittest.TestCase):
         self.assertTrue(kramatorsk["estimated"])
         self.assertAlmostEqual(kramatorsk["estimate_share"], kramatorsk["population"] / states[DONETSK]["gdp_population"],
                                places=5)
-        self.assertIn("government-controlled population", kramatorsk["full"])
+        self.assertEqual(kramatorsk["full"], "Kramatorsk, Donetsk Oblast · estimated from Donetsk Oblast figures by "
+                                             "population share (government-controlled part only)")
 
     def test_the_occupied_list_is_a_cited_official_source(self):
         source = next(s for s in load("sources") if s["id"] == "mintot_occupied")
@@ -396,6 +399,107 @@ class WonderMotifTest(unittest.TestCase):
         self.assertIn("if (x?.motif && MOTIF_LABELS[x.motif]) return x.motif;", model)
 
 
+class NationalGrowthTest(unittest.TestCase):
+    """Ukraine's population change compares the same regions both years: the 25 with 2022 figures (rule 3)."""
+
+    def test_growth_is_over_the_regions_with_both_years(self):
+        from pipeline.ukraine_economy import national_growth
+
+        series = {"UA00": {2011: 1000, 2022: 800}, "UA01": {2011: 200, 2014: 210},
+                  "UA05": {2011: 500, 2022: 450}, "UA46": {2011: 300, 2022: 300}, "UA85": {2011: 50, 2014: 51}}
+        self.assertEqual(national_growth(series), round(750 / 800 - 1, 4), "Crimea and Sevastopol left out")
+
+    def test_the_nation_matches_its_regions(self):
+        published = [s for s in load("states") if s["abbr"] not in (CRIMEA, SEVASTOPOL)]
+        start = sum(s["population"] / (1 + s["growth"]) for s in published)
+        growth = load("nation")["nation"]["growth"]
+        self.assertAlmostEqual(growth, sum(s["population"] for s in published) / start - 1, places=3)
+        self.assertAlmostEqual(growth, -0.052, places=3)
+        self.assertIn("Crimea and Sevastopol", load("text")["advisor.people.growth_note"])
+
+
+class NamesTest(unittest.TestCase):
+    """Every name in the Ukrainian national transliteration (Cabinet of Ministers resolution No. 55 of 2010)."""
+
+    RUSSIAN_FORMS = ("Kiev", "Zaporozhye", "Zaporizhia", "Kirovograd", "Kremenchug", "Karkov", "Dneipro", "Vinnitsa",
+                     "Gavyryshivka", "Igor Sikorsky", "Berdyansk", "Suprunovka", "Kakhnovka", "Kam'yanets",
+                     "Slavyansk", "Mironovskaya", "Kurakhov ", "Vuglegirska", "Zuevskaya", "Nikolayevka", "Ohotnikovo",
+                     "Mityaevo", "Perovo", "Dunayskaya", "Limanskaya", "Priozernaya", "Voznesenk ", "Bolgrad",
+                     "Severodonetsk", "Donbascenergo", "Dniprodzerzhynsk", "Rouno")
+
+    def test_no_russian_or_misspelt_form_anywhere(self):
+        for path in sorted(DATA.glob("*.json")):
+            text = path.read_text(encoding="utf-8")
+            for form in self.RUSSIAN_FORMS:
+                with self.subTest(file=path.name, form=form):
+                    self.assertNotIn(form, text)
+
+    def test_airports_are_open_and_in_their_own_city(self):
+        airports = {a["id"]: a for a in load("infrastructure")["airports"]}
+        for a in airports.values():
+            self.assertNotRegex(a["name"], r"(?i)closed", a["id"])
+        self.assertNotIn("NLV", airports, "OurAirports marks Mykolaiv closed")
+        self.assertEqual(airports["KCP"]["city"], "Kamianets-Podilskyi")
+        self.assertEqual(airports["KGO"]["name"], "Kropyvnytskyi Airport")
+
+    def test_cities_take_the_current_official_names(self):
+        cities = {c["name"]: c for c in load("cities")}
+        self.assertNotIn("Chervonohrad", cities)
+        self.assertIn("(formerly Chervonohrad)", cities["Sheptytskyi"]["full"])
+        self.assertIn("Samar", cities)
+        raions = {c["name"] for c in load("world")["counties"]}
+        self.assertIn("Sheptytskyi", raions, "cities and raions share COD-AB v05's naming date")
+
+
+class VisitorTextTest(unittest.TestCase):
+    """Rule and source texts are for a visitor: short, no file names, no build jargon; method notes are in
+    docs/UKRAINE.md."""
+
+    JARGON = r"\.(py|json|js|csv)\b|pipeline/|build time|As retrieved|as retrieved|scale rank|U\.S\. edition|renderer|hex-centre"
+
+    def assert_plain(self, text, what, sentences=2):
+        self.assertNotRegex(text, self.JARGON, what)
+        self.assertLessEqual(len(re.findall(r"[.!?](\s|$)", text)), sentences, what)
+
+    def test_every_wonder_rule_has_a_short_label_and_plain_text(self):
+        for rule in load("wonders")["rules"]:
+            with self.subTest(rule=rule["id"]):
+                self.assertTrue(0 < len(rule["label"]) <= 60, rule["label"])
+                self.assert_plain(rule["text"], rule["id"])
+
+    def test_infrastructure_rules_and_vintages_are_plain(self):
+        infra = load("infrastructure")
+        for key, text in infra["rules"].items():
+            with self.subTest(rule=key):
+                self.assert_plain(text, key)
+        for key, text in infra["vintage"].items():
+            self.assertNotRegex(text, self.JARGON, key)
+
+    def test_sources_are_plain_and_dated(self):
+        for s in load("sources"):
+            with self.subTest(source=s["id"]):
+                self.assertNotRegex(s["description"], self.JARGON)
+                self.assertNotRegex(s["vintage"], self.JARGON)
+        self.assertNotRegex(json.dumps(load("wonders")["vintage"]), self.JARGON)
+
+    def test_wonders_are_in_alphabetical_order_of_their_short_names(self):
+        wonders = load("wonders")["wonders"]
+        shorts = [w["short"] for w in wonders]
+        self.assertEqual(shorts, sorted(shorts, key=str.casefold))
+        self.assertEqual([w["rank"] for w in wonders], list(range(1, len(wonders) + 1)))
+        names = {w["metrics"]["unesco_id"]: w["name"] for w in wonders}
+        self.assertEqual(names["1703"], "The Historic Centre of Odesa")
+        for w in wonders:
+            self.assertNotIn("whc.unesco.org", w["metrics"].get("component", ""), "the citation is in the pipeline")
+
+    def test_yield_and_plant_notes_are_not_repeated(self):
+        descriptions = [y["description"] for y in load("nation")["yields"]] + [
+            t["description"] for t in load("resources")["types"]]
+        for d in descriptions:
+            self.assertLessEqual(len(d), 200, d)
+        self.assertNotRegex(load("nation")["unemployment_vintage"], r"\(.*\(", "no brackets inside brackets")
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
@@ -404,6 +508,9 @@ class EditionTest(unittest.TestCase):
         self.assertEqual({"us", "ca", "my"} - {e["id"] for e in index["editions"]}, set(), "the other editions stay")
         m = load("edition")
         self.assertEqual(m["currency"], {"code": "UAH", "symbol": "₴", "words": "hryvnias"})
+        self.assertEqual(m["title"], "UACiv — Ukraine")
+        self.assertIn("UACiv", m["description"])
+        self.assertNotIn("EarthCiv", m["title"] + m["description"])
         for left_out in ("districts", "citizens", "trade", "military", "disasters"):
             self.assertNotIn(left_out, m["files"])
 
