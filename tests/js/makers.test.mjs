@@ -337,8 +337,9 @@ test("repository stars rank unrated makers, count each repository once, and igno
 test("rankCountryPorts picks merged, dedicated country, popular, then first catalog map", () => {
   const byCountry = (iso) => PORTS.filter((p) => (p.countries || []).includes(iso));
 
-  // Built-in editions win for US and Canada; dedicated country maps win over multi-country and region maps.
-  assert.equal(rankCountryPorts(byCountry("US"), { catalogOrder: PORTS })[0].id, "us");
+  // A built-in edition wins (Canada); the US is unlisted in UACiv, so its dedicated country maps compete and the
+  // original usaciv comes first. Dedicated country maps win over multi-country and region maps.
+  assert.equal(rankCountryPorts(byCountry("US"), { catalogOrder: PORTS })[0].id, "usaciv-original");
   assert.equal(rankCountryPorts(byCountry("CA"), { catalogOrder: PORTS })[0].id, "ca");
   assert.equal(rankCountryPorts(byCountry("FR"), { catalogOrder: PORTS })[0].id, "franceciv-astruc");
   assert.equal(rankCountryPorts(byCountry("DE"), { catalogOrder: PORTS })[0].id, "deciv");
