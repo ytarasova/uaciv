@@ -15,7 +15,14 @@
 //   drawIcon(ctx, id, x, y, size, opts)     -> canvas, centred at x,y (cached sprites, see below)
 //   hasIcon(id)                             -> boolean
 //
+// An id this set lacks but the art kit draws as a resource icon (render/art/kit-icons.js: "wheat", "coal", "steel"…)
+// is drawn by the kit, on the same kind of medallion, so data rows may name either set.
+//
 // All drawings are original.
+
+import { iconFor, drawKitIcon, kitIconSVG } from "./render/art/kit-icons.js";
+
+const kitIcon = (id) => !!id && !!iconFor("resource", id);
 
 // ---------------------------------------------------------------- helpers
 const f = (n) => +n.toFixed(2);
@@ -962,7 +969,7 @@ for (const [a, t] of Object.entries(ALIASES)) ICONS[a] = RAW[t];
 const resolve = (id) => (RAW[id] ? id : ALIASES[id] && RAW[ALIASES[id]] ? ALIASES[id] : null);
 
 export function hasIcon(id) {
-  return resolve(id) !== null;
+  return resolve(id) !== null || kitIcon(id);
 }
 
 // ---------------------------------------------------------------- SVG
@@ -975,6 +982,7 @@ const TONE_ALPHA = 0.55;
 
 export function svgIcon(id, { size = 18, title = '' } = {}) {
   const key = resolve(id);
+  if (!key && kitIcon(id)) return kitIconSVG("resource", id, { size, title });
   const icon = key ? RAW[key] : null;
   const a11y = title ? `role="img" aria-label="${esc(title)}"` : 'role="img" aria-hidden="true" focusable="false"';
   const head = `<svg class="icon icon-${esc(id)}" ${a11y} width="${size}" height="${size}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;flex:none">`;
@@ -1331,6 +1339,7 @@ export function clearIconCache() {
  */
 export function drawIcon(ctx, id, x, y, size, opts = {}) {
   const key = resolve(id);
+  if (!key && kitIcon(id) && size > 0) return drawKitMedallion(ctx, id, x, y, size, opts);
   if (!key || !(size > 0)) return !!key;
   const o = {
     medallion: opts.medallion ?? true,
@@ -1357,6 +1366,28 @@ export function drawIcon(ctx, id, x, y, size, opts = {}) {
   }
   ctx.drawImage(sp.canvas, dx, dy, sp.logical, sp.logical);
   return true;
+}
+
+/** An art-kit resource icon on a plain medallion: the face colour, a metal rim and a soft shadow. */
+function drawKitMedallion(ctx, id, x, y, size, opts) {
+  const r = size / 2;
+  if (opts.medallion ?? true) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = Math.max(1, size * 0.12);
+    ctx.shadowOffsetY = size * 0.05;
+    ctx.beginPath();
+    ctx.arc(x, y, r - 0.5, 0, Math.PI * 2);
+    ctx.fillStyle = opts.bg || DEFAULT_BG;
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = Math.max(1, size * 0.075);
+    ctx.strokeStyle = opts.ring || DEFAULT_RING;
+    ctx.beginPath();
+    ctx.arc(x, y, r - ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  return drawKitIcon(ctx, "resource", id, x, y, size * 0.74);
 }
 
 /** Ids of all drawable icons (canonical + aliases). */

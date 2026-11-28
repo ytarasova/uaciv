@@ -159,7 +159,7 @@ export function mount(ctx) {
     if (t?.unit === "employees") return `${int(r.value)} staff`;
     if (/tons/.test(t?.unit || "")) return `${count3(r.value)} t/yr`;
     if (/km/.test(t?.unit || "")) return `${count3(r.value)} km²`;
-    return fmtValue("float", r.value);
+    return t?.unit ? `${count3(r.value)} ${t.unit}` : fmtValue("float", r.value);
   }
   function flyTo(r) {
     focusPoint(app, r.x, r.y, Math.min(app.cam.maxScale, Math.max(app.cam.scale, (app.cam.fitScale || 1) * 3.2)));
