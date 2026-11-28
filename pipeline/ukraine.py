@@ -83,7 +83,7 @@ def source(key, title, publisher, homepage, license, vintage, used_for, descript
 source("ocha_boundaries", "Ukraine: Subnational Administrative Boundaries (COD-AB)",
        "OCHA, from the State Scientific Production Enterprise Kartographia", "https://data.humdata.org/dataset/cod-ab-ukr",
        "CC BY-IGO", "v05, valid from 1 September 2025 (the 2020 raion reform)",
-       ["Oblast and raion of every hex", "Ukraine's borders"],
+       ["Oblast and raion of every hex", "Ukraine's borders", "Current names of cities and raions"],
        "The 27 first-level regions within Ukraine's internationally recognised borders (24 oblasts, the Autonomous "
        "Republic of Crimea, Kyiv and Sevastopol) and their raions, with KATOTTG-based codes.", {
            "ukr_admin_boundaries.geojson.zip":
@@ -108,9 +108,9 @@ source("sssu_population_series", "Population size and structure, 1989-2022", SSS
                "dataset_default_integration_sssu_df_population_structure_latest.json"})
 source("ocha_gazetteer", "Ukraine: settlements gazetteer (COD-GZ), admin level 4",
        "OCHA, from the State Scientific Production Enterprise Kartographia", "https://data.humdata.org/dataset/cod-gz-ukr",
-       "CC BY-IGO", "5 March 2024", ["City positions and English names"],
+       "CC BY-IGO", "5 March 2024", ["City positions", "Former names of renamed towns"],
        "Every settlement with its KATOTTG code (the code SSSU's population table uses), English name and a "
-       "representative point.", {
+       "representative point. Towns renamed since take their current name from the boundaries (COD-AB).", {
            "gazetteer_adm4.csv":
                f"{HDX}/6b26f5e3-7884-4d7d-96e6-d724c4384e3d/resource/79e7dfa3-351e-4da0-b54e-1661a75dc441/download/"
                "ukr_admgz_adm4_20240305.csv"})
@@ -305,10 +305,21 @@ def hex_world(radius, region_shapes, raion_shapes, raion_region):
 
 
 def gazetteer():
-    """{KATOTTG code: (English name, lon, lat)} from OCHA's settlement gazetteer."""
+    """{KATOTTG code: (English name, former name or None, lon, lat)}. The point is OCHA's gazetteer's (5 March 2024);
+    the name is COD-AB v05's (valid from 1 September 2025), the naming date of the raions, so the towns the Verkhovna
+    Rada renamed in 2024-2025 (Chervonohrad, now Sheptytskyi, in Sheptytskyi raion) take their current names. The
+    gazetteer's name, where it differs, is the former one."""
+    with zipfile.ZipFile(SOURCE_DIR / "ukr_admin_boundaries.geojson.zip") as z:
+        current = {f["properties"]["adm4_pcode"]: f["properties"]["adm4_name"]
+                   for f in json.loads(z.read("ukr_admin4.geojson"))["features"]}
+    out = {}
     with (SOURCE_DIR / "gazetteer_adm4.csv").open(encoding="utf-8-sig", newline="") as f:
-        return {r["Minrehion"]: (r["ADM4_EN"], float(r["ADM4_RP_LON"]), float(r["ADM4_RP_LAT"])) for r in csv.DictReader(f)
-                if r["Minrehion"]}
+        for r in csv.DictReader(f):
+            if r["Minrehion"]:
+                name = current.get(r["ADM4_PCODE"]) or r["ADM4_EN"]
+                out[r["Minrehion"]] = (name, None if name == r["ADM4_EN"] else r["ADM4_EN"], float(r["ADM4_RP_LON"]),
+                                       float(r["ADM4_RP_LAT"]))
+    return out
 
 
 def capitals():
@@ -350,11 +361,12 @@ def city_sites(settlements, regions, state_rows, grid, xy, owners, occupied):
                        **economy.city_fields(code, row, people, since), **extra})
 
     kyiv, sev = state_rows[regions.index("UA80")], state_rows[regions.index("UA85")]
-    out.append(city("ua-kyiv", "Kyiv", "Kyiv, the capital (a city with the status of a region): its own figures", "UA80",
+    out.append(city("ua-kyiv", "Kyiv", "Kyiv, the capital, a city with the status of a region (its own published figures)",
+                    "UA80",
                     kyiv["population"], *caps["UA80"], land[regions.index("UA80")],
                     growth=kyiv["growth"], growth_years=kyiv["growth_years"]))
-    out.append(city("ua-sevastopol", "Sevastopol", "Sevastopol (a city with the status of a region): SSSU has published "
-                    "no figures since 1 January 2014", "UA85", sev["population"], *caps["UA85"],
+    out.append(city("ua-sevastopol", "Sevastopol", "Sevastopol, a city with the status of a region (no SSSU figures "
+                    "since 1 January 2014)", "UA85", sev["population"], *caps["UA85"],
                     land[regions.index("UA85")], population_year=sev["population_year"]))
     missing = []
     for code, ua_name, people in sorted(settlements, key=lambda s: -s[2]):
@@ -363,12 +375,13 @@ def city_sites(settlements, regions, state_rows, grid, xy, owners, occupied):
         if code not in names:
             missing.append(ua_name)
             continue
-        name, lon, lat = names[code]
+        name, former, lon, lat = names[code]
         region = economy.region_of(code)
         row = state_rows[regions.index(region)]
         since = economy.is_occupied(code, occupied)  # by KATOTTG code, never by name
-        note = economy.occupied_note(row["name"], since) if since else economy.estimate_note(row["name"], region)
-        out.append(city(f"ua-{code[2:14]}", name, f"{name}, {row['name']} · {note}", region, people, lon, lat,
+        note = economy.occupied_note(since) if since else economy.estimate_note(row["name"], region)
+        title = f"{name} (formerly {former})" if former else name
+        out.append(city(f"ua-{code[2:14]}", name, f"{title}, {row['name']} · {note}", region, people, lon, lat,
                         since=since))
     if missing:
         raise ValueError(f"settlements with no gazetteer point: {missing}")

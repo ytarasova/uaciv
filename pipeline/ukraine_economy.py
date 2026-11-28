@@ -471,16 +471,15 @@ class Economy:
 def estimate_note(region_name, code):
     """The words every place that shows a city's estimated figures uses (rule 5), with rule 4's caveat."""
     note = f"estimated from {region_name} figures by population share"
-    if code in PARTIAL_ECONOMY:
-        note += (" of the oblast's government-controlled population (its economic figures cover only the "
-                 "government-controlled part)")
+    if code in PARTIAL_ECONOMY:  # the share is of the part the oblast's figures cover
+        note += " (government-controlled part only)"
     return note
 
 
-def occupied_note(region_name, year):
-    """The label of a city outside government control before the baseline (rule 4)."""
-    return (f"outside government control from {year}; SSSU's {region_name} figures cover only the government-controlled "
-            "part, so it has no economic figures")
+def occupied_note(year):
+    """The label of a city outside government control before the baseline (rule 4): SSSU's oblast figures leave it
+    out."""
+    return f"occupied since {year}: no economic figures"
 
 
 def city_fields(code, region_row, people, occupied=None):

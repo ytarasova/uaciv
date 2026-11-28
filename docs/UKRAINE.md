@@ -96,7 +96,11 @@ and Crimea's and Sevastopol's 1 January 2014 populations (1,967,259 and 385,870)
 ## Cities
 
 A city is a settlement of **20,000 or more residents** on 1 January 2022 (SSSU table 225; 181 settlements), placed at the
-representative point that OCHA's gazetteer gives for its KATOTTG code, and named with the gazetteer's English name.
+representative point that OCHA's gazetteer gives for its KATOTTG code. Its English name is COD-AB v05's (valid from 1
+September 2025), the same naming date as the raions, so the towns renamed in 2024-2025 take their current names, with
+the gazetteer's (5 March 2024) as the former one in the `full` name: Sheptytskyi (formerly Chervonohrad), Samar
+(formerly Novomoskovsk), Shakhtarske (formerly Pershotravensk), Pivdennoukrainsk, Pivdenne, Zlatopil, Siverskodonetsk,
+and the occupied Sokolohirsk (formerly Pervomaisk) and Otamanivka (formerly Molodohvardiisk).
 50,000 or more is a city (`metro`, 78 of them), the rest towns (`micro`). Kyiv and Sevastopol are added as the regions
 they are: Kyiv's footprint is its five hexes, Sevastopol's its one. That makes 183. Each banner takes the hex at its point
 if that hex is its region's and free, else the nearest free hex of its region, so satellite towns of Kyiv sit on nearby
@@ -109,7 +113,8 @@ Crimean towns are not on the map: SSSU has no settlement figures for them after 
 yields and its GRP are its oblast's multiplied by its share of the oblast's residents (`estimate_share`, with
 `estimated: true`), so a city's GRP per person is its oblast's. Its `full` name ends "estimated from <oblast> figures by
 population share", which the banner tooltip, the City View header and the city panel show; in Donetsk and Luhansk
-oblasts the share is of the **government-controlled part's** residents, and the label says so. Rates are not apportioned: cities other than Kyiv have no unemployment or wage. Raion-level figures exist only
+oblasts the share is of the **government-controlled part's** residents, and the label adds "(government-controlled
+part only)". Kyiv's reads "Kyiv, the capital, a city with the status of a region (its own published figures)". Rates are not apportioned: cities other than Kyiv have no unemployment or wage. Raion-level figures exist only
 for wages, which are not a yield, so no raion apportioning is used. Kyiv's figures are its own; Sevastopol's are null.
 
 **Cities occupied since 2014 (rule 4).** SSSU's 2021 Donetsk and Luhansk figures cover only the government-controlled
@@ -119,12 +124,12 @@ edition of 20 March 2025 pinned, `pipeline/ukraine_economy.py` `occupied_prefixe
 whole raion, a hromada or a settlement), whose occupation began before 1 January 2022 and had not ended by then. In
 Donetsk Oblast that is the Horlivskyi, Donetskyi and Kalmiuskyi raions and seven villages; in Luhansk Oblast the
 Alchevskyi, Dovzhanskyi, Luhanskyi and Rovenkivskyi raions and two villages (from 2015). A settlement is matched by its
-code prefix, never by name, so the Pervomaisk in Luhansk Oblast is on the list and the one in Mykolaiv Oblast is not.
+code prefix, never by name, so the Pervomaisk in Luhansk Oblast (now Sokolohirsk) is on the list and the one in Mykolaiv Oblast is not.
 These **26 cities** keep SSSU's population estimate and have every yield, job and GRP figure null, with
-`occupied_since: 2014` and a label saying they were outside government control from 2014 and that SSSU's oblast figures
-cover only the government-controlled part: Donetsk, Luhansk, Makiivka, Horlivka, Alchevsk, Khrustalnyi, Yenakiieve,
-Kadiivka, Dovzhansk, Khartsyzk, Chystiakove, Antratsyt, Shakhtarsk, Snizhne, Rovenky, Brianka, Sorokyne, Pervomaisk
-(Luhansk Oblast), Yasynuvata, Khrestivka, Holubivka, Perevalsk, Debaltseve, Dokuchaievsk, Molodohvardiisk and
+`occupied_since: 2014` and the label "occupied since 2014: no economic figures" (SSSU's oblast figures cover only the
+government-controlled part): Donetsk, Luhansk, Makiivka, Horlivka, Alchevsk, Khrustalnyi, Yenakiieve,
+Kadiivka, Dovzhansk, Khartsyzk, Chystiakove, Antratsyt, Shakhtarsk, Snizhne, Rovenky, Brianka, Sorokyne, Sokolohirsk
+(formerly Pervomaisk), Yasynuvata, Khrestivka, Holubivka, Perevalsk, Debaltseve, Dokuchaievsk, Otamanivka (formerly Molodohvardiisk) and
 Sukhodilsk. (The list dates Debaltseve's raion from 7 April 2014, though the town itself was taken in February 2015.)
 
 **The government-controlled population** of each oblast is its 1 January 2022 population minus its settlements on that
