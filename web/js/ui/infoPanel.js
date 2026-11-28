@@ -1,6 +1,6 @@
 // Shared building blocks for the city and state panels (both render into #city-panel).
 import { LABEL_YEARS, NATION, TERMS, defaults, txt } from "../app/text.js";
-import { employedPeriod, employedYear, nationalUnemployment } from "../app/years.js";
+import { employedPeriod, employedYear, nationalUnemployment, popYear } from "../app/years.js";
 import { compact, dollars, esc, int, money, pct, yieldValue } from "../format.js";
 import { icon, glyph } from "./icon.js";
 
@@ -129,11 +129,8 @@ export function growthSpan(o, n = null) {
     yrs ? ` <span class="since">since ${yrs[0]}</span>` : ""}</span>`;
 }
 
-// With labelled years: population is a July 1 estimate, whose year ends growth_years; the employed are counts of
-// their own year (years.js employedYear: the census year, or the survey year an edition gives).
-function popYear(o) {
-  return o?.growth_years?.[1] ?? null;
-}
+// With labelled years: population is of the year years.js popYear gives; the employed are counts of their own year
+// (years.js employedYear: the census year, or the survey year an edition gives).
 export const popLine = (o, extra = "", nation = {}) =>
   `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${int(o.population)}</b> people${LABEL_YEARS && popYear(o) ? ` in ${popYear(o)}` : ""} · ${int(o.employed)} employed${LABEL_YEARS && employedYear(nation) ? ` in ${employedYear(nation)}` : ""}${extra}</div>`;
 
