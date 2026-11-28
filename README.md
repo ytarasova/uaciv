@@ -82,7 +82,8 @@ EarthCiv only points to your map. Your code and data stay in your repository, un
   that has only source code. The two EarthCiv editions' own entries use `"merged"`, with an `editionId`.
 - `embed` says whether EarthCiv may show your site in a frame on its own page. Use `false` to have your site open
   in a new tab instead, or if your host does not allow framing. A map shown in a frame is also listed in the map
-  menu at the top left of every edition and of every other map shown this way.
+  menu at the top left of every edition and of every other map shown this way. This fork (UACiv) sets `false` on
+  every entry: it frames no third-party site, and each map opens in a new tab (`tests/test_ports.py`).
 - `scope` is `"country"`, `"multi"` (several countries) or `"region"` (part of a country, such as a region or a
   city).
 - `countries` holds the codes of the outlines the world map draws: each country's ISO 3166-1 alpha-2 code, in

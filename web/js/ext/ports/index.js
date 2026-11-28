@@ -25,7 +25,7 @@
 //   * Loads web/data/world-outlines.json and world-rankings.json only when first opened. An edition reads ports.json
 //     as it starts, for its map menu, and ratings.json where its top bar has room for the stars.
 
-import { esc } from "../../app/escape.js";
+import { esc, parseSafeUrl } from "../../app/escape.js";
 import { icon } from "../../ui/icon.js";
 import { drawsFlags, editionIcon, fitMenu, flagEmoji, mapIcon, menuLabel } from "../../ui/mapPicker.js";
 import { preventIosInputZoom } from "../../ui/mobile.js";
@@ -93,19 +93,6 @@ function injectCss() {
   l.rel = "stylesheet";
   l.href = CSS_HREF;
   document.head.appendChild(l);
-}
-
-function parseSafeUrl(raw) {
-  const trimmed = String(raw || "").trim();
-  if (!trimmed) return null;
-  let u;
-  try {
-    u = new URL(trimmed);
-  } catch {
-    return null;
-  }
-  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
-  return u;
 }
 
 function isLoopbackHost(host) {
@@ -476,7 +463,8 @@ export function install(app) {
 
   // Every edition in the index is represented as status "merged".
   function syncWithEditions(list, editions = []) {
-    const copy = list.map((p) => ({ ...p }));
+    // A catalog address becomes a link, a window.open() and a frame's address: only http(s) survives (parseSafeUrl).
+    const copy = list.map((p) => ({ ...p, url: parseSafeUrl(p.url)?.href ?? null }));
     const byEd = new Map(copy.filter((p) => p.editionId).map((p) => [p.editionId, p]));
     const byId = new Map(copy.map((p) => [p.id, p]));
     for (const ed of editions) {
@@ -841,7 +829,7 @@ export function install(app) {
             id="ports-iframe"
             class="ports-iframe"
             title="Community map"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+            sandbox="allow-scripts allow-same-origin allow-popups"
             referrerpolicy="no-referrer"
           ></iframe>
         </div>

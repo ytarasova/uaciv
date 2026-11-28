@@ -6,6 +6,20 @@ behind `origin/main`, read the current rules with `git show origin/main:AGENTS.m
 
 [README.md](README.md) explains the project, how to run it and its commands.
 
+## This fork (UACiv)
+
+This checkout is UACiv, a fork of EarthCiv published at https://ytarasova.github.io/uaciv/. These rules come before
+the ones below.
+
+- **The site ships the Ukraine edition only.** `web/index.html` sets `data-world="off"`, so the world map
+  (`web/js/ext/ports`) is not loaded. Do not bring back the country switcher or the world view unless the owner asks.
+- **Ask the owner first** before `harness attach` publishes images, and before any remote `wrangler` or other deploy
+  command (`pages deploy`, `d1 execute --remote`, `secret put`).
+- **Review every image before you attach it.** Look at each one yourself: no private paths, tokens, email addresses
+  or other personal details. Crop a terminal capture to the lines that matter.
+- **Always pass `--repo ytarasova/uaciv` to `gh`.** The clone has an `upstream` remote (earthciv/earthciv), and a bare
+  `gh` command may pick it and open the pull request or issue there.
+
 ## Every pull request shows its change in a screenshot
 
 Put at least one screenshot of the change in the pull request's description, under a `## Screenshots` heading. Do

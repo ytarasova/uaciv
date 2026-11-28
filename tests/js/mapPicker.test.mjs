@@ -46,9 +46,11 @@ test("every edition is listed with an icon", () => {
   for (const e of EDITIONS) assert.ok(isEmoji(editionIcon(e)), `${e.id} has no icon in the menu`);
 });
 
-test("every map the menu lists has an icon", () => {
-  // The menu lists the editions and the community maps that open inside EarthCiv (ext/ports menuHtml).
-  const listed = PORTS.filter((p) => p.status === "merged" || (p.status === "live" && p.embed && p.url));
+test("every map that can be opened has an icon", () => {
+  // The menu lists the editions and the community maps that open inside EarthCiv (ext/ports menuHtml). This fork
+  // frames no catalog map ("embed": false everywhere, tests/test_ports.py), so check every map with a site: the
+  // world view lists them all, and any one turned back to "embed": true joins the menu.
+  const listed = PORTS.filter((p) => p.status === "merged" || (p.status === "live" && p.url));
   assert.ok(listed.length >= 30);
   for (const p of listed) {
     const icon = mapIcon(p.emblem, (p.countries || [])[0]);

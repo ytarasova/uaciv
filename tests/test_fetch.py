@@ -71,6 +71,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(200, b"GEO_ID|X\n0400000US01|1\n0500000US01001|2\n", "text/plain")
         if path == "/flaky-table":
             return self._send(503) if n == 1 else self._send(200, b"GEO_ID|X\n0500000US01001|2\n", "text/plain")
+        if path in ("/to-ok", "/to-other-host"):  # redirect to this server, or to a host plain http may not reach
+            host = "127.0.0.1" if path == "/to-ok" else "localhost"
+            self.send_response(302)
+            self.send_header("Location", f"http://{host}:{self.server.server_address[1]}/ok")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if path == "/nohead":  # like EIA: HEAD is refused, a ranged GET works
             if self.command == "HEAD":
                 return self._send(503)
@@ -102,7 +109,9 @@ class FetchTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.raw = Path(self.tmp.name)
         patches = [mock.patch.object(fetch, "RAW", self.raw), mock.patch.object(fetch, "BACKOFF", 0.0),
-                   mock.patch.object(fetch, "OFFLINE", False)]
+                   mock.patch.object(fetch, "OFFLINE", False),
+                   # The local test server speaks plain http; everywhere else only HTTPS is fetched.
+                   mock.patch.object(fetch, "ALLOW_HTTP_HOSTS", frozenset({"127.0.0.1"}))]
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
@@ -257,6 +266,28 @@ class FetchTest(unittest.TestCase):
         fetch.discard("src", "never.csv")  # no-op
         self._dl("/ok", "a.csv")  # re-downloaded
         self.assertEqual(Handler.hits["/ok"], 3)
+
+    def test_non_https_urls_are_refused(self):
+        with mock.patch.object(fetch, "ALLOW_HTTP_HOSTS", frozenset()):
+            for url in (self.base + "/ok", "http://example.org/data.csv", "ftp://example.org/data.csv", "file:///etc/hosts"):
+                with self.subTest(url=url), mock.patch("builtins.print"), self.assertRaises(fetch.InsecureURLError):
+                    fetch.download("src", url, "f.csv", timeout=5)
+                with self.subTest(url=url), self.assertRaises(fetch.InsecureURLError):
+                    fetch.url_exists(url, timeout=5)
+        self.assertEqual(Handler.hits, {}, "a refused URL is never requested")
+        self.assertFalse((self.raw / "src" / "f.csv").exists())
+
+    def test_redirect_away_from_https_is_refused_not_retried(self):
+        # "localhost" stands for any host reached over plain http: the redirect to it is not followed.
+        with self.assertRaises(fetch.InsecureURLError):
+            self._dl("/to-other-host")
+        self.assertEqual(Handler.hits.get("/to-other-host"), 1)
+        self.assertNotIn("/ok", Handler.hits)
+        self.assertEqual(self._leftovers(), [])
+        self.assertFalse((self.raw / "src" / "f.csv").exists())
+
+    def test_redirect_to_an_allowed_address_is_followed(self):
+        self.assertEqual(self._dl("/to-ok").read_bytes(), BODY)
 
     def test_retryable_classification(self):
         for code, expect in ((503, True), (500, True), (404, False)):

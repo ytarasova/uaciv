@@ -90,6 +90,21 @@ class PortsCatalogTest(unittest.TestCase):
                 val = p.get(field) or ""
                 self.assertIsNone(HTML_RE.search(val), f"HTML found in {pid}.{field}")
 
+    def test_no_catalog_map_is_framed(self):
+        # The catalog's sites belong to third parties nobody here has vetted, any of which can change hands: each
+        # opens in a new tab ("embed": false), never inside this page. A built-in edition is not framed either way.
+        for p in self.ports_doc["ports"]:
+            if p["status"] != "merged":
+                self.assertIs(p.get("embed"), False, f"{p['id']} would open in a frame on this page")
+
+    def test_the_frame_has_only_the_sandbox_rendering_needs(self):
+        # A visitor's own saved link still opens in the frame: scripts and its own origin to render, and popups that
+        # stay sandboxed. No forms (phishing), no popups that escape the sandbox, no downloads, no top navigation.
+        js = (ROOT / "web" / "js" / "ext" / "ports" / "index.js").read_text(encoding="utf-8")
+        sandboxes = re.findall(r'sandbox="([^"]*)"', js)
+        self.assertEqual(sandboxes, ["allow-scripts allow-same-origin allow-popups"])
+        self.assertIn('referrerpolicy="no-referrer"', js)
+
     def test_launch_pill_count_matches_the_catalog(self):
         # The top-bar pill shows this count until ports.json loads, then the catalog's own length.
         js = (ROOT / "web" / "js" / "ext" / "ports" / "index.js").read_text(encoding="utf-8")
