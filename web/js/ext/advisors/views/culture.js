@@ -29,6 +29,7 @@ const KIND = {
   natural: { label: "Nature", color: "#6aa84f" },
   university: { label: "Universities", color: "#4a86d6" },
   landmark: { label: "Landmarks", color: "#e0b54c" },
+  habitat: { label: "Biosphere reserves", color: "#3fb39b" },
 };
 const RULE_TITLE = { world_heritage: "World Heritage", national_park: "National parks", park_unit: "Other park units", research_university: "Research universities", landmark: "Landmarks" };
 const DIS_COLOR = { hurricane: "#4f9ad6", flood: "#2fa4b8", fire: "#e8774a", severe_storm: "#9a7bc9", winter: "#c9dcef", other: "#9a9aa8" };
@@ -68,8 +69,11 @@ export async function mount(ctx) {
       // The sub-line names only the rules the data has wonders for.
       { label: "Wonders", value: int(wonders.length), sub: (() => {
         const byRule = (...ids) => wonders.filter((w) => ids.includes(w.rule)).length;
-        return [[["national_park", "park_unit"], "park units"], [["research_university"], "universities"], [["landmark"], "landmarks"], [["world_heritage"], "World Heritage"]]
-          .map(([ids, what]) => [byRule(...ids), what]).filter(([n]) => n > 0).map(([n, what]) => `${n} ${what}`).join(" · ");
+        // A rule may name its own word for this line (wonders.json rules[].tile); else the U.S. rules' words.
+        const groups = (won.rules || []).some((r) => r.tile)
+          ? won.rules.filter((r) => r.tile).map((r) => [[r.id], r.tile])
+          : [[["national_park", "park_unit"], "park units"], [["research_university"], "universities"], [["landmark"], "landmarks"], [["world_heritage"], "World Heritage"]];
+        return groups.map(([ids, what]) => [byRule(...ids), what]).filter(([n]) => n > 0).map(([n, what]) => `${n} ${what}`).join(" · ");
       })() },
       ...(won?.national?.park_visits != null ? [{ label: "Park visits", value: count3(won.national.park_visits), sub: txt("advisor.culture.park_visits_sub", { year: won.national.park_visits_year || "" }) }] : []),
       third,
@@ -93,9 +97,10 @@ export async function mount(ctx) {
 
   // --- wonders --------------------------------------------------------------------------------------------------
   let wonderBars = [];
+  const ruleOf = (w) => won?.rules?.find((r) => r.id === w.rule);
   const bubbles = ctx.bubbles("wonders", {
     rMax: 9, minR: 9, alpha: 0.28,
-    tip: (b) => `<b>${esc(b.it.name)}</b><br>${esc(RULE_TITLE[b.it.rule] || b.it.kind)}${b.it.rank != null ? ` #${b.it.rank}` : ""}${metricText(b.it) ? ` · ${esc(metricText(b.it))}` : ""}${b.it.curated ? `<br><span class="sub">hand-picked, not ranked by data</span>` : ""}`,
+    tip: (b) => `<b>${esc(b.it.name)}</b><br>${esc(RULE_TITLE[b.it.rule] || ruleOf(b.it)?.title || b.it.kind)}${b.it.rank != null && !ruleOf(b.it)?.listed && !b.it.curated ? ` #${b.it.rank}` : ""}${metricText(b.it, ruleOf(b.it)) ? ` · ${esc(metricText(b.it, ruleOf(b.it)))}` : ""}${b.it.curated ? `<br><span class="sub">hand-picked, not ranked by data</span>` : ""}`,
     onHover: (b) => { for (const w of wonderBars) w.setHot(b ? b.key : null); },
     onClick: (b) => flyTo(b.it),
   });
@@ -116,13 +121,13 @@ export async function mount(ctx) {
       for (const rule of won.rules || []) {
         const list = vis.filter((w) => w.rule === rule.id);
         if (!list.length) continue;
-        wHost.insertAdjacentHTML("beforeend", `<h4 class="adv-h4">${esc(RULE_TITLE[rule.id] || rule.id)}</h4><p class="adv-note adv-rule">${esc(rule.text)}</p>`);
+        wHost.insertAdjacentHTML("beforeend", `<h4 class="adv-h4">${esc(RULE_TITLE[rule.id] || rule.title || rule.id)}</h4><p class="adv-note adv-rule">${esc(rule.text)}</p>`);
         const host = mk("div");
         wHost.appendChild(host);
         // Canadian universities rank by doctoral students (no research spending by institution is published).
         const val = (w) => (rule.measure_name && fin(w.metrics?.[rule.measure]) ? w.metrics[rule.measure] : w.kind === "university" ? w.metrics?.rd_usd ?? w.metrics?.doctoral : w.kind === "natural" ? w.metrics?.visits : w.metrics?.visits ?? null);
         wonderBars.push(barList(host, {
-          rank: !rule.curated && !rule.listed, compact: true, ariaLabel: RULE_TITLE[rule.id] || rule.id,
+          rank: !rule.curated && !rule.listed, compact: true, ariaLabel: RULE_TITLE[rule.id] || rule.title || rule.id,
           // A serial property shared with other countries says which of its sites the map shows (metrics.component).
           rows: list.map((w) => ({ key: w.key, label: w.short || w.name, full: w.name, sub: [w.state, w.metrics?.component && `shown at ${w.metrics.component}`].filter(Boolean).join(" · "), value: val(w), text: metricText(w, rule), color: KIND[w.kind]?.color })),
           onHover: (r) => {
@@ -137,7 +142,7 @@ export async function mount(ctx) {
     }
     drawWonders();
     // The marker key names only the kinds on this map.
-    const keyed = [["natural", "natural"], ["university", "university"], ["landmark", "landmark"]].filter(([k]) => byKind(k));
+    const keyed = Object.keys(KIND).map((k) => [k, KIND[k].label.toLowerCase()]).filter(([k]) => byKind(k));
     if (keyed.length) wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">Map markers: ${keyed.map(([k, word]) => `<i class="dot" style="background:${KIND[k].color}"></i>${word}`).join(" · ")}.</p>`);
   }
   // --- regional culture (culture.json) -------------------------------------------------------------------------
@@ -504,6 +509,7 @@ function metricText(w, rule) {
   const m = w.metrics || {};
   if (rule?.measure_name && fin(m[rule.measure])) return `${count3(m[rule.measure])} ${rule.measure_name}`; // wonders.json rules[].measure
   if (rule?.listed && m.inscribed) return `inscribed ${m.inscribed}`;
+  if (rule?.listed && m.submitted) return `submitted ${m.submitted}`;
   if (w.kind === "university") return fin(m.rd_usd) ? `${money(m.rd_usd)} R&D` : fin(m.doctoral) ? `${count3(m.doctoral)} doctoral students` : "–";
   if (w.kind === "natural") return fin(m.visits) ? `${count3(m.visits)} visits` : "–";
   if (fin(m.visits)) return `${count3(m.visits)} visits`;

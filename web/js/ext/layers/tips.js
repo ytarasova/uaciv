@@ -99,11 +99,14 @@ export const tips = {
     // students); without it, the U.S. rules (recreation visits, research spending, curated landmarks).
     if (rule?.measure_name && mt[rule.measure] != null) {
       // Any other measure a rule names (wonders.json rules[].measure, measure_name; Malaysia's: lecturers).
-      lines.push(`${esc(k)} · #${esc(x.rank)} by ${esc(rule.measure_name)}`);
+      // `measure_by` words the ranking when the unit alone reads badly ("#3 by area", "41,000 hectares").
+      lines.push(`${esc(k)} · #${esc(x.rank)} by ${esc(rule.measure_by || rule.measure_name)}`);
       lines.push(`<b>${int(mt[rule.measure])}</b> ${esc(rule.measure_name)}${mt.year ? ` (${esc(mt.year)})` : ""}`);
     } else if (rule?.listed) {
-      // A published list rather than a ranking (wonders.json rules[].listed, metrics.inscribed).
-      lines.push(`${esc(k)} · ${esc(rule.listed)}${mt.inscribed ? `, inscribed ${esc(mt.inscribed)}` : ""}`);
+      // A published list rather than a ranking (wonders.json rules[].listed, metrics.inscribed; a Tentative List
+      // entry's metrics.submitted).
+      const yr = mt.inscribed ? `, inscribed ${esc(mt.inscribed)}` : mt.submitted ? `, submitted ${esc(mt.submitted)}` : "";
+      lines.push(`${esc(k)} · ${esc(rule.listed)}${yr}`);
     } else if (rule?.measure === "doctoral") {
       lines.push(`${esc(k)} · #${esc(x.rank)} by doctoral students`);
       lines.push(`<b>${int(mt.doctoral)}</b> doctoral students of ${int(mt.enrollment)} enrolled (${esc(mt.year)})`);
