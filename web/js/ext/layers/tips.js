@@ -119,7 +119,10 @@ export const tips = {
       if (mt.visits != null) lines.push(`<b>${num(mt.visits)}</b> recreation visits (${esc(mt.year)})${mt.visits_of ? ` ${muted(`(${esc(mt.visits_of)})`)}` : ""}`);
       if (mt.area_km2 != null) lines.push(`${int(mt.area_km2)} km²`);
     }
-    if (rule?.text) lines.push(muted(esc(rule.text)));
+    if (mt.component) lines.push(`Shown at ${esc(mt.component)}`);
+    // A rule's short `label` speaks about this one wonder; its `text` describes the whole list (Almanac, advisor).
+    if (rule?.label) lines.push(muted(esc(rule.label)));
+    else if (rule?.text) lines.push(muted(esc(rule.text)));
     return lines.join("<br>");
   },
   route(rt, m) {
