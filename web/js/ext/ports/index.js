@@ -829,7 +829,7 @@ export function install(app) {
             id="ports-iframe"
             class="ports-iframe"
             title="Community map"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+            sandbox="allow-scripts allow-same-origin allow-popups"
             referrerpolicy="no-referrer"
           ></iframe>
         </div>
