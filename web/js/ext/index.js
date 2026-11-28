@@ -6,7 +6,10 @@
 // ports/: All Ports & World Atlas (merged editions + live unmerged community ports in one view).
 const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js", "./ports/index.js"];
 
-export async function installExtensions(app, list = MODULES) {
+// <html data-world="off">: a copy that offers one country only leaves out the world view and the other maps (ports/).
+const WORLD_OFF = typeof document !== "undefined" && document.documentElement.dataset.world === "off";
+
+export async function installExtensions(app, list = MODULES.filter((m) => !(WORLD_OFF && m === "./ports/index.js"))) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));
   const installed = [];
   for (let k = 0; k < list.length; k++) {

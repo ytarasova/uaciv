@@ -22,9 +22,9 @@ jobs:
       - run: uv run python -m unittest discover -s tests
       # Uploaded here, in its own job, so the deploy job starts after the artifact is listed: deploying from the job
       # that uploaded it failed with "No artifacts named github-pages" in two of three runs.
-      # UACiv ships Ukraine and Canada; the US and Malaysia editions (and the dev pages, which draw from the US data)
-      # stay in the repository but are not deployed. The world map links to them on earthciv.org.
-      - run: rsync -a --exclude data/us --exclude data/my --exclude dev web/ _site/
+      # UACiv ships Ukraine only; the US, Canada and Malaysia editions (and the dev pages, which draw from the US data)
+      # stay in the repository but are not deployed.
+      - run: rsync -a --exclude data/us --exclude data/ca --exclude data/my --exclude dev web/ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

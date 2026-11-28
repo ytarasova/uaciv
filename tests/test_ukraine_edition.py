@@ -884,8 +884,16 @@ class EditionTest(unittest.TestCase):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
         self.assertEqual(index["default"], "ua")
         self.assertIn({"id": "ua", "name": "Ukraine", "emblem": "🌻"}, index["editions"])
-        self.assertIn("ca", {e["id"] for e in index["editions"]}, "Canada stays on the site")
-        self.assertEqual(set(index["unlisted"]), {"us", "my"}, "the US and Malaysia are kept in the repository, not shipped")
+        self.assertEqual([e["id"] for e in index["editions"]], ["ua"], "UACiv offers Ukraine only")
+        self.assertEqual(set(index["unlisted"]), {"us", "ca", "my"}, "the other editions stay in the repository, not shipped")
+
+    def test_ukraine_only_has_no_switcher_and_no_world_view(self):
+        html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-world="off"', html)
+        ext = (ROOT / "web" / "js" / "ext" / "index.js").read_text(encoding="utf-8")
+        self.assertIn('WORLD_OFF && m === "./ports/index.js"', ext)
+        main = (ROOT / "web" / "js" / "main.js").read_text(encoding="utf-8")
+        self.assertIn("picker.disabled = EDITIONS.length < 2;", main)
         m = load("edition")
         self.assertEqual(m["currency"], {"code": "UAH", "symbol": "₴", "words": "hryvnias"})
         self.assertEqual(m["title"], "UACiv — Ukraine")

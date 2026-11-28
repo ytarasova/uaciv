@@ -71,6 +71,8 @@ async function main() {
   const picker = document.getElementById("country-picker");
   picker.replaceChildren(...EDITIONS.map((e) => new Option(menuLabel(editionIcon(e), e.name), e.id)));
   picker.value = EDITION_ID;
+  // One edition and no world view (ext/ports fills in the other maps): nothing to switch to, so the menu is a title.
+  picker.disabled = EDITIONS.length < 2;
   fitMenu(picker);
   document.fonts?.ready?.then(() => fitMenu(picker));
   pinEditionInUrl(EDITION_ID);

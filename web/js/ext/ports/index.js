@@ -302,6 +302,7 @@ export function install(app) {
 
   // Both menus name the map on screen: the edition underneath, and the community map open above it.
   function syncMenus() {
+    if (picker) picker.disabled = false; // the world and community maps are always more to pick
     fillMenu(picker, EDITION_ID);
     if (ui.activePortId) fillMenu(overlay?.querySelector("#ports-vswitch"), ui.activePortId);
   }
