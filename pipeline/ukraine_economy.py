@@ -403,6 +403,15 @@ def figures(code, series, econ, controlled=None):
     return out
 
 
+def national_growth(series, start=GROWTH_START, end=POP_YEAR):
+    """Ukraine's population change from `start` to `end` over the regions with both years' figures, so both totals
+    cover the same land: the 25 regions, without Crimea and Sevastopol (rule 3; their series ends in 2014). SSSU's own
+    national series (UA00) is not used, as its 2011 total includes them and its 2022 total does not."""
+    both = [s for code, s in series.items()
+            if code != "UA00" and code not in NO_DATA_SINCE_2014 and s.get(start) and s.get(end)]
+    return round(sum(s[end] for s in both) / sum(s[start] for s in both) - 1, 4)
+
+
 class Economy:
     """The 2021 economy of the regions and the nation, read once."""
 

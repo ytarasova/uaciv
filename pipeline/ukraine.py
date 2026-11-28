@@ -452,7 +452,7 @@ def build(radius):
         "population_vintage": "SSSU present population, 1 January 2022 (Crimea and Sevastopol: 1 January 2014)",
         "nation": {**econ.nation(published, national - sum(pop_regions[c] - n for c, n in controlled.items())),
                    "population": national,
-                   "growth": round(national / series["UA00"][economy.GROWTH_START] - 1, 4),
+                   "growth": economy.national_growth(series),
                    "growth_years": [economy.GROWTH_START, POP_YEAR], "population_year": POP_YEAR},
         "yields": economy.YIELDS, **econ.meta()})
     area_km2 = [s.area / 1e6 for s in raion_shapes]

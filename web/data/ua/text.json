@@ -116,5 +116,6 @@
   "advisor.military.blurb": "Bases and defence: not built for Ukraine.",
   "cv.population_note": "SSSU present population on 1 January 2022 (Sevastopol: 1 January 2014). SSSU publishes no yearly series for settlements.",
   "cv.growth_source": "SSSU present population on 1 January",
-  "cv.no_gdp_industries": "SSSU publishes no GRP by industry below the national level."
+  "cv.no_gdp_industries": "SSSU publishes no GRP by industry below the national level.",
+  "advisor.people.growth_note": "Population change {years} (1 January each year), by oblast. Crimea and Sevastopol, which have no 2022 figure, are left out, including from Ukraine's total."
 }

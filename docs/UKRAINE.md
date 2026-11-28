@@ -250,6 +250,9 @@ Each is the smallest choice the rules allow.
   them along the 2014-2022 contact line. No machine-readable copy was found on data.gov.ua, so the pipeline reads the
   portal's printable HTML.
 * **Growth window**: 2011 to 2022, the widest window the SDMX series gives on current methodology for every region.
+  Ukraine's change is summed over the 25 regions with both years' figures (−5.2%: 43.4 million to 41.2 million),
+  never SSSU's national series, whose 2011 total includes Crimea and Sevastopol and whose 2022 total does not
+  (`ukraine_economy.national_growth`).
 * **Employees as the base for a share of residents**: the residents on 1 January 2022 (no `employed_population`), the
   nearest published count to the 2021 survey.
 * **Natural Earth "Ferry" features** are dropped from roads.
