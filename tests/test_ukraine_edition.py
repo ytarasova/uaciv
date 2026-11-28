@@ -79,7 +79,7 @@ class BordersTest(unittest.TestCase):
         wonders = {w["metrics"]["unesco_id"]: w for w in load("wonders")["wonders"] if w["rule"] == "world_heritage"}
         self.assertIn(wonders["1411"]["state"], (CRIMEA, SEVASTOPOL), "Tauric Chersonese")
         plants = [i for i in load("resources")["items"] if i["state"] == CRIMEA]
-        self.assertTrue(plants, "WRI's Crimean solar parks are Ukrainian sites")
+        self.assertTrue(plants, "Crimea's pre-2014 plants are Ukrainian sites")
         for name in ("ukraine_layers.py", "ukraine_resources.py", "ukraine_wonders.py"):
             text = (ROOT / "pipeline" / name).read_text(encoding="utf-8")
             self.assertNotRegex(text, r'iso_country"\]\s*==|\["country"\]\s*==', f"{name} filters by a country code")
@@ -1005,7 +1005,7 @@ class DataLicenceTest(unittest.TestCase):
     def test_odbl_notice_names_every_derived_file(self):
         notice = (DATA / "DATA-LICENSE.md").read_text(encoding="utf-8")
         self.assertIn("Open Database License (ODbL) 1.0", notice)
-        for name in ("infrastructure.json", "districts.json", "cities.json"):
+        for name in ("infrastructure.json", "districts.json", "cities.json", "resources.json"):
             self.assertIn(name, notice)
         self.assertIn("DATA-LICENSE.md", (ROOT / "README.md").read_text(encoding="utf-8"))
 

@@ -67,7 +67,16 @@
   "text": "text.json",
   "view": {
     "banner_floor_scale": 0.1,
-    "emblem_color": "#0057b7"
+    "emblem_color": "#0057b7",
+    "resource_groups": [
+      {"id": "thermal", "label": "Power plants", "types": ["nuclear", "coal_plant", "gas_plant", "oil_plant"]},
+      {"id": "water", "label": "Hydro", "types": ["hydro", "pumped_storage"]},
+      {"id": "renew", "label": "Wind & solar", "types": ["wind", "solar"]},
+      {"id": "industry", "label": "Steel works", "types": ["steel"]},
+      {"id": "fields", "label": "Gas fields", "types": ["gas"]},
+      {"id": "mines", "label": "Mines", "types": ["coal", "iron_ore", "manganese", "titanium", "uranium", "salt", "amber"]},
+      {"id": "farms", "label": "Farm products", "types": ["wheat", "maize", "sunflower", "sugar_beet", "cattle", "pigs", "poultry"]}
+    ]
   },
   "sources": {
     "roles": {
@@ -76,7 +85,7 @@
       "growth": "sssu_population_series",
       "gdp": "sssu_grp",
       "cover": "esri_cover",
-      "power": "wri_plants",
+      "power": "gem_power",
       "unemployment": "sssu_lfs",
       "citizens": "unfpa_population"
     }

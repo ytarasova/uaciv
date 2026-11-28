@@ -9,6 +9,8 @@ These files, or parts of them, are derived from OpenStreetMap and are made avail
 
 - `infrastructure.json`: roads, rail, metro lines and stations, and port positions (OpenStreetMap, 1 January 2022);
 - `districts.json`: districts from OpenStreetMap land use;
+- the mine sites of `resources.json` (coal, iron ore, manganese, titanium, uranium and salt): OpenStreetMap mines and
+  quarries of 1 January 2022;
 - the `footprint` field of `cities.json`: city extents from Overture Maps Foundation buildings, which combine
   OpenStreetMap (ODbL) with Microsoft's building footprints (CDLA Permissive 2.0 at their source).
 
