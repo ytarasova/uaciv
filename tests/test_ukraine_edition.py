@@ -502,19 +502,32 @@ class VisitorTextTest(unittest.TestCase):
 
 
 class WonderTooltipTest(unittest.TestCase):
-    """A wonder's tooltip speaks about that wonder: the rule's short label (not the list's text) and its component."""
+    """A wonder's tooltip says what the site is (its own description), not what the list is or how the map drew it."""
 
-    def test_tooltip_prefers_the_rule_label_and_names_the_component(self):
+    def test_tooltip_describes_the_wonder(self):
         tips = (ROOT / "web" / "js" / "ext" / "layers" / "tips.js").read_text(encoding="utf-8")
-        self.assertIn("if (rule?.label) lines.push(muted(esc(rule.label)));", tips)
-        self.assertIn("if (mt.component) lines.push(`Shown at ${esc(mt.component)}`);", tips)
+        self.assertIn("if (x.description) lines.push(esc(x.description));", tips)
+        self.assertIn("if (mt.component) lines.push(muted(`Shown at ${esc(mt.component)}`));", tips)
         layers = (ROOT / "web" / "js" / "ext" / "layers" / "layers.js").read_text(encoding="utf-8")
-        self.assertNotIn("Drawn on the next hex", layers)
+        for phrase in ("Drawn on the next hex", "stay visible", "true location"):
+            self.assertNotIn(phrase, layers)
         for rule in json.loads((DATA / "wonders.json").read_text(encoding="utf-8"))["rules"]:
             with self.subTest(rule=rule["id"]):
-                self.assertTrue(rule.get("label"), "a wonder rule needs a short label for its tooltip")
+                self.assertTrue(rule.get("label"), "a wonder rule needs a short label")
                 self.assertNotIn("order", rule["label"], "the label is about one wonder, not the list")
 
+    def test_a_citizen_row_no_area_has_is_not_shown(self):
+        js = (ROOT / "web" / "js" / "ext" / "cityView" / "citizens.js").read_text(encoding="utf-8")
+        self.assertIn('if (!nat[rd.id]) return "";', js)
+
+    def test_every_wonder_has_a_description_of_its_own(self):
+        wonders = json.loads((DATA / "wonders.json").read_text(encoding="utf-8"))["wonders"]
+        texts = [w.get("description", "") for w in wonders]
+        self.assertEqual(len(set(texts)), len(wonders), "each wonder describes itself")
+        for w, t in zip(wonders, texts):
+            with self.subTest(wonder=w["short"]):
+                self.assertTrue(60 <= len(t) <= 260, t)
+                self.assertNotRegex(t, r"(?i)wikidata|unesco id|pipeline|hex", "a description is about the site")
 
 class NetworkTest(unittest.TestCase):
     """Roads, rail and metro (infrastructure.json, OpenStreetMap on 1 January 2022 with Natural Earth in the margin):

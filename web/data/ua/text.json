@@ -283,5 +283,13 @@
   "fields.district_jobs_unit": "employees of firms with 10+ employees, 2021",
   "fields.district_jobs": "The city's 2021 employees ({vintage}): its oblast's by population share; Kyiv's own.",
   "fields.city_type": "The city's badge: the district whose share of the city's land is at least twice its share in all the map's cities ({vintage}). Blank: none is.",
-  "fields.districts": "Districts of OpenStreetMap land use inside the city, largest first."
+  "fields.districts": "Districts of OpenStreetMap land use inside the city, largest first.",
+  "terms.workers": {
+    "one": "employee",
+    "many": "employees",
+    "where": "where they work (firms with 10 or more employees)"
+  },
+  "terms.gdp": "GRP",
+  "almanac.figures_heading": "How the figures are counted",
+  "credits": "UACiv is a fork of <a href=\"https://github.com/earthciv/earthciv\" target=\"_blank\">EarthCiv</a> (MIT), which grew from <a href=\"https://karpathy.ai/usaciv\" target=\"_blank\">usaciv</a> by Andrej Karpathy. Source: <a href=\"https://github.com/ytarasova/uaciv\" target=\"_blank\">github.com/ytarasova/uaciv</a>."
 }

@@ -140,6 +140,26 @@ SHORT = {"527": "Kyiv Sophia & Lavra", "865": "Old Town of Lviv", "1330": "Chern
 # What each property looks like on the map: a motif of render/art/sites.js WONDER_MOTIFS, picked from what the site is.
 MOTIF = {"1411": "ruins", "1133": "forest", "527": "domes", "865": "quarter", "1330": "brickhall", "1187": "obelisk",
          "1424": "tserkva", "1703": "quarter"}
+# What each property is, in this project's own words (facts from each property's UNESCO page,
+# whc.unesco.org/en/list/<id>; UNESCO's own descriptions are not copied). Shown in the wonder's tooltip.
+DESCRIPTION = {
+    "1411": "Ruins of a Greek city founded by Dorian settlers in the 5th century BC on the Heracles peninsula, with the "
+            "farmland around it still divided into the plots its citizens laid out.",
+    "1133": "Old-growth beech forest of the Carpathians, untouched since the last Ice Age; part of a property shared "
+            "by 18 European countries.",
+    "527": "Saint Sophia Cathedral, built in the 11th century under Yaroslav the Wise with its mosaics and frescoes, "
+           "and the Kyiv-Pechersk Lavra, the cave monastery founded in 1051.",
+    "865": "Lviv's old centre: a medieval trading town around Market Square, with Renaissance and Baroque houses and "
+           "the cathedrals of the Armenian, Catholic and Orthodox churches side by side.",
+    "1330": "The brick and coloured-tile residence the Czech architect Josef Hlávka built in 1864-1882 for the "
+            "Orthodox metropolitans of Bukovina; today the main building of Chernivtsi University.",
+    "1187": "A chain of survey points that Friedrich Georg Wilhelm Struve laid out in 1816-1855 across 2,820 km, from "
+            "Norway to the Black Sea, to measure the shape of the Earth.",
+    "1424": "Wooden churches of the Ukrainian and Polish Carpathians, built from the 16th to the 19th century in log, "
+            "with tiered roofs and domes; eight of the sixteen are in Ukraine.",
+    "1703": "The port city founded in 1794, laid out on a grid, with its Opera House, the Potemkin Stairs and streets "
+            "of 19th-century buildings; listed as World Heritage in Danger in 2023.",
+}
 NOT_UKRAINIAN = {"588": "Danube Delta: a property of Romania alone on UNESCO's list (Wikidata gives Ukraine as a country "
                         "of the delta, not of the property)"}
 
@@ -626,7 +646,7 @@ def wonders_doc(source_dir, where):
         short = short_name(uid, name)
         metrics = {"inscribed": year, "unesco_id": uid, **({"component": component} if component else {})}
         out.append(dict(id=f"unesco-{uid}", name=name, short=short, kind="landmark" if uid != "1133" else "natural",
-                        rule="world_heritage", rank=k, metrics=metrics, motif=MOTIF[uid], **at, cells=None,
+                        rule="world_heritage", rank=k, metrics=metrics, motif=MOTIF[uid], description=DESCRIPTION[uid], **at, cells=None,
                         curated=False))
     print(f"    wonders: {len(out)} World Heritage properties")
     return {
