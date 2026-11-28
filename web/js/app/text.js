@@ -24,6 +24,10 @@ const DEFAULT_TERMS = {
   region: { one: "Region", many: "Regions", short: "Region", column: "Region" },
   division: { one: "division", many: "divisions", One: "Division", Many: "Divisions" },
   area: { one: "metro", many: "metros", areas: "metro areas", metro: "Metro", micro: "Micro" },
+  // The people the worker yields count, and where they are counted.
+  workers: { one: "employed resident", many: "employed residents", Many: "Employed residents", where: "where they live" },
+  // What a region's or a city's output is called ("GDP"; gross regional product where the statistics office says "GRP").
+  gdp: { regional: "GDP" },
 };
 export const TERMS = Object.fromEntries(Object.entries(DEFAULT_TERMS).map(([k, v]) => [k, { ...v, ...(edition.terms?.[k] || {}) }]));
 

@@ -18,6 +18,7 @@ import { render, goToSection } from "./screen.js";
 import { icon } from "../../ui/icon.js";
 import { esc } from "../../format.js";
 import { TERMS, defaults, rich, txt } from "../../app/text.js";
+import { declares } from "../../app/edition.js";
 
 defaults({
   "cv.panel_link": "These are residents' industries. The {area}'s specialised districts are in the City View.",
@@ -71,7 +72,7 @@ export async function install(app) {
     b.title = `Open ${city.name} in the City View: its metro on the map, citizens, economy, workforce, resources and peers`;
     b.onclick = () => openCityView(city);
     head.appendChild(b);
-    addDistrictsLink(panel, city);
+    if (declares("districts")) addDistrictsLink(panel, city);
   }
 
   // The quick panel's industry list (ACS C24030: where residents work) is not the City View's Districts (BLS QCEW:
@@ -207,6 +208,7 @@ export async function install(app) {
     if (v === "1" || v === "0") legendOpen = v === "1";
   } catch { /* storage blocked */ }
 
+  const hasDistricts = declares("districts");
   function updateLegend(m) {
     if (!cv.legend) {
       cv.legend = document.createElement("div");
@@ -225,13 +227,13 @@ export async function install(app) {
     cv.legend.setAttribute("aria-label", `${m.city.name} metro on the map`);
     cv.legend.innerHTML = `
       <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} hex${n === 1 ? "" : "es"}</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="Map key">i</button></div>
-      <div class="cv-ml-sch">${icon("layers", "▦", { size: 11 })}${esc(txt(m.realPositions ? "cv.legend_positions_real" : "cv.legend_positions"))}</div>
+      ${hasDistricts ? `<div class="cv-ml-sch">${icon("layers", "▦", { size: 11 })}${esc(txt(m.realPositions ? "cv.legend_positions_real" : "cv.legend_positions"))}</div>` : ""}
       <div class="cv-ml-body" id="cv-ml-body">
         <div class="cv-ml-r"><span class="cv-ml-pill">${icon("pop", "👥", { size: 11 })}≈</span>residents per hex <small>(density × area)</small></div>
         <div class="cv-ml-r"><span class="cv-ml-pill">${icon("l-developed", "▦", { size: 11 })}%</span>main land use</div>
-        <div class="cv-ml-r"><span class="cv-ml-hex" aria-hidden="true"></span>districts: real specialisations <small>(${esc(txt("cv.legend_districts_source"))})</small></div>
+        ${hasDistricts ? `<div class="cv-ml-r"><span class="cv-ml-hex" aria-hidden="true"></span>districts: real specialisations <small>(${esc(txt("cv.legend_districts_source"))})</small></div>
         <p class="cv-ml-n">${m.realPositions ? esc(txt("cv.legend_note_real", { area: TERMS.area.one }))
-          : `The districts are real (industries with a high share of the ${esc(TERMS.area.one)}'s ${esc(txt("cv.legend_districts_counted"))}), but their positions are schematic: they are not where the jobs are.`}</p>
+          : `The districts are real (industries with a high share of the ${esc(TERMS.area.one)}'s ${esc(txt("cv.legend_districts_counted"))}), but their positions are schematic: they are not where the jobs are.`}</p>` : ""}
       </div>`;
     setLegendOpen(legendOpen ?? false);
   }
