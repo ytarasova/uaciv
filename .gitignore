@@ -11,3 +11,7 @@ dist/
 usaciv.zip
 .wrangler/
 .dev.vars
+.env*
+*.pem
+*.key
+CLAUDE.local.md
