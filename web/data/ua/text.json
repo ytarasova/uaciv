@@ -11,7 +11,7 @@
   "panel.city_foot.unemployment_survey": "{unemployment_vintage}.",
   "panel.city_foot.unemployment_census": "not published for cities (the Labour Force Survey is by oblast).",
   "panel.growth_source": "SSSU present population on 1 January",
-  "panel.region_foot": "Population: {population_vintage}. GRP: {gdp_vintage}. Unemployment: {unemployment_vintage}. Crimea and Sevastopol: 1 January 2014 population only. Donetsk and Luhansk: the population is the whole oblast's; economic and per-person figures cover the government-controlled parts. Ranks are among the {count} regions with figures (1 = largest).",
+  "panel.region_foot": "Population: {population_vintage}. GRP: {gdp_vintage}. Unemployment: {unemployment_vintage}. Crimea and Sevastopol: 1 January 2014 population only. Donetsk and Luhansk: the population is the whole oblast's; economic and per-person figures cover the government-controlled parts. Ranks are among the {count} regions (1 = largest).",
   "cv.economy_note": "SSSU gross regional product, {gdp_year}, current hryvnias, counted where the work is done. Except for Kyiv, a city's figure is estimated from its oblast's figures by population share, so its GRP per person is its oblast's (in Donetsk and Luhansk oblasts, the government-controlled part's). Cities occupied since 2014 have none.",
   "cv.economy_note.no_gdp": "SSSU publishes no GRP for this area (Sevastopol: nothing since 2014).",
   "cv.workforce_note": "Employees of legal entities with 10 or more employees, 2021 (SSSU Enterprise Labour Survey), counted where they work. Except for Kyiv, estimated from its oblast's figures by population share.",
