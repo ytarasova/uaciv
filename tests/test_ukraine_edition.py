@@ -827,7 +827,9 @@ class CityViewTest(unittest.TestCase):
 
         self.assertEqual(land_class({"landuse": "industrial", "industrial": "port"}), "harbor")
         self.assertEqual(land_class({"landuse": "retail"}), "commercial_hub")
-        self.assertIsNone(land_class({"aeroway": "aerodrome", "military": "airfield"}))
+        self.assertIsNone(land_class({"aeroway": "aerodrome", "military": "airfield", "icao": "UKKV"}))
+        self.assertIsNone(land_class({"aeroway": "aerodrome"}), "an airstrip with no airport code")
+        self.assertEqual(land_class({"aeroway": "aerodrome", "iata": "IEV"}), "aerodrome")
         self.assertIsNone(land_class({"landuse": "military"}))
         self.assertIsNone(land_class({"landuse": "residential"}))
 

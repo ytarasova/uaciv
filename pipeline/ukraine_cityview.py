@@ -44,8 +44,6 @@ BUILT_MIN = 0.02  # a hex joins a city when buildings cover at least 2% of it (t
 REACH = 2  # rings of hexes around the city's own
 PER_HEX = 100_000  # residents per hex at most: a town of 40,000 cannot fill two 166 km² hexes
 
-OSM_FILE = "ukraine-220101.osm.pbf"
-OSM_URL = f"https://download.geofabrik.de/europe/ukraine/{OSM_FILE}"
 UNFPA_FILE = "unfpa_population_2022.xlsx"
 UNFPA_URL = ("https://data.humdata.org/dataset/3a1dda7a-f4a5-4e69-9d48-f8149c002068/resource/"
              "ab307012-08ff-42c6-b794-3b9c5c0594a1/download/ukr_admpop_2022.xlsx")
@@ -53,18 +51,22 @@ LFS_YEAR = 2021
 
 
 def register_sources(source):
-    """Add this module's inputs to pipeline.ukraine's source table (`source` is its `source()` function)."""
+    """Add this module's inputs to pipeline.ukraine's source table (`source` is its `source()` function). The
+    OpenStreetMap extract is the one the roads read (ukraine_layers): one download, one manifest entry."""
+    from .ukraine_layers import OSM_CREDIT, OSM_FILE, OSM_URL
+
     source("overture_buildings", "Overture Maps: buildings", "Overture Maps Foundation, from OpenStreetMap contributors "
            "and Microsoft", "https://docs.overturemaps.org/guides/buildings/", "ODbL", f"Release {OVERTURE_RELEASE}",
            ["City extents"],
            "Building footprints from OpenStreetMap and Microsoft's machine-traced footprints, counted on a grid of "
            "0.01° by the area of their bounding boxes. A hex joins its city where buildings cover at least 2% of it. "
            "Some Microsoft footprints were traced after 2022.", {BUILDINGS_FILE: OVERTURE_URL})
-    source("osm_landuse", "OpenStreetMap: Ukraine on 1 January 2022", "OpenStreetMap contributors, via Geofabrik",
+    source("osm_landuse", "OpenStreetMap land use: Ukraine on 1 January 2022", "OpenStreetMap contributors, via Geofabrik",
            "https://www.openstreetmap.org/copyright", "ODbL", "Snapshot of 1 January 2022",
            ["City districts and their positions"],
-           "Land mapped as industrial, commercial or retail, universities and colleges, stadiums, ports and "
-           "airfields, by area, inside each city. Military land is never read.", {OSM_FILE: OSM_URL})
+           f"City districts: {OSM_CREDIT}. Land mapped as industrial, commercial or retail, universities and colleges, "
+           "stadiums, ports and airports, by area, inside each city, from the same extract as the roads. Military "
+           "land is never read.", {OSM_FILE: OSM_URL})
     source("unfpa_population", "Ukraine: subnational population statistics (COD-PS), 2022", "UNFPA",
            "https://data.humdata.org/dataset/cod-ps-ukr", "CC BY (Creative Commons Attribution International)",
            "1 January 2022", ["Ages of the 30 largest cities other than Kyiv"],
@@ -151,7 +153,7 @@ def grow_footprints(places, grid, owners, share):
 # OpenStreetMap tags -> the engine's district (DATA_CONTRACTS.md, districts.json ids), first match wins. Military land
 # and military airfields are never read (martial-law guidance; docs/UKRAINE.md).
 LANDUSE = [
-    ("aerodrome", [("aeroway", "aerodrome")]),
+    ("aerodrome", [("aeroway", "aerodrome")]),  # with an IATA or ICAO code
     ("harbor", [("industrial", "port"), ("landuse", "port"), ("landuse", "harbour"), ("harbour", "yes")]),
     ("campus", [("amenity", "university"), ("amenity", "college")]),
     ("entertainment_complex", [("leisure", "stadium")]),
@@ -162,14 +164,14 @@ LANDUSE = [
 # have no jobs: SSSU publishes transport as a whole.
 DISTRICTS = {
     "campus": (["education", "professional", "information"], "Universities and colleges. Jobs: education, "
-               "professional and scientific work, information and communication.", "College town"),
+               "professional and scientific work, information and communication.", "University city"),
     "commercial_hub": (["retail", "finance", "real_estate"], "Land for shops and offices. Jobs: trade, finance and "
                        "insurance, real estate.", "Market town"),
     "industrial_zone": (["mining", "manufacturing"], "Factories, works and depots. Jobs: mining and manufacturing.",
                         "Factory town"),
     "harbor": ([], "Port land. SSSU publishes no port employees, so it has no job figure.", "Port city"),
     "entertainment_complex": (["arts"], "Stadiums. Jobs: arts, sport and recreation.", "Sports city"),
-    "aerodrome": ([], "Airports and airfields (military ones are left out). SSSU publishes no airport employees.",
+    "aerodrome": ([], "Airports with an IATA or ICAO code (military ones are left out). SSSU publishes no airport employees.",
                   "Air hub"),
 }
 MIN_AREA_KM2 = 0.1  # 10 hectares
@@ -177,11 +179,11 @@ MAX_PER_CITY = 5
 BADGE_RATIO = 2.0
 DISTRICT_RULE = (
     "Each district is a kind of land OpenStreetMap mapped inside the city on 1 January 2022 (industry, shops and "
-    f"offices, universities and colleges, stadiums, ports, airfields) once it covers {MIN_AREA_KM2 * 100:g} hectares, "
+    f"offices, universities and colleges, stadiums, ports, airports) once it covers {MIN_AREA_KM2 * 100:g} hectares, "
     f"shown on the hex holding most of it, up to {MAX_PER_CITY} per city, largest first, and the city type is the one "
     f"whose share of the city's land is at least {BADGE_RATIO:g} times its share in all the map's cities. Jobs are the "
     "city's 2021 employees in the matching industries, estimated from its oblast's figures by population share (Kyiv's "
-    "are its own); ports and airfields have none, as SSSU publishes no such split."
+    "are its own); ports and airports have none, as SSSU publishes no such split."
 )
 
 
@@ -189,6 +191,8 @@ def land_class(tags):
     """The district a tagged area stands for, or None (military land never counts)."""
     if "military" in tags or tags.get("landuse") == "military":
         return None
+    if tags.get("aeroway") == "aerodrome" and not ("iata" in tags or "icao" in tags):
+        return None  # an airstrip with no airport code (crop-spraying and club fields) is no Aerodrome
     for district, pairs in LANDUSE:
         if any(tags.get(k) == v for k, v in pairs):
             return district
@@ -546,6 +550,8 @@ def citizens_doc(places, state_rows, nation_population, source_dir):
 
 
 def write_city_view(write, source_dir, grid, xy, places, state_rows, nation, industries):
+    from .ukraine_layers import OSM_FILE
+
     landuse = read_landuse(source_dir / OSM_FILE)
     land = landuse_by_cell(landuse, xy, grid, {k for c in places for k in c["footprint"]})
     doc = districts_doc(places, land, grid, nation, industries)
