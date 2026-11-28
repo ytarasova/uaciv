@@ -177,6 +177,15 @@ const ICONS = {
       fill("M8.6 11.6C7.2 9 7.4 6.4 8.4 5L9.8 5.6C9 7.4 9.2 9.4 10.4 11.2Z", "wall"),
       fill(poly(8.4, 4.6, 2.6, 7.4, 8.4, 6.2), "red"), fill(circ(9.2, 5.2, 1.5), "wall"), eye(9, 5, 0.45),
     ] },
+    // the black stork of old forests: dark plumage with a white belly, red bill and legs
+    black_stork: { label: "Black stork", shapes: () => [
+      lines("M13 15.8L12.6 22M14.6 15.8L15.6 18.4L13.2 19.4", "red", 1, { wu: 1 }),
+      fill(ell(13.6, 12.6, 5.6, 3.4), "dark", { shade: "round" }),
+      fill("M11.4 14C13.6 15.6 16.4 15.8 18.4 14.8L17.6 15.6C15.4 16.2 13 15.8 11.4 14Z", "wall", { ink: 0 }),
+      fill("M10 11.4C13 10.6 17 11 19.8 13.2L18.6 15.4C15.4 15.2 12 14.4 10 11.4Z", "iron-dark"),
+      fill("M8.6 11.6C7.2 9 7.4 6.4 8.4 5L9.8 5.6C9 7.4 9.2 9.4 10.4 11.2Z", "dark"),
+      fill(poly(8.4, 4.6, 2.6, 7.4, 8.4, 6.2), "red"), fill(circ(9.2, 5.2, 1.5), "dark"), fill(circ(9, 5, 0.5), "gold-light", { ink: 0 }),
+    ] },
     dolphin: { label: "Dolphin", shapes: () => [
       lines("M2 21.4Q5 19.8 8 21.4Q11 23 14 21.4Q17 19.8 20 21.4", "water", 1, { wu: 1.2 }),
       fill("M3 18.5L4.6 15.6C5.4 11.4 9.6 7.6 15 7.6C15.6 6.4 16.8 5.4 18 5.4L17.6 8C19.6 8.8 21.2 10.4 21.8 12.2L23.2 13 21.6 13.6C21 12.8 19.8 12.6 18.6 13C16 14.6 12 14.8 9.4 14.2L10.4 16.6 7.6 14.4C6.6 14.8 5.6 15.4 5.2 16.2L6 18.8 4.6 17.4Z", "slate-light", { shade: "round" }),
