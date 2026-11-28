@@ -28,10 +28,11 @@ const inkOn = (hex) => {
 };
 const CATEGORY = { energy: "Energy", mineral: "Minerals", agri: "Agriculture" };
 const credit = () => `<h4>Credits</h4><p>${rich("credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL })}</p>`;
-// A lens's scale in its own format: "−13% to 4.6%", "$30K to $120K", with the unit once where the format leaves it out.
+// A lens's scale in its own format: "−13% to 4.6%", "$30K to $120K". The unit follows only where the format leaves
+// the numbers bare (a share: "0.7% to 25% share of residents"); "31.0 yrs" and "390 /km²" already carry theirs.
 function lensDomain(l) {
   const range = `${formatLensValue(l, l.domain[0])} to ${formatLensValue(l, l.domain[1])}`;
-  return l.unit && l.format !== "usd" && !range.includes(l.unit) ? `${range} ${l.unit}` : range;
+  return l.unit && l.format !== "usd" && /[\d%]$/.test(range) && !range.includes(l.unit) ? `${range} ${l.unit}` : range;
 }
 
 export function initPedia(data) {
