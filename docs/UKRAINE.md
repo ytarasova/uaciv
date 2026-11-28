@@ -132,6 +132,30 @@ to the map's edge. Zoom into Kyiv, Kharkiv, Dnipro or Kryvyi Rih (or open its Ci
 their colours, with a dot at each stop; the Map menu's Railroads switch shows or hides them with the rail. Hover an
 airport or a port for its 2021 passengers or cargo, and open Commerce to rank them.
 
+**Resources and industry in 2021 (28 November 2026).** The resource layer shows Ukraine's power, industry, mines and
+farms as they stood in 2021, from public international datasets, in place of WRI's 48 power plants:
+
+* 156 power plants from Global Energy Monitor's Integrated Power Tracker, their units in service in 2021 summed per
+  plant: 54.3 GW (coal 21,477 MW, nuclear 13,835, gas 8,277, hydro 4,597, solar 2,899, pumped storage 1,985, wind
+  1,231). Wind farms and gas-fired heat and power plants, which WRI lacked, are now there.
+* 10 steel works with their 2021 crude steel output and 16 gas fields with their 2019 output (Global Energy Monitor).
+* 77 mines from OpenStreetMap: coal in the Donbas, the Lviv-Volyn basin and the Dnipro lignite basin, iron ore in the
+  Kryvbas and at Horishni Plavni, manganese at Pokrov and Marhanets, uranium, titanium and salt. 44 are sized by the
+  explored reserves of a deposit with a matching name (Derzhgeonadra), marked "derived": no open dataset gives a
+  mine's output.
+* 61 farm markers: each oblast's two or three leading products of 2021 (wheat, maize, sunflower, sugar beet, cattle,
+  pigs, poultry), on its cropland, with the oblast's harvest or herd and its share of Ukraine's (SSSU).
+* The app says "Pre-war (2021) data from public international datasets" in the Energy advisor and the Almanac.
+  Substations, lines, depots, pipelines, military land, elevators and bridges are left out (martial-law guidance).
+
+Engine: an icon id that `icons.js` lacks but the art kit draws as a resource icon (`wheat`, `coal`, `steel`…) is drawn
+by the kit, on the map's medallion, in panels and in the advisor; the Energy advisor sizes any unit.
+
+**Using the resources.** Press **R** or the Resources button. At the country view each oblast shows its two headline
+sites; zoom in for every site, up to three per hex. Hover a marker for its name, size and source year. Open the
+Energy & Resources advisor to filter by type (Power plants, Hydro, Wind & solar, Steel works, Gas fields, Mines, Farm
+products), rank the sites and read "Read with care". A farm marker stands for its whole oblast, not one farm.
+
 ## Rules
 
 These are the owner's rules; `tests/test_ukraine_edition.py` has one test class for each.
@@ -181,7 +205,13 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [CFTS, via Ukrainian Wikipedia: airport passengers](https://uk.wikipedia.org/wiki/Пасажиропотік_аеропортів_України) | 2021 | CC BY-SA 4.0 | Airport sizes |
 | [Ukrainian Sea Ports Authority, via UkrAgroConsult: seaport cargo](https://ukragroconsult.com/en/news/grain-is-a-leader-in-transshipment-volumes-in-ukrainian-seaports/) | 2021 | Facts as published by a state enterprise | Port sizes |
 | [SSSU: Transport of Ukraine 2021, table 2.52](https://ukrstat.gov.ua/) | 2021 | CC BY 4.0 | Metro line widths |
-| [World Resources Institute: Global Power Plant Database](https://datasets.wri.org/datasets/global-power-plant-database) | v1.3.0 (no capacity year for Ukrainian plants) | CC BY 4.0 | Power plants |
+| [Global Energy Monitor: Global Integrated Power Tracker](https://globalenergymonitor.org/projects/global-integrated-power-tracker/), via a [Zenodo mirror](https://zenodo.org/records/23943099) | September 2026 release, read at 2021 status | CC BY 4.0 | Power plants |
+| [Global Energy Monitor: Global Steel Plant Tracker](https://globalenergymonitor.org/projects/global-steel-plant-tracker/), via [Zenodo](https://zenodo.org/records/16893375) | April 2024 (V1), 2021 crude steel | CC BY 4.0 | Steel works |
+| [Global Energy Monitor: Europe Gas Tracker](https://globalenergymonitor.org/projects/europe-gas-tracker/), via [Zenodo](https://zenodo.org/records/16893480) | May 2024, 2019 output | CC BY 4.0 | Gas fields |
+| [SSSU, via data.gov.ua: area, harvest and yield of crops by region](https://data.gov.ua/dataset/e1b16ae7-9ab0-45e8-99c4-4cce58f0e60c), checked against [table 168](https://data.gov.ua/dataset/aa008d78-a343-4822-b665-643770f8928c) | 2021 | Creative Commons Attribution (data.gov.ua) | Farm markers (crops) |
+| [SSSU, via data.gov.ua: livestock by region](https://data.gov.ua/dataset/da1b072b-4013-46da-ab14-498855949c7f) | End of 2021 | Creative Commons Attribution (data.gov.ua) | Farm markers (livestock) |
+| [Derzhgeonadra, via data.gov.ua: state balance of mineral reserves, solid minerals](https://data.gov.ua/dataset/b196ead2-873f-4afe-a665-248ff098d82e) | Reserves on 1 January 2021 | Creative Commons Attribution (data.gov.ua) | Size of mine sites (derived) |
+| [OpenStreetMap contributors, via Geofabrik: mines and quarries](https://download.geofabrik.de/europe/ukraine.html) | Snapshot of 1 January 2022 | ODbL | Mine sites |
 | [Wikidata contributors: UNESCO World Heritage properties in Ukraine](https://www.wikidata.org/) | Date retrieved (in the Almanac) | CC0 | World Heritage wonders |
 | [UNESCO World Heritage Centre: Tentative List of Ukraine](https://whc.unesco.org/en/tentativelists/state=ua) | As of 2026 | Facts as published by UNESCO | Tentative List wonders (ids, years, components) |
 | [Ministry of Environmental Protection and Natural Resources, via data.gov.ua: State cadastre of the nature reserve fund](https://data.gov.ua/dataset/b82cd3eb-7e9c-49cd-9f26-8fb28ab3dd4e) | 1 January 2025 (`dani2024.xlsx`) | CC BY 4.0 | Strict reserves and national nature parks, and their areas |
@@ -337,20 +367,53 @@ or religion lenses in this version.
 
 ## Resources (`resources.json`; regions' `energy` and `land`)
 
-Built by `pipeline/ukraine_resources.py`.
+Built by `pipeline/ukraine_resources.py`. Every site is kept by its position inside Ukraine's OCHA borders, never by a
+country field (rule 1); each type's `description` is one visitor line with its source and year.
 
-* **Power plants**: every plant of 25 MW or more in the WRI Global Power Plant Database v1.3.0 (the same pinned file as
-  Malaysia's and Canada's) whose point lies inside Ukraine's OCHA borders: 48 plants, 48,391 MW (21 coal, 11 solar, 10
-  hydro, 4 nuclear, 2 gas). WRI records no capacity year for Ukrainian plants (its data are of about 2017-2019); it has
-  no wind farms and few gas-fired combined heat and power plants. Plants built, closed or destroyed since are not
-  reflected.
-* **Plant names**: WRI's are Russian forms ("Kiev", "Zaporozhye", "Kremenchug") or typos ("Dneipro",
-  "Karkov"). `ukraine_resources.py` `PLANT_NAMES` maps each to the national transliteration (Cabinet of Ministers
-  resolution No. 55 of 27 January 2010) as the operators name them in English (Kyiv HPP, Zaporizhzhia NPP, Kremenchuk
-  HPP, Middle Dnipro HPP in Kamianske, Vuhlehirska TPP), and two owners (Donbasenergo, Siverskodonetsk CHP).
-* Crimea's WRI plants (Activ Solar's parks, built in 2011-2013) are drawn where they are, but Crimea's and Sevastopol's
-  rows carry no `energy` or `land` total (rule 3).
-* Regions' `land` is the mean of the hex land-cover shares, as in the other editions.
+* **Power plants**: Global Energy Monitor's Integrated Power Tracker (the September 2026 release, from a Zenodo mirror
+  that keeps GEM's fields). A unit counts when it ran in 2021: started by 2021, and operating, mothballed since, or
+  retired after 2021. Units are summed per plant and map type (a plant with coal and gas units is two items), placed at
+  their capacity-weighted point. GEM's `type` gives the map type: `oil/gas` is gas or oil by the first fuel, hydropower
+  is pumped storage by `technology`. Totals at 2021 (`tests/test_ukraine_edition.py` checks them against the file):
+  coal 21,477 MW, nuclear 13,835, gas 8,277, hydro 4,597, pumped storage 1,985, solar 2,898.8, wind 1,231.2. Left out:
+  one 19 MW biogas plant (no map type), and the 1,500 MW of gas units and 246 MW of wind in Crimea and Sevastopol
+  started since 2014, which no Ukrainian source covers (rule 3); Crimea's earlier plants are drawn, without owners.
+* **The mirror's Russia-frame columns**: the mirror adds `iso3_frame`, `iso3_frame_rule` and `control_iso3`, which file
+  31 Crimean units under Russia. They are dropped as the file is read (`MIRROR_COLUMNS`) and never written; GEM's own
+  `country_area` says Ukraine. WRI's database is no longer used.
+* **Names**: GEM's plant names are mapped to the national transliteration (`PLANT_NAMES`: Burshtynska TPP, Kyiv PSPP,
+  Middle Dnipro HPP (Kamianske)); Russian forms in solar and wind names are replaced word by word (`PLACE_WORDS`:
+  Mytiaieve, Perove, Mykolaivka). Owners keep at most two companies; private persons and occupation bodies are never
+  named.
+* **Steel works**: GEM's Global Steel Plant Tracker, April 2024: the 11 Ukrainian works with a production row (10 shown, see below), sized by
+  2021 crude steel (thousand tonnes). Alchevsk and Yenakiieve have ">0" for 2021 and show no figure; Donetsk's 0 is
+  GEM's. The Donetsk works filed again under an occupation body at the same point is shown once (`STEEL_SKIP`).
+* **Gas fields**: GEM's Europe Gas Tracker, May 2024: the 16 fields inside Ukraine with an output, all in the
+  Dnipro-Donetsk basin, sized by their 2019 output (million m³ a year; the latest year GEM gives).
+* **Mines**: OpenStreetMap on 1 January 2022. A feature counts when it is a mine shaft, adit, quarry or `industrial=mine`
+  (or industrial land named as a mine) and either carries a `resource` that maps to a type (coal, iron ore, manganese,
+  uranium, salt, ilmenite as titanium, amber) or is named as a mine and stands in a basin (`BASINS`: lon/lat boxes of
+  the Donbas, Lviv-Volyn and Dnipro lignite coal basins, the Kryvbas and Kremenchuk iron-ore basins, the Nikopol
+  manganese basin and Soledar's salt mines, each with the words its workings are named by). Building stone, sand,
+  clay, illegal pits, shafts, service yards and old workings are left out by name (`NOT_A_MINE`), and so is Zhovti
+  Vody (SkhidGZK's uranium town inside the Kryvbas box). One item per mineral and hex, named after its largest named
+  feature in Latin letters ("Shakhta X" reads "X mine").
+* **Mine sizes are derived**: Derzhgeonadra's balance of reserves (1 January 2021) has no positions and no output. A
+  mine takes the A+B+C1 reserves (thousand tonnes) of the balance rows of its mineral that contain its own name word
+  (the first word of six letters or more that is not a kind of working or a shared place name, compared without its
+  last two letters), else no figure. 44 of 72 coal, iron-ore and manganese sites match. The balance lists no uranium or
+  titanium, and OpenStreetMap has no amber workings and neither titanium mine at Irshansk or Vilnohirsk, so those
+  types have few or no sites. The file's quoting is broken; lines are read from both ends (`reserves`).
+* **Farm markers**: wheat (C_0040), maize (C_0110), sunflower (C_0520) and sugar beet (C_0750) from SSSU's SDMX crop
+  file, which ships no code list: the codes are those whose 2021 national totals match SSSU's published harvests, and
+  the build checks grain, sunflower and sugar beet against table 168 (the SDMX file counts thousand centners). Cattle,
+  pigs and poultry at the end of 2021 from table 51. For each oblast with figures, its products ranked by share of
+  Ukraine's output: those above an even split (1/24), at least two and at most three. Each goes on its own hex of the
+  oblast, the most cropland (cropland and grassland for livestock) among the hexes farthest from the oblast's other
+  farm markers, never a city hex or one holding another resource. The item carries the oblast's output (`value`) and
+  its share (`share`). Crimea, Sevastopol and Kyiv have none.
+* Regions' `energy` sums the MW types; Crimea's and Sevastopol's rows carry no `energy` or `land` total (rule 3).
+  Regions' `land` is the mean of the hex land-cover shares, as in the other editions.
 
 ## Map layers (`infrastructure.json`, `wonders.json`)
 
@@ -574,9 +637,15 @@ list shows first. Kyiv holds 11 wonders; at the oblast view a few of them show, 
 
 ## Left out, and why
 
-* **Coal mines, oil and gas fields**: no open dataset gives their output with positions (OpenStreetMap has positions
-  without output; Global Energy Monitor's trackers sit behind a form). A list without a measure would be an arbitrary
-  one.
+* **Substations, power lines, fuel depots, pipeline routes, military land, grain elevators and bridges as markers**:
+  left out on purpose, following the martial-law guidance of the OpenStreetMap Ukraine community and the owner's
+  decision. GEM's pipelines and OpenStreetMap's 17,869 substations are not read.
+* **Per-mine output**: no open dataset gives it (GEM's coal and iron-ore mine trackers sit behind a form, and the
+  iron-ore one starts in 2023). Mines are sized by reserves, marked derived.
+* **Oil fields, offshore and Carpathian gas fields, amber**: GEM's gas tracker has only the 16 large onshore fields;
+  OpenStreetMap maps no amber workings.
+* **Per-plant generation**: not open for 2021 (Energoatom and Ukrenergo pages are not reachable); plants are sized by
+  installed capacity.
 * **River ports**: no figures by port (SSSU gives national river freight only).
 * **Trade, military, disasters**: not built (`edition.json` `files` omits them). The engine renders without them.
 * **City View rows not published for cities**: how people get to work and where they were born (no open table below
