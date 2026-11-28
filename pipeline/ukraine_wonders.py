@@ -1020,7 +1020,7 @@ def rules(n_heritage, count):
          "measure_by": "area", "title": "National nature parks", "label": "One of Ukraine's 20 largest national parks",
          "text": "The 20 largest of Ukraine's national nature parks, by area in the state cadastre of 1 January 2025."},
         {"id": "monument", "tile": "monuments", "kind": "landmark", "kinds": ["landmark"], "measure": "sitelinks",
-         "measure_name": "Wikimedia pages", "measure_by": "Wikimedia pages",
+         "measure_name": "pages on Wikipedia and its sister sites", "measure_by": "how widely Wikipedia covers it",
          "title": "Monuments of national significance", "label": "A monument of national significance",
          "text": f"The {PER_REGION} monuments of national significance in each region with the most pages about them on "
                  "Wikipedia and its sister projects. Soviet and Russian imperial military memorials are left out, and a "
