@@ -19,6 +19,12 @@ export const dollars = (n) => (n == null ? "–" : CURRENCY + Math.round(n).toLo
 export const int = (n) => (n == null ? "–" : Math.round(n).toLocaleString("en-US"));
 export const pct = (x, d = 1) => (x == null ? "–" : (x * 100).toFixed(d) + "%");
 
+// What a per-person figure divided by, when it is not the population shown beside it (gdp_population: the
+// population of the GDP's year, or of the part of the country its figures cover): " (÷ 37.4M residents)".
+export const perWhom = (base, population) =>
+  Number.isFinite(base) && Number.isFinite(population) && population > 0 && Math.abs(base / population - 1) > 0.001
+    ? ` (÷ ${compact(base)} residents)` : "";
+
 export function yieldValue(y, v) {
   return isMoney(y.unit) ? money(v) : compact(v);
 }

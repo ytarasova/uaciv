@@ -1,6 +1,8 @@
 // Keyboard & mouse cheat-sheet.
 import { ANNOUNCEMENT_URL, ORIGINAL_URL } from "./project.js";
-import { TERMS } from "./text.js";
+import { TERMS, rich } from "./text.js";
+
+// "credits" (its neutral wording is registered by ui/pedia.js) is the same line as the Almanac's.
 import { icon } from "../ui/icon.js";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
@@ -65,8 +67,7 @@ export function initHelp() {
     <p class="help-foot">Every number traces back to public data: open the <b>Almanac</b> for sources.
       The link in the address bar always reopens this exact view.
       Source code: <a href="usaciv-source.zip" download>usaciv-source.zip</a> (MIT; run it with uv, see its README).
-      Original project by Andrej Karpathy: <a href="${ORIGINAL_URL}" target="_blank" rel="noopener">karpathy.ai/usaciv</a>
-      (<a href="${ANNOUNCEMENT_URL}" target="_blank" rel="noopener">announcement</a>); this copy adds the Canada edition.</p>`;
+      ${rich("credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL })}</p>`;
 
   const close = () => {
     if (modal.hidden) return;

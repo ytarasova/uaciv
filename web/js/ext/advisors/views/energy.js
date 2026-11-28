@@ -29,7 +29,7 @@ export function mount(ctx) {
   const { app, data, el, link } = ctx;
   const res = app.data.resources;
   if (!res) {
-    el.innerHTML = `<p class="adv-empty pad">resources.json is not built, so there is nothing to show here.</p>`;
+    el.innerHTML = `<p class="adv-empty pad">No mapped power sites or resources in this map's data.</p>`;
     return {};
   }
   const types = res.types;
@@ -58,11 +58,13 @@ export function mount(ctx) {
   const totalMW = mwTypes.reduce((a, t) => a + (nat[t.id]?.value || 0), 0);
   const sites = mwTypes.reduce((a, t) => a + (nat[t.id]?.count || 0), 0);
   const groupCount = (id) => groups.find((g) => g.id === id)?.types.reduce((sum, t) => sum + (nat[t]?.count || 0), 0) || 0;
+  const hasGroup = (id) => groups.some((g) => g.id === id);
   const top = el.appendChild(document.createElement("div"));
   top.innerHTML = tiles([
     { label: "Mapped power", value: mw(totalMW), sub: `${int(sites)} sites` },
-    { label: "Mines", value: int(groupCount("mines")), sub: txt("advisor.energy.mines_sub") },
-    { label: txt("advisor.energy.oilgas_label"), value: int(groupCount(groups.some((g) => g.id === "fields") ? "fields" : "plays")), sub: txt("advisor.energy.oilgas_sub") },
+    // A tile only for a kind of site the data has (no mapped mines is not "0 mines": the layer was not built).
+    { label: "Mines", value: hasGroup("mines") ? int(groupCount("mines")) : null, sub: txt("advisor.energy.mines_sub") },
+    { label: txt("advisor.energy.oilgas_label"), value: hasGroup("fields") || hasGroup("plays") ? int(groupCount(hasGroup("fields") ? "fields" : "plays")) : null, sub: txt("advisor.energy.oilgas_sub") },
   ]) + `<p class="adv-callout">${esc(res.summary?.note || "Totals of the mapped sites only.")}</p>`;
 
   // --- national mix ---------------------------------------------------------------------------------------------
@@ -180,7 +182,9 @@ export function mount(ctx) {
     },
     onClick: (x) => setState(st.state === x.row.key ? null : x.row.key, true),
   });
-  const noPower = states.filter((s) => !(s.energy?.total > 0)).map((s) => s.abbr);
+  // From the mapped sites themselves: a region whose total is null may still have sites on the map.
+  const powered = new Set(items.filter((it) => isMW(it.type)).map((it) => it.state));
+  const noPower = states.filter((s) => !powered.has(s.abbr)).map((s) => s.abbr);
   if (noPower.length) sBody.insertAdjacentHTML("beforeend", `<p class="adv-note">No mapped power site: ${esc(noPower.join(", "))}.</p>`);
 
   // --- explainer ------------------------------------------------------------------------------------------------

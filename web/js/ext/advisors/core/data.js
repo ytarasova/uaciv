@@ -126,7 +126,7 @@ export function buildData(app) {
     // territories and CMAs, not CAs), the census rate is its own column, so the two years are never ranked together.
     F("unemployment", LABEL_YEARS ? `Unemployment (${uYear ?? ""})` : "Unemployment", "pct", { unit: "unemployed ÷ labour force", higher_is: "bad", source: ROLES.unemployment || src, group: "Prosperity", description: txt("fields.unemployment", fv) }),
     ...(nat.unemployment_census != null ? [F("unemployment_census", `Unemployment (${nation.census_year ?? ""} Census)`, "pct", { unit: "unemployed ÷ labour force", higher_is: "bad", source: src, group: "Prosperity", description: txt("fields.unemployment_census", fv) })] : []),
-    F("employed", "Employed", "int", { unit: "employed residents", source: src, description: `Employed residents, where they live (${nation.employed_vintage || censusVintage}).` }),
+    F("employed", "Employed", "int", { unit: TERMS.workers.many, source: src, description: `${TERMS.workers.Many}, ${TERMS.workers.where} (${nation.employed_vintage || censusVintage}).` }),
     ...workerYields.map((y) => F(`y_${y.key}`, `${y.label} workers`, "int", { unit: "workers", source: src, group: "Yields", description: y.description })),
   ];
   const rollupFields = () => counties ? [...ROLLUP.map((k) => {
@@ -262,9 +262,9 @@ export function buildData(app) {
   }));
   const metroByCity = new Map(metroRows.map((r) => [r.ref, r]));
   const metros = makeLevel({
-    id: "metros", label: "Metros", noun: "metro",
+    id: "metros", label: TERMS.area.many.charAt(0).toUpperCase() + TERMS.area.many.slice(1), noun: TERMS.area.one,
     rows: metroRows,
-    fields: [F("name", "Metro", "text", { group: "Name" }), F("states", TERMS.region.short_many ?? TERMS.region.many, "text", { group: "Name" }), F("kind", "Type", "text", { group: "Name", description: txt("fields.area_kind") }), ...econFields(SRC.areas, unemploymentYear(cities, nat.unemployment_year)), ...rollupFields().map((f) => (ownBachelors && f.key === "bachelors"
+    fields: [F("name", TERMS.area.one.charAt(0).toUpperCase() + TERMS.area.one.slice(1), "text", { group: "Name" }), F("states", TERMS.region.short_many ?? TERMS.region.many, "text", { group: "Name" }), F("kind", "Type", "text", { group: "Name", description: txt("fields.area_kind") }), ...econFields(SRC.areas, unemploymentYear(cities, nat.unemployment_year)), ...rollupFields().map((f) => (ownBachelors && f.key === "bachelors"
       ? { ...f, label: f.label.replace(/ ≈$/, ""), source: ROLES.citizens || f.source, derived: false, description: txt("fields.area_bachelors") }
       : f)), F("land_km2", "Land area", "km2", { unit: "km²", source: SRC.land, group: "Land", derived: true }), energyField],
     highlight: (rows, o = {}) => {
@@ -356,7 +356,10 @@ function groupOf(k) {
   return "Other";
 }
 
+// A field with no value in any row of the level is left out (its column, chart axis and help would say nothing, or
+// credit a source with a figure it does not publish).
 function makeLevel(def) {
+  def = { ...def, fields: def.fields.filter((f) => f.format === "text" || def.rows.some((r) => r.v[f.key] != null)) };
   const fieldByKey = new Map(def.fields.map((f) => [f.key, f]));
   const byKey = new Map(def.rows.map((r) => [r.key, r]));
   return {

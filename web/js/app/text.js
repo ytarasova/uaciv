@@ -24,8 +24,19 @@ const DEFAULT_TERMS = {
   region: { one: "Region", many: "Regions", short: "Region", column: "Region" },
   division: { one: "division", many: "divisions", One: "Division", Many: "Divisions" },
   area: { one: "metro", many: "metros", areas: "metro areas", metro: "Metro", micro: "Micro" },
+  // The people the worker yields count, and where they are counted.
+  workers: { one: "employed resident", many: "employed residents", Many: "Employed residents", where: "where they live" },
+  // What a region's or a city's output is called ("GDP"; gross regional product where the statistics office says "GRP").
+  gdp: { regional: "GDP" },
 };
 export const TERMS = Object.fromEntries(Object.entries(DEFAULT_TERMS).map(([k, v]) => [k, { ...v, ...(edition.terms?.[k] || {}) }]));
+// The text pack may also name the workers and the regional output term: "terms.workers" {one, many, where} and
+// "terms.gdp" ("GRP"). A pack that gives `many` but not `Many` gets it capitalised.
+if (TEXT["terms.workers"] && typeof TEXT["terms.workers"] === "object") {
+  Object.assign(TERMS.workers, TEXT["terms.workers"]);
+  if (!TEXT["terms.workers"].Many) TERMS.workers.Many = TERMS.workers.many.charAt(0).toUpperCase() + TERMS.workers.many.slice(1);
+}
+if (typeof TEXT["terms.gdp"] === "string") TERMS.gdp.regional = TEXT["terms.gdp"];
 
 /** The edition's currency symbol ("$", "CA$") and its code in lower case ("usd", "cad"), the unit of money figures. */
 export const CURRENCY = edition.currency?.symbol ?? "$";

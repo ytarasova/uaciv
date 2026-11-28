@@ -1,5 +1,7 @@
 // Explorer: the generic slice-and-dice. Pick a level, any columns, filter, sort, plot any X / Y / size / colour,
 // brush points onto the map, and show a column as a map lens where one exists.
+import { ownYear } from "../../../app/slots.js";
+import { popYear } from "../../../app/years.js";
 import { esc, fin, colorScale, robustDomain, extent, RAMPS } from "../core/util.js";
 import { fmtValue, fmtShort, fmtCell, parseNum, count3, int } from "../core/fmt.js";
 import { rampLegend, swatchLegend } from "../core/charts.js";
@@ -108,6 +110,7 @@ export async function mount(ctx) {
   fieldInfo.className = "adv-fieldinfo";
   cBody.appendChild(fieldInfo);
   const scatter = createScatter(scatterHost, {
+    keepWhenEmpty: true,
     height: 320, points: [],
     onHover: (p) => { link.hover(p ? rowsHighlight(L(), [p.row]) : null); table?.setHot(p ? p.key : null, false); },
     onClick: (p) => L().focus(p.row),
@@ -234,6 +237,13 @@ export async function mount(ctx) {
     refresh();
   });
 
+  // A population counted in another year than the nation's names its year (Crimea's 2014 count among 2022's).
+  const popNote = (r, k) => {
+    if (k !== "population") return "";
+    const o = r.level === "metros" ? r.ref : r.level === "states" ? app.data.states?.[r.ref] : null;
+    const y = ownYear(popYear(o), app.data.nation?.year);
+    return y ? ` (${y})` : "";
+  };
   function buildTable(refreshTable = true) {
     const lv = L();
     const keys = st.cols[st.level].filter((k) => lv.field(k));
@@ -248,7 +258,7 @@ export async function mount(ctx) {
         // The name column already carries the state as a suffix, so a state column goes first when space is short.
         const isState = k === "state" || k === "states";
         return numeric(f)
-          ? { key: k, label: f.label, short, title, value: (r) => val(r, k), text: (r) => fmtCell(f.format, val(r, k), f.unit), tip: (r) => fmtF(f, val(r, k)), bar: k === sortKey ? { max: maxOf(k), color: "rgba(154,123,201,.32)" } : null }
+          ? { key: k, label: f.label, short, title, value: (r) => val(r, k), text: (r) => fmtCell(f.format, val(r, k), f.unit) + popNote(r, k), tip: (r) => fmtF(f, val(r, k)), bar: k === sortKey ? { max: maxOf(k), color: "rgba(154,123,201,.32)" } : null }
           : { key: k, label: f.label, short, title, align: "l", width: isState ? "minmax(0,.55fr)" : "minmax(0,.8fr)", hideBelow: isState ? 480 : 0, value: (r) => val(r, k), text: (r) => val(r, k) ?? "–" };
       }),
     ];

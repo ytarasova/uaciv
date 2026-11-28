@@ -1,7 +1,8 @@
 // Shared building blocks for the city and state panels (both render into #city-panel).
 import { LABEL_YEARS, NATION, TERMS, defaults, txt } from "../app/text.js";
 import { employedPeriod, employedYear, nationalUnemployment, popYear } from "../app/years.js";
-import { compact, dollars, esc, int, money, pct, yieldValue } from "../format.js";
+import { compact, dollars, esc, int, money, pct, perWhom, yieldValue } from "../format.js";
+import { hasValue } from "../app/slots.js";
 import { icon, glyph } from "./icon.js";
 
 // Industry → a "district" glyph: SVG icons i-<key> from icons.js; these emoji are only the fallback.
@@ -14,25 +15,29 @@ export const DISTRICT_ICON = {
 
 const panelEl = () => document.getElementById("city-panel");
 
-// Yield tiles; `ranks` (optional) adds "#3 of 49" under each.
-export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
+// Yield tiles; `ranks` (optional) adds "#3 of 49" under each. `rankOf(key)` is how many regions have that rank (a
+// region without figures, such as Ukraine's Crimea, is not one of them).
+export function yieldGrid(nation, yields, ranks = null, rankOf = () => 0) {
   return nation.yields
     .map((y) => {
       const v = yields?.[y.key];
       const r = ranks?.[y.key];
-      const label = y.key === "gold" ? "GDP" : y.label;
+      const of = rankOf(y.key);
+      const label = y.key === "gold" ? TERMS.gdp.regional : y.label;
       return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? " (GDP)" : ""}: ${esc(y.description || "")}">
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
         <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}</div>
         <div class="lbl">${esc(label)}</div>
-        ${r ? `<div class="rank" title="Rank among the ${rankOf} mapped ${TERMS.region.many.toLowerCase()} (1 = largest)">#${r} of ${rankOf}</div>` : ""}</div>`;
+        ${r && of >= 2 ? `<div class="rank" title="Rank among the ${of} mapped ${TERMS.region.many.toLowerCase()} (1 = largest)">#${r} of ${of}</div>` : ""}</div>`;
     })
     .join("");
 }
 
 // One "value ▲ US value" row. higherIsGood: true / false / null (neutral). `note` (optional) follows the label in
 // smaller type: the Canadian edition's figure years.
+// A row with no value for the area and none for the nation is left out.
 export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood, note = "") {
+  if (!hasValue(v) && !hasValue(nv)) return "";
   let cmp = "";
   if (v != null && nv != null && nv !== 0) {
     const ratio = v / nv;
@@ -100,7 +105,8 @@ export function industries(o, nation, limit = 0) {
       const nShare = (n.jobs?.[k] || 0) / nTotal;
       const lq = nShare > 0 ? share / nShare : 1;
       const tip = `Share of jobs is ${lq.toFixed(1)}× the national share`;
-      const badge = lq >= 1.3 ? `<span class="lq hi" title="${tip}">×${lq.toFixed(1)}</span>`
+      // An estimated row carries its region's industry mix, so its quotient would restate the region's.
+      const badge = o.estimated ? "" : lq >= 1.3 ? `<span class="lq hi" title="${tip}">×${lq.toFixed(1)}</span>`
         : lq <= 0.6 ? `<span class="lq lo" title="${tip}">×${lq.toFixed(1)}</span>` : "";
       return `<div class="ind"><span aria-hidden="true">${icon(`i-${k}`, DISTRICT_ICON[k] || "•")}</span>
         <span>${esc(nation.industries?.[k] || k)}${badge}</span><span class="n">${compact(v)} · ${pct(share, 0)}</span>
@@ -109,10 +115,12 @@ export function industries(o, nation, limit = 0) {
     .join("");
 }
 
+// Per person divides by gdp_population where the row gives it; the label names that divisor when it is not the
+// population shown (format.js perWhom).
 export const gdpRow = (o) =>
   o.gdp != null
-    ? `<div class="stat-row"><span class="sl">${icon("y-gold", "💰", { size: 14 })}GDP${o.gdp_year ? ` (${o.gdp_year})` : ""}</span><span><b>${money(o.gdp)}</b>${
-        o.population ? `<span class="cmp">${money(o.gdp / (o.gdp_population ?? o.population))} per person</span>` : ""}</span></div>`
+    ? `<div class="stat-row"><span class="sl">${icon("y-gold", "💰", { size: 14 })}${esc(TERMS.gdp.regional)}${o.gdp_year ? ` (${o.gdp_year})` : ""}</span><span><b>${money(o.gdp)}</b>${
+        o.population ? `<span class="cmp">${money(o.gdp / (o.gdp_population ?? o.population))} per person${esc(perWhom(o.gdp_population, o.population))}</span>` : ""}</span></div>`
     : "";
 
 // " · ▲ 3.4% since 2021" from growth / growth_years (cities and states), compared with the U.S. in the tooltip.
@@ -132,7 +140,7 @@ export function growthSpan(o, n = null) {
 // With labelled years: population is of the year years.js popYear gives; the employed are counts of their own year
 // (years.js employedYear: the census year, or the survey year an edition gives).
 export const popLine = (o, extra = "", nation = {}) =>
-  `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${int(o.population)}</b> people${LABEL_YEARS && popYear(o) ? ` in ${popYear(o)}` : ""} · ${int(o.employed)} employed${LABEL_YEARS && employedYear(nation) ? ` in ${employedYear(nation)}` : ""}${extra}</div>`;
+  `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${int(o.population)}</b> people${LABEL_YEARS && popYear(o) ? ` in ${popYear(o)}` : ""}${hasValue(o.employed) ? ` · ${int(o.employed)} employed${LABEL_YEARS && employedYear(nation) ? ` in ${employedYear(nation)}` : ""}` : ""}${extra}</div>`;
 
 /**
  * Fill and show the panel.

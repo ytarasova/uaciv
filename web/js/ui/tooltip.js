@@ -1,4 +1,8 @@
-import { LABEL_YEARS } from "../app/text.js";
+import { LABEL_YEARS, TERMS, defaults, txt } from "../app/text.js";
+
+// How a division is named in the hex tooltip: its own name by default; an edition whose division names are bare
+// adjectives adds its word ("{name} raion").
+defaults({ "tooltip.division_name": "{name}" });
 import { popYear } from "../app/years.js";
 import { esc, int, popShort, compact } from "../format.js";
 import { formatLensValue } from "./lenses.js";
@@ -61,7 +65,12 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
   }
   const o = raw.owner[i];
   if (o >= 0) {
-    const county = raw.county[i] >= 0 ? raw.counties[raw.county[i]].name + ", " : "";
+    // A division named like its region (a city with the status of a region) is not repeated: "Kyiv", not "Kyiv, Kyiv".
+    const cname = raw.county[i] >= 0 ? raw.counties[raw.county[i]].name : "";
+    // The edition's wording adds its division word ("{name} raion") unless the name already ends in it.
+    const term = TERMS.division.one.toLowerCase();
+    const named = cname.toLowerCase().endsWith(term) ? cname : txt("tooltip.division_name", { name: cname });
+    const county = cname && cname !== raw.states[o].name ? named + ", " : "";
     lines.push(`${esc(county)}${esc(raw.states[o].name)}`);
     if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
   } else if (o === FOREIGN) {

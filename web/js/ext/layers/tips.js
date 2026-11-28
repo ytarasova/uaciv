@@ -2,7 +2,7 @@
 // from and the caveat that matters for it (FAF values are model estimates; bases have no published headcount; the
 // trade arc is a drawing aid; curated landmarks are an editorial pick).
 import { esc, compact, int, pct } from "../../format.js";
-import { CURRENCY, defaults, rich, txt } from "../../app/text.js";
+import { CURRENCY, defaults, hasText, rich, txt } from "../../app/text.js";
 
 defaults({
   "layers.port_unit": "tonnes",
@@ -50,9 +50,12 @@ export const tips = {
     lines.push(muted(rich("layers.port_source", { placed })));
     return lines.join("<br>");
   },
-  airport(a) {
+  airport(a, m) {
     const lines = [`<b>${esc(a.id)} · ${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
-    lines.push(a.hub ? esc({ ...HUB_NAME, N: txt("layers.airport_nonhub") }[a.hub] || a.hub) : esc(txt("layers.airport_cargo")));
+    // The class names the data gives (infrastructure.json hubs: "Medium airport"), else the FAA hub classes; an
+    // edition's own word for a nonhub airport wins.
+    const hubs = { ...HUB_NAME, N: txt("layers.airport_nonhub"), ...(m?.data?.infrastructure?.hubs || {}), ...(hasText("layers.airport_nonhub") ? { N: txt("layers.airport_nonhub") } : {}) };
+    lines.push(a.hub ? esc(hubs[a.hub] || a.hub) : esc(txt("layers.airport_cargo")));
     if (a.enplanements != null) {
       let ch = "";
       if (a.enplanements_prev > 0) {

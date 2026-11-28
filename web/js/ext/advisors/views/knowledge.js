@@ -36,7 +36,7 @@ export function mount(ctx) {
   const hasBroadband = !!counties?.field("broadband");
   el.insertAdjacentHTML("beforeend", tiles([
     { label: "Science workers", value: count3(usSci), sub: `${pct(usShare)} of the employed`, color: sci?.color },
-    { label: "Degree holders", value: pct(wavg("bachelors")), sub: "adults 25+, BA or higher" },
+    { label: "Degree holders", value: fin(wavg("bachelors")) ? pct(wavg("bachelors")) : null, sub: "adults 25+, BA or higher" },
     hasBroadband && { label: "Broadband", value: pct(wavg("broadband")), sub: "of homes subscribe" },
   ].filter(Boolean)));
 
@@ -44,10 +44,12 @@ export function mount(ctx) {
   const mapRow = document.createElement("div");
   mapRow.className = "adv-sec adv-mapsec";
   el.appendChild(mapRow);
+  // Degrees only where the edition has the lens (a degree share by division).
+  const degrees = !!counties && (app.lensById?.has("bachelors") ?? true);
   const picker = mapPicker(ctx, mapRow, {
-    value: counties ? "bachelors" : "science",
+    value: degrees ? "bachelors" : "science",
     options: [
-      ...(counties ? [{ value: "bachelors", label: "Degrees", lens: () => "bachelors" }] : []),
+      ...(degrees ? [{ value: "bachelors", label: "Degrees", lens: () => "bachelors" }] : []),
       { value: "science", label: "Science jobs", lens: () => scienceLens(data) },
       ...(counties && hasBroadband ? [{ value: "broadband", label: "Broadband", lens: () => "broadband" }] : []),
       { value: "terrain", label: "Terrain", lens: () => null },
@@ -80,7 +82,6 @@ export function mount(ctx) {
   drawSci();
 
   if (!counties) {
-    el.insertAdjacentHTML("beforeend", `<p class="adv-empty pad">counties.json is not built, so the county charts are missing.</p>`);
     el.insertAdjacentHTML("beforeend", sourcesHtml(data, [edition.sources?.roles?.areas].filter(Boolean), []));
     return {};
   }

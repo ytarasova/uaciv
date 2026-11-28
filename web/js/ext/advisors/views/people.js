@@ -7,6 +7,7 @@ import { section, tiles, segmented, mapPicker, frameBtn, sourcesHtml, editionSou
 import { rowsHighlight } from "../core/data.js";
 import { growthLens } from "../core/lenses.js";
 import { NATION, TERMS, defaults, rich, textList, txt } from "../../../app/text.js";
+import { countValued, enoughToRank } from "../../../app/slots.js";
 
 // Words for the county level: census divisions in the Canadian edition.
 const CO = { many: TERMS.division.many, one: TERMS.division.one, Many: TERMS.division.short_many ?? TERMS.division.Many };
@@ -15,6 +16,7 @@ defaults({
   "advisor.people.residents_sub": "{vintage}",
   "advisor.people.growth_sub": "Population estimates",
   "advisor.people.growth_note": "Population change {years}, on the same borders both years. Metros of {min}+ people.",
+  "advisor.people.density_marker": "{nation} average",
   "advisor.people.density_note": "Divisions by residents per km² (log scale). Switch to <i>people</i> to weight each division by its population. Hover a bar to see those divisions; click to keep them outlined.",
 });
 
@@ -33,7 +35,9 @@ export function mount(ctx) {
   ]));
 
   // --- the map: growth by default, so the map tells the same story as the first chart ---------------------------
-  let gLevel = "metros";
+  // Areas are ranked by growth only where at least two of them have a figure.
+  const growingAreas = enoughToRank(countValued(metros.rows.filter((r) => (r.v.population || 0) >= METRO_MIN), (r) => r.v.growth));
+  let gLevel = growingAreas ? "metros" : "states";
   const mapRow = document.createElement("div");
   mapRow.className = "adv-sec adv-mapsec";
   el.appendChild(mapRow);
@@ -42,7 +46,7 @@ export function mount(ctx) {
     value: "growth",
     options: [
       { value: "growth", label: "Growth", lens: () => growthLens(data, gLevel) },
-      ...(counties ? [lensOpt("density", "Density", "density"), lensOpt("age", "Age", "age"), lensOpt("foreign_born", "Born abroad", "foreign_born")] : []),
+      ...(counties ? [lensOpt("density", "Density", "density"), lensOpt("age", "Age", "age"), lensOpt("foreign_born", "Born abroad", "foreign_born")].filter((o) => app.lensById?.has(o.value) ?? true) : []),
       { value: "terrain", label: "Terrain", lens: () => null },
     ],
   });
@@ -50,7 +54,7 @@ export function mount(ctx) {
   // --- growth ---------------------------------------------------------------------------------------------------
   const gBody = section(el, { title: "Who is growing, who is shrinking", note: rich("advisor.people.growth_note", { years: yrs.join("–"), min: count3(METRO_MIN) }) });
   const gHost = document.createElement("div");
-  segmented(gBody, { label: "Areas", value: gLevel, options: [{ value: "metros", label: "Metros" }, { value: "states", label: TERMS.region.many }], onChange: (v) => { gLevel = v; drawGrowth(); if (picker.value === "growth") picker.refresh(); } });
+  if (growingAreas) segmented(gBody, { label: "Areas", value: gLevel, options: [{ value: "metros", label: TERMS.area.many.charAt(0).toUpperCase() + TERMS.area.many.slice(1) }, { value: "states", label: TERMS.region.many }], onChange: (v) => { gLevel = v; drawGrowth(); if (picker.value === "growth") picker.refresh(); } });
   gBody.appendChild(gHost);
   function drawGrowth() {
     gHost.innerHTML = "";
@@ -73,7 +77,6 @@ export function mount(ctx) {
   drawGrowth();
 
   if (!counties) {
-    el.insertAdjacentHTML("beforeend", `<p class="adv-empty pad">counties.json is not built, so the county charts are missing.</p>`);
     el.insertAdjacentHTML("beforeend", sourcesHtml(data, textList("advisor.people.sources"), []));
     return {};
   }
@@ -110,7 +113,7 @@ export function mount(ctx) {
       fmt: (v) => fmtShort("float", v), unitLabel: CO.many, weightFmt: (w) => `${count3(w)} people`,
       label: `Histogram of ${CO.one} population density`,
       colorOf: (_, t) => densColor(t),
-      markers: [{ v: usDensity, label: "Lower-48 average" }],
+      markers: [{ v: usDensity, label: txt("advisor.people.density_marker", { nation: NATION.short }) }],
       onHover: (bin) => link.hover(bin ? rowsHighlight(counties, bin.keys.map((k) => cByKey.get(k)), { dim: true }) : null),
       onClick: (bin) => {
         pinnedBin = pinnedBin === bin.i ? null : bin.i;

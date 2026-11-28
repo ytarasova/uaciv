@@ -36,10 +36,16 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class _Server(http.server.ThreadingHTTPServer):
+    # The default listen backlog (5) overflows when Chromium opens a page's module requests at once on a busy machine:
+    # the extra connections are reset, a module fails to load and the app never becomes ready.
+    request_queue_size = 128
+
+
 def serve(directory: Path):
     """A static server for `directory` on a free local port, in a daemon thread."""
     handler = functools.partial(_QuietHandler, directory=str(directory))
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    srv = _Server(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
 

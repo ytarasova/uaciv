@@ -22,7 +22,7 @@ export async function mount(ctx) {
   const { app, data, el, link } = ctx;
   const mil = await app.loadData("military");
   if (!mil) {
-    el.innerHTML = `<p class="adv-empty pad">military.json is not built, so the General has nothing to report.</p>`;
+    el.innerHTML = `<p class="adv-empty pad">No defence sites in this map's data.</p>`;
     return {};
   }
   const { states: stLevel, metros } = data.levels;

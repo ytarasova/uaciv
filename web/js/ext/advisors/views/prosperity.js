@@ -7,6 +7,7 @@ import { createScatter } from "../core/scatter.js";
 import { section, tiles, segmented, lensButton, editionSources, topBy, frameBtn } from "../core/view.js";
 import { NATION, TERMS, defaults, hasText, rich, txt } from "../../../app/text.js";
 import { nationalUnemployment } from "../../../app/years.js";
+import { enoughToRank } from "../../../app/slots.js";
 
 defaults({
   "advisor.prosperity.poverty_title": "Poverty",
@@ -17,6 +18,7 @@ defaults({
 import { rowsHighlight } from "../core/data.js";
 
 const METRO_MIN = 250000;
+const AREAS = TERMS.area.many.charAt(0).toUpperCase() + TERMS.area.many.slice(1);
 const BIG_METRO = 500000;
 
 export function mount(ctx) {
@@ -25,9 +27,10 @@ export function mount(ctx) {
   const { states, metros, counties } = data.levels;
 
   el.insertAdjacentHTML("beforeend", tiles([
-    { label: "Median income", value: dollars(n.median_income), sub: "per household" },
-    { label: "Median home", value: money(n.home_value), sub: `${(n.home_value / n.median_income).toFixed(1)}× income` },
-    { label: "Unemployment", value: pct(n.unemployment), sub: data.nation.unemployment_vintage || data.vintage },
+    // A tile without a national figure is left out (tiles() drops a null value).
+    { label: "Median income", value: fin(n.median_income) ? dollars(n.median_income) : null, sub: "per household" },
+    { label: "Median home", value: fin(n.home_value) ? money(n.home_value) : null, sub: fin(n.median_income) ? `${(n.home_value / n.median_income).toFixed(1)}× income` : "" },
+    { label: "Unemployment", value: fin(n.unemployment) ? pct(n.unemployment) : null, sub: data.nation.unemployment_vintage || data.vintage },
   ]));
 
   // --- income vs home value -------------------------------------------------------------------------------------
@@ -37,7 +40,7 @@ export function mount(ctx) {
   aBody.appendChild(aCtl);
   const countyHomes = !!counties?.field("home_value"); // divisions with a published home value (not Canada's)
   let level = countyHomes ? "counties" : "metros";
-  segmented(aCtl, { label: "Places", value: level, options: [...(countyHomes ? [{ value: "counties", label: TERMS.division.Many }] : []), { value: "metros", label: "Metros" }], onChange: (v) => { level = v; drawAfford(); } });
+  segmented(aCtl, { label: "Places", value: level, options: [...(countyHomes ? [{ value: "counties", label: TERMS.division.Many }] : []), { value: "metros", label: AREAS }], onChange: (v) => { level = v; drawAfford(); } });
   for (const [id, label] of [["income", "Income lens"], ["home", "Home value lens"]]) {
     const b = lensButton(app, id, label);
     if (b) aCtl.appendChild(b);
@@ -95,7 +98,7 @@ export function mount(ctx) {
 
   // --- poverty --------------------------------------------------------------------------------------------------
   let povHist = null;
-  if (counties) {
+  if (counties?.rows.some((r) => fin(r.v.poverty))) {
     const povTitle = txt("advisor.prosperity.poverty_title"), povRates = txt("advisor.prosperity.poverty_rates");
     const pBody = section(el, { title: povTitle, note: rich("advisor.prosperity.poverty_note") });
     const pCtl = document.createElement("div");
@@ -134,7 +137,9 @@ export function mount(ctx) {
   }
 
   // --- rent -----------------------------------------------------------------------------------------------------
-  const rBody = section(el, { title: "Rent burden by metro", note: `Median rent × 12 ÷ median household income, for metros of ${count3(METRO_MIN)}+ people. A ratio of two medians: renters usually earn less than the median household, so their real burden is higher.` });
+  // Rent burden, where some area has one.
+  const rBody = metros.rows.some((r) => fin(r.v.rent_burden)) ? section(el, { title: `Rent burden by ${TERMS.area.one}`, note: `Median rent × 12 ÷ median household income, for ${TERMS.area.many} of ${count3(METRO_MIN)}+ people. A ratio of two medians: renters usually earn less than the median household, so their real burden is higher.` }) : null;
+  if (rBody) {
   const rentRows = (list) => list.map((x) => ({ key: x.r.key, label: x.r.name, sub: `${dollars(x.r.v.median_rent)}/mo`, value: x.v, text: pct(x.v), row: x.r }));
   const rOpts = { onHover: (r) => link.hover(r ? rowsHighlight(metros, [r.row]) : null), onClick: (r) => metros.focus(r.row) };
   const hi = topBy(metros.rows, (r) => r.v.rent_burden, { n: 10, min: METRO_MIN });
@@ -144,12 +149,15 @@ export function mount(ctx) {
   barList(rBody, { ...rOpts, rows: rentRows(hi), max: rmax, ariaLabel: "Heaviest rent burden" });
   rBody.insertAdjacentHTML("beforeend", `<h4 class="adv-h4">Lightest</h4>`);
   barList(rBody, { ...rOpts, rows: rentRows(lo), max: rmax, ariaLabel: "Lightest rent burden" });
+  }
 
   // --- unemployment ---------------------------------------------------------------------------------------------
   const uBody = section(el, { title: "Unemployment", note: rich("advisor.prosperity.unemployment_note", { vintage: data.vintage, unemployment_vintage: data.nation.unemployment_vintage || "", min: count3(BIG_METRO) }) });
   const uHost = document.createElement("div");
   let uLevel = "states";
-  segmented(uBody, { label: "Areas", value: uLevel, options: [{ value: "states", label: TERMS.region.many }, { value: "metros", label: "Large metros" }], onChange: (v) => { uLevel = v; drawU(); } });
+  // Large areas only where at least two of them have a rate.
+  const bigRates = metros.rows.filter((r) => fin(r.v.unemployment) && (r.v.population || 0) >= BIG_METRO).length;
+  if (enoughToRank(bigRates)) segmented(uBody, { label: "Areas", value: uLevel, options: [{ value: "states", label: TERMS.region.many }, { value: "metros", label: `Large ${TERMS.area.many}` }], onChange: (v) => { uLevel = v; drawU(); } });
   uBody.appendChild(uHost);
   function drawU() {
     uHost.innerHTML = "";
