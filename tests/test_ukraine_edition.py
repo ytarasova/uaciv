@@ -908,6 +908,108 @@ class DataLicenceTest(unittest.TestCase):
         self.assertIn("DATA-LICENSE.md", (ROOT / "README.md").read_text(encoding="utf-8"))
 
 
+class CultureTest(unittest.TestCase):
+    """Regional culture (culture.json): official lists first (the Ministry of Culture's National List of Intangible
+    Cultural Heritage, UNESCO's lists), then picks selected by this project only where a region has fewer than two."""
+
+    KINDS = {"dish", "craft", "music", "rite", "festival"}
+    STATUSES = {"unesco", "national_list", "selected"}
+    NATIONAL = {"022": "borscht", "046": "pysanka", "066": "holubtsi", "085": "Generous Evening", "105": "Christmas"}
+    CRIMEAN_TATAR = ("009", "049", "091", "092")  # ornek, chiberek and yantyk, coffee, Agyr ava
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load("culture")
+        cls.regions = cls.doc["regions"]
+        cls.all = [e for entries in cls.regions.values() for e in entries] + cls.doc["national"]
+
+    def official(self, entries):
+        return [e for e in entries if e["status"] != "selected"]
+
+    def test_manifest_lists_the_file(self):
+        self.assertIn("culture", load("edition")["files"])
+
+    def test_every_region_has_at_least_two_entries(self):
+        self.assertEqual(set(self.regions), {s["abbr"] for s in load("states")})
+        for abbr, entries in self.regions.items():
+            with self.subTest(region=abbr):
+                self.assertGreaterEqual(len(entries), 2)
+                self.assertEqual(len({e["id"] for e in entries}), len(entries))
+
+    def test_every_entry_has_kind_text_status_and_ref(self):
+        for e in self.all:
+            with self.subTest(entry=e["id"]):
+                self.assertIn(e["kind"], self.KINDS)
+                self.assertIn(e["status"], self.STATUSES)
+                self.assertTrue(e["name"].strip())
+                self.assertTrue(0 < len(e["text"]) <= 200, e["text"])
+                self.assertNotRegex(e["text"], "[А-Яа-яІіЇїЄєҐґ]", "the line is in English, in this project's words")
+                self.assertNotEqual(e["text"].casefold(), e["ref"]["title"].casefold())
+                self.assertRegex(e["ref"]["url"], r"^https://")
+                self.assertTrue(e["ref"]["title"].strip())
+                if e["status"] == "selected":
+                    self.assertNotIn("list_no", e["ref"])
+                else:
+                    self.assertRegex(e["ref"]["list_no"], r"^\d{3}$")
+                if e["status"] == "unesco":
+                    self.assertRegex(e["ref"]["url"], r"^https://ich\.unesco\.org/en/")
+                if e["status"] == "national_list":
+                    self.assertRegex(e["ref"]["url"], r"^https://mincult\.gov\.ua/")
+        texts = [e["text"] for e in {e["id"]: e for e in self.all}.values()]
+        self.assertEqual(len(set(texts)), len(texts), "every entry has its own line")
+
+    def test_one_entry_per_list_element_with_the_same_words_everywhere(self):
+        seen = {}
+        for e in self.all:
+            if e["status"] != "selected":
+                self.assertEqual(seen.setdefault(e["ref"]["list_no"], e), e)
+        self.assertEqual(len(seen), 129, "every element of the National List is shown")
+
+    def test_unesco_has_its_seven_elements(self):
+        unesco = {e["ref"]["list_no"] for e in self.all if e["status"] == "unesco"}
+        self.assertEqual(unesco, {"001", "004", "005", "009", "022", "046", "053"})
+
+    def test_selected_only_where_a_region_has_fewer_than_two_official(self):
+        thin = {a for a, entries in self.regions.items() if len(self.official(entries)) < 2}
+        self.assertEqual(thin, {"KHE", "SEV", "KHM", "KIR"})
+        for abbr, entries in self.regions.items():
+            picks = [e for e in entries if e["status"] == "selected"]
+            with self.subTest(region=abbr):
+                if abbr in thin:
+                    self.assertTrue(2 <= len(picks) <= 3, picks)
+                else:
+                    self.assertEqual(picks, [])
+        self.assertEqual([e for e in self.doc["national"] if e["status"] == "selected"], [])
+
+    def test_official_entries_come_first(self):
+        for abbr, entries in self.regions.items():
+            statuses = [e["status"] == "selected" for e in entries]
+            self.assertEqual(statuses, sorted(statuses), abbr)
+
+    def test_national_elements_are_shown_once_not_per_region(self):
+        national = {e["ref"]["list_no"]: e for e in self.doc["national"]}
+        for no, word in self.NATIONAL.items():
+            self.assertIn(word.casefold(), national[no]["name"].casefold())
+        regional = {e["ref"].get("list_no") for entries in self.regions.values() for e in entries}
+        self.assertFalse(regional & set(national), "a national element is repeated as if regional")
+
+    def test_crimean_tatar_heritage_is_under_crimea(self):
+        for no in self.CRIMEAN_TATAR:
+            homes = [a for a, entries in self.regions.items() if any(e["ref"].get("list_no") == no for e in entries)]
+            self.assertEqual(homes, [CRIMEA], no)
+
+    def test_rule_is_plain_and_sources_cited(self):
+        VisitorTextTest().assert_plain(self.doc["rule"], "culture rule")
+        self.assertEqual(self.doc["version"], 1)
+        self.assertNotRegex(self.doc["vintage"], VisitorTextTest.JARGON)
+        self.assertLessEqual(len(self.doc["rule"]), 300)
+        sources = {s["id"]: s for s in load("sources")}
+        self.assertEqual(sources["mcip_ich_list"]["license"], "CC BY 4.0")
+        self.assertEqual(sources["unesco_ich"]["license"], "CC BY-SA 4.0")
+        self.assertTrue(sources["mcip_ich_list"]["files"] and sources["unesco_ich"]["files"], "fetched and logged")
+        self.assertIn("culture_picks", sources)
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))

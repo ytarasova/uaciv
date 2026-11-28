@@ -132,7 +132,7 @@ A flat object from keys to wording. Keys are dotted and grouped by the part of t
 - A key the code reads only behind `hasText(key)` is optional: without it, that sentence or note is left out.
 - What an edition does not ship is not offered: an advisor whose data files are all missing from `files` (the
   General without `military.json`), a map switch for a missing file, the City View's Districts tab and citizen mix,
-  the Culture advisor's disasters. A figure that is null for a row and for the nation is not shown, and a rank counts
+  the Culture advisor's disasters, and every Culture section, tab and advisor section without `culture.json`. A figure that is null for a row and for the nation is not shown, and a rank counts
   only the rows that have the figure (`web/js/app/slots.js`).
 
 ## Data that replaces country checks

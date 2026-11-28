@@ -61,7 +61,8 @@
     "infrastructure",
     "wonders",
     "districts",
-    "citizens"
+    "citizens",
+    "culture"
   ],
   "text": "text.json",
   "view": {

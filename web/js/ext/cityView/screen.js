@@ -1,6 +1,6 @@
 // The city screen: a docked dashboard (a bottom sheet on phones) with the header (and its city-type badge),
 // Citizens (figure rows from citizens.json), Districts (districts.json + military.json), Economy, Workforce,
-// Resources and Compare. Plain HTML strings + inline SVG charts; render(el, model, handlers) fills `el`. The
+// Resources, Culture (culture.json) and Compare. Plain HTML strings + inline SVG charts; render(el, model, handlers) fills `el`. The
 // citizens and districts files load on demand (h.loadData) and fill their sections when they arrive.
 import { dollars, esc, int, pct, perWhom } from "../../format.js";
 import { enoughToRank, hasValue, ownYear, withNote } from "../../app/slots.js";
@@ -12,6 +12,7 @@ import { sparkline, meter, bar } from "./charts.js";
 import { popSeries, rankCount, resourceValue, LAND } from "./model.js";
 import { citizensHtml, mountCitizens } from "./citizens.js";
 import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
+import { cultureHtml } from "../../ui/culture.js";
 import { declares, edition } from "../../app/edition.js";
 import { CURRENCY, LABEL_YEARS, NATION, TERMS, defaults, rich, txt } from "../../app/text.js";
 import { employedBase, employedYear, nationalUnemployment, popYear } from "../../app/years.js";
@@ -56,6 +57,7 @@ const TABS = [
   ["economy", "Economy", "y-gold"],
   ["workforce", "Workforce", "y-production"],
   ["resources", "Resources", "resources"],
+  ...(declares("culture") ? [["culture", "Culture", "y-culture"]] : []),
   ["compare", "Compare", "layers"],
 ];
 
@@ -337,6 +339,16 @@ function resources(m) {
   </section>`;
 }
 
+// --- culture (culture.json, filled when it arrives) ----------------------------------------------------------------
+function culture(m) {
+  const names = m.states.map((s) => s.name).join(", ");
+  return `
+  <section class="cv-sec" id="cv-culture" data-sec="culture" aria-labelledby="cv-h-culture">
+    <h3 id="cv-h-culture">${icon("y-culture", "🎭", { size: 15 })}${esc(txt("culture.region_title", { region: names }))}</h3>
+    <div data-culture></div>
+  </section>`;
+}
+
 // --- compare -------------------------------------------------------------------------------------------------------
 // Each cell's formatter also gets the row and the nation.json year (a population counted in another year names it).
 const COMPARE = {
@@ -438,7 +450,7 @@ export function goToSection(el, id) {
 export function render(el, m, h) {
   el.classList.add("cv-dock");
   el.style.setProperty("--sc", css(m.stateRGB));
-  el.innerHTML = header(m) + citizens(m) + (declares("districts") ? districts(m) : "") + economy(m) + workforce(m) + resources(m) + compare(m) + footer(m);
+  el.innerHTML = header(m) + citizens(m) + (declares("districts") ? districts(m) : "") + economy(m) + workforce(m) + resources(m) + (declares("culture") ? culture(m) : "") + compare(m) + footer(m);
   el.scrollTop = 0;
 
   el.querySelector("[data-close]").onclick = () => h.onClose();
@@ -502,6 +514,14 @@ export function render(el, m, h) {
     typeSlot.innerHTML = badgeHtml(m, dd ?? null);
     h.onDistricts?.(dd ? cityDistricts(dd, mil, m.city.id) : []);
   }, () => { if (dHost.isConnected) dHost.innerHTML = districtsHtml(m, null, null); });
+
+  // The culture of the city's region(s) arrives with culture.json.
+  const cuHost = el.querySelector("[data-culture]");
+  if (cuHost) Promise.resolve(h.loadData?.("culture")).then((doc) => {
+    if (!cuHost.isConnected) return;
+    const html = m.states.map((s) => cultureHtml(doc, s.abbr)).filter(Boolean);
+    cuHost.innerHTML = html.join("") || `<p class="muted cv-note">No culture entries for this ${esc(AREA)}'s region.</p>`;
+  }, () => { if (cuHost.isConnected) cuHost.innerHTML = ""; });
 
   // Member counties arrive with counties.json (loaded once, on demand). The Canadian edition has no such list.
   const host = el.querySelector("[data-counties]");

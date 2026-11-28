@@ -1,11 +1,12 @@
-// Culture advisor ("Keeper of Wonders"): wonders by published rule (wonders.json), the Faith and Amenities lenses with
-// their caveats (counties.json columns), and disasters (disasters.json: FEMA declarations, NOAA billion-dollar events;
+// Culture advisor ("Keeper of Wonders"): wonders by published rule (wonders.json), each region's culture (culture.json),
+// the Faith and Amenities lenses with their caveats (counties.json columns), and disasters (disasters.json: FEMA declarations, NOAA billion-dollar events;
 // in the Canadian edition, the Canadian Disaster Database).
 import { esc, fin, el as mk, colorScale } from "../core/util.js";
 import { int, pct, money, count3 } from "../core/fmt.js";
 import { barList, shareBar, histogram } from "../core/charts.js";
 import { createTable } from "../core/table.js";
-import { section, tiles, segmented, mapPicker, sourcesHtml } from "../core/view.js";
+import { section, tiles, segmented, selectBox, mapPicker, sourcesHtml } from "../core/view.js";
+import { cultureList, nationalLine, cultureOf } from "../../../ui/culture.js";
 import { TERMS, defaults, rich, richText, textList, txt } from "../../../app/text.js";
 import { declares } from "../../../app/edition.js";
 
@@ -18,6 +19,8 @@ defaults({
   "advisor.culture.faith_regions": "Regions by residents reporting a religion, per 100 ≈",
   "advisor.culture.faith_note": "Region figures are population-weighted means of division shares (≈).",
   "advisor.culture.disasters_kicker": "",
+  "advisor.culture.culture_title": "Regional culture",
+  "advisor.culture.culture_kicker": "Intangible heritage by region",
 });
 import { rowsHighlight } from "../core/data.js";
 import { frameBox, focusPoint } from "../core/frame.js";
@@ -137,6 +140,30 @@ export async function mount(ctx) {
     const keyed = [["natural", "natural"], ["university", "university"], ["landmark", "landmark"]].filter(([k]) => byKind(k));
     if (keyed.length) wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">Map markers: ${keyed.map(([k, word]) => `<i class="dot" style="background:${KIND[k].color}"></i>${word}`).join(" · ")}.</p>`);
   }
+  // --- regional culture (culture.json) -------------------------------------------------------------------------
+  // Only where the edition ships it: each region's entries, picked from a list, with the national ones once.
+  const cultureDoc = declares("culture") ? await app.loadData("culture").catch(() => null) : null;
+  if (cultureDoc?.regions) {
+    const rows = (app.data.states || []).filter((s) => cultureOf(cultureDoc, s.abbr).length);
+    const sel = app.state.selectedState != null ? app.data.states?.[app.state.selectedState]?.abbr : null;
+    let region = rows.some((s) => s.abbr === sel) ? sel : rows[0]?.abbr;
+    const cBody = section(el, { title: txt("advisor.culture.culture_title"), kicker: txt("advisor.culture.culture_kicker"), note: esc(cultureDoc.rule || "") });
+    cBody.insertAdjacentHTML("beforeend", nationalLine(cultureDoc));
+    selectBox(cBody, {
+      label: TERMS.region.short || "Region", value: region,
+      options: rows.map((s) => {
+        const list = cultureOf(cultureDoc, s.abbr);
+        const official = list.filter((e) => e.status !== "selected").length;
+        return { value: s.abbr, label: `${s.name} · ${official}${official < list.length ? ` + ${list.length - official} selected` : ""}` };
+      }),
+      onChange: (v) => { region = v; drawCulture(); },
+    });
+    const cHost = mk("div");
+    cBody.appendChild(cHost);
+    const drawCulture = () => { cHost.innerHTML = cultureList(cultureOf(cultureDoc, region)); };
+    drawCulture();
+  }
+
   function flyTo(w) {
     if (!w) return;
     if (w.cells && w.cells.length > 2) {
@@ -224,11 +251,11 @@ export async function mount(ctx) {
   const srcEl = mk("div");
   el.appendChild(srcEl);
   const drawSources = (dis) => {
-    // Sources: the wonders' and disasters' own (from their files; the edition's list until the disasters arrive), and
+    // Sources: the wonders', the culture's and the disasters' own (from their files; the edition's list until the disasters arrive), and
     // the edition's caveats.
     const vars = { park_year: won?.national?.park_visits_year || "", rule: dis?.cdd?.rule || "", last_year: dis?.cdd?.last_event?.slice(0, 4) || "",
       faith_note: lensFaith?.note || "", amen_note: lensAmen?.note || "" };
-    srcEl.innerHTML = sourcesHtml(data, [...(won?.sources || []), ...textList("advisor.culture.sources"), ...(dis?.sources || textList("advisor.culture.disaster_sources"))],
+    srcEl.innerHTML = sourcesHtml(data, [...(won?.sources || []), ...(cultureDoc?.sources || []), ...textList("advisor.culture.sources"), ...(dis?.sources || textList("advisor.culture.disaster_sources"))],
       textList("advisor.culture.caveats").map((c) => richText(c, vars)));
   };
   drawSources(null);

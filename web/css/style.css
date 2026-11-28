@@ -746,3 +746,18 @@ button, select, input, a, label, [role="button"], [role="tab"], [role="option"] 
   .sheet-grip { height: 24px; margin-bottom: -24px; }
 }
 
+
+/* Regional culture (ui/culture.js): region panel, City View and Culture advisor */
+.cu-list { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.cu-item { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
+.cu-ico { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(201, 164, 92, 0.14); }
+.cu-body { min-width: 0; font-size: 12px; line-height: 1.35; }
+.cu-name { font: normal 13px var(--serif); color: var(--gold-bright); }
+.cu-text { display: block; color: var(--ink-dim); }
+.cu-badge { display: inline-block; margin-left: 2px; padding: 0 5px; border-radius: 8px; font-size: 10px; line-height: 15px; white-space: nowrap; text-decoration: none; border: 1px solid var(--line); color: var(--ink); }
+.cu-badge.cu-unesco { border-color: #4a86d6; color: #9cc3f5; }
+.cu-badge.cu-selected { border-style: dashed; color: var(--ink-dim); }
+a.cu-badge:hover, a.cu-badge:focus-visible { background: rgba(201, 164, 92, 0.18); }
+.cu-national { font-size: 11.5px; color: var(--ink-dim); margin: 6px 0 4px; line-height: 1.8; }
+.cu-nat-h { color: var(--ink); }
+.cu-chip { display: inline-flex; align-items: center; gap: 3px; margin-right: 6px; white-space: nowrap; }

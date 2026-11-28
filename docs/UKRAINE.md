@@ -3,7 +3,7 @@
 A Ukraine edition of EarthCiv: Ukraine within its internationally recognised borders, its 24 oblasts, the Autonomous
 Republic of Crimea and the two cities with the status of a region (Kyiv and Sevastopol), their 136 raions and 183
 cities and towns, as they were before the full-scale invasion: population on 1 January 2022, the economy in 2021. Built
-by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py`, `ukraine_layers.py` and `ukraine_cityview.py`) into
+by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py`, `ukraine_layers.py`, `ukraine_cityview.py` and `ukraine_culture.py`) into
 `web/data/ua/`. This fork opens on it by default (`web/data/editions.json` `"default": "ua"`).
 
 Run `uv run python -m pipeline serve` from the project root and open
@@ -78,6 +78,26 @@ basis ("Kharkiv's own", "Lviv Oblast's mix", "Ukraine's urban mix"). Hover or ta
 the renamed plants and airports, and any Donbas city's banner for the shorter label. Almanac › Sources gives each
 source's method and retrieval date.
 
+**Regional culture (28 November 2026).** Each oblast's panel, each city's City View and the Culture advisor show the
+region's dishes, crafts, music, rites and festivals (`culture.json`):
+
+* **All 129 elements of the National List of Intangible Cultural Heritage** (Ministry of Culture, order of 25 September
+  2026), each under the region the list places it in and badged with its protection number ("National list No. 044").
+  Lviv Oblast has 16, Ivano-Frankivsk 19, Chernivtsi 15.
+* **UNESCO's 7 Ukrainian elements** (Petrykivka painting, the Cossack songs of Dnipropetrovsk Oblast, Kosiv ceramics,
+  ornek, borscht, pysanka and the kobza and lira programme) carry a UNESCO badge linking UNESCO's page.
+* **Across Ukraine**: borscht, pysanka, holubtsi, the Generous Evening, Christmas Eve and Christmas, the Holy Evening
+  supper and two country-wide safeguarding practices are shown once, on one line under every region, not as its own.
+* **Crimean Tatar heritage is Crimea's**: ornek, chiberek and yantyk, the coffee tradition and Agyr ava.
+* **Selected by this project**, marked as such and each linking its source: two picks each for the four regions with
+  fewer than two official elements (Kherson, Sevastopol, Khmelnytskyi, Kirovohrad). See "Culture" below.
+
+Engine: a new optional file, `culture.json`, any edition may ship (`docs/DATA_CONTRACTS.md`); without it the panel
+section, the City View tab and the advisor section are not shown.
+
+**Using the culture.** Click an oblast for its Culture section (each entry's badge opens its source), open a city's City
+View and its Culture tab ("Culture of Lviv Oblast"), or open the Culture advisor and pick a region.
+
 **Using the roads, rail and metro.** Zoom to the region view to see the main roads and rail lines; zoom in further for
 regional roads and branch lines. Lines now run across the Dnipro on its bridges and on into the neighbouring countries
 to the map's edge. Zoom into Kyiv, Kharkiv, Dnipro or Kryvyi Rih (or open its City View) to see the metro lines in
@@ -135,6 +155,9 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [SSSU: Transport of Ukraine 2021, table 2.52](https://ukrstat.gov.ua/) | 2021 | CC BY 4.0 | Metro line widths |
 | [World Resources Institute: Global Power Plant Database](https://datasets.wri.org/datasets/global-power-plant-database) | v1.3.0 (no capacity year for Ukrainian plants) | CC BY 4.0 | Power plants |
 | [Wikidata contributors: UNESCO World Heritage properties in Ukraine](https://www.wikidata.org/) | Date retrieved (in the Almanac) | CC0 | World Heritage wonders |
+| [Ministry of Culture of Ukraine: National List of Intangible Cultural Heritage Elements of Ukraine](https://mincult.gov.ua/kulturna-spadshchyna/natsionalnyy-perelik-elementiv-nematerialnoi-kulturnoi-spadshchyny-ukrainy/) | Consolidated list, order of 25 September 2026 | CC BY 4.0 | Culture: the 129 elements and their regions |
+| [UNESCO: Intangible Cultural Heritage elements of Ukraine](https://ich.unesco.org/en/state/ukraine-UA), via data.unesco.org (dataset ich001) | Date retrieved (in the Almanac) | CC BY-SA 4.0 | Culture: the 7 elements on UNESCO's lists, their titles and years |
+| Regional picks, each citing its page (Ukrainian and English Wikipedia, Dzerkalo Tyzhnia, UNIAN, Ukrainer) | As each page states | Facts cited from each page, text written by this project | Culture of Kherson, Sevastopol, Khmelnytskyi and Kirovohrad |
 
 Licences are as each publisher's page states them. data.gov.ua gives SSSU's datasets "Creative Commons Attribution"
 (its CKAN `license_title`, linking the Open Definition's cc-by page); stat.gov.ua's footer says its content is under
@@ -395,6 +418,65 @@ used. Education maps LFS's levels: primary or basic secondary → `less_than_hs`
 `bachelors`, complete higher (specialist or master's) → `graduate`. Only a city's own age row is compared with the
 nation (the ▲▼ marks): an oblast or national mix is no city's trait. UNFPA's rows for Crimea and Sevastopol (a 2022
 projection) are never read (rule 3).
+
+## Culture (`culture.json`)
+
+Built by `pipeline/ukraine_culture.py`. The owner's rule, in order:
+
+1. **Official lists first.** Every element of the Ministry of Culture's National List, cited by its protection number
+   (the "No. 044" of the badge), and UNESCO's 7 elements, cited as UNESCO's. The List's site is CC BY 4.0 ("Весь
+   контент доступний за ліцензією Creative Commons Attribution 4.0 International license, якщо не зазначено інше").
+   UNESCO's open dataset is CC BY-SA 4.0, so only titles, years and addresses are read from it.
+2. **National elements once.** The 8 elements the List gives to the whole country (022 borscht, 046 pysanka, 066
+   holubtsi, 079 safeguarding crafts, 085 the Generous Evening, 093 Hutsul patterns, 105 Christmas Eve and Christmas,
+   106 the Holy Evening) are in `national` and shown on one line, "Across Ukraine", never per region.
+3. **Home regions as the List gives them.** An element the List places in several oblasts (Hutsul elements, the Lemko
+   kyselytsia and kryvulka, Panair, kobzarstvo) is shown in each. Crimean Tatar elements (009, 049, 091, 092) are
+   Crimea's, although the List also names the places where displaced families keep them.
+4. **Picks only where a region has fewer than two official entries**, two each, marked "Selected by this project".
+   Optional extras for regions with exactly two (Kyiv cake, Nizhyn cucumbers, Melitopol cherries) are left out: the
+   rule allows picks only below two.
+5. **Own words.** Every line is this project's, from the facts of the cited source; nothing is copied from the
+   Ministry, UNESCO or Wikipedia.
+
+The List is a PDF with no machine-readable copy. Its 129 rows were read by hand into the module's `ELEMENTS` table
+(home regions checked one by one); the PDF is downloaded through the pipeline's fetch and the build stops if its
+SHA-256 is not the one the table was read from. UNESCO's elements come from data.unesco.org and must match the table.
+
+| Region | Official | Selected |
+| --- | ---: | ---: |
+| Ivano-Frankivsk | 19 | 0 |
+| Lviv | 16 | 0 |
+| Chernivtsi | 15 | 0 |
+| Zakarpattia, Odesa | 11 each | 0 |
+| Luhansk | 8 | 0 |
+| Vinnytsia, Donetsk, Sumy | 7 each | 0 |
+| Kyiv Oblast, Poltava, Rivne | 6 each | 0 |
+| Dnipropetrovsk, Mykolaiv, Ternopil, Kharkiv | 5 each | 0 |
+| Crimea, Volyn, Zaporizhzhia | 4 each | 0 |
+| Cherkasy | 3 | 0 |
+| Zhytomyr, Chernihiv, Kyiv | 2 each | 0 |
+| Kherson (kobzarstvo) | 1 | 2 |
+| Khmelnytskyi | 1 | 2 |
+| Kirovohrad | 1 | 2 |
+| Sevastopol | 0 | 2 |
+
+**Picks for the owner's review.** The research flagged the chumak salt route (Kherson) and both Sevastopol picks
+(southern-coast Crimean Tatars, Crimean Tatar cuisine) as weak; each was replaced by a better-sourced pick, and
+Crimean Tatar heritage stays with Crimea.
+
+| Region | Pick | Kind | Source |
+| --- | --- | --- | --- |
+| Kherson | Watermelon festival, Hola Prystan (since 2003) | festival | [uk.wikipedia: Фестиваль «Український кавун — солодке диво»](https://uk.wikipedia.org/wiki/Фестиваль_«Український_кавун_—_солодке_диво») |
+| Kherson | Tavria Games, Kakhovka (1992-2008) | festival | [uk.wikipedia: Таврійські ігри](https://uk.wikipedia.org/wiki/Таврійські_ігри) |
+| Sevastopol | Khersones Games, theatre festival of the Black Sea countries, a state festival from 1994 | festival | [Dzerkalo Tyzhnia, 14 July 1995](https://zn.ua/ART/teatralnyy_gorod_sevastopol.html) |
+| Sevastopol | Art Wine Fest, Chersonesus reserve, August 2012 (weakest: one commercial festival) | festival | [UNIAN, 22 May 2012](https://www.unian.ua/economics/agro/652575-u-sevastopoli-proyde-mijnarodniy-festival-vinnogo-mistetstva-art-wine-fest.html) |
+| Khmelnytskyi | Hasidic pilgrimage to the Baal Shem Tov's grave, Medzhybizh, 6 Sivan, since the late 1980s | rite | [uk.wikipedia: Єврейська громада Меджибожа](https://uk.wikipedia.org/wiki/Єврейська_громада_Меджибожа) |
+| Khmelnytskyi | Balloon festivals over Kamianets-Podilskyi fortress, May and October | festival | [Ukrainer: Balloons over the Fortress](https://www.ukrainer.net/en/kamianets-balloons/) |
+| Kirovohrad | Theatre of Coryphaei, Yelysavethrad, 1882 | music | [en.wikipedia: Theatre of Coryphaei](https://en.wikipedia.org/wiki/Theatre_of_Coryphaei) |
+| Kirovohrad | Veresnevi samotsvity theatre festival (30th in 2000) | festival | [Dzerkalo Tyzhnia, 6 October 2000](https://zn.ua/ART/teatralnaya_mekka_ukrainy.html) |
+
+Wikipedia (CC BY-SA), Dzerkalo Tyzhnia, UNIAN and Ukrainer are cited for facts only; no text is copied.
 
 ## Left out, and why
 

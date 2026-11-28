@@ -35,7 +35,7 @@ from shapely.geometry import shape
 
 from . import build_world_outlines
 from . import ukraine_economy as economy
-from . import ukraine_cityview, ukraine_layers, ukraine_resources
+from . import ukraine_cityview, ukraine_culture, ukraine_layers, ukraine_resources
 from .build.lenses import percentile_domain
 from .build.world import (
     COAST,
@@ -139,6 +139,7 @@ economy.register_sources(source)
 ukraine_resources.register_inputs(source)
 ukraine_layers.register_inputs(source)
 ukraine_cityview.register_sources(source)
+ukraine_culture.register_inputs(source)
 
 TO_MAP = Transformer.from_crs(4326, PROJ, always_xy=True)
 FROM_MAP = Transformer.from_crs(PROJ, 4326, always_xy=True)
@@ -470,6 +471,7 @@ def build(radius):
                         rivers=rivers, tables={"water": water_table, "relief": RELIEF_TABLE, "cover": cover_table}))
     write("states", state_data)
     write("cities", places)
+    ukraine_culture.write_culture(write, SOURCE_DIR, [s["abbr"] for s in states])
     published = [r for r, c in zip(state_data, regions) if c not in NO_DATA_SINCE_2014]
     nation_row = {**econ.nation(published, national - sum(pop_regions[c] - n for c, n in controlled.items())),
                   "population": national, "growth": economy.national_growth(series),
