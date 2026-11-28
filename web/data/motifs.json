@@ -215,8 +215,8 @@
         {"part": "hill", "x": -0.52, "y": 0.12, "w": 0.7, "h": 0.2, "role": "grass-dim"},
         {"part": "tower", "x": 0.64, "y": 0.06, "w": 0.16, "h": 0.6, "shape": "round", "role": "brick", "windows": 1, "min": "mid"},
         {"part": "spire", "x": 0.64, "y": -0.54, "w": 0.22, "h": 0.16, "role": "roof", "min": "mid"},
-        {"part": "horse", "x": -0.32, "y": 0.44, "s": 0.3, "dir": 1, "role": "hide-light"},
-        {"part": "horse", "x": 0.36, "y": 0.3, "s": 0.24, "dir": -1, "role": "hide-light"}
+        {"part": "horse", "x": -0.3, "y": 0.46, "s": 0.36, "dir": 1, "role": "hide-light"},
+        {"part": "horse", "x": 0.4, "y": 0.3, "s": 0.28, "dir": -1, "role": "hide-light"}
       ]
     },
     "delta": {

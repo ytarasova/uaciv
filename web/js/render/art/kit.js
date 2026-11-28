@@ -13,7 +13,7 @@
 //
 // Shapes: {d, fill?: role, stroke?: role, w?: line width in device px, min?: least line width in units,
 //          shade?: "box" | "round", ink?: outline weight (default 1 for fills, 0 = none), clip?: true (clip to the
-//          plinth's top, for water and ground), evenodd?: true}. `d` is a list of ops or an SVG path string with
+//          plinth's top, for water and ground), evenodd?: true, wu?: line width in units (icons)}. `d` is a list of ops or an SVG path string with
 //          absolute or relative M L H V C Q Z: ops are ["M", x, y], ["L", x, y], ["Q", cx, cy, x, y],
 //          ["C", c1x, c1y, c2x, c2y, x, y], ["A", cx, cy, r, a0, a1, ccw?], ["E", cx, cy, rx, ry, a0, a1, ccw?],
 //          ["R", x, y, w, h], ["Z"].
@@ -31,7 +31,8 @@
 //   registerMotifs(lib), motifSpec(id), motifIds(), loadMotifLibrary()   the shared library, web/data/motifs.json
 //   drawParts(ctx, key, parts, x, y, size)              stamp a list of parts as a cached sprite (city skylines)
 //   lintMotif(spec) → [problem strings]                  unknown parts or roles, shapes outside BOX, over budget
-//   bounds(d), toSvgPath(d), parsePath(str)
+//   bounds(d), toSvgPath(d), parsePath(str), place(d, x0, y0, sx, sy)
+//   rect, poly, line, circ, ell, archOpen (→ ops), fill(d, role, o), lines(d, role, w, o) (→ shapes)   for kit-icons.js
 import { bucketPx, deviceScale, getSprite, drawSprite } from "./sprites.js";
 
 const TAU = Math.PI * 2;
@@ -213,7 +214,7 @@ export function paintShapes(g, upx, shapes, { inkMin = 0 } = {}) {
     if (sh.stroke) {
       g.beginPath(); trace(g, sh.d);
       g.strokeStyle = color(sh.stroke) || "#f0f";
-      g.lineWidth = Math.max((sh.w ?? 1) / upx, sh.min ?? 0);
+      g.lineWidth = sh.wu ?? Math.max((sh.w ?? 1) / upx, sh.min ?? 0);
       g.stroke();
     }
     const ink = sh.ink ?? (sh.fill ? 1 : 0);
@@ -251,6 +252,8 @@ function teeth(d, xl, xr, top, mh, n) {
     else d.push(L(x0 + u, top));
   }
 }
+export { rect, poly, line, circ, ell, fill, lines, archOpen };
+
 // a small deterministic jitter so rows of reeds or tufts do not look ruled
 const jit = (i, k = 1) => (((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
 
