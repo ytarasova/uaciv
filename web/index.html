@@ -2,6 +2,12 @@
 <html lang="en" data-default-country="ua" data-world="off">
 <head>
   <meta charset="utf-8">
+  <!-- Content Security Policy (GitHub Pages sends no headers, so it is set here; tests/test_csp.py). Scripts, styles,
+       data and modules come from this site only. Style attributes, which the views write through innerHTML, need
+       'unsafe-inline'; style-src-elem keeps style elements to this site. Images: this site and data: (the icon,
+       CSS's SVGs). No frames: the world map (ext/ports), which frames links and shows GitHub avatars, is not loaded
+       here (data-world="off"); loading it needs frame-src and img-src for those hosts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>UACiv — Ukraine as a strategy game</title>
   <meta name="description" content="Ukraine within its internationally recognized borders, drawn like a 4X strategy map from public data: terrain, oblasts, cities with yields, lenses and resources (2021 economy, 2022 population).">
