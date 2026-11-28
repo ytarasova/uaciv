@@ -683,7 +683,8 @@ Built by `pipeline/build/wonders.py` from `nps_boundaries` (`sources/nps.py`), `
                "x": …, "y": …, "cell": …, "cells": [..] | null,   // cells: hexes a big park covers (protected land)
                "county": "37173" | null, "cbsa": "…" | null, "state": "NC", "curated": false,
                "listed_as": "…",                  // landmarks only: the name in the NPS layer
-               "state_note": "…"}]                // optional: why state/county differ from the publisher's (Statue of Liberty → NY)
+               "state_note": "…",                 // optional: why state/county differ from the publisher's (Statue of Liberty → NY)
+               "motif": "domes"}]                 // optional: the drawing (render/art/sites.js MOTIF_LABELS); wins over the id table
 }
 ```
 

@@ -381,6 +381,21 @@ class SourcesTest(unittest.TestCase):
                     self.assertRegex(f["sha256"], r"^[0-9a-f]{64}$")
 
 
+class WonderMotifTest(unittest.TestCase):
+    """Each wonder names the drawing that says what it is (wonders.json `motif`), one the map can draw."""
+
+    def test_every_wonder_names_a_motif_the_map_draws(self):
+        sites = (ROOT / "web" / "js" / "render" / "art" / "sites.js").read_text(encoding="utf-8")
+        labels = re.search(r"export const MOTIF_LABELS = \{(.*?)\};", sites, re.S).group(1)
+        painted = re.search(r"const MOTIF_PAINT = \{(.*?)\n\};", sites, re.S).group(1)
+        for w in json.loads((DATA / "wonders.json").read_text(encoding="utf-8"))["wonders"]:
+            with self.subTest(wonder=w["short"]):
+                self.assertRegex(labels, rf"\b{w['motif']}:", "no label for the motif")
+                self.assertRegex(painted, rf"\b{w['motif']}:", "no painter for the motif")
+        model = (ROOT / "web" / "js" / "ext" / "layers" / "model.js").read_text(encoding="utf-8")
+        self.assertIn("if (x?.motif && MOTIF_LABELS[x.motif]) return x.motif;", model)
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
