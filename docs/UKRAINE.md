@@ -515,7 +515,9 @@ Wikipedia (CC BY-SA), Dzerkalo Tyzhnia, UNIAN and Ukrainer are cited for facts o
 
 Built by `pipeline/ukraine_wonders.py`, called from `ukraine_layers.write_layers`. Seven rules, in this order; a site is
 shown once, under the first rule that holds it (by Wikidata item, by the item it is part of, `P361`, or by `PART_OF`).
-Each wonder's `metrics.qid` is its Wikidata item. Names are this project's English in the national transliteration
+Each wonder's `metrics.qid` is its Wikidata item. A wonder's `state` is the OCHA region its point falls in (its hex's owner only for a
+point just offshore), so Ostroh Castle is Rivne's though its hex is Khmelnytskyi's; Pip Ivan's observatory, on the
+Zakarpattia border, is Ivano-Frankivsk's. Names are this project's English in the national transliteration
 (current official names: the Kyiv Aviation University, the State University of Trade and Economics), and every
 `description` is written here from the cited pages, never copied.
 
@@ -541,8 +543,7 @@ Each wonder's `metrics.qid` is its Wikidata item. Names are this project's Engli
    (OCHA gazetteer).
 5. **Monuments of national significance** (54): every Wikidata item with one of the register's seven designations
    (`DESIGNATIONS`; the Ministry of Culture's register, CC BY 4.0, is the designation itself), with coordinates,
-   sitelinks and `P361`. Each item's region is the OCHA polygon its point falls in (Ostroh Castle is Rivne's, though
-   its hex is Khmelnytskyi's); the 2 per region with the most sitelinks are kept, ties to the older item.
+   sitelinks and `P361`. Each item's region is the OCHA polygon its point falls in; the 2 per region with the most sitelinks are kept, ties to the older item.
    `metrics.region_rank` is the rank in its region, `rank` the rank by sitelinks among the 54. Passed over: parts of an
    earlier wonder (the wooden tserkvas of the World Heritage property, the Lavra's and St Sophia's buildings, St
    George's Cathedral in Lviv, the Chersonese cathedral and necropolis, St Cyril's in Kyiv) and anything within 1.2 km

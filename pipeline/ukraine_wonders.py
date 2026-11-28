@@ -176,14 +176,14 @@ TENTATIVE = [
      "Crimean Astrophysical Observatory", "landmark", "observatory",
      "Four Ukrainian observatories of the 19th and 20th centuries put forward with others abroad; the map shows the "
      "Crimean Astrophysical Observatory in the hills near Bakhchysarai."),
-    (("5423",), 2009, "Kyiv: St Cyril's and St Andrew's Churches", "St Andrew's Church", "Q167321",
+    (("5423",), 2009, "Kyiv: St Cyril's and St Andrew's Churches", "Kyiv churches", "Q167321",
      "St Andrew's Church", "landmark", "baroque_church",
      "Two churches proposed for Kyiv's World Heritage site: 12th-century St Cyril's, and St Andrew's, built in "
      "1747-1762 to Bartolomeo Rastrelli's design on a hill above Podil."),
-    (("5773",), 2012, "Cave Towns of Crimean Gothia", "Mangup", "Q988400", "Mangup", "landmark", "cave_town",
+    (("5773",), 2012, "Cave Towns of Crimean Gothia", "Crimean Gothia", "Q988400", "Mangup", "landmark", "cave_town",
      "The cave towns of the Crimean Goths cut into flat-topped hills: Mangup, capital of the Principality of Theodoro "
      "until 1475, and Eski-Kermen."),
-    (("5774",), 2012, "Historical Surroundings of the Crimean Khans' Capital in Bakhchysarai", "Chufut-Kale",
+    (("5774",), 2012, "Historical Surroundings of the Crimean Khans' Capital in Bakhchysarai", "Bakhchysarai surroundings",
      "Q1017178", "Chufut-Kale", "landmark", "cave_town",
      "The old Crimean Tatar capital around Bakhchysarai: the cliff-top town of Chufut-Kale, later home of the "
      "Karaites, and the Salachik and Eski-Yurt quarters below it."),
@@ -883,6 +883,8 @@ def wonders_doc(source_dir, where, region_of):
         at = where.place(*lonlat, settle=False)  # a point by the shore keeps its spot; its hex is the nearest land
         if at is None:
             raise ValueError(f"{name} has no land hex within reach")
+        # its region is the OCHA polygon its point falls in (rule 1); the hex's owner where the point is just offshore
+        at["state"] = region_of(*lonlat) or at["state"]
         rows.append(dict(id=wid, name=name, short=short, kind=kind, rule=rule, rank=rank, metrics=metrics, motif=motif,
                          description=description, **at, cells=None, curated=curated, _at=lonlat))
 
@@ -1018,7 +1020,7 @@ def rules(n_heritage, count):
          "measure_by": "area", "title": "National nature parks", "label": "One of Ukraine's 20 largest national parks",
          "text": "The 20 largest of Ukraine's national nature parks, by area in the state cadastre of 1 January 2025."},
         {"id": "monument", "tile": "monuments", "kind": "landmark", "kinds": ["landmark"], "measure": "sitelinks",
-         "measure_name": "Wikipedia and sister-project pages", "measure_by": "pages about it on Wikipedia",
+         "measure_name": "Wikimedia pages", "measure_by": "Wikimedia pages",
          "title": "Monuments of national significance", "label": "A monument of national significance",
          "text": f"The {PER_REGION} monuments of national significance in each region with the most pages about them on "
                  "Wikipedia and its sister projects. Soviet and Russian imperial military memorials are left out, and a "

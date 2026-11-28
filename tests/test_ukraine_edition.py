@@ -568,7 +568,7 @@ class WonderRulesTest(unittest.TestCase):
         from collections import Counter
 
         per = Counter(w["state"] for w in self.by_rule("monument"))
-        self.assertLessEqual(max(per.values()), 3, "two per region (a point by a border may land on a neighbour's hex)")
+        self.assertEqual(set(per.values()), {2}, "two in each region")
         self.assertEqual(len(self.by_rule("monument")), 2 * 27)
         ranks = Counter(w["metrics"]["region_rank"] for w in self.by_rule("monument"))
         self.assertEqual(ranks, {1: 27, 2: 27})
@@ -618,8 +618,8 @@ class WonderRulesTest(unittest.TestCase):
         abbrs = [s["abbr"] for s in world["states"]]
         for w in self.wonders:
             with self.subTest(wonder=w["id"]):
-                self.assertGreaterEqual(world["owner"][w["cell"]], 0)
-                self.assertEqual(abbrs[world["owner"][w["cell"]]], w["state"])
+                self.assertGreaterEqual(world["owner"][w["cell"]], 0, "a land hex of Ukraine")
+                self.assertIn(w["state"], abbrs, "its region is the OCHA region its point falls in")
         crimea = [w for w in self.wonders if w["state"] in (CRIMEA, SEVASTOPOL)]
         self.assertGreaterEqual(len(crimea), 15, "Crimea and Sevastopol are Ukraine's")
 
