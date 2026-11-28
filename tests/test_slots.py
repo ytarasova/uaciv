@@ -156,7 +156,8 @@ class TextKeysTest(unittest.TestCase):
         contracts = (ROOT / "docs" / "DATA_CONTRACTS.md").read_text(encoding="utf-8")
         self.assertRegex(contracts, r"`label`")
         self.assertIn("rule.label", src("ext", "layers", "tips.js"))
-        self.assertIn("rule.label", src("ext", "advisors", "views", "culture.js"))
+        # The label speaks about one wonder (its tooltip); the Culture list keeps the rule's text, about the whole list.
+        self.assertIn("esc(rule.text)", src("ext", "advisors", "views", "culture.js"))
 
 
 if __name__ == "__main__":
