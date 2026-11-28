@@ -133,6 +133,16 @@ class CheckTest(unittest.TestCase):
         self.assertNotIn("FAIL", self.levels(lines), lines)
         self.assertIn("PASS", self.levels(lines))
 
+    def test_links_abroad_and_bridges_pass(self):
+        """An edition may draw its neighbours' lines in the margin (owner -2) and bridges over water (owner -1)."""
+        doc = good_doc()
+        a, b, c = GRID.index(0, 3), GRID.index(1, 3), GRID.index(2, 3)
+        doc["roads"] = [[a, b, 0, None], [b, c, 0, None]]
+        owner = [0] * GRID.size
+        owner[a], owner[b] = -2, -1
+        lines = self.run_check(doc, owner)
+        self.assertNotIn("FAIL", self.levels(lines), lines)
+
     def test_violations_fail(self):
         def non_neighbour(d):
             d["roads"][0][1] = d["roads"][0][0] + 5
@@ -149,9 +159,13 @@ class CheckTest(unittest.TestCase):
         def missing_key(d):
             del d["airports"]
 
+        def stops_in_water(d):
+            d["roads"][0][:2] = [GRID.index(0, 1), GRID.index(1, 1)]
+
         owner = [0] * GRID.size
         owner[0] = -1
-        for change in (non_neighbour, dup, water_site, bad_cbsa, missing_key):
+        owner[GRID.index(0, 1)] = owner[GRID.index(1, 1)] = -1
+        for change in (non_neighbour, dup, water_site, bad_cbsa, missing_key, stops_in_water):
             doc = good_doc()
             change(doc)
             with self.subTest(change.__name__):

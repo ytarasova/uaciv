@@ -460,7 +460,8 @@ def build(radius):
     write("resources", resources)
     counties = [{"geoid": c, "name": raion_name(f), "state": REGIONS[f["properties"]["adm1_pcode"]][0]}
                 for c, f in zip(raion_codes, raions_f)]
-    ukraine_layers.write_layers(write, SOURCE_DIR, grid, xy, owners, states, county, counties, places, inside)
+    ukraine_layers.write_layers(write, SOURCE_DIR, grid, xy, owners, metrics["water"], states, county, counties, places,
+                                inside)
     write("world", dict(version=2, grid=grid.to_dict(), width=round(width, 1), height=round(height, 1), margin=MARGIN,
                         owner=owners, county=county, **metrics, pct=pct, states=states, counties=counties,
                         rivers=rivers, tables={"water": water_table, "relief": RELIEF_TABLE, "cover": cover_table}))
@@ -622,7 +623,7 @@ def download_inputs(force):
     for _, files in INPUTS.values():
         for name, url in files.items():
             download(SOURCE_ID, url, name, force=force, timeout=900,
-                     expect_binary=name.endswith((".png", ".json", ".csv", ".zip", ".xlsx", ".shp", ".dbf")))
+                     expect_binary=name.endswith((".png", ".json", ".csv", ".zip", ".xlsx", ".shp", ".dbf", ".pbf")))
 
 
 def record_provenance():
@@ -641,7 +642,8 @@ def record_provenance():
             provenance.append({"file": name, "url": entry["url"], "retrieved": entry["retrieved"],
                                "sha256": entry["sha256"], "bytes": entry["bytes"]})
         catalog.append(dict(info, files=provenance,
-                            vintage=info["vintage"].format(retrieved=ukraine_layers.retrieved_on(provenance[0]["retrieved"]))))
+                            vintage=info["vintage"].format(retrieved=ukraine_layers.retrieved_on(provenance[0]["retrieved"]))
+                            if provenance else info["vintage"]))
     if changed:
         atomic_write_text(manifest_path(SOURCE_ID), json.dumps(manifest, indent=2, sort_keys=True))
     return catalog
