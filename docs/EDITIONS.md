@@ -57,6 +57,10 @@ as the U.S. star, would read as no icon there, so the country's flag takes its p
 On the world map every edition has the same plain row, under "EarthCiv editions": its emblem and name, and its
 maker's picture and account. Nothing in this index dresses one edition's row differently from another's.
 
+`unlisted` (optional) names edition folders kept in the repository but not offered by this copy: they are not in the
+menu, and the deploy leaves them out (`.github/workflows/pages.yml` excludes `data/<id>`; a test checks each). UACiv
+lists Ukraine and Canada and keeps the US and Malaysia unlisted; the world map links to those on earthciv.org.
+
 ## edition.json
 
 | Field | Required | What it is |

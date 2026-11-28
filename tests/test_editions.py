@@ -81,7 +81,16 @@ class IndexTest(unittest.TestCase):
         self.assertEqual(idx["contract"], CONTRACT)
         self.assertEqual(len(ids), len(set(ids)), "an edition is listed twice")
         self.assertIn(idx["default"], ids)
-        self.assertEqual(sorted(ids), [p.name for p in edition_dirs()], "editions.json and the edition folders differ")
+        # An edition folder is either listed or named in `unlisted` (kept in the repository, not deployed).
+        unlisted = idx.get("unlisted", [])
+        self.assertFalse(set(ids) & set(unlisted), "an edition is both listed and unlisted")
+        self.assertEqual(sorted(ids + unlisted), [p.name for p in edition_dirs()], "editions.json and the edition folders differ")
+
+    def test_unlisted_editions_are_not_deployed(self):
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        for ed in index().get("unlisted", []):
+            with self.subTest(edition=ed):
+                self.assertIn(f"--exclude data/{ed}", workflow)
 
     def test_manifests_are_complete(self):
         listed = {e["id"]: e for e in index()["editions"]}
@@ -92,8 +101,9 @@ class IndexTest(unittest.TestCase):
                     self.assertIn(key, m)
                 self.assertEqual(m["contract"], CONTRACT)
                 self.assertEqual(m["id"], folder.name)
-                self.assertEqual(m["name"], listed[m["id"]]["name"])
-                self.assertEqual(m["emblem"], listed[m["id"]]["emblem"])
+                if m["id"] in listed:  # unlisted editions are not in the menu
+                    self.assertEqual(m["name"], listed[m["id"]]["name"])
+                    self.assertEqual(m["emblem"], listed[m["id"]]["emblem"])
                 for name in m["files"]:
                     self.assertTrue((folder / f"{name}.json").is_file(), f"{folder.name}: {name}.json is declared but missing")
                 for name in ("world", "cities", "nation"):
