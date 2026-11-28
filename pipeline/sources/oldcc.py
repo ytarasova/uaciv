@@ -9,9 +9,9 @@ from __future__ import annotations
 import contextlib
 import re
 import ssl
-import urllib.request
 from datetime import date
 
+from ..core import fetch
 from ..core.source import Source, SourceInfo
 from ._resource_util import download_checked, num, xlsx_records
 
@@ -51,17 +51,17 @@ class OLDCCSpending(Source):
 
     @contextlib.contextmanager
     def _tls(self):
-        """urllib's global opener with the missing intermediate added (restored afterwards)."""
+        """core.fetch's HTTPS-only opener with the missing intermediate added (restored afterwards)."""
         der = self.download(INTERMEDIATE, "tls/digicert_g2_tls_rsa_sha256_2020_ca1.crt", expect_binary=True).read_bytes()
         ctx = ssl.create_default_context()
         ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_PARTIAL_CHAIN", 0)
         ctx.load_verify_locations(cadata=der)
-        saved = urllib.request._opener  # noqa: SLF001 - restore whatever was installed
-        urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx)))
+        saved = fetch.OPENER
+        fetch.OPENER = fetch.https_opener(ctx)
         try:
             yield
         finally:
-            urllib.request._opener = saved  # noqa: SLF001
+            fetch.OPENER = saved
 
     def fetch(self, force=False):
         if self.offline:

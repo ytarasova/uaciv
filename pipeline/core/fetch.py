@@ -13,6 +13,10 @@ of lines is needed; discard() forgets a cached file that turned out to be bad.
 OFFLINE (set by `python -m pipeline ... --offline`) means "use only what is
 cached": download() of a missing file and url_exists() raise OfflineError.
 Sources should consult it to skip discovery requests when cached data exists.
+
+Every request is HTTPS only: a URL with another scheme, or a redirect to one, raises InsecureURLError (the data
+goes into the published site, so no plain-http hop may alter it). Requests go through OPENER; a source that needs
+another TLS context swaps in https_opener(context) for its fetch (sources/oldcc.py).
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ import itertools
 import json
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,6 +50,44 @@ class UnexpectedContentError(RuntimeError):
     """The server answered 200 but with an HTML page instead of the expected file."""
 
 
+class InsecureURLError(RuntimeError):
+    """A download, or a redirect on the way to it, was not HTTPS."""
+
+
+ALLOW_HTTP_HOSTS: frozenset[str] = frozenset()  # hosts plain http may reach: none (the tests' local server)
+
+
+def _require_https(url: str) -> None:
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https" and not (parts.scheme == "http" and parts.hostname in ALLOW_HTTP_HOSTS):
+        raise InsecureURLError(f"refusing a non-HTTPS URL: {url}")
+
+
+class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only to another HTTPS address."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        try:
+            _require_https(newurl)
+        except InsecureURLError:
+            fp.close()
+            raise
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def https_opener(context=None) -> urllib.request.OpenerDirector:
+    """An opener that refuses redirects away from HTTPS, with an optional TLS context."""
+    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=context), _HttpsOnlyRedirect)
+
+
+OPENER = https_opener()
+
+
+def _open(req: urllib.request.Request, timeout: int):
+    _require_https(req.full_url)
+    return OPENER.open(req, timeout=timeout)
+
+
 def _request(url: str, method: str = "GET", headers: dict | None = None) -> urllib.request.Request:
     return urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT, **(headers or {})})
 
@@ -62,7 +105,7 @@ def url_exists(url: str, timeout: int = 30) -> bool:
         raise OfflineError(f"--offline: cannot check {url}")
     for method, headers in (("HEAD", None), ("GET", {"Range": "bytes=0-0"})):
         try:
-            with urllib.request.urlopen(_request(url, method, headers), timeout=timeout) as r:
+            with _open(_request(url, method, headers), timeout) as r:
                 if r.status in (200, 206):
                     return True
         except urllib.error.HTTPError as exc:
@@ -89,7 +132,7 @@ def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_bi
     """
     digest = hashlib.sha256()
     size = 0
-    with urllib.request.urlopen(_request(url, headers=headers), timeout=timeout) as resp:
+    with _open(_request(url, headers=headers), timeout) as resp:
         ctype = (resp.headers.get("Content-Type") or "").lower()
         length = resp.headers.get("Content-Length")
         identity = not resp.headers.get("Content-Encoding")
@@ -177,7 +220,7 @@ def _stream_prefix(url: str, tmp: Path, prefix: bytes, header_start: bytes, time
     (http.client's readline() returns b"" on a dropped connection instead of raising.)
     """
     digest, size, rows, inside, past_block, received = hashlib.sha256(), 0, 0, False, False, 0
-    with urllib.request.urlopen(_request(url), timeout=timeout) as resp, open(tmp, "wb") as out:
+    with _open(_request(url), timeout) as resp, open(tmp, "wb") as out:
         length = resp.headers.get("Content-Length")
         identity = not resp.headers.get("Content-Encoding")
         header = resp.readline()
