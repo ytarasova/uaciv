@@ -100,6 +100,10 @@ lists Ukraine and Canada and keeps the US and Malaysia unlisted; the world map l
 - `division`: the second level (`county`, `census division`): `one`, `many`, `One`, `Many`, `short_many`.
 - `area`: what a city is (`metro`, `city`): `one`, `many`, `areas`, `metro`, `micro`, `metro_long`, `micro_long`,
   `ranked`, `both`.
+- `workers`: who the worker yields and employed counts are (`employed resident`, `employee`): `one`, `many`, `Many`
+  and `where`, how they are counted ("where they live", "where they work").
+- `gdp`: `regional`, what a region's or a city's output is called ("GDP", or "GRP" where the statistics office says
+  gross regional product). The national total keeps "GDP".
 
 `view` hints, all optional:
 
@@ -125,6 +129,10 @@ A flat object from keys to wording. Keys are dotted and grouped by the part of t
 - Most keys have neutral wording in the code (registered with `defaults({...})`), so a pack only needs the keys
   where its country differs. Write the country's own agencies, tables and spellings in its pack, not in the code.
 - A key the code reads only behind `hasText(key)` is optional: without it, that sentence or note is left out.
+- What an edition does not ship is not offered: an advisor whose data files are all missing from `files` (the
+  General without `military.json`), a map switch for a missing file, the City View's Districts tab and citizen mix,
+  the Culture advisor's disasters. A figure that is null for a row and for the nation is not shown, and a rank counts
+  only the rows that have the figure (`web/js/app/slots.js`).
 
 ## Data that replaces country checks
 

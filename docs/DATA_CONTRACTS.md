@@ -519,6 +519,7 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
               "airports": "FAA CY2025 enplanements, CY2025 all-cargo"},
   "sources": ["natural_earth_roads", "usace_ports", "faa_airports"],
   "rules": {"roads": "…", "rail": "…", "ports": "…", "airports": "…"},   // selection rules, quotable in the UI
+  "rule_labels": {"airports": "…"},     // optional: a short line per rule for visitors (Commerce shows it in place of the rule)
   "road_classes": [{"id": "interstate", "name": "Interstate"}, {"id": "major", "name": "Major highway"}],
   "rail_tiers": [{"id": "main", "name": "Main line"}, {"id": "secondary", "name": "Secondary line"}],
   "hubs": {"L": "Large hub", "M": "Medium hub", "S": "Small hub", "N": "Nonhub primary"},
@@ -778,7 +779,10 @@ Other editions' blocks: the Malaysian edition's `floods` block (`years`, `unit`,
 order; `null` = no published figure, never 0) is drawn by the Culture advisor when `fema` and `cdd` are absent.
 wonders.json rules may also carry `measure` + `measure_name` (any ranking: the viewer prints "#N by <measure_name>" and
 `metrics[measure]`) or `listed` (a published list such as UNESCO's, with `metrics.inscribed`); a rule with `curated: true`
-or `listed` is not numbered.
+or `listed` is not numbered. A rule may also carry `label`, one short sentence for visitors ("Ukraine's eight UNESCO World Heritage
+properties."): the wonder tooltip and the Culture advisor show it in place of `text`, which stays for the method. A
+wonder of a serial property shared with other countries may name the site the map shows in `metrics.component`
+("Staro-Nekrasivka point, Odesa Oblast"); the tooltip and the Culture list print it.
 
 ## sources.json
 
