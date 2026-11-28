@@ -7,6 +7,7 @@ import { CURRENCY, defaults, rich, txt } from "../../app/text.js";
 defaults({
   "layers.port_unit": "tonnes",
   "layers.port_source": "Placed at {placed}.",
+  "layers.port_no_figure": "No published tonnage for this port.",
   "layers.airport_nonhub": "Nonhub airport",
   "layers.airport_cargo": "Cargo airport",
   "layers.airport_source": "Annual airport traffic.",
@@ -40,7 +41,8 @@ export const tips = {
     const yr = p.year ?? "";
     const lines = [
       `<b>${esc(p.name)}</b> ${muted(`${esc(PORT_TYPE[p.type] || "Port")}, ${esc(p.state || "")}`)}`,
-      `#${esc(p.rank)} by tonnage · <b>${num(p.tons)}</b> ${esc(txt("layers.port_unit"))} (${esc(yr)}${p.preliminary ? ", preliminary" : ""})`,
+      p.tons == null ? esc(txt("layers.port_no_figure"))
+        : `#${esc(p.rank)} by tonnage · <b>${num(p.tons)}</b> ${esc(txt("layers.port_unit"))} (${esc(yr)}${p.preliminary ? ", preliminary" : ""})`,
     ];
     if (p.foreign != null || p.domestic != null) lines.push(`Foreign ${num(p.foreign)} · domestic ${num(p.domestic)}`);
     if (p.imports != null || p.exports != null) lines.push(`Imports ${num(p.imports)} · exports ${num(p.exports)}`);

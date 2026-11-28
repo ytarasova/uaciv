@@ -3,7 +3,7 @@
 // or on each other.
 //
 //   createModel(w) → model; model.setData(name, data) (re-runs the placement); model.version (bumps on change)
-//   model fields: net, ports, airports, installations, ranges (cell sets), parks (cell sets), wonders, routes, data
+//   model fields: net, metro (prepareMetro), ports, airports, installations, ranges (cell sets), parks (cell sets), wonders, routes, data
 //   each site item: {kind, data, cell, x, y (km, where it is drawn), size(Rpx) → css px, minRpx, prio}
 //   visibleSites(model, layerId, Rpx) → items drawn at this zoom (decluttered, cached per zoom bucket)
 //   wonderMotif(wonder) → the sprite motif for a wonders.json row (WONDER_MOTIF_BY_ID, else a generic one by kind)
@@ -11,7 +11,7 @@
 // Sites whose true hex is a city tile (or a big metro's spill tile, or the hexes its banner covers) are drawn on the
 // nearest free hex one ring out, leaning toward their true point; item.cell stays the true hex and item.drawCell is
 // where the glyph stands (item.nudged = true). Tooltips always describe the true site.
-import { prepareNetwork, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
+import { prepareNetwork, prepareMetro, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
 import { prepareCellSet, fortKind, isAirfieldName, MOTIF_LABELS } from "../../render/art/sites.js";
 import { metroSpill } from "../../render/art/city.js";
 import { VIEW } from "../../app/text.js";
@@ -85,7 +85,7 @@ export const SITE_RULES = {
 export function createModel(w) {
   const m = {
     w, version: 0, data: {},
-    net: null, ports: [], airports: [], hubs: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
+    net: null, metro: [], ports: [], airports: [], hubs: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
     rangeById: new Map(),
     _vis: new Map(),
   };
@@ -93,6 +93,7 @@ export function createModel(w) {
     m.data[name] = data || null;
     if (name === "infrastructure") {
       m.net = data ? prepareNetwork(w, data) : null;
+      m.metro = prepareMetro(data?.metro);
       m.ports = (data?.ports || []).filter(okCell(w)).map((p) => ({
         kind: "port", data: p, cell: p.cell, tier: portTier(p), prio: 300 + (p.rank || 999),
         minRpx: SITE_RULES.port.minRpx(p), pref: waterAngle(w, p),

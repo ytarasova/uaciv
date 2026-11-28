@@ -282,6 +282,7 @@ export async function mount(ctx) {
     const portSplit = (infra.ports || []).some((p) => p.domestic != null);
     const pBody = section(el, { title: "Ports", kicker: esc(v.ports || ""), note: `${esc(infra.rules?.ports || "")}${portSplit ? " Bars split each port's tonnage into domestic, imports and exports." : ""}` });
     const ports = (infra.ports || []).map((p) => ({ ...p, key: `p${p.id}` }));
+    const ranked = ports.filter((p) => fin(p.tons)); // a port shown without a tonnage is not ranked
     const PK = [{ key: "domestic", label: "Domestic", color: "#8fcbb8" }, { key: "imports", label: "Imports", color: "#4f9ad6" }, { key: "exports", label: "Exports", color: "#d9a457" }];
     const portHover = (p) => {
       link.hover(p ? { cells: new Set(p.cell != null ? [p.cell] : []), label: p.name } : null);
@@ -290,11 +291,11 @@ export async function mount(ctx) {
     // Ports with only a total (Transport Canada publishes each port authority's total only) get plain bars.
     portBars = !ports.length ? null : !portSplit ? barList(pBody, {
       rank: true, ariaLabel: "Busiest ports by tonnage",
-      rows: ports.slice(0, 15).map((p) => ({ key: p.key, label: p.name, sub: p.state, value: p.tons, text: `${count3(p.tons)} t`, color: PORT_COLOR })),
+      rows: ranked.slice(0, 15).map((p) => ({ key: p.key, label: p.name, sub: p.state, value: p.tons, text: `${count3(p.tons)} t`, color: PORT_COLOR })),
       onHover: (r) => portHover(r ? ports.find((p) => p.key === r.key) : null),
       onClick: (r) => flyTo(ports.find((p) => p.key === r.key)),
     }) : stackedBars(pBody, {
-      rows: ports.slice(0, 15).map((p) => ({ key: p.key, label: p.name, sub: p.state, parts: { domestic: p.domestic, imports: p.imports, exports: p.exports }, total: p.tons, text: `${count3(p.tons)} t` })),
+      rows: ranked.slice(0, 15).map((p) => ({ key: p.key, label: p.name, sub: p.state, parts: { domestic: p.domestic, imports: p.imports, exports: p.exports }, total: p.tons, text: `${count3(p.tons)} t` })),
       keys: PK, fmt: (x) => `${count3(x)} t`, ariaLabel: "Busiest ports by tonnage",
       onHover: (x) => portHover(x ? ports.find((p) => p.key === x.row.key) : null),
       onClick: (x) => flyTo(ports.find((p) => p.key === x.row.key)),

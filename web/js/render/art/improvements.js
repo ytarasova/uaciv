@@ -6,6 +6,8 @@
 //     a road with exactly two links of its class is a smooth quadratic curve through the centre, so a run of links
 //     reads as one winding road rather than a zigzag; junctions and dead ends are straight spokes. Rail sharing a link
 //     with a road is shifted to one side so the two read as parallel lines.
+//   * Metro lines (infrastructure.json `metro`, optional) are drawn from their own polylines in map km, in each line's
+//     colour over a dark casing, wider for a system with more passengers, with a white dot at each stop.
 //   * Ports and airports are small painted glyphs (sprites, sized in css px by zoom and by rank / hub class).
 //   * Trade routes are dashed caravan arcs between the two anchor cities (the ends of trade.json `path`), weighted by
 //     value and coloured by the dominant mode, with a cart / boat / barrel marker at the middle. Static: no animation.
@@ -14,6 +16,7 @@
 //   prepareNetwork(w, infra) → net                     once per data load
 //   drawRoads(ctx, net, vp, o) / drawRail(ctx, net, vp, o)   world transform (km), o = the static-layer options
 //   ROAD_MIN_RPX, MAJOR_MIN_RPX, RAIL2_MIN_RPX           zoom thresholds (hex radius in css px)
+//   prepareMetro(metro) → systems; drawMetro(ctx, systems, vp, o); METRO_MIN_RPX   metro lines (world transform)
 //   portTier(port), drawPort(ctx, x, y, sizeKm, opts), drawAirport(ctx, x, y, sizeKm, opts)   (any transform)
 //   prepareRoutes(w, trade) → routes; drawTradeRoutes(ctx, routes, vp, o); hitRoute(routes, x, y, Rpx, s)
 //   MODE_STYLE                                          per FAF mode: colour, dash, marker kind, label
@@ -226,6 +229,71 @@ export function drawRail(ctx, net, vp, o) {
     }
   }
   ctx.globalAlpha = a0;
+}
+
+// --- metro ----------------------------------------------------------------------------------------------------------
+
+export const METRO_MIN_RPX = 24; // from a close region view in, and in the City View
+
+/**
+ * infrastructure.json `metro` ([{passengers, lines: [{colour, paths: [[x, y, …]], stations: [x, y, …]}]}]) → systems
+ * with Path2D lines and a bounding box. A system's lines are drawn wider the more passengers it carried (square root of
+ * its share of the busiest; a system without a figure gets the narrowest).
+ */
+export function prepareMetro(metro) {
+  const list = Array.isArray(metro) ? metro : [];
+  const most = Math.max(1, ...list.map((m) => m.passengers || 0));
+  return list.map((m) => {
+    const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    const grow = (x, y) => {
+      box.x0 = Math.min(box.x0, x); box.y0 = Math.min(box.y0, y);
+      box.x1 = Math.max(box.x1, x); box.y1 = Math.max(box.y1, y);
+    };
+    const lines = (m.lines || []).map((l) => {
+      const path = new Path2D();
+      for (const pts of l.paths || []) {
+        for (let i = 0; i + 1 < pts.length; i += 2) {
+          if (i) path.lineTo(pts[i], pts[i + 1]);
+          else path.moveTo(pts[i], pts[i + 1]);
+          grow(pts[i], pts[i + 1]);
+        }
+      }
+      return { colour: l.colour || "#888888", path, stations: l.stations || [] };
+    });
+    return { ...box, k: m.passengers ? 0.65 + 0.35 * Math.sqrt(m.passengers / most) : 0.65, lines };
+  });
+}
+
+/** Metro lines: a dark casing, the line's colour, then a white dot with a dark ring at each stop. */
+export function drawMetro(ctx, systems, vp, o) {
+  if (!systems?.length || o.Rpx < METRO_MIN_RPX) return;
+  const s = vp.s;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const m of systems) {
+    if (m.x1 < vp.x0 || m.x0 > vp.x1 || m.y1 < vp.y0 || m.y0 > vp.y1) continue;
+    const w = clamp(0.32 * s, 1.6, 7) * m.k; // css px
+    ctx.strokeStyle = "rgba(24,20,18,.8)";
+    ctx.lineWidth = (w + 1.8) / s;
+    for (const l of m.lines) ctx.stroke(l.path);
+    for (const l of m.lines) {
+      ctx.strokeStyle = l.colour;
+      ctx.lineWidth = w / s;
+      ctx.stroke(l.path);
+    }
+    const r = clamp(0.22 * s, 1.1, 4.5) * m.k / s;
+    ctx.fillStyle = "#fbfaf6";
+    ctx.strokeStyle = "rgba(24,20,18,.9)";
+    ctx.lineWidth = Math.max(0.6, r * s * 0.4) / s;
+    for (const l of m.lines) {
+      for (let i = 0; i + 1 < l.stations.length; i += 2) {
+        ctx.beginPath();
+        ctx.arc(l.stations[i], l.stations[i + 1], r, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  }
 }
 
 // --- shared sprite helpers -------------------------------------------------------------------------------------------

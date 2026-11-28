@@ -519,12 +519,18 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
              "x": …, "y": …, "cell": 9123, "county": "48201", "cbsa": "26420", "state": "TX"}],     // sorted by rank
   "airports": [{"id": "ATL", "name": "Hartsfield/Jackson Atlanta International", "city": "Atlanta", "hub": "L|M|S|N|null",
                 "enplanements": 51459786, "enplanements_prev": 52511402, "cargo_lbs": 2864017498 | null, "year": 2025,
-                "x": …, "y": …, "cell": …, "county": …, "cbsa": …, "state": "GA"}]   // sorted by enplanements, desc
+                "x": …, "y": …, "cell": …, "county": …, "cbsa": …, "state": "GA"}],  // sorted by enplanements, desc
+  "metro": [{"city": "ua-kyiv", "name": "Kyiv Metro", "kind": "subway|light_rail", "passengers": 319000000 | null,
+             "year": 2021 | null,                                  // optional: an edition may ship it; none must
+             "lines": [{"ref": "M1", "name": "Sviatoshynsko-Brovarska line", "colour": "#ff0000",
+                        "paths": [[x, y, x, y, …], …],              // the track, map km polylines
+                        "stations": [x, y, x, y, …]}]}]             // its stops, map km
 }
 ```
 
 * **Links** join **neighbouring** cells, at least one end on US land (`owner >= 0`) and neither end foreign land
-  (`owner == -2`). Each line is sampled every 4 km, gaps are filled by a hex line walk, and a cell the line only clips
+  (`owner == -2`) in the U.S. build. An edition may also draw its neighbours' lines in the margin (both ends
+  `owner == -2`) and bridges over water (`owner == -1`); `check()` fails a line that stops in water short of the frame. Each line is sampled every 4 km, gaps are filled by a hex line walk, and a cell the line only clips
   at a corner is dropped (so a road along a row boundary does not zigzag). A pair appears once, with its best class
   (an Interstate link is never also a major link). Rail samples inside Canada or Mexico are dropped.
 * **Road classes**: 0 = every NE road with `level == "Interstate"`; 1 = other roads at NE scale rank ≤ 6 plus
@@ -537,7 +543,14 @@ and `faa_airports` (both in `pipeline/sources/transport_hubs.py`). About 200 kB.
   `cargo_lbs` (all-cargo landed weight) null when it is not in the cargo table (not zero cargo).
 * A site's `cell` is the US land cell at its point, else the nearest within 2 hexes; `x`/`y` stay the true position (a
   port's may be on water). `county`/`cbsa` come from that cell's centre county (OMB delineation, cities.json ids only).
-  Tons and pounds are as published (short tons, landed lbs).
+  Tons and pounds are as published (short tons, landed lbs). A port or airport may be shown without a figure (`tons`,
+  `rank`, `enplanements`, `year` null): the tooltip says so (`layers.port_no_figure`) and the rankings leave it out. An
+  airport may carry `passengers` (arrivals and departures) beside `enplanements`.
+* **Metro** (optional): one entry per city's system, drawn with the rail switch from the region view in
+  (`render/art/improvements.js` `drawMetro`, z 62, over the city tiles, so the City View shows it too). Lines are
+  polylines, not hex links: a metro is one to a few hexes across. Each line is stroked in its `colour` over a dark
+  casing, wider the more `passengers` its system carried (square root of its share of the busiest; null: narrowest),
+  with a dot at each stop. `city` is a cities.json id.
 
 ### trade.json (eager)
 
