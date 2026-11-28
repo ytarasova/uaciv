@@ -13,7 +13,7 @@ Run `uv run python -m pipeline serve` from the project root and open
 
 **First version (27 November 2026).** Adds the `ua` edition and makes it this fork's default: the map (3,568 land hexes
 at 8 km), the 27 regions and 139 raions, 183 cities and towns, the five yields from SSSU's 2021 figures, ten lenses,
-48 power plants, roads, rail, 32 airports and 8 World Heritage properties. The 26 cities of Donetsk and Luhansk
+48 power plants, roads, rail, 32 airports (31 since the text review: Mykolaiv is closed) and 8 World Heritage properties. The 26 cities of Donetsk and Luhansk
 oblasts occupied since 2014 (by the Ministry for Reintegration's list, by KATOTTG code) have no economic figures, and
 the other cities there are apportioned on the government-controlled population. Engine: panels and the hex tooltip read a
 row's `population_year` (for Crimea's and Sevastopol's 2014 count). The world map now draws Ukraine and Russia from
@@ -204,6 +204,10 @@ Built by `pipeline/ukraine_resources.py`.
   hydro, 4 nuclear, 2 gas). WRI records no capacity year for Ukrainian plants (its data are of about 2017-2019); it has
   no wind farms and few gas-fired combined heat and power plants. Plants built, closed or destroyed since are not
   reflected.
+* **Plant names**: WRI's are Russian forms ("Kiev", "Zaporozhye", "Kremenchug") or typos ("Dneipro",
+  "Karkov"). `ukraine_resources.py` `PLANT_NAMES` maps each to the national transliteration (Cabinet of Ministers
+  resolution No. 55 of 27 January 2010) as the operators name them in English (Kyiv HPP, Zaporizhzhia NPP, Kremenchuk
+  HPP, Middle Dnipro HPP in Kamianske, Vuhlehirska TPP), and two owners (Donbasenergo, Siverskodonetsk CHP).
 * Crimea's WRI plants (Activ Solar's parks, built in 2011-2013) are drawn where they are, but Crimea's and Sevastopol's
   rows carry no `energy` or `land` total (rule 3).
 * Regions' `land` is the mean of the hex land-cover shares, as in the other editions.
@@ -216,7 +220,7 @@ Built by `pipeline/ukraine_layers.py`, reusing `malaysia_layers.py`'s shapefile 
 |---|---|---|
 | Roads | Natural Earth 1:10m roads | Scale rank 8 or less, snapped to hex links; class 0 (main highway) is rank 5 or less. Map art, not a survey |
 | Rail | Natural Earth 1:10m railroads | Tier 0 (main line) is rank 5 or less, the rest secondary lines |
-| Airports | OurAirports | Every large, medium or small airport with an IATA code inside Ukraine's borders (32, Simferopol and Sevastopol-Belbek among them). **No passenger counts**: no open source gives 2021 passengers by airport, so the class is OurAirports' type (`hub` L, M, S) and the list is ordered by type, then name |
+| Airports | OurAirports | Every large, medium or small airport with an IATA code inside Ukraine's borders (31, Simferopol and Sevastopol-Belbek among them). OurAirports names Mykolaiv "[CLOSED]": it is left out. Names and towns OurAirports gives in Russian-style or old spellings are mapped to the national transliteration (`AIRPORT_NAMES`: Kropyvnytskyi, Berdiansk, Ihor Sikorskyi, Havryshivka, Suprunivka, Kakhnivka; the Kamianets-Podilskyi airfield's town, which OurAirports gives as another place). **No passenger counts**: no open source gives 2021 passengers by airport, so the class is OurAirports' type (`hub` L, M, S) and the list is ordered by type, then name |
 | Wonders | UNESCO World Heritage via Wikidata (CC0) | The eight properties of Ukraine, ordered by name, not ranked. Sub-items (527-001) and extensions (1133bis) are merged into their property. A hand table in `ukraine_layers.py` (`SERIAL_COMPONENTS`, each row citing the property's UNESCO page) places the three serial properties at one Ukrainian component: the Struve Geodetic Arc at the Staro-Nekrasivka point (Odesa Oblast), the Carpathian beech forests at the Uholka-Shyrokyi Luh massif (Zakarpattia), the wooden tserkvas at St George's Church, Drohobych (Lviv Oblast). The Danube Delta, which Wikidata gives Ukraine as a country of, is Romania's property on UNESCO's list and is left out |
 
 ## Left out, and why

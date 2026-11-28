@@ -21,6 +21,20 @@ from .malaysia_layers import EARTH, OURAIRPORTS_URL, RAIL_MAIN_SCALERANK, RAIL_T
 HUBS = {"L": "Large airport", "M": "Medium airport", "S": "Small airport", "N": "Other airport"}
 HUB_OF_TYPE = {"large_airport": "L", "medium_airport": "M", "small_airport": "S"}
 WINDOW = (18.8, 43.2, 42.7, 53.8)  # lon/lat of the hex grid, as pipeline/ukraine.py BBOX
+# OurAirports' names and towns where they are Russian-style or old transliterations, in Ukraine's national
+# transliteration (Cabinet of Ministers resolution No. 55 of 27 January 2010) and the town's current name (Kirovohrad
+# has been Kropyvnytskyi since 14 July 2016). KCP's OurAirports town, "Kamyan'ka", is another place: the airfield is
+# Kamianets-Podilskyi's. IATA code -> (name, town).
+AIRPORT_NAMES = {
+    "ERD": ("Berdiansk Airport", "Berdiansk"),
+    "IEV": ("Ihor Sikorskyi Kyiv International Airport (Zhuliany)", "Kyiv"),
+    "KCP": ("Kamianets-Podilskyi Airfield", "Kamianets-Podilskyi"),
+    "KGO": ("Kropyvnytskyi Airport", "Kropyvnytskyi"),
+    "KHU": ("Kremenchuk Airfield (Kakhnivka)", "Kremenchuk"),
+    "OZH": ("Zaporizhzhia International Airport", "Zaporizhzhia"),
+    "PLV": ("Poltava Airport (Suprunivka)", "Poltava"),
+    "VIN": ("Vinnytsia International Airport (Havryshivka)", "Vinnytsia"),
+}
 INFRA_RULES = {
     "roads": "Natural Earth 1:10m roads at scale rank 8 or less, sampled every 4 km and snapped to hex-centre links. "
              "Class 0 (main highways): scale rank 5 or less; class 1: scale rank 6 to 8. Natural Earth is map art, not "
@@ -107,9 +121,10 @@ def road_rail_links(source_dir, grid, xy, owners):
 
 
 def airport_rows(source_dir, where, inside):
-    """Airports with an IATA code inside Ukraine's borders (by position), classed by OurAirports type."""
+    """Airports with an IATA code inside Ukraine's borders (by position), classed by OurAirports type. An airport
+    OurAirports names "[CLOSED]" (Mykolaiv) is left out, as are its "closed" types."""
     with (source_dir / "ourairports.csv").open(encoding="utf-8-sig", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["iata_code"] and r["type"] in HUB_OF_TYPE
+        rows = [r for r in csv.DictReader(f) if r["iata_code"] and r["type"] in HUB_OF_TYPE and "[CLOSED]" not in r["name"]
                 and WINDOW[0] < float(r["longitude_deg"]) < WINDOW[2] and WINDOW[1] < float(r["latitude_deg"]) < WINDOW[3]]
     regions = inside([float(r["longitude_deg"]) for r in rows], [float(r["latitude_deg"]) for r in rows])
     out = []
@@ -119,7 +134,8 @@ def airport_rows(source_dir, where, inside):
         at = where.place(float(r["longitude_deg"]), float(r["latitude_deg"]), settle=False)
         if at is None:
             continue
-        out.append(dict(id=r["iata_code"], name=r["name"], city=r["municipality"] or None, hub=HUB_OF_TYPE[r["type"]],
+        name, city = AIRPORT_NAMES.get(r["iata_code"], (r["name"], r["municipality"] or None))
+        out.append(dict(id=r["iata_code"], name=name, city=city, hub=HUB_OF_TYPE[r["type"]],
                         enplanements=None, enplanements_prev=None, cargo_t=None, year=None, **at))
     return sorted(out, key=lambda a: ("LMS".index(a["hub"]), a["name"]))
 

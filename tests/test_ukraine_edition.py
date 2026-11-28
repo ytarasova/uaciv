@@ -423,8 +423,8 @@ class NamesTest(unittest.TestCase):
 
     RUSSIAN_FORMS = ("Kiev", "Zaporozhye", "Zaporizhia", "Kirovograd", "Kremenchug", "Karkov", "Dneipro", "Vinnitsa",
                      "Gavyryshivka", "Igor Sikorsky", "Berdyansk", "Suprunovka", "Kakhnovka", "Kam'yanets",
-                     "Slavyansk", "Mironovskaya", "Kurakhov ", "Vuglegirska", "Zuevskaya", "Nikolayevka", "Ohotnikovo",
-                     "Mityaevo", "Perovo", "Dunayskaya", "Limanskaya", "Priozernaya", "Voznesenk ", "Bolgrad",
+                     "Slavyansk", "Mironovskaya", "Kurakhov", "Vuglegirska", "Zuevskaya", "Nikolayevka", "Ohotnikovo",
+                     "Mityaevo", "Perovo", "Dunayskaya", "Limanskaya", "Priozernaya", "Voznesenk", "Bolgrad",
                      "Severodonetsk", "Donbascenergo", "Dniprodzerzhynsk", "Rouno")
 
     def test_no_russian_or_misspelt_form_anywhere(self):
@@ -432,7 +432,7 @@ class NamesTest(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for form in self.RUSSIAN_FORMS:
                 with self.subTest(file=path.name, form=form):
-                    self.assertNotIn(form, text)
+                    self.assertNotRegex(text, rf"\b{re.escape(form)}\b")
 
     def test_airports_are_open_and_in_their_own_city(self):
         airports = {a["id"]: a for a in load("infrastructure")["airports"]}
