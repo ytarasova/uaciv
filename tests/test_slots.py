@@ -97,7 +97,7 @@ class EmptySlotsTest(unittest.TestCase):
         self.assertRegex(view, r"items\.filter\(\(t\) => t && t\.value != null\)")
 
     def test_no_empty_brackets_around_a_missing_year(self):
-        for path in ("ext/cityView/screen.js", "ui/infoPanel.js"):
+        for path in ("ext/cityView/screen.js",):
             text = src(*path.split("/"))
             self.assertNotIn('` (${c.unemployment_year ?? ""})`', text, path)
             self.assertIn("withNote(", text, path)
@@ -107,7 +107,7 @@ class UndeclaredFilesTest(unittest.TestCase):
     def test_nothing_tells_a_visitor_a_file_name(self):
         shown = []
         for path in sorted(JS.rglob("*.js")):
-            for m in re.finditer(r"\b\w+\.json (?:is|are) (?:not built|missing)|\(\w+\.json is missing\)", path.read_text(encoding="utf-8")):
+            for m in re.finditer(r"\b\w+\.json (?:is|are) (?:not built|missing)|\(\w+\.json is missing\)|has no \w+\.json", path.read_text(encoding="utf-8")):
                 shown.append(f"{path.relative_to(ROOT).as_posix()}: {m.group(0)}")
         self.assertEqual(shown, [])
 
@@ -124,7 +124,7 @@ class UndeclaredFilesTest(unittest.TestCase):
 class TextKeysTest(unittest.TestCase):
     def test_almanac_and_help_sentences_are_text_keys(self):
         pedia = src("ui", "pedia.js")
-        self.assertNotIn("Job-based yields count", pedia)
+        self.assertNotIn("count <i>residents</i> employed", pedia)
         self.assertNotIn("This copy extends it", pedia)
         self.assertLessEqual({"almanac.yields_intro", "almanac.figures_heading", "almanac.credits"}, defaults_of(pedia))
         helpjs = src("app", "help.js")

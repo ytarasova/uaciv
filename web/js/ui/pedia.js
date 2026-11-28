@@ -60,7 +60,7 @@ export function initPedia(data) {
       ${h2("terrain", "🗺️", TERMS.region.many)}
       ${rich("almanac.regions", { year: data.nation.year ?? "", gdp_year: data.nation.nation.gdp_year ?? "", vintage: data.nation.vintage ?? "",
         gdp_part: data.nation.gdp_vintage ? `; GDP from ${data.nation.gdp_vintage}` : "" })}
-      ${data.states ? "" : `<p class="muted">This data build has no states.json, so state panels show names and cities only.</p>`}`,
+      ${data.states ? "" : `<p class="muted">This map has no figures by ${esc(TERMS.region.one.toLowerCase())}, so its panels show names and cities only.</p>`}`,
     Terrain: () => {
       const t = data.w?.tables || resolveTables(data.world.tables);
       const hasCover = Array.isArray(data.world.cover);
