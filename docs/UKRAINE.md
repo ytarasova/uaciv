@@ -13,7 +13,9 @@ Run `uv run python -m pipeline serve` from the project root and open
 
 **First version (27 November 2026).** Adds the `ua` edition and makes it this fork's default: the map (3,568 land hexes
 at 8 km), the 27 regions and 139 raions, 183 cities and towns, the five yields from SSSU's 2021 figures, ten lenses,
-48 power plants, roads, rail, 32 airports and 8 World Heritage properties. Engine: panels and the hex tooltip read a
+48 power plants, roads, rail, 32 airports and 8 World Heritage properties. The 26 cities of Donetsk and Luhansk
+oblasts occupied since 2014 (by the Ministry for Reintegration's list, by KATOTTG code) have no economic figures, and
+the other cities there are apportioned on the government-controlled population. Engine: panels and the hex tooltip read a
 row's `population_year` (for Crimea's and Sevastopol's 2014 count). The world map now draws Ukraine and Russia from
 Natural Earth's Ukraine point of view, so Crimea is in Ukraine there too. Not yet built: City View districts and
 citizens, trade, military, disasters, ports, mines and oil and gas fields (see "Left out").
@@ -32,8 +34,9 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
    2014 population, with `population_year: 2014`, and every other figure is null ("no data"), never zero and never an
    occupation-era figure. (`CrimeaAndSevastopolTest`)
 4. **Donetsk and Luhansk.** Population covers the whole oblast (SSSU's estimates); GRP, employees and wages cover only
-   the government-controlled parts. Wherever the two are combined (GRP per person, city estimates), the text pack and
-   the Almanac say so. (`DonbasTest`)
+   the government-controlled parts. The cities of the parts occupied since 2014 therefore have no economic figures; the
+   other cities there are apportioned on the government-controlled part's population, and the two oblasts' GRP per
+   person divides by it. The text pack and the Almanac say so. (`DonbasTest`)
 5. **City economy is an estimate.** No city-level economic figures are published. A city's yields, jobs and GRP are its
    oblast's apportioned by its share of the oblast's population, and the banner tooltip and City View (through the
    city's `full` name: "estimated from <oblast> figures by population share"), the city panel and the Almanac say so.
@@ -53,6 +56,7 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [SSSU, via data.gov.ua: Gross regional product at current prices](https://data.gov.ua/dataset/6e24b7d1-218f-4899-b187-19de3ad1ded6) | 2021 | Creative Commons Attribution (data.gov.ua) | Gold (GRP) |
 | [SSSU, via data.gov.ua: Enterprise Labour Survey](https://data.gov.ua/dataset/857e0f8d-c1d8-4fd2-a43b-5016e46435b1) | 2021 annual | Creative Commons Attribution (data.gov.ua) | Food, Production, Science and Culture (employees by KVED section); jobs by industry; average wage |
 | [SSSU, via data.gov.ua: Labour Force Survey, annual](https://data.gov.ua/dataset/64f52dac-f2a8-4d84-9e26-294a92746828) | 2021 annual | Creative Commons Attribution (data.gov.ua) | Unemployment |
+| [Ministry for Reintegration of the Temporarily Occupied Territories, via the Verkhovna Rada's legislation portal: List of territories where hostilities are (were) conducted or temporarily occupied by the Russian Federation (order No. 309 of 22.12.2022), section II](https://zakon.rada.gov.ua/laws/show/z1668-22) | Edition of 20 March 2025 | No licence stated (an official act, which Ukrainian copyright law does not protect) | Which settlements were outside government control on 1 January 2022 |
 | [National Bank of Ukraine: official hryvnia rate](https://bank.gov.ua/en/markets/exchangerates) | 2021 | Cited as the National Bank of Ukraine's (no licence stated) | The 2021 dollar rate quoted in the Almanac |
 | [NOAA NCEI (via ERDDAP): ETOPO1 Global Relief Model](https://www.ncei.noaa.gov/products/etopo-global-relief-model) | ETOPO1, 1 arc-minute | Public domain | Elevation, relief and water depth |
 | [Impact Observatory, Microsoft and Esri: Sentinel-2 10m Land Use/Land Cover](https://livingatlas.arcgis.com/landcover/) | Latest annual map | CC BY 4.0 | Terrain colours; Forest, Cropland and Built-up lenses |
@@ -68,7 +72,9 @@ CC BY 4.0 unless stated otherwise. HDX lists the COD-GZ gazetteer as "Creative C
 Intergovernmental Organisations"; HDX's pages answered automated requests with a challenge at build time (HTTP 202 or
 403), so the COD-AB licence is taken to be the same as the gazetteer's (both are OCHA's Ukraine CODs from Kartographia):
 check it on the dataset page before publishing. The NBU states no licence for its rate archive; the edition quotes one
-mean rate as a fact, with attribution. WDPA (Protected Planet) is not used: its terms forbid commercial use.
+mean rate as a fact, with attribution. The Ministry's list is an official act published on the Verkhovna Rada's portal; the portal states no
+licence, and the Law of Ukraine "On Copyright and Related Rights" does not extend copyright to official acts of state
+bodies, so the edition reads it and cites it. WDPA (Protected Planet) is not used: its terms forbid commercial use.
 
 **Map.** Lambert azimuthal equal-area centred at 31.2°E 48.5°N (`+proj=laea +lat_0=48.5 +lon_0=31.2 +datum=WGS84`).
 Hexes have an 8 km radius: **3,568 land hexes** on a 119×100 grid (Ukraine is about 7.5% of the lower 48's area, so the
@@ -103,9 +109,31 @@ Crimean towns are not on the map: SSSU has no settlement figures for them after 
 yields and its GRP are its oblast's multiplied by its share of the oblast's residents (`estimate_share`, with
 `estimated: true`), so a city's GRP per person is its oblast's. Its `full` name ends "estimated from <oblast> figures by
 population share", which the banner tooltip, the City View header and the city panel show; in Donetsk and Luhansk
-oblasts it adds that the economic figures cover only the government-controlled part and the population the whole
-oblast. Rates are not apportioned: cities other than Kyiv have no unemployment or wage. Raion-level figures exist only
+oblasts the share is of the **government-controlled part's** residents, and the label says so. Rates are not apportioned: cities other than Kyiv have no unemployment or wage. Raion-level figures exist only
 for wages, which are not a yield, so no raion apportioning is used. Kyiv's figures are its own; Sevastopol's are null.
+
+**Cities occupied since 2014 (rule 4).** SSSU's 2021 Donetsk and Luhansk figures cover only the government-controlled
+parts, so a city outside government control before 2022 has no share of them. Which settlements those are comes from
+section II of the Ministry for Reintegration's list of temporarily occupied territories (order No. 309 of 22.12.2022,
+edition of 20 March 2025 pinned, `pipeline/ukraine_economy.py` `occupied_prefixes`): every unit, by KATOTTG code (a
+whole raion, a hromada or a settlement), whose occupation began before 1 January 2022 and had not ended by then. In
+Donetsk Oblast that is the Horlivskyi, Donetskyi and Kalmiuskyi raions and seven villages; in Luhansk Oblast the
+Alchevskyi, Dovzhanskyi, Luhanskyi and Rovenkivskyi raions and two villages (from 2015). A settlement is matched by its
+code prefix, never by name, so the Pervomaisk in Luhansk Oblast is on the list and the one in Mykolaiv Oblast is not.
+These **26 cities** keep SSSU's population estimate and have every yield, job and GRP figure null, with
+`occupied_since: 2014` and a label saying they were outside government control from 2014 and that SSSU's oblast figures
+cover only the government-controlled part: Donetsk, Luhansk, Makiivka, Horlivka, Alchevsk, Khrustalnyi, Yenakiieve,
+Kadiivka, Dovzhansk, Khartsyzk, Chystiakove, Antratsyt, Shakhtarsk, Snizhne, Rovenky, Brianka, Sorokyne, Pervomaisk
+(Luhansk Oblast), Yasynuvata, Khrestivka, Holubivka, Perevalsk, Debaltseve, Dokuchaievsk, Molodohvardiisk and
+Sukhodilsk. (The list dates Debaltseve's raion from 7 April 2014, though the town itself was taken in February 2015.)
+
+**The government-controlled population** of each oblast is its 1 January 2022 population minus its settlements on that
+list (SSSU table 225's settlements add up to the oblast exactly; checked at build time): **1,789,844 of 4,059,372** in
+Donetsk Oblast and **627,294 of 2,102,921** in Luhansk Oblast. It is `controlled_population`, and also the oblast's
+`gdp_population` and `employed_population`, so GRP per person (₴158,296 and ₴83,111) and the share of residents in work
+divide by it. The other cities of the two oblasts are apportioned on it: Kramatorsk's share is 8.2% of the controlled
+population. Ukraine's `gdp_population` and `employed_population` likewise leave the occupied parts out (37,422,180
+residents), while its population stays SSSU's 41,167,335.
 
 ## Economy
 
@@ -121,8 +149,8 @@ Built by `pipeline/ukraine_economy.py` (standard library only, so the tests run 
 
 **Gold is GRP in current 2021 hryvnias.** The 25 regions add up exactly to Ukraine's GDP, ₴5,450,849 million (checked
 at build time). Crimea and Sevastopol are "NA" since 2014; Donetsk and Luhansk cover the government-controlled parts
-(₴283,326 million and ₴52,135 million). GRP per person divides by the residents on 1 January 2022 (`gdp_population`), so
-for Donetsk and Luhansk it is understated. SSSU publishes no GRP by industry for regions, so there is no GDP-by-industry
+(₴283,326 million and ₴52,135 million). GRP per person divides by the residents on 1 January 2022 (`gdp_population`): in
+Donetsk and Luhansk, those of the government-controlled part (see "Cities"). SSSU publishes no GRP by industry for regions, so there is no GDP-by-industry
 breakdown.
 
 **Employees.** The Enterprise Labour Survey covers legal entities and their units with **10 or more employees**: small
@@ -217,6 +245,10 @@ Each is the smallest choice the rules allow.
   ranked by population with the 2022 cities.
 * **Odesa's historic centre** (inscribed 2023) is shown as a World Heritage property although it postdates the 2022
   baseline: the baseline applies to statistics, and the rule text says when it was inscribed.
+* **Occupied before 2022**: the Ministry's current list (edition of 20 March 2025) read for units whose occupation
+  began before 1 January 2022 and had not ended by then. It lists the 2014 raions whole, as the 2020 raion reform drew
+  them along the 2014-2022 contact line. No machine-readable copy was found on data.gov.ua, so the pipeline reads the
+  portal's printable HTML.
 * **Growth window**: 2011 to 2022, the widest window the SDMX series gives on current methodology for every region.
 * **Employees as the base for a share of residents**: the residents on 1 January 2022 (no `employed_population`), the
   nearest published count to the 2021 survey.

@@ -319,7 +319,7 @@ def capitals():
             if f["properties"]["adm_p_lvl"] in (0, 1)}
 
 
-def city_sites(settlements, regions, state_rows, grid, xy, owners):
+def city_sites(settlements, regions, state_rows, grid, xy, owners, occupied):
     """Cities: Kyiv and Sevastopol (regions that are cities, so their figures are the region's), then every settlement
     of CITY_MIN+ residents on 1 January 2022 (SSSU), placed at its gazetteer point. Each takes the hex at its point if
     that hex is its region's and free, else the nearest free hex of its region."""
@@ -340,14 +340,14 @@ def city_sites(settlements, regions, state_rows, grid, xy, owners):
         taken.add(cell)
         return round(x, 1), round(y, 1), int(cell)
 
-    def city(id, name, full, code, people, lon, lat, footprint=None, **extra):
+    def city(id, name, full, code, people, lon, lat, footprint=None, since=None, **extra):
         region = regions.index(code)
         row = state_rows[region]
         x, y, cell = place(region, lon, lat)
         return dict(id=id, name=name, full=full, states=[row["abbr"]], metro=people >= METRO_MIN,
                     capital=code == "UA80", x=x, y=y, cell=cell, footprint=sorted(footprint or [cell]),
                     **{**economy.blank(), "population": people, "population_year": POP_YEAR,
-                       **economy.city_fields(code, row, people), **extra})
+                       **economy.city_fields(code, row, people, since), **extra})
 
     kyiv, sev = state_rows[regions.index("UA80")], state_rows[regions.index("UA85")]
     out.append(city("ua-kyiv", "Kyiv", "Kyiv, the capital (a city with the status of a region): its own figures", "UA80",
@@ -366,11 +366,26 @@ def city_sites(settlements, regions, state_rows, grid, xy, owners):
         name, lon, lat = names[code]
         region = economy.region_of(code)
         row = state_rows[regions.index(region)]
-        out.append(city(f"ua-{code[2:14]}", name,
-                        f"{name}, {row['name']} · {economy.estimate_note(row['name'], region)}", region, people, lon, lat))
+        since = economy.is_occupied(code, occupied)  # by KATOTTG code, never by name
+        note = economy.occupied_note(row["name"], since) if since else economy.estimate_note(row["name"], region)
+        out.append(city(f"ua-{code[2:14]}", name, f"{name}, {row['name']} · {note}", region, people, lon, lat,
+                        since=since))
     if missing:
         raise ValueError(f"settlements with no gazetteer point: {missing}")
     return sorted(out, key=lambda c: -c["population"])
+
+
+def controlled_population(pop_regions, settlements, occupied):
+    """{region: residents of its government-controlled part} for Donetsk and Luhansk (rule 4): the oblast's 1 January
+    2022 population minus its settlements that the Ministry's list gives as occupied before that day."""
+    out = {}
+    for code in economy.PARTIAL_ECONOMY:
+        mine = [(c, n) for c, _, n in settlements if c.startswith(code)]
+        if sum(n for _, n in mine) != pop_regions[code]:
+            raise ValueError(f"{code}: settlements do not add up to the oblast")
+        out[code] = pop_regions[code] - sum(n for c, n in mine if economy.is_occupied(c, occupied))
+        print(f"    {code}: government-controlled population {out[code]:,} of {pop_regions[code]:,}")
+    return out
 
 
 def build(radius):
@@ -403,11 +418,13 @@ def build(radius):
         raise ValueError(f"SSSU raions with no OCHA raion: {sorted(unknown)}")
     econ = economy.Economy(SOURCE_DIR)
     states = [{"abbr": REGIONS[c][0], "name": REGIONS[c][1], "code": REGIONS[c][2], "pcode": c} for c in regions]
-    state_data = [{**s, **figures(c, series[c], econ), "ranks": {}} for s, c in zip(states, regions)]
+    occupied = economy.occupied_prefixes((SOURCE_DIR / "occupied_territories.html").read_text(encoding="utf-8"))
+    controlled = controlled_population(pop_regions, settlements, occupied)
+    state_data = [{**s, **figures(c, series[c], econ, controlled.get(c)), "ranks": {}} for s, c in zip(states, regions)]
     national = series["UA00"][POP_YEAR]
     if national != sum(pop_regions.values()):
         raise ValueError("Ukraine's population is not the sum of its 25 published regions")
-    places = city_sites(settlements, regions, state_data, grid, xy, owners)
+    places = city_sites(settlements, regions, state_data, grid, xy, owners, occupied)
     economy.add_ranks(state_data, places)
     cover_table = [{"id": 0, "key": "none", "name": "No cover sample"}] + [
         {"id": i, "key": key, "name": name, "color": color, "rule": "Dominant among Sentinel-2 land-cover samples."}
@@ -433,7 +450,8 @@ def build(radius):
     write("nation", {
         "country": "Ukraine", "year": POP_YEAR, "vintage": "SSSU estimates, 1 January 2022",
         "population_vintage": "SSSU present population, 1 January 2022 (Crimea and Sevastopol: 1 January 2014)",
-        "nation": {**econ.nation(published, national), "population": national,
+        "nation": {**econ.nation(published, national - sum(pop_regions[c] - n for c, n in controlled.items())),
+                   "population": national,
                    "growth": round(national / series["UA00"][economy.GROWTH_START] - 1, 4),
                    "growth_years": [economy.GROWTH_START, POP_YEAR], "population_year": POP_YEAR},
         "yields": economy.YIELDS, **econ.meta()})

@@ -13,9 +13,12 @@ calls in here; this module never imports it. The owner's rules (docs/UKRAINE.md)
 
 from __future__ import annotations
 
+import html
 import json
 import math
+import re
 from collections import defaultdict
+from datetime import date
 
 from .core.paths import RAW
 
@@ -60,6 +63,12 @@ REGIONS = {
 }
 NO_DATA_SINCE_2014 = ("UA01", "UA85")  # SSSU has published nothing for them since 1 January 2014
 PARTIAL_ECONOMY = ("UA14", "UA44")  # GRP, workers, wages: government-controlled parts only
+# The Ministry for Reintegration's list of temporarily occupied territories (order No. 309 of 22.12.2022, registered
+# z1668-22), the edition of 20.03.2025 pinned: each unit's KATOTTG code and the date its occupation began (and ended).
+# A unit occupied on BASELINE_DAY is outside government control for the baseline, so SSSU's oblast economy has no
+# share of it (docs/UKRAINE.md, rule 4).
+OCCUPIED_URL = "https://zakon.rada.gov.ua/laws/show/z1668-22/ed20250320/print"
+BASELINE_DAY = date(2022, 1, 1)
 CITY_REGIONS = ("UA80", "UA85")  # regions that are cities: a city there takes the region's own figures
 
 # KVED 2010 section (NACE rev. 2) -> industry key (Canada's and Malaysia's keys, so the industry icons resolve)
@@ -145,6 +154,16 @@ def register_sources(source):
                "lfs_annual.json": f"{DATA_GOV}/64f52dac-f2a8-4d84-9e26-294a92746828/resource/"
                                   "d0938af7-2917-4c30-bf44-3a55b0081486/download/"
                                   "dataset_default_integration_sssu_df_labor_force_a_latest.json"})
+    source("mintot_occupied", "List of territories where hostilities are (were) conducted or temporarily occupied by "
+           "the Russian Federation (order No. 309 of 22.12.2022), section II",
+           "Ministry for Reintegration of the Temporarily Occupied Territories of Ukraine, via the Verkhovna Rada's "
+           "legislation portal", "https://zakon.rada.gov.ua/laws/show/z1668-22",
+           "No licence stated (an official act, which Ukrainian copyright law does not protect)",
+           "Edition of 20 March 2025", ["Which settlements were outside government control on 1 January 2022"],
+           "Each temporarily occupied raion, hromada or settlement with its KATOTTG code and the date its occupation "
+           "began. Units occupied before 1 January 2022 (from 2014 and 2015: parts of Donetsk and Luhansk oblasts, "
+           "Crimea, Sevastopol) are outside government control for the baseline.", {
+               "occupied_territories.html": OCCUPIED_URL})
     source("nbu_rate", "Official hryvnia exchange rate, U.S. dollar, 2021", "National Bank of Ukraine",
            "https://bank.gov.ua/en/markets/exchangerates", "Cited as the National Bank of Ukraine's (no licence stated)",
            str(ECON_YEAR), ["The 2021 dollar rate given beside hryvnia figures"],
@@ -170,6 +189,42 @@ def is_raion_code(code):
 
 def is_settlement_code(code):
     return code.startswith("UA") and code[9:12] != "000" and code[12:14] == "00"
+
+
+def unit_prefix(code):
+    """The KATOTTG prefix every settlement of a listed unit starts with: region, raion, hromada or settlement."""
+    if is_region_code(code):
+        return code[:4]
+    if is_raion_code(code):
+        return code[:6]
+    return code[:9] if code[9:12] == "000" else code[:12]
+
+
+def occupied_prefixes(page, day=BASELINE_DAY):
+    """{KATOTTG prefix: year occupation began} of the units section II of the Ministry's list (the zakon.rada.gov.ua
+    page, HTML) gives as occupied on `day`: begun before it, and not ended by it. Section I (combat areas) is not read."""
+    start = page.find("II. Тимчасово окуповані")
+    if start < 0:
+        raise ValueError("the occupied-territories page has no section II")
+
+    def day_of(text):
+        m = re.fullmatch(r"(\d{2})\.(\d{2})\.(\d{4})", text)
+        return date(int(m[3]), int(m[2]), int(m[1])) if m else None
+
+    out = {}
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page[start:], re.S):
+        cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) < 3 or not re.fullmatch(r"UA\d{17}", cells[0]):
+            continue
+        began, ended = day_of(cells[2]), day_of(cells[3]) if len(cells) > 3 else None
+        if began and began < day and not (ended and ended <= day):
+            out[unit_prefix(cells[0])] = began.year
+    return out
+
+
+def is_occupied(code, prefixes):
+    """The year a settlement's occupation began if `prefixes` (occupied_prefixes) covers it, else None."""
+    return next((year for p, year in prefixes.items() if code.startswith(p)), None)
 
 
 def sdmx(path, want):
@@ -328,8 +383,10 @@ def yields_of(jobs, gdp):
             "culture": total(YIELD_INDUSTRIES["culture"])}
 
 
-def figures(code, series, econ):
-    """A region's row (states.json shape). `series` is its {year: population}; `econ` an Economy.
+def figures(code, series, econ, controlled=None):
+    """A region's row (states.json shape). `series` is its {year: population}; `econ` an Economy; `controlled` the
+    population of the government-controlled part, for Donetsk and Luhansk (rule 4): GRP per person and the share of
+    residents in work divide by it, as the economic figures cover only that part.
 
     Crimea and Sevastopol (rule 3): the 1 January 2014 population with `population_year` 2014, everything else null.
     """
@@ -341,6 +398,8 @@ def figures(code, series, econ):
     out.update(population=people, growth_years=[GROWTH_START, POP_YEAR],
                growth=round(people / start - 1, 4) if people and start else None)
     out.update(econ.region(code, people))
+    if controlled is not None:
+        out.update(controlled_population=controlled, gdp_population=controlled, employed_population=controlled)
     return out
 
 
@@ -376,14 +435,16 @@ class Economy:
                 "yields": yields_of(jobs, gdp)}
 
     def nation(self, regions, population):
-        """Ukraine: GRP as published (= the sum of the 25 regions), employees summed over the regions."""
+        """Ukraine: GRP as published (= the sum of the 25 regions), employees summed over the regions. `population` is
+        the residents the economic figures cover (without the parts of Donetsk and Luhansk occupied before 2022)."""
         jobs = defaultdict(int)
         for r in regions:
             for k, v in (r["jobs"] or {}).items():
                 jobs[k] += v
         rate = self.unemployment["UA00"]
         return {**blank(), "jobs": dict(jobs), "employed": sum(jobs.values()), "gdp": self.nation_grp,
-                "gdp_year": ECON_YEAR, "gdp_population": population, "unemployment": rate,
+                "gdp_year": ECON_YEAR, "gdp_population": population, "employed_population": population,
+                "unemployment": rate,
                 "unemployment_year": ECON_YEAR, "unemployment_by_year": {str(ECON_YEAR): rate},
                 "avg_wage": self.wages.get("UA00"), "avg_wage_year": ECON_YEAR,
                 "yields": yields_of(dict(jobs), self.nation_grp)}
@@ -402,19 +463,32 @@ def estimate_note(region_name, code):
     """The words every place that shows a city's estimated figures uses (rule 5), with rule 4's caveat."""
     note = f"estimated from {region_name} figures by population share"
     if code in PARTIAL_ECONOMY:
-        note += (" (the oblast's economic figures cover only its government-controlled part, its population the whole "
-                 "oblast)")
+        note += (" of the oblast's government-controlled population (its economic figures cover only the "
+                 "government-controlled part)")
     return note
 
 
-def city_fields(code, region_row, people):
-    """A city's figures: a city region's own (Kyiv; Sevastopol's are null), else its oblast's apportioned by
-    population share (rule 5). Rates (unemployment, wages) are not apportioned: not published, so null."""
+def occupied_note(region_name, year):
+    """The label of a city outside government control before the baseline (rule 4)."""
+    return (f"outside government control from {year}; SSSU's {region_name} figures cover only the government-controlled "
+            "part, so it has no economic figures")
+
+
+def city_fields(code, region_row, people, occupied=None):
+    """A city's figures: a city region's own (Kyiv; Sevastopol's are null), else its oblast's apportioned by its share
+    of the population the oblast's figures cover (rule 5): the government-controlled part's in Donetsk and Luhansk.
+    A city occupied before the baseline (`occupied`: the year it began) has no share: every figure null (rule 4).
+    Rates (unemployment, wages) are not apportioned: not published, so null."""
     if code in CITY_REGIONS:
         own = {k: region_row[k] for k in ("employed", "jobs", "gdp", "gdp_year", "gdp_population", "unemployment",
                                           "unemployment_year", "avg_wage", "avg_wage_year", "yields")}
         return {**own, "estimated": False}
-    share = people / region_row["population"]
+    if occupied:
+        return {"jobs": None, "employed": None, "gdp": None, "gdp_year": None, "gdp_population": None,
+                "unemployment": None, "unemployment_year": None, "avg_wage": None, "avg_wage_year": None,
+                "yields": {k: None for k in YIELD_KEYS}, "estimated": False,
+                "occupied_since": 2014 if occupied is True else occupied}
+    share = people / (region_row.get("controlled_population") or region_row["population"])
     jobs = region_row["jobs"]
     gdp = region_row["gdp"]
     scaled = {k: round(v * share) for k, v in jobs.items()} if jobs else None

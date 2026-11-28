@@ -204,6 +204,79 @@ class DonbasTest(unittest.TestCase):
         self.assertIn("government-controlled", estimate_note("Donetsk Oblast", "UA14"))
         self.assertNotIn("government-controlled", estimate_note("Lviv Oblast", "UA46"))
 
+    def test_cities_occupied_since_2014_have_no_economy(self):
+        cities = load("cities")
+        donetsk = next(c for c in cities if c["name"] == "Donetsk" and c["states"] == [DONETSK])
+        self.assertEqual(donetsk["population"], 901_645, "SSSU's estimate stays")
+        self.assertTrue(all(v is None for v in donetsk["yields"].values()), donetsk["yields"])
+        for key in ("jobs", "employed", "gdp", "unemployment", "avg_wage"):
+            self.assertIsNone(donetsk[key], key)
+        self.assertFalse(donetsk["estimated"])
+        self.assertEqual(donetsk["occupied_since"], 2014)
+        self.assertIn("outside government control from 2014", donetsk["full"])
+        self.assertIn("cover only the government-controlled part", donetsk["full"])
+        for name in ("Luhansk", "Makiivka", "Horlivka", "Alchevsk", "Debaltseve"):
+            city = next(c for c in cities if c["name"] == name)
+            self.assertTrue(all(v is None for v in city["yields"].values()), name)
+
+    def test_same_name_cities_are_told_apart_by_code_not_name(self):
+        pervomaisk = {c["states"][0]: c for c in load("cities") if c["name"] == "Pervomaisk"}
+        self.assertIn(LUHANSK, pervomaisk)
+        self.assertTrue(all(v is None for v in pervomaisk[LUHANSK]["yields"].values()))
+        others = [c for abbr, c in pervomaisk.items() if abbr != LUHANSK]
+        self.assertTrue(others, "the Pervomaisk outside Luhansk Oblast")
+        for c in others:
+            self.assertTrue(c["estimated"])
+            self.assertTrue(all(v is not None for v in c["yields"].values()), c["full"])
+
+    def test_controlled_cities_are_apportioned_on_the_controlled_population(self):
+        states, cities = by_abbr(), load("cities")
+        for abbr in (DONETSK, LUHANSK):
+            base = states[abbr]["gdp_population"]
+            self.assertLess(base, states[abbr]["population"], "the government-controlled part, not the oblast")
+            self.assertEqual(states[abbr]["controlled_population"], base)
+        kramatorsk = next(c for c in cities if c["name"] == "Kramatorsk")
+        self.assertTrue(kramatorsk["estimated"])
+        self.assertAlmostEqual(kramatorsk["estimate_share"], kramatorsk["population"] / states[DONETSK]["gdp_population"],
+                               places=5)
+        self.assertIn("government-controlled population", kramatorsk["full"])
+
+    def test_the_occupied_list_is_a_cited_official_source(self):
+        source = next(s for s in load("sources") if s["id"] == "mintot_occupied")
+        self.assertIn("Ministry", source["publisher"])
+        self.assertRegex(source["files"][0]["url"], r"^https://zakon\.rada\.gov\.ua/laws/show/z1668-22/ed\d{8}/print$")
+
+    def test_occupied_list_is_read_by_code_and_date(self):
+        from pipeline.ukraine_economy import is_occupied, occupied_prefixes
+
+        page = ("<p>I. Території бойових дій</p><table><tr><td>UA14160050000099999</td><td>x</td><td>07.04.2014</td>"
+                "<td></td></tr></table><p>II. Тимчасово окуповані Російською Федерацією території України</p><table>"
+                "<tr><td>UA14080000000098686</td><td>Вся територія Донецького району</td><td>07.04.2014</td><td></td></tr>"
+                "<tr><td>UA14140090060031382</td><td>с. Заїченко</td><td>07.04.2014</td><td> </td></tr>"
+                "<tr><td>UA44120010000044132</td><td>Гірська громада</td><td>23.06.2022</td><td></td></tr>"
+                "<tr><td>UA14120190010047280</td><td>м. Святогірськ</td><td>12.04.2014</td><td>05.07.2014</td></tr>"
+                "</table>")
+        prefixes = occupied_prefixes(page)
+        self.assertEqual(prefixes, {"UA1408": 2014, "UA1414009006": 2014})
+        self.assertTrue(is_occupied("UA14080030010048113", prefixes), "Donetsk city, in Donetskyi raion")
+        self.assertFalse(is_occupied("UA14140090010012345", prefixes), "another village of the same hromada")
+        self.assertFalse(is_occupied("UA44120010010012345", prefixes), "occupied in 2022: not before the baseline")
+        self.assertFalse(is_occupied("UA14160050010012345", prefixes), "section I lists combat areas, not occupation")
+
+    def test_city_fields_of_an_occupied_city_are_null(self):
+        from pipeline.ukraine_economy import city_fields
+
+        oblast = {"population": 1000, "controlled_population": 500, "jobs": {"agriculture": 100}, "gdp": 5_000_000,
+                  "yields": {"food": 100, "production": 10, "gold": 5_000_000, "science": 40, "culture": 10}}
+        got = city_fields("UA14", oblast, 250, occupied=True)
+        self.assertTrue(all(v is None for v in got["yields"].values()))
+        self.assertIsNone(got["jobs"])
+        self.assertIsNone(got["gdp"])
+        self.assertFalse(got["estimated"])
+        controlled = city_fields("UA14", oblast, 250)
+        self.assertEqual(controlled["estimate_share"], 0.5, "share of the government-controlled population")
+        self.assertEqual(controlled["yields"]["food"], 50)
+
 
 class CityEstimateTest(unittest.TestCase):
     """Rule 5."""
@@ -214,7 +287,7 @@ class CityEstimateTest(unittest.TestCase):
 
     def test_every_city_but_kyiv_and_sevastopol_is_labelled_an_estimate(self):
         for c in self.cities:
-            if c["id"] in ("ua-kyiv", "ua-sevastopol"):
+            if c["id"] in ("ua-kyiv", "ua-sevastopol") or c.get("occupied_since"):
                 continue
             region = self.states[c["states"][0]]
             with self.subTest(city=c["name"]):
@@ -226,7 +299,7 @@ class CityEstimateTest(unittest.TestCase):
             if not c.get("estimated"):
                 continue
             region = self.states[c["states"][0]]
-            share = c["population"] / region["population"]
+            share = c["population"] / region["gdp_population"]  # Donetsk and Luhansk: the controlled population
             with self.subTest(city=c["name"]):
                 self.assertAlmostEqual(c["estimate_share"], share, places=5)
                 for k in YIELDS:
