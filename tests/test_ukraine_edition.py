@@ -646,6 +646,202 @@ class NetworkTest(unittest.TestCase):
         self.assertIn(credit, load("text")["almanac.about"])
 
 
+class CityExtentTest(unittest.TestCase):
+    """Cities as large as their buildings: each footprint is the city's hex plus touching land hexes of Ukraine."""
+
+    @classmethod
+    def setUpClass(cls):
+        from pipeline.core.hexgrid import HexGrid
+
+        cls.world, cls.cities = load("world"), load("cities")
+        cls.grid = HexGrid(**cls.world["grid"])
+
+    def test_footprints_are_contiguous_land_inside_ukraine(self):
+        owner, water = self.world["owner"], self.world["water"]
+        for c in self.cities:
+            fp = c["footprint"]
+            with self.subTest(city=c["name"]):
+                self.assertEqual(fp, sorted(set(fp)))
+                self.assertIn(c["cell"], fp)
+                self.assertTrue(all(owner[k] >= 0 and water[k] == 0 for k in fp), "Ukraine's land only")
+                seen, todo = {c["cell"]}, [c["cell"]]
+                while todo:
+                    for n in self.grid.neighbours(todo.pop()):
+                        if n in fp and n not in seen:
+                            seen.add(n)
+                            todo.append(n)
+                self.assertEqual(seen, set(fp), "one piece")
+
+    def test_no_hex_in_two_footprints_and_no_city_in_another(self):
+        seen = {}
+        banners = {c["cell"]: c["name"] for c in self.cities}
+        for c in self.cities:
+            for k in c["footprint"]:
+                self.assertNotIn(k, seen, f"{c['name']} and {seen.get(k)}")
+                seen[k] = c["name"]
+                self.assertEqual(banners.get(k, c["name"]), c["name"], "another city's own hex")
+
+    def test_big_cities_span_several_hexes_and_towns_one(self):
+        size = {c["name"]: len(c["footprint"]) for c in self.cities}
+        for name in ("Kyiv", "Kharkiv", "Odesa", "Dnipro"):
+            self.assertTrue(5 <= size[name] <= 12, f"{name}: {size[name]}")
+        for c in self.cities:
+            if c["population"] < 150_000:
+                self.assertEqual(len(c["footprint"]), 1, c["name"])
+
+    def test_growth_follows_density_largest_city_first(self):
+        from pipeline.core.hexgrid import HexGrid
+        from pipeline.ukraine_cityview import grow_footprints
+
+        grid = HexGrid(8, 5, 1)  # five hexes in a row
+        owners = [0, 0, 0, 0, -1]
+        share = [0.3, 0.1, 0.1, 0.5, 0.9]  # the last is water
+        places = [{"cell": 0, "population": 450_000, "footprint": [0]},
+                  {"cell": 2, "population": 30_000, "footprint": [2]}]
+        grow_footprints(places, grid, owners, share)
+        self.assertEqual(places[0]["footprint"], [0, 1], "never another city's own hex, never water")
+        self.assertEqual(places[1]["footprint"], [2], "a town of 30,000 stays one hex")
+
+
+class CityViewTest(unittest.TestCase):
+    """districts.json (OpenStreetMap land use, the oblast's job estimate) and citizens.json, as the Malaysian
+    edition's City View tests, with the owner's rules for Crimea, Sevastopol and the cities occupied since 2014."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cities = load("cities")
+        cls.by_id = {c["id"]: c for c in cls.cities}
+        cls.districts, cls.citizens = load("districts"), load("citizens")
+
+    def no_figures(self, c):
+        return c["id"] == "ua-sevastopol" or c.get("occupied_since")
+
+    def test_manifest_lists_both_files(self):
+        edition = load("edition")
+        self.assertLessEqual({"districts", "citizens"}, set(edition["files"]))
+        sources = {s["id"]: s for s in load("sources")}
+        self.assertIn(edition["sources"]["roles"]["citizens"], sources)
+        for doc in (self.districts, self.citizens):
+            self.assertLessEqual(set(doc["sources"]), set(sources))
+        for key in ("overture_buildings", "osm_landuse"):
+            self.assertIn("ODbL", sources[key]["license"])
+        self.assertIn("CC BY", sources["unfpa_population"]["license"])
+
+    def test_every_city_has_a_key_in_both_files(self):
+        self.assertEqual(set(self.districts["cities"]), set(self.by_id))
+        self.assertEqual(set(self.citizens["cities"]), set(self.by_id))
+
+    def test_districts_use_engine_ids_and_never_military(self):
+        from pipeline.build.districts import BY_ID
+
+        catalog = {d["id"] for d in self.districts["catalog"]}
+        self.assertTrue(catalog <= set(BY_ID))
+        self.assertNotIn("encampment", catalog)
+        self.assertFalse(self.districts["rule"]["military_encampments"])
+        for row in self.districts["cities"].values():
+            for d in (row or {}).get("districts", []):
+                self.assertIn(d["id"], catalog)
+
+    def test_districts_stand_on_their_footprint_and_follow_the_rule(self):
+        rule = self.districts["rule"]
+        self.assertEqual(rule["positions"], "real")
+        n = 0
+        for cid, row in self.districts["cities"].items():
+            if row is None:
+                continue
+            c = self.by_id[cid]
+            self.assertEqual(row["emp"], c["employed"], cid)
+            self.assertLessEqual(len(row["districts"]), rule["max_per_city"], cid)
+            areas = [d["area_km2"] for d in row["districts"]]
+            self.assertEqual(areas, sorted(areas, reverse=True), "largest first")
+            for d in row["districts"]:
+                n += 1
+                self.assertIn(d["cell"], c["footprint"], cid)
+                self.assertGreaterEqual(d["area_km2"], rule["min_area_km2"], cid)
+                self.assertIsNone(d["lq"])
+            if row["badge"]:
+                self.assertIn(row["badge"]["district"], {d["id"] for d in row["districts"]}, cid)
+        self.assertGreater(n, 100)
+        kinds = {d["id"] for d in self.districts["cities"]["ua-kyiv"]["districts"]}
+        self.assertIn("industrial_zone", kinds)
+        odesa = next(c for c in self.cities if c["name"] == "Odesa")
+        self.assertIn("harbor", {d["id"] for d in self.districts["cities"][odesa["id"]]["districts"]})
+
+    def test_district_jobs_are_the_city_estimate(self):
+        industries = {d["id"]: d["naics"] for d in self.districts["catalog"]}
+        for cid, row in self.districts["cities"].items():
+            for d in (row or {}).get("districts", []):
+                jobs = self.by_id[cid]["jobs"]
+                want = sum(jobs[k] for k in industries[d["id"]]) if industries[d["id"]] else None
+                self.assertEqual(d["emp"], want, (cid, d["id"]))
+        text = self.districts["rule"]["text"]
+        self.assertIn("OpenStreetMap", text)
+        self.assertIn("1 January 2022", text)
+        self.assertRegex(text, "oblast")
+
+    def test_citizens_shares_add_up_or_are_null(self):
+        for cid, row in self.citizens["cities"].items():
+            for key in ("age", "education", "workforce", "commute", "nativity"):
+                part = (row or {}).get(key)
+                if part is None:
+                    continue
+                with self.subTest(city=cid, row=key):
+                    self.assertAlmostEqual(sum(part["shares"].values()), 1, delta=0.006)
+                    self.assertEqual(sum(part["figures"].values()), self.citizens["figures"][key])
+                    self.assertTrue(part["note"])
+            if row:
+                self.assertNotIn("commute", row, "not published")
+                self.assertNotIn("nativity", row, "not published")
+
+    def test_ages_are_the_citys_own_where_published_else_the_oblasts(self):
+        rows = self.citizens["cities"]
+        named = {c["name"]: rows[c["id"]] for c in self.cities if rows[c["id"]]}
+        for name in ("Kyiv", "Kharkiv", "Odesa", "Lviv", "Kryvyi Rih"):
+            self.assertEqual(named[name]["age"]["basis"], "city", name)
+        own = sum(1 for r in rows.values() if r and r["age"]["basis"] == "city")
+        self.assertEqual(own, 31, "UNFPA's 30 cities and Kyiv")
+        by_oblast = {}
+        for c in self.cities:
+            r = rows[c["id"]]
+            if r:
+                by_oblast.setdefault(c["states"][0], []).append(r)
+                if r["age"]["basis"] == "oblast":
+                    self.assertEqual(r["specialists"], [], "an oblast mix is no city's trait")
+                for s in r["specialists"]:
+                    self.assertEqual(s["row"], "age")
+        lviv = by_oblast["LVI"]
+        self.assertEqual(len({json.dumps(r["education"]["shares"]) for r in lviv}), 1, "an oblast mix")
+        self.assertEqual(len({json.dumps(r["workforce"]["shares"]) for r in rows.values() if r}), 1, "national")
+
+    def test_crimea_sevastopol_and_occupied_cities_have_no_rows(self):
+        for c in self.cities:
+            if self.no_figures(c):
+                self.assertIsNone(self.districts["cities"][c["id"]], c["name"])
+                self.assertIsNone(self.citizens["cities"][c["id"]], c["name"])
+            else:
+                self.assertIsNotNone(self.citizens["cities"][c["id"]], c["name"])
+        self.assertNotIn("UA01", json.dumps(self.citizens), "UNFPA's Crimea projection is never read")
+
+    def test_land_classes(self):
+        from pipeline.ukraine_cityview import land_class
+
+        self.assertEqual(land_class({"landuse": "industrial", "industrial": "port"}), "harbor")
+        self.assertEqual(land_class({"landuse": "retail"}), "commercial_hub")
+        self.assertIsNone(land_class({"aeroway": "aerodrome", "military": "airfield"}))
+        self.assertIsNone(land_class({"landuse": "military"}))
+        self.assertIsNone(land_class({"landuse": "residential"}))
+
+    def test_rule_texts_are_plain(self):
+        plain = VisitorTextTest()
+        plain.assert_plain(self.districts["rule"]["text"], "districts")
+        plain.assert_plain(self.citizens["rule"]["text"], "citizens")
+        for row in self.citizens["cities"].values():
+            for part in (row or {}).values():
+                if isinstance(part, dict):
+                    self.assertNotRegex(part["note"], VisitorTextTest.JARGON)
+
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
@@ -657,7 +853,7 @@ class EditionTest(unittest.TestCase):
         self.assertEqual(m["title"], "UACiv — Ukraine")
         self.assertIn("UACiv", m["description"])
         self.assertNotIn("EarthCiv", m["title"] + m["description"])
-        for left_out in ("districts", "citizens", "trade", "military", "disasters"):
+        for left_out in ("trade", "military", "disasters"):
             self.assertNotIn(left_out, m["files"])
 
     def test_cities_are_settlements_of_20000_or_more(self):
