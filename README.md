@@ -439,7 +439,9 @@ The map is drawn to be fun, but the numbers are real, so it is worth knowing whe
 ### Credits and terms
 
 The code is MIT-licensed (see [LICENSE](LICENSE)). That licence covers the code only, not the data; each edition's
-Almanac states the licence of every source. Most of the U.S. data comes from federal agencies and is in the public
+Almanac states the licence of every source. The Ukraine edition's roads, rail, metro, districts and city footprints
+are derived from OpenStreetMap and published under the ODbL 1.0
+([web/data/ua/DATA-LICENSE.md](web/data/ua/DATA-LICENSE.md)). Most of the U.S. data comes from federal agencies and is in the public
 domain. Most of Canada's comes from Statistics Canada and other federal departments, under the
 [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence) or the
 [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The world map's country
