@@ -708,7 +708,8 @@ Built by `pipeline/build/wonders.py` from `nps_boundaries` (`sources/nps.py`), `
                "county": "37173" | null, "cbsa": "…" | null, "state": "NC", "curated": false,
                "listed_as": "…",                  // landmarks only: the name in the NPS layer
                "state_note": "…",                 // optional: why state/county differ from the publisher's (Statue of Liberty → NY)
-               "motif": "domes"}]                 // optional: the drawing (render/art/sites.js MOTIF_LABELS); wins over the id table
+               "motif": "domes"}]                 // optional: the drawing, a painter in render/art/sites.js MOTIF_LABELS or an
+                                                  // id in data/motifs.json (below); wins over the id table
 }
 ```
 
@@ -732,6 +733,42 @@ Built by `pipeline/build/wonders.py` from `nps_boundaries` (`sources/nps.py`), `
   outlines (Gateway Arch → St. Louis city). The curated landmarks never repeat a site a park rule already holds
   (Hoover Dam was dropped for Golden Spike because Lake Mead NRA is a park-unit wonder). Statue of Liberty: NPS files it under NJ,
   but Liberty Island is part of New York County, so `state` "NY", `county` "36061" with a `state_note`.
+
+### motifs.json (shared, not per edition)
+
+`web/data/motifs.json` is the library of wonder motifs drawn by the art kit (`web/js/render/art/kit.js`). It sits beside
+`editions.json`, not in an edition's folder: any edition's wonders.json names a motif by id, and the engine paints it
+the same way for every edition. The map layers load it only when a wonders.json row names a motif that has no
+hand-written painter in `render/art/sites.js` (`ext/layers/model.js motifsReady`), before they place the wonders.
+
+```jsonc
+{
+  "version": 1,
+  "motifs": {
+    "castle_rock": {
+      "label": "Castle on a rock",          // shown by the kit page and the gallery
+      "kind": "landmark",                   // natural | landmark | university: the plinth the kit page draws it on
+      "ref": {"file": "File:Kamyanets Podilsky Castle from west.JPG", "license": "CC0", "of": "Kamianets-Podilskyi Castle"},
+      "parts": [                            // drawn in this order, back to front
+        {"part": "rocks", "x": 0, "y": 0.36, "w": 1.9, "h": 0.34, "role": "rock-light"},
+        {"part": "tower", "x": -0.55, "y": 0.1, "w": 0.3, "h": 0.72, "shape": "round", "windows": 2},
+        {"part": "grass", "y": 0.42, "min": "mid"}   // min: leave the part out below this zoom tier
+      ]
+    }
+  }
+}
+```
+
+* Units are plinth units: ground at y ≈ 0.36, the top of the sprite at y = -1.45, x from -1.2 to 1.2. A part's `y` is
+  its base. Each part's parameters and defaults are in `PARTS` in `kit.js`; the kit page (`web/dev/kit.html`) shows
+  them all.
+* Colours are palette roles (`stone`, `gold`, `copper`, `brick` …, optionally `-light`, `-dim`, `-dark`, `-deep`),
+  never colour values. The kit adds the outline, the shadow and the highlight.
+* `ref` is the photo or print the motif was drawn from by eye: a Wikimedia Commons file that is CC0 or public domain.
+  It is credited on the kit page; nothing is traced from it. Motifs re-expressed from an old painter have no `ref`.
+* `tests/test_art_kit.py` checks that every motif any edition names has a painter or a spec here, and
+  `tests/js/kit.test.mjs` that every spec uses known parts and roles, stays inside the box and keeps to the part
+  budget per zoom tier (`PART_BUDGET`: 12 at far zoom, 18 mid, 24 near, 32 close).
 
 ### disasters.json (lazy)
 
