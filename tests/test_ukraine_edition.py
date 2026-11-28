@@ -1000,6 +1000,8 @@ class CultureTest(unittest.TestCase):
 
     def test_rule_is_plain_and_sources_cited(self):
         VisitorTextTest().assert_plain(self.doc["rule"], "culture rule")
+        self.assertEqual(self.doc["version"], 1)
+        self.assertNotRegex(self.doc["vintage"], VisitorTextTest.JARGON)
         self.assertLessEqual(len(self.doc["rule"]), 300)
         sources = {s["id"]: s for s in load("sources")}
         self.assertEqual(sources["mcip_ich_list"]["license"], "CC BY 4.0")

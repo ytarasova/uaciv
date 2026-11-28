@@ -436,7 +436,7 @@ def write_culture(write, source_dir, abbrs):
     from .ukraine_layers import retrieved
 
     doc = culture_doc(source_dir, abbrs)
-    write("culture", {"vintage": VINTAGE.format(retrieved=retrieved(source_dir, UNESCO_FILE)), **doc})
+    write("culture", {"version": 1, "vintage": VINTAGE.format(retrieved=retrieved(source_dir, UNESCO_FILE)), **doc})
     picks = sum(e["status"] == "selected" for es in doc["regions"].values() for e in es)
     print(f"    culture: {len(ELEMENTS)} National List elements ({len(doc['national'])} across Ukraine), "
           f"{picks} picks selected by this project")

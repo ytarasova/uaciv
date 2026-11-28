@@ -356,8 +356,8 @@ a `check(web_dir)` (see Pipeline conventions). Shared rules:
   or a `suppressed` count).
 * Rules that pick things (districts, wonders, routes) are published inside the file as text (`rule` / `rules`) so the UI
   and the Almanac can quote them.
-* **Loading** (browser): `infrastructure`, `military`, `wonders`, `trade` load eagerly right after the first frame (keep
-  each **under ~300 kB**); `citizens`, `districts`, `disasters` load on demand with `app.loadData(name)`.
+* **Loading** (browser): `infrastructure`, `military`, `wonders`, `trade`, `culture` load eagerly right after the first
+  frame (keep each **under ~300 kB**); `citizens`, `districts`, `disasters` load on demand with `app.loadData(name)`.
 
 ### citizens.json (lazy)
 
@@ -769,6 +769,44 @@ hand-written painter in `render/art/sites.js` (`ext/layers/model.js motifsReady`
 * `tests/test_art_kit.py` checks that every motif any edition names has a painter or a spec here, and
   `tests/js/kit.test.mjs` that every spec uses known parts and roles, stays inside the box and keeps to the part
   budget per zoom tier (`PART_BUDGET`: 12 at far zoom, 18 mid, 24 near, 32 close).
+
+### culture.json (eager)
+
+A region's living culture: its dishes, crafts, music, rites and festivals. Any edition may ship it; without it (not in
+`edition.json` `files`) the region panel's Culture section, the City View's Culture tab and the Culture advisor's
+Regional culture section are not shown. Built for Ukraine by `pipeline/ukraine_culture.py` (docs/UKRAINE.md, "Culture").
+
+```jsonc
+{
+  "version": 1,
+  "vintage": "National List: the Ministry's order of 25 September 2026. UNESCO's lists: retrieved 28 November 2026.",
+  "sources": ["mcip_ich_list", "unesco_ich", "culture_picks"],     // sources.json ids, cited in the advisor's footer
+  "rule": "Each region shows its elements of … each with its source.",  // one or two plain sentences for visitors
+  "national": [ /* entries found across the whole country: shown once, on one line under every region */ ],
+  "regions": {                                                     // keyed by the region's abbr (world.json states)
+    "IVF": [
+      {
+        "id": "ich-001",                                           // unique within a region; the same element, the same id
+        "name": "Kosiv painted ceramics",
+        "kind": "craft",                                           // dish | craft | music | rite | festival: the art kit's
+                                                                   // iconFor("culture", kind)
+        "text": "Painted earthenware of the town of Kosiv, …",     // one line, at most 200 characters, the project's own words
+        "status": "unesco",                                        // unesco | national_list | selected
+        "ref": {"list_no": "001", "url": "https://ich.unesco.org/en/RL/01456", "title": "Tradition of Kosiv painted ceramics"}
+      }
+    ]
+  }
+}
+```
+
+* `status` gives the badge: `unesco` "UNESCO", `national_list` "National list No. {list_no}", `selected` "Selected by
+  this project" (text pack keys `culture.badge.*`). The badge links `ref.url` (http(s) only, through `parseSafeUrl`), with
+  `ref.title` as its tooltip. `ref.list_no` is the element's number on the country's official list; a selected entry
+  has none.
+* Official entries come first in a region's list, selected ones after them.
+* A national element is in `national` only, never repeated in `regions`.
+* Text pack keys: `culture.title` ("Culture"), `culture.region_title` ("Culture of {region}"), `culture.national`
+  ("Across the country"; Ukraine: "Across Ukraine").
 
 ### disasters.json (lazy)
 
