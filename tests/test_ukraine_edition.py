@@ -501,6 +501,21 @@ class VisitorTextTest(unittest.TestCase):
         self.assertNotRegex(load("nation")["unemployment_vintage"], r"\(.*\(", "no brackets inside brackets")
 
 
+class WonderTooltipTest(unittest.TestCase):
+    """A wonder's tooltip speaks about that wonder: the rule's short label (not the list's text) and its component."""
+
+    def test_tooltip_prefers_the_rule_label_and_names_the_component(self):
+        tips = (ROOT / "web" / "js" / "ext" / "layers" / "tips.js").read_text(encoding="utf-8")
+        self.assertIn("if (rule?.label) lines.push(muted(esc(rule.label)));", tips)
+        self.assertIn("if (mt.component) lines.push(`Shown at ${esc(mt.component)}`);", tips)
+        layers = (ROOT / "web" / "js" / "ext" / "layers" / "layers.js").read_text(encoding="utf-8")
+        self.assertNotIn("Drawn on the next hex", layers)
+        for rule in json.loads((DATA / "wonders.json").read_text(encoding="utf-8"))["rules"]:
+            with self.subTest(rule=rule["id"]):
+                self.assertTrue(rule.get("label"), "a wonder rule needs a short label for its tooltip")
+                self.assertNotIn("order", rule["label"], "the label is about one wonder, not the list")
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
