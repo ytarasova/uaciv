@@ -182,6 +182,8 @@ export function citizensHtml(m, data) {
     const row = row0[rd.id];
     const head = `<div class="cv-cz-h"><b>${esc(rd.title)}</b><span>${esc(rd.sub)}</span></div>`;
     if (!row) {
+      // A row the edition has for no area at all (not even the nation) is not a gap to explain: it is not shown.
+      if (!nat[rd.id]) return "";
       return `<div class="cv-cz-row missing" data-row="${rd.id}">${head}
         <p class="muted cv-note">${rich("citizens.row_missing", { name: c.name, vintage: data.vintage || "" })}</p></div>`;
     }

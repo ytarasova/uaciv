@@ -30,13 +30,8 @@ function drawSites(ctx, vp, o, list, paint) {
 
 export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   const m = model;
-  // A site moved off its city tile says so under its tooltip (the numbers are always the true site's).
-  const moved = (it, html) => {
-    if (!html || !it.nudged || typeof html !== "string") return html;
-    const city = m.w.cityByCell.get(it.cell);
-    const where = city ? `beside ${esc(city.name)}` : "on the next hex";
-    return `${html}<br><span class="muted">Shown ${where} so both stay visible.</span>`;
-  };
+  // A site moved off its city tile keeps its own tooltip: where it is drawn is the map's business, not the visitor's.
+  const moved = (it, html) => html;
   const ver = () => `v${m.version}`;
   const grid = () => m.w.grid;
   // While a lens colours the map, roads and rail fade so the data stays readable.
