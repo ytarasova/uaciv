@@ -1247,13 +1247,43 @@ class ResourcesTest(unittest.TestCase):
         self.assertAlmostEqual(sums["utility-scale solar"], 2898.8, delta=0.5)
         self.assertAlmostEqual(sums["wind"], 1477.2, delta=0.5)
 
+    # Ceilings for one site's reserves (A+B+C1, kt), from Derzhgeonadra's balance of 1 January 2021: the largest coal
+    # mine field (Dobropilska Kapitalna, 898,780 kt; a 3.6 Gt prospecting area is not a mine), the largest iron-ore
+    # deposit (Huliaipilske, 1,522,939 kt) and the largest manganese entry (Velyko-Tokmatske, central and southern
+    # parts, 576,682 kt). A site above them would be a sum of several deposits.
+    CEILING_KT = {"coal": 900_000, "iron_ore": 1_530_000, "manganese": 580_000, "salt": 3_500_000}
+    # Russian forms, Soviet place names and Russian spellings (ye/yo inside a word, -skaya, -skoye, -aya…); "Kirovohrad
+    # Oblast" is the oblast's official name. Same pattern as pipeline/ukraine_resources.py RUSSIAN_FORM.
+    RUSSIAN_FORM = re.compile(r"(?i)(sk(aya|oye|aia|oe|ii)\b|\w(aya|aia)\b|\w(skiy|sky)\b|krasno|dzerzh|artyom|"
+                              r"\bkirov(?!ohrad oblast)|\Bye|(?<![rR])\Byo|ye\b|kryvoi|krivoy|\brog\b|ilyich|zaporozh|"
+                              r"donbass|yuzhn|severo|imeni|\bimeny\b|\by?m\.|shakhty\b)")
+
     def test_mineral_sizes_are_marked_derived(self):
         for it in self.res["items"]:
             if self.types[it["type"]]["category"] == "mineral" and it["type"] != "steel":
                 with self.subTest(item=it["name"]):
-                    self.assertIn("derived" if it["value"] is not None else "no matching deposit", it["detail"])
+                    if it["value"] is not None:
+                        self.assertRegex(it["detail"], r"(deposit|mine field) reserves \(derived\)")
+                    else:
+                        self.assertRegex(it["detail"], r"no balance entry|shares")
         for key in ("coal", "iron_ore", "manganese"):
             self.assertIn("No open dataset gives each mine's output", self.types[key]["description"])
+
+    def test_no_site_carries_a_whole_deposit_or_a_shared_figure(self):
+        sized = [it for it in self.res["items"] if it["type"] in self.CEILING_KT and it["value"] is not None]
+        self.assertGreater(len(sized), 5)
+        for it in sized:
+            self.assertLessEqual(it["value"], self.CEILING_KT[it["type"]], it["name"])
+        values = [it["value"] for it in sized]
+        self.assertEqual(len(values), len(set(values)), "one reserve figure on two sites")
+
+    def test_names_are_in_the_national_transliteration(self):
+        for it in self.res["items"]:
+            for field in ("name", "detail"):
+                with self.subTest(item=it["name"], field=field):
+                    self.assertNotRegex(it[field] or "", self.RUSSIAN_FORM)
+        code = (ROOT / "pipeline" / "ukraine_resources.py").read_text(encoding="utf-8")
+        self.assertIn(self.RUSSIAN_FORM.pattern, code.replace('"\n                          r"', ""))
 
     def test_the_app_says_the_data_are_pre_war(self):
         text = load("text")
