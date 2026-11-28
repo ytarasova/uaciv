@@ -1152,3 +1152,110 @@ class EditionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResourcesTest(unittest.TestCase):
+    """resources.json: Ukraine in 2021 from public international datasets (docs/UKRAINE.md, "Resources")."""
+
+    # GEM Global Integrated Power Tracker (September 2026 release), units in service in 2021 (started by 2021;
+    # operating, mothballed since, or retired after 2021) with country_area Ukraine, MW by the map's type. Gas: GEM's
+    # 9,777 MW of oil and gas units less the 1,500 MW of Crimean and Sevastopol units started since 2014; wind:
+    # 1,477.2 MW less 246 MW of the same. Hydro and pumped storage add up to GEM's 6,582 MW of hydropower.
+    GEM_2021_MW = {"coal_plant": 21477.0, "gas_plant": 8277.0, "nuclear": 13835.0, "hydro": 4597.0,
+                   "pumped_storage": 1985.0, "solar": 2898.8, "wind": 1231.2}
+    EXCLUDED = r"(?i)substation|transmission|power line|depot|pipeline|military|elevator|silo|bridge"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.res = load("resources")
+        cls.world = load("world")
+        cls.types = {t["id"]: t for t in cls.res["types"]}
+        cls.abbr = [s["abbr"] for s in cls.world["states"]]
+
+    def test_no_crimean_item_is_attributed_to_russia(self):
+        text = json.dumps(self.res, ensure_ascii=False)
+        self.assertNotRegex(text, r"\bRussia|\bRUS\b|Russian Federation|iso3_frame|control_iso3")
+        crimea = [i for i in self.res["items"] if i["state"] in (CRIMEA, SEVASTOPOL)]
+        self.assertTrue(crimea, "Crimea's pre-2014 plants are Ukrainian sites")
+        for it in crimea:
+            self.assertIn(self.abbr[self.world["owner"][it["cell"]]], (CRIMEA, SEVASTOPOL), it["name"])
+        code = (ROOT / "pipeline" / "ukraine_resources.py").read_text(encoding="utf-8")
+        self.assertRegex(code, r'MIRROR_COLUMNS = \("iso3_frame", "iso3_frame_rule", "control_iso3"\)')
+        self.assertIn("r.pop(k, None)", code, "the mirror's Russia-frame columns are dropped as the file is read")
+
+    def test_every_item_is_inside_ukraine_on_a_land_hex(self):
+        for it in self.res["items"]:
+            with self.subTest(item=it["name"]):
+                cell = it["cell"]
+                self.assertGreaterEqual(self.world["owner"][cell], 0)
+                self.assertEqual(self.world["water"][cell], 0)
+                self.assertIn(it["state"], self.abbr)
+
+    def test_no_excluded_class(self):
+        for t in self.res["types"]:
+            self.assertNotRegex(f"{t['id']} {t['name']}", self.EXCLUDED)
+        for it in self.res["items"]:
+            self.assertNotRegex(f"{it['name']} {it['detail']}", self.EXCLUDED, it["name"])
+
+    def test_farm_items_only_in_oblasts_with_sssu_figures(self):
+        farm = [i for i in self.res["items"] if self.types[i["type"]]["category"] == "agri"]
+        self.assertGreater(len(farm), 40)
+        per = {}
+        for it in farm:
+            self.assertNotIn(it["state"], (CRIMEA, SEVASTOPOL), it["name"])
+            self.assertGreater(it["value"], 0)
+            self.assertTrue(0 < it["share"] < 1)
+            per.setdefault(it["state"], []).append(it)
+        cities = {c for city in load("cities") for c in city.get("footprint") or []}
+        for state, items in per.items():
+            self.assertTrue(2 <= len(items) <= 3, state)
+            self.assertEqual(len({i["cell"] for i in items}), len(items), f"{state}: one hex each")
+            self.assertFalse({i["cell"] for i in items} & cities, f"{state}: a farm marker on a city hex")
+
+    def test_every_type_has_an_icon_and_a_plain_line(self):
+        kit = (ROOT / "web" / "js" / "render" / "art" / "kit-icons.js").read_text(encoding="utf-8")
+        block = kit[kit.index("  resource: {"):kit.index("  animal: {")]
+        kit_ids = set(re.findall(r"^    (\w+): \{ label", block, re.M))
+        icons = (ROOT / "web" / "js" / "icons.js").read_text(encoding="utf-8")
+        for t in self.res["types"]:
+            with self.subTest(type=t["id"]):
+                self.assertTrue(t["icon"] in kit_ids or re.search(rf"^\s*'{re.escape(t['icon'])}':", icons, re.M),
+                                t["icon"])
+                self.assertLessEqual(len(t["description"]), 200)
+                self.assertRegex(t["description"], r"20\d\d", "each line names its year")
+
+    def test_power_totals_match_gem_at_2021(self):
+        national = self.res["summary"]["national"]
+        for key, mw in self.GEM_2021_MW.items():
+            with self.subTest(type=key):
+                self.assertAlmostEqual(national[key]["value"], mw, delta=0.5)
+        raw = ROOT / "data" / "raw" / "ukraine" / "gem_power_units.csv"
+        if not raw.exists():
+            return
+        import csv
+        sums = {}
+        for r in csv.DictReader(raw.open(encoding="utf-8")):
+            if r["country_area"] != "Ukraine":
+                continue
+            start = int(float(r["start_year"] or 0))
+            retired = int(float(r["retired_year"] or 0))
+            if 0 < start <= 2021 and (r["status"] in ("operating", "mothballed") or (r["status"] == "retired" and retired > 2021)):
+                sums[r["type"]] = sums.get(r["type"], 0) + float(r["capacity_mw"])
+        self.assertAlmostEqual(sums["coal"], 21477.0, delta=0.5)
+        self.assertAlmostEqual(sums["oil/gas"], 9777.2, delta=0.5)
+        self.assertAlmostEqual(sums["hydropower"], self.GEM_2021_MW["hydro"] + self.GEM_2021_MW["pumped_storage"], delta=0.5)
+        self.assertAlmostEqual(sums["utility-scale solar"], 2898.8, delta=0.5)
+        self.assertAlmostEqual(sums["wind"], 1477.2, delta=0.5)
+
+    def test_mineral_sizes_are_marked_derived(self):
+        for it in self.res["items"]:
+            if self.types[it["type"]]["category"] == "mineral" and it["type"] != "steel":
+                with self.subTest(item=it["name"]):
+                    self.assertIn("derived" if it["value"] is not None else "no matching deposit", it["detail"])
+        for key in ("coal", "iron_ore", "manganese"):
+            self.assertIn("No open dataset gives each mine's output", self.types[key]["description"])
+
+    def test_the_app_says_the_data_are_pre_war(self):
+        text = load("text")
+        self.assertIn("Pre-war (2021) data from public international datasets", " ".join(text["advisor.energy.caveats"]))
+        self.assertIn("Pre-war (2021) data from public international datasets", text["almanac.resources_intro"])
