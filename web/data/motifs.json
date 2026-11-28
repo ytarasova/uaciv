@@ -39,9 +39,9 @@
         {"part": "ruin", "x": -0.36, "y": 0.08, "h": 0.72},
         {"part": "ruin", "x": -0.1, "y": 0.08, "h": 0.72},
         {"part": "ruin", "x": 0.16, "y": 0.08, "h": 0.4, "broken": true},
-        {"part": "ruin", "x": 0.86, "y": 0.08, "h": 0.22, "broken": true},
+        {"part": "ruin", "x": 0.82, "y": 0.08, "h": 0.22, "broken": true},
         {"part": "wall", "x": -0.23, "y": -0.64, "w": 0.42, "h": 0.12, "role": "marble", "windows": 0},
-        {"part": "ruin", "x": 0.2, "y": 0.08, "w": 0.08, "h": 0.2, "lying": true, "min": "mid"},
+        {"part": "ruin", "x": -0.86, "y": 0.2, "w": 0.08, "h": 0.2, "lying": true, "min": "mid"},
         {"part": "arch", "x": 0.5, "y": 0.08, "w": 0.4, "h": 0.58, "open": 0.6, "role": "marble-dim", "openRole": null},
         {"part": "bell", "x": 0.5, "y": -0.16, "w": 0.16, "h": 0.22}
       ]
