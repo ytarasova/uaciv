@@ -1,9 +1,9 @@
 {
-  "almanac.about": "<p>This is Ukraine within its internationally recognised borders, drawn like a strategy game. Every tile, city and number comes from public data, listed under <i>Sources</i>.</p>\n<h4>How it's built</h4>\n<p>The 24 oblasts, the Autonomous Republic of Crimea and the two cities with the status of a region (Kyiv and Sevastopol) are projected (Lambert azimuthal equal-area, centred at 31.2°E 48.5°N) and cut into {cols}×{rows} hexes, each {hex_km} km corner to corner. Each hex belongs to the region and raion covering most of it, on OCHA's boundaries (COD-AB). Neighbouring land comes from Natural Earth's Ukraine point-of-view file, which draws Crimea as part of Ukraine.</p>\n<p><b>The map shows Ukraine before the full-scale invasion:</b> population on 1 January 2022, the economy in 2021, from the State Statistics Service of Ukraine (SSSU). Every figure is labelled with its year.</p>\n<p><b>Crimea and Sevastopol:</b> SSSU has published nothing for them since 1 January 2014, so they show their population on that date, marked 2014, and every other figure is \"no data\". No figure from the occupation authorities is used.</p>\n<p><b>Donetsk and Luhansk oblasts:</b> population covers the whole oblast (SSSU estimates from administrative registers), while GRP, employees and wages cover only the government-controlled parts. So GRP per person and the share of residents in work divide by the government-controlled part's residents (1.79 million in Donetsk Oblast, 0.63 million in Luhansk Oblast, on 1 January 2022), not the whole oblast's; cities there are estimated on that population; and the 26 cities of the parts occupied since 2014 (the Ministry for Reintegration's list of temporarily occupied territories, by KATOTTG code: in 2022 SSSU's oblast figures leave them out) have no economic figures at all, only their population. Ukraine's GDP per person divides by the residents outside those parts too.</p>\n<p><b>Cities</b> are the settlements of 20,000 or more residents on 1 January 2022 (SSSU), placed at OCHA's gazetteer point; 50,000 or more is a city, the rest towns. No city-level economic figures are published, so a city's yields, jobs and GRP are <b>estimated from its oblast's figures by population share</b>: its oblast's figure times its share of the residents the oblast's figures cover. Kyiv is a region of its own, so Kyiv's are its own published figures. Unemployment and wages are not apportioned: cities other than Kyiv show none.</p>\n<p><b>Money</b> is in hryvnias at current 2021 prices. At the National Bank of Ukraine's 2021 average rate, 27.2835 hryvnias bought one U.S. dollar: Ukraine's 2021 GDP of ₴5.45 trillion was about $199.8 billion, and Kyiv's GRP of ₴1.28 trillion about $46.8 billion. The map shows hryvnias only.</p>",
+  "almanac.about": "<p>This is Ukraine within its internationally recognised borders, drawn like a strategy game. Every tile, city and number comes from public data, listed under <i>Sources</i>.</p>\n<h4>How it's built</h4>\n<p>The 24 oblasts, the Autonomous Republic of Crimea and the two cities with the status of a region (Kyiv and Sevastopol) are projected (Lambert azimuthal equal-area, centred at 31.2°E 48.5°N) and cut into {cols}×{rows} hexes, each {hex_km} km corner to corner. Each hex belongs to the region and raion covering most of it, on OCHA's boundaries (COD-AB). Neighbouring land comes from Natural Earth's Ukraine point-of-view file, which draws Crimea as part of Ukraine.</p>\n<p><b>The map shows Ukraine before the full-scale invasion:</b> population on 1 January 2022, the economy in 2021, from the State Statistics Service of Ukraine (SSSU). Every figure is labelled with its year.</p>\n<p><b>Crimea and Sevastopol:</b> SSSU has published nothing for them since 1 January 2014, so they show their population on that date, marked 2014, and every other figure is \"no data\". No figure from the occupation authorities is used.</p>\n<p><b>Donetsk and Luhansk oblasts:</b> population covers the whole oblast (SSSU estimates from administrative registers). GRP, employees and wages cover only the government-controlled parts, so per-person figures there divide by those parts' residents (1.79 million in Donetsk Oblast and 0.63 million in Luhansk Oblast on 1 January 2022). The 26 cities in the parts occupied since 2014 (on the Ministry for Reintegration's list of temporarily occupied territories) have no economic figures, because SSSU's 2021 oblast figures leave those parts out. Ukraine's GDP per person also divides only by the residents of the areas the figures cover (37.4 million).</p>\n<p><b>Cities</b> are the settlements of 20,000 or more residents on 1 January 2022 (SSSU), under their current official names, placed at OCHA's gazetteer point; 50,000 or more is a city, the rest towns. No city-level economic figures are published, so a city's yields, jobs and GRP are <b>estimated from its oblast's figures by population share</b>. Kyiv, a city with the status of a region, has its own published figures. Unemployment and wages are not estimated: cities other than Kyiv show none.</p>\n<p><b>Money</b> is in hryvnias at current 2021 prices. At the National Bank of Ukraine's 2021 average rate, 27.2835 hryvnias bought one U.S. dollar: Ukraine's 2021 GDP of ₴5.45 trillion was about $199.8 billion, and Kyiv's GRP of ₴1.28 trillion about $46.8 billion. The map shows hryvnias only.</p>",
   "almanac.regions": "<p>Click a land hex to see its oblast, or Kyiv or Sevastopol. Population is SSSU's present population on 1 January {year}; GRP, employees, wages and unemployment are for 2021. Ranks are among the 25 regions with figures (1 = largest).</p>\n<p>Crimea and Sevastopol show their population on 1 January 2014, SSSU's last, and no other figure. Ukraine's total population ({year}) is the sum of the other 25 regions, as SSSU publishes it; it leaves Crimea and Sevastopol out.</p>\n<p>In Donetsk and Luhansk oblasts the population shown is the whole oblast's, while GRP, employees and wages cover only the government-controlled part, so GRP per person divides by that part's residents (its settlements not on the Ministry for Reintegration's list of territories occupied since 2014).</p>",
   "almanac.amenities": "<p>Each figure is labelled with its year. Population is SSSU's present population on 1 January {year}. GRP (Gold) is SSSU's gross regional product for {gdp_year} at current prices, counted where the work is done; per person divides by the residents on 1 January {year}. Food, Production, Science and Culture count employees of legal entities with 10 or more employees in 2021 (SSSU Enterprise Labour Survey), where they work: small firms, sole proprietors and informal work are not counted. Unemployment is the ILO rate of residents aged 15-70, Labour Force Survey {unemployment_year}. There are no rent or home-value figures.</p>\n<p>City figures other than Kyiv's are estimated from their oblast's figures by population share; in Donetsk and Luhansk oblasts the share is of the government-controlled population, and the cities occupied since 2014 have no economic figures.</p>",
   "almanac.beyond_borders": "Neighbouring land (Poland, Slovakia, Hungary, Romania, Moldova, Belarus and Russia) is shaded for geographic context, from Natural Earth's Ukraine point-of-view file.",
-  "almanac.lenses_intro": "<p>Lenses recolour the map by one measure. Population density, urban share and average wage are by raion (OCHA's 2020 raions); population change (1 January 2011 to 1 January 2022), children, older people and unemployment are by oblast, as SSSU publishes them; land cover is by hex. Crimea and Sevastopol have no value on the population and economic lenses.</p>",
+  "almanac.lenses_intro": "<p>Lenses recolour the map by one measure. Population density, urban share and average wage are by raion (OCHA's 2020 raions); population change (1 January 2011 to 1 January 2022), children, older people and unemployment are by oblast, as SSSU publishes them; land cover is by hex. Crimea and Sevastopol have no value on the population and economic lenses. Where a lens has no fixed scale, its colours span the 2nd–98th percentile of hexes, and values beyond are drawn at the end colours.</p>",
   "almanac.resources_intro": "<p>Resource markers show power plants of 25 MW or more as the World Resources Institute listed them (database v1.3.0, of about 2017-2019, before the full-scale invasion; no wind farms). A plant is kept by its position inside Ukraine's borders. <b>Not on the map:</b> coal mines, oil and gas fields and ports, for which no open dataset gives output with positions. Press <b>R</b> to show or hide them.</p>",
   "panel.city_foot": "Population: {population_vintage}. {gdp} Unemployment: {unemployment} Green ×N = this industry's share of employees is N× Ukraine's share.",
   "panel.city_foot.gdp": "GRP {gdp_year} at current prices. Except for Kyiv, a city's GRP, employees and yields are estimated from its oblast's figures by population share.",
@@ -11,7 +11,7 @@
   "panel.city_foot.unemployment_survey": "{unemployment_vintage}.",
   "panel.city_foot.unemployment_census": "not published for cities (the Labour Force Survey is by oblast).",
   "panel.growth_source": "SSSU present population on 1 January",
-  "panel.region_foot": "Population: {population_vintage}. GRP: {gdp_vintage}. Unemployment: {unemployment_vintage}. Crimea and Sevastopol: 1 January 2014 population only. Donetsk and Luhansk: economic figures cover the government-controlled parts, and per-person figures divide by those parts' residents; the population shown is the whole oblast's. Ranks are among the {count} regions (1 = largest).",
+  "panel.region_foot": "Population: {population_vintage}. GRP: {gdp_vintage}. Unemployment: {unemployment_vintage}. Crimea and Sevastopol: 1 January 2014 population only. Donetsk and Luhansk: the population is the whole oblast's; economic and per-person figures cover the government-controlled parts. Ranks are among the {count} regions (1 = largest).",
   "cv.economy_note": "SSSU gross regional product, {gdp_year}, current hryvnias, counted where the work is done. Except for Kyiv, a city's figure is estimated from its oblast's figures by population share, so its GRP per person is its oblast's (in Donetsk and Luhansk oblasts, the government-controlled part's). Cities occupied since 2014 have none.",
   "cv.economy_note.no_gdp": "SSSU publishes no GRP for this area (Sevastopol: nothing since 2014).",
   "cv.workforce_note": "Employees of legal entities with 10 or more employees, 2021 (SSSU Enterprise Labour Survey), counted where they work. Except for Kyiv, estimated from its oblast's figures by population share.",
@@ -24,7 +24,7 @@
   "report.unemployment_years_hint": "{regions}: {year}. Cities: not published (Kyiv: its own).",
   "fields.gdp": "Gross regional product, {year}, current hryvnias. Cities other than Kyiv: estimated from their oblast's figure by population share.",
   "fields.gdp_pc": "GRP ÷ residents on 1 January 2022. Donetsk and Luhansk: GRP of the government-controlled part ÷ that part's residents (the oblast's settlements not occupied since 2014).",
-  "fields.unemployment": "ILO unemployment rate, ages 15-70 ({unemployment_vintage}).",
+  "fields.unemployment": "Unemployed ÷ labour force, by oblast: {unemployment_vintage}.",
   "fields.land_source": "Sentinel-2 10 m land cover",
   "advisor.people.sources": [
     "sssu_population_2022",
@@ -38,22 +38,22 @@
     "wikidata_unesco"
   ],
   "advisor.culture.caveats": [
-    "Wonders are UNESCO's World Heritage properties in Ukraine, as Wikidata lists them. The three serial properties shared with other countries (the Struve Geodetic Arc, the Carpathian beech forests and the wooden tserkvas) are drawn at one Ukrainian component each. The historic centre of Odesa was inscribed in 2023, after the map's 2022 baseline.",
-    "There are no parks, universities or landmarks yet: no open source ranks them, and Protected Planet (WDPA) does not allow commercial use. Disasters are not built."
+    "Wonders are Ukraine's UNESCO World Heritage properties. The Struve Arc, the beech forests and the wooden tserkvas span several countries and are shown at one site in Ukraine.",
+    "The Historic Centre of Odesa was inscribed in 2023, after the map's 2022 baseline."
   ],
-  "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there. These are UNESCO's World Heritage properties, ordered by name, not ranked.",
+  "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there.",
   "advisor.commerce.caveats": [
-    "Roads and rail are Natural Earth's 1:10m lines, map art rather than a survey, of an older alignment.",
-    "Airports are every airport with an IATA code inside Ukraine's borders (OurAirports), Crimea included. No open source gives 2021 passengers by airport, so their class is OurAirports' type (large, medium, small) and they are not ranked by traffic.",
-    "Ports, trade routes and military bases are not built: no open 2021 tonnage by port, freight flows between oblasts or list of bases was found."
+    "Roads and rail are Natural Earth's 1:10m lines: map art of an older alignment, not a survey.",
+    "Airports are those with an IATA code inside Ukraine's borders (OurAirports), Crimea included, by type. No open source gives 2021 passengers by airport.",
+    "Ports, trade routes and military bases are not shown: no open 2021 figures for them were found."
   ],
-  "advisor.commerce.blurb": "Airports by class, and the highways and rail lines that tie the map together.",
+  "advisor.commerce.blurb": "Airports by type, and the highways and rail lines that tie the map together.",
   "advisor.commerce.pax_note": "No passenger figures: OurAirports gives positions and types only, and no open table of 2021 passengers by airport was found.",
   "advisor.commerce.cargo_note": "No open air-cargo figures by airport, so no airport is ranked by cargo.",
   "advisor.commerce.ports_what": "ports",
   "advisor.explorer.caveats": [
     "Population is SSSU's present population on 1 January {year}, by raion (OCHA's 2020 raions). Crimea and Sevastopol: SSSU's 1 January 2014 population for the regions, nothing by raion.",
-    "Cities are settlements of 20,000 or more residents (SSSU). Their yields, jobs and GRP are estimated from their oblast's figures by population share; Kyiv's are its own. In Donetsk and Luhansk oblasts the economic figures cover only the government-controlled parts: cities there are estimated on those parts' population, and the 26 cities occupied since 2014 have no economic figures."
+    "Cities are settlements of 20,000 or more residents (SSSU). Their yields, jobs and GRP are estimated from their oblast's figures by population share (Kyiv: its own). In Donetsk and Luhansk oblasts the estimates cover only the government-controlled parts, and the 26 cities occupied since 2014 have no economic figures."
   ],
   "advisor.explorer.sources_areas": [
     "sssu_population_2022",
@@ -89,7 +89,7 @@
     "Unemployment: {unemployment_vintage}, by oblast; Donetsk and Luhansk cover the government-controlled parts. Cities other than Kyiv have no rate.",
     "Average wage is the monthly wage of employees of firms with 10 or more employees in 2021, by raion (the Average wage lens). There is no household income, poverty or rent figure."
   ],
-  "advisor.prosperity.unemployment_note": "ILO unemployment rate, ages 15-70 ({unemployment_vintage}). Regions only: SSSU publishes no city rates.",
+  "advisor.prosperity.unemployment_note": "Unemployed ÷ labour force: {unemployment_vintage}. By oblast only: SSSU publishes no city rates.",
   "advisor.energy.sources": [
     "wri_plants"
   ],
@@ -108,13 +108,27 @@
   ],
   "layers.toggle.roads": "Main highways and major roads from Natural Earth, as map art",
   "layers.toggle.rail": "Rail lines from Natural Earth, as map art",
-  "layers.toggle.hubs": "Airports with an IATA code, by OurAirports type (no passenger figures); ports are not shown",
+  "layers.toggle.hubs": "Airports with an IATA code, by type (no passenger figures)",
   "layers.toggle.wonders": "UNESCO World Heritage properties",
   "layers.toggle.military": "Not built for Ukraine: no open list of bases was used, so this switch draws nothing",
   "layers.toggle.trade": "Not built for Ukraine: no open freight flows between oblasts were found, so this switch draws nothing",
-  "layers.airport_source": "OurAirports positions and types; no passenger figures. Classes are OurAirports' types: large, medium and small airport.",
+  "layers.airport_source": "Source: OurAirports. No passenger figures.",
   "advisor.military.blurb": "Bases and defence: not built for Ukraine.",
   "cv.population_note": "SSSU present population on 1 January 2022 (Sevastopol: 1 January 2014). SSSU publishes no yearly series for settlements.",
   "cv.growth_source": "SSSU present population on 1 January",
-  "cv.no_gdp_industries": "SSSU publishes no GRP by industry below the national level."
+  "cv.no_gdp_industries": "SSSU publishes no GRP by industry below the national level.",
+  "advisor.people.growth_note": "Population change {years} (1 January each year), by oblast. Crimea and Sevastopol, which have no 2022 figure, are left out, including from Ukraine's total.",
+  "advisor.energy.blurb": "Power plants of 25 MW or more, and where they stand.",
+  "advisor.economy.blurb": "GRP by oblast and employees by industry, 2021.",
+  "advisor.people.blurb": "Where people live and how that changed, 2011–2022.",
+  "advisor.prosperity.blurb": "Wages and unemployment by oblast and raion, 2021.",
+  "advisor.knowledge.blurb": "Where employees in information, science and education work, 2021.",
+  "advisor.land.blurb": "Forest, cropland and built-up land.",
+  "advisor.culture.blurb": "Ukraine's UNESCO World Heritage sites.",
+  "advisor.land.farmland_sub": "cropland",
+  "advisor.explorer.region_example": "e.g. Lviv",
+  "advisor.people.growth_sub": "SSSU present population",
+  "advisor.people.density_note": "Raions by residents per km² (log scale). Switch to <i>people</i> to weight each raion by its population. Hover a bar to see those raions; click to keep them outlined.",
+  "report.growth_source": "SSSU present population",
+  "report.population.description": "SSSU present population on 1 January {year}. Ukraine's total is the 25 regions with figures; Crimea and Sevastopol show 1 January 2014."
 }

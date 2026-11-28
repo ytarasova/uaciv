@@ -15,10 +15,34 @@ from collections import Counter, defaultdict
 from .malaysia_resources import FUELS, MIN_PLANT_MW, WRI_URL, Land, summarize
 
 FUELS = {**FUELS, "Nuclear": ("nuclear", "Nuclear power plant", "#e8d44d", "r-nuclear", "☢️")}
-PLANT_NOTE = ("Capacity of at least 25 MW as listed in WRI's Global Power Plant Database v1.3.0, which records no capacity "
-              "year for Ukrainian plants (its data are of about 2017-2019, before the full-scale invasion). It has no wind "
-              "farms and few gas-fired combined heat and power plants; plants built, closed or destroyed since are not "
-              "reflected.")
+# One line per type; the database's caveats (no wind farms, few gas-fired plants, changes since) are in the Energy
+# advisor's "Read with care" and the Almanac (text.json advisor.energy.caveats, almanac.resources_intro).
+PLANT_NOTE = "Plants of 25 MW or more in WRI's Global Power Plant Database v1.3.0 (data of about 2017-2019)."
+
+# WRI's plant names in Ukraine's national transliteration (Cabinet of Ministers resolution No. 55 of 27 January 2010),
+# as the operators name them in English (Energoatom, Ukrhydroenergo, DTEK, Centrenergo, Donbasenergo), with the town's
+# current name: Dniprodzerzhynsk has been Kamianske since 2016, and COD-AB v05 names Sievierodonetsk Siverskodonetsk.
+# WRI's own spellings are Russian forms ("Kiev", "Zaporozhye", "Kremenchug") or typos ("Dneipro", "Karkov").
+PLANT_NAMES = {
+    "Bolgrad": "Bolhrad", "Burshtyn power station": "Burshtynska TPP", "Cherkasy power station": "Cherkasy CHP",
+    "Chernihiv power station": "Chernihiv CHP", "Darnytska power station": "Darnytsia CHP",
+    "Dneipro HPP 2": "Dnipro HPP-2", "Dniester": "Dnister HPP", "Dniester (pumped storage)": "Dnister PSPP",
+    "Dniprodzerzhynsk": "Middle Dnipro HPP (Kamianske)", "Dobrotvir power station": "Dobrotvirska TPP",
+    "Dunayskaya": "Dunaiska", "Kakhovka": "Kakhovka HPP", "Kalush power station": "Kalush CHP", "Kaniv": "Kaniv HPP",
+    "Karkov CHP-5": "Kharkiv CHP-5", "Khmelnytska": "Khmelnytskyi NPP", "Kiev": "Kyiv HPP",
+    "Kiev (pumped storage)": "Kyiv PSPP", "Kiev CHP-5": "Kyiv CHP-5", "Kramatorskaya power station": "Kramatorska TPP",
+    "Kremenchug": "Kremenchuk HPP", "Kryvorizka power station": "Kryvorizka TPP",
+    "Kurakhov power station": "Kurakhivska TPP", "Ladyzhyn power station": "Ladyzhynska TPP", "Limanskaya": "Lymanska",
+    "Luhanska": "Luhanska TPP", "Mironovskaya": "Myronivska TPP", "Mityaevo": "Mytiaieve", "Nikolayevka": "Mykolaivka",
+    "Ohotnikovo": "Okhotnykove", "Perovo": "Perove", "Perovo V": "Perove V", "Priozernaya": "Pryozerna",
+    "Prydniprovska power station": "Prydniprovska TPP", "Rivne (Rouno)": "Rivne NPP",
+    "Sievierodonetsk CHP power station": "Siverskodonetsk CHP", "Slavyansk power station": "Slovianska TPP",
+    "South Ukraine": "South Ukraine NPP", "Starobeshivska": "Starobeshivska TPP", "Tashlyk": "Tashlyk PSPP",
+    "Trypilska": "Trypilska TPP", "Voznesenk": "Voznesensk", "Vuglegirska power station": "Vuhlehirska TPP",
+    "Zaporizhia power station": "Zaporizka TPP", "Zaporozhye": "Zaporizhzhia NPP",
+    "Zmiivska power station": "Zmiivska TPP", "Zuevskaya power station": "Zuivska TPP",
+}
+OWNER_NAMES = {"Donbascenergo": "Donbasenergo", "JSC Severodonetsk CHP": "JSC Siverskodonetsk CHP"}
 
 
 def register_inputs(source):
@@ -44,8 +68,10 @@ def plant_rows(source_dir, inside):
         if fuel not in FUELS:
             raise ValueError(f"unknown fuel {fuel!r} for {r['name']}")
         year = f"{float(r['commissioning_year']):.0f}" if r["commissioning_year"] else ""
-        out.append((FUELS[fuel][0], r["name"].strip(), float(r["longitude"]), float(r["latitude"]),
-                    float(r["capacity_mw"]), " · ".join(filter(None, [fuel, r["owner"], f"since {year}" if year else ""])),
+        owner = OWNER_NAMES.get(r["owner"], r["owner"])
+        out.append((FUELS[fuel][0], PLANT_NAMES.get(r["name"].strip(), r["name"].strip()), float(r["longitude"]),
+                    float(r["latitude"]), float(r["capacity_mw"]),
+                    " · ".join(filter(None, [fuel, owner, f"since {year}" if year else ""])),
                     int(region)))
     return out
 
