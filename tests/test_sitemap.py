@@ -41,7 +41,7 @@ class CrawlerFilesTest(unittest.TestCase):
         self.assertNotRegex(robots, r"(?mi)^disallow:", "the map's scripts and data files must stay crawlable")
 
     def test_site_address_is_og_url(self):
-        self.assertEqual(site_address(index_html()), "https://earthciv.org/")
+        self.assertEqual(site_address(index_html()), "https://ytarasova.github.io/uaciv/")  # this fork's address
         self.assertEqual(site_address('<meta property="og:url" content="https://example.org/maps/">'),
                          "https://example.org/maps/")
         for bad in ("", '<meta property="og:url" content="https://example.org">',

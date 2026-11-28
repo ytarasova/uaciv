@@ -1,3 +1,8 @@
+> **UACiv** is this fork's deployment: Ukraine as a strategy-game map, within its internationally recognized
+> borders, from public data (2022 population, 2021 economy). Live at **[ytarasova.github.io/uaciv](https://ytarasova.github.io/uaciv/)**;
+> sources, methods and rules in [docs/UKRAINE.md](docs/UKRAINE.md). It is built on EarthCiv, below, and on Andrej
+> Karpathy's usaciv (MIT).
+
 # EarthCiv: real countries as strategy maps, built from public data
 
 **Live: [earthciv.org](https://earthciv.org/)** · [United States](https://earthciv.org/?country=us) ·
