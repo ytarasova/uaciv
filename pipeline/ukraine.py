@@ -388,6 +388,13 @@ def city_sites(settlements, regions, state_rows, grid, xy, owners, occupied):
     return sorted(out, key=lambda c: -c["population"])
 
 
+def raion_name(feature):
+    """'Horlivskyi Raion', as 'Donetsk Oblast': OCHA gives the bare adjective. Kyiv and Sevastopol, regions that are
+    their own raion, keep their names."""
+    p = feature["properties"]
+    return p["adm2_name"] if p["adm1_pcode"] in economy.CITY_REGIONS else f"{p['adm2_name']} Raion"
+
+
 def controlled_population(pop_regions, settlements, occupied):
     """{region: residents of its government-controlled part} for Donetsk and Luhansk (rule 4): the oblast's 1 January
     2022 population minus its settlements that the Ministry's list gives as occupied before that day."""
@@ -451,7 +458,7 @@ def build(radius):
     resources = ukraine_resources.resources_doc(SOURCE_DIR, grid, xy, owners, states, inside, places)
     ukraine_resources.state_fields(state_data, owners, pct, metrics["cover"], resources, NO_DATA_SINCE_2014)
     write("resources", resources)
-    counties = [{"geoid": c, "name": f["properties"]["adm2_name"], "state": REGIONS[f["properties"]["adm1_pcode"]][0]}
+    counties = [{"geoid": c, "name": raion_name(f), "state": REGIONS[f["properties"]["adm1_pcode"]][0]}
                 for c, f in zip(raion_codes, raions_f)]
     ukraine_layers.write_layers(write, SOURCE_DIR, grid, xy, owners, states, county, counties, places, inside)
     write("world", dict(version=2, grid=grid.to_dict(), width=round(width, 1), height=round(height, 1), margin=MARGIN,
@@ -597,7 +604,7 @@ def counties_table(regions, raion_codes, raion_region, raions_f, area_km2, pop_r
             x, y = (float(v) for v in xy(*FROM_MAP.transform(pt.x, pt.y)))
             cell = min(mine[i], key=lambda k: math.dist(grid.center(*grid.col_row(k)), (x, y)))
         wage = None if c[:4] in NO_DATA_SINCE_2014 else econ.wages.get(c if c[:4] not in economy.CITY_REGIONS else c[:4])
-        rows.append([c, f["properties"]["adm2_name"], REGIONS[c[:4]][0], p and p["total"], round(area_km2[i], 1),
+        rows.append([c, raion_name(f), REGIONS[c[:4]][0], p and p["total"], round(area_km2[i], 1),
                      p and round(p["total"] / area_km2[i], 1),
                      round(p["urban"] / p["total"], 4) if p and "urban" in p else None,
                      None if wage is None else round(wage), city_of.get(c), cell])

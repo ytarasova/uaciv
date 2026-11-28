@@ -448,7 +448,8 @@ class NamesTest(unittest.TestCase):
         self.assertIn("(formerly Chervonohrad)", cities["Sheptytskyi"]["full"])
         self.assertIn("Samar", cities)
         raions = {c["name"] for c in load("world")["counties"]}
-        self.assertIn("Sheptytskyi", raions, "cities and raions share COD-AB v05's naming date")
+        self.assertIn("Sheptytskyi Raion", raions, "cities and raions share COD-AB v05's naming date")
+        self.assertIn("Kyiv", raions, "a city region is its own raion, named as the city")
 
 
 class VisitorTextTest(unittest.TestCase):
