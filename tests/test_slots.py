@@ -129,7 +129,7 @@ class TextKeysTest(unittest.TestCase):
         self.assertLessEqual({"almanac.yields_intro", "almanac.figures_heading", "almanac.credits"}, defaults_of(pedia))
         helpjs = src("app", "help.js")
         self.assertNotIn("this copy adds", helpjs)
-        self.assertNotIn("usaciv-source.zip", helpjs)
+        self.assertIn("help.credits", defaults_of(helpjs))
 
     def test_worker_wording_is_one_term(self):
         terms = src("app", "text.js")

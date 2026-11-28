@@ -1,10 +1,14 @@
 // The Almanac: what every number means and exactly where it comes from.
 import { ANNOUNCEMENT_URL, ORIGINAL_URL } from "../app/project.js";
 import { edition } from "../app/edition.js";
-import { TERMS, defaults, rich } from "../app/text.js";
+import { TERMS, defaults, rich, txt } from "../app/text.js";
+import { formatLensValue } from "./lenses.js";
 
 defaults({
   "almanac.about": "<p>A real country drawn like a strategy game. Every tile, city and number comes from public data, listed under <i>Sources</i>.</p><h4>How it's built</h4><p>The country is cut into {cols}×{rows} hexes, each {hex_km} km corner to corner.</p>",
+  "almanac.yields_intro": "<p>Civilization's yields mapped onto real measures. Job-based yields count {workers} in an industry, {where}. <b>Gold is {gdp}</b>: output per year, counted where the work is done.</p>",
+  "almanac.figures_heading": "Amenities & housing",
+  "almanac.credits": "<h4>Credits</h4><p>Original project: <b>usaciv</b> by Andrej Karpathy (<a href=\"{original_url}\" target=\"_blank\">karpathy.ai/usaciv</a> · <a href=\"{announcement_url}\" target=\"_blank\">announcement</a>). Other countries are in the map menu at the top left.</p>",
   "almanac.amenities": "<p>Rent ÷ income = median rent × 12 ÷ median household income: a rough affordability signal, not a household-level burden rate.</p>",
   "almanac.regions": "<p>Click a land hex to see its region. Its numbers are the region's own totals and medians, not the sum of its cities.</p>",
   "almanac.beyond_borders": "Neighbouring land is shaded for geographic context.",
@@ -22,11 +26,12 @@ const inkOn = (hex) => {
   try { return /^#[0-9a-f]{6}$/i.test(hex || "") && luminance(parseHex(hex)) > 0.4 ? "#1c1710" : "#f8f0d8"; } catch { return "#f8f0d8"; }
 };
 const CATEGORY = { energy: "Energy", mineral: "Minerals", agri: "Agriculture" };
-const CREDIT = `<h4>Credits</h4>
-      <p>Original project: <b>usaciv</b> by Andrej Karpathy
-      (<a href="${ORIGINAL_URL}" target="_blank" rel="noopener">karpathy.ai/usaciv</a> ·
-      <a href="${ANNOUNCEMENT_URL}" target="_blank" rel="noopener">announcement</a>). This copy extends it with a Canada
-      edition: switch between the two with the menu at the top left.</p>`;
+const credit = () => rich("almanac.credits", { original_url: ORIGINAL_URL, announcement_url: ANNOUNCEMENT_URL });
+// A lens's scale in its own format: "−13% to 4.6%", "$30K to $120K", with the unit once where the format leaves it out.
+function lensDomain(l) {
+  const range = `${formatLensValue(l, l.domain[0])} to ${formatLensValue(l, l.domain[1])}`;
+  return l.unit && l.format !== "usd" && !range.includes(l.unit) ? `${range} ${l.unit}` : range;
+}
 
 export function initPedia(data) {
   const modal = document.getElementById("pedia");
@@ -42,13 +47,12 @@ export function initPedia(data) {
     "About this map": () => `
       ${h2("pedia", "📖", "About this map")}
       ${rich("almanac.about", { cols: data.world.grid.cols, rows: data.world.grid.rows, hex_km: data.world.grid.radius * 2, year: data.nation.year ?? "" })}
-      ${CREDIT}`,
+      ${credit()}`,
     Yields: () => `
       ${h2("y-production", "⚙️", "Yields")}
-      <p>Civilization's yields mapped onto real measures. Job-based yields count <i>residents</i> employed in an industry
-      (where workers live, not where they work). <b>Gold is GDP</b>: output per year, counted where the work is done.</p>
+      ${rich("almanac.yields_intro", { workers: TERMS.workers.many, where: TERMS.workers.where, gdp: TERMS.gdp.regional })}
       <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}${y.key === "gold" ? " (GDP)" : ""}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
-      <h4>Amenities &amp; housing</h4>
+      <h4>${esc(txt("almanac.figures_heading"))}</h4>
       ${rich("almanac.amenities", { year: data.nation.year ?? "", gdp_year: data.nation.nation.gdp_year ?? "",
         metro_gdp_vintage: data.sources?.find((s) => s.id === edition.sources?.roles?.metro_gdp)?.vintage || "an earlier year",
         unemployment_year: data.nation.nation.unemployment_year ?? "latest" })}`,
@@ -60,6 +64,9 @@ export function initPedia(data) {
     Terrain: () => {
       const t = data.w?.tables || resolveTables(data.world.tables);
       const hasCover = Array.isArray(data.world.cover);
+      // Only the classes some hex of this map has (no ice or alpine peaks where there are none).
+      const used = (arr) => new Set(Array.isArray(arr) ? arr : []);
+      const cover = used(data.world.cover), relief = used(data.world.relief), water = used(data.world.water);
       const row = (x) => `<tr><td class="nm">${x.color ? `<span class="swatch" style="background:${esc(x.color)}"></span>` : ""}${
         COVER_ICON[x.key] ? icon(COVER_ICON[x.key], "", { size: 15 }) + " " : ""}<b>${esc(x.name)}</b></td><td>${esc(x.rule || "")}</td></tr>`;
       return `
@@ -72,12 +79,12 @@ export function initPedia(data) {
         ? `<p>The base colour of each hex is its dominant land-cover group: the largest group among the land samples inside it.
            Small symbols show the mix: trees scale with the forest share, and fields, reeds, shrubs and grass tufts mark farmland,
            wetland, scrub and grassland.</p>
-           <table>${t.cover.filter((x) => x.id > 0).map(row).join("")}</table>`
+           <table>${t.cover.filter((x) => x.id > 0 && cover.has(x.id)).map(row).join("")}</table>`
         : `<p class="muted">This data build has no land-cover layer yet; land is coloured by elevation.</p>`}
       <h4>Relief</h4>
-      <table>${t.relief.map(row).join("")}</table>
+      <table>${t.relief.filter((x) => !relief.size || relief.has(x.id)).map(row).join("")}</table>
       <h4>${icon("r-hydro", "💧", { size: 16 })} Water</h4>
-      <table>${t.water.filter((x) => x.id > 0).map(row).join("")}</table>
+      <table>${t.water.filter((x) => x.id > 0 && (!water.size || water.has(x.id))).map(row).join("")}</table>
       <h4>Beyond the borders</h4>
       <p class="muted">${rich("almanac.beyond_borders")}</p>`;
     },
@@ -92,7 +99,7 @@ export function initPedia(data) {
           <div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div>
           <h4>${esc(l.name)}</h4><p>${esc(l.description)}<br>
           <i class="le-ramp" style="background:linear-gradient(90deg, ${(l.ramp || []).map(esc).join(",")})"></i>
-          <span class="muted">Scale: ${esc(l.scale)}, ${l.domain[0].toLocaleString()}–${l.domain[1].toLocaleString()} ${esc(l.unit)}${
+          <span class="muted">Scale: ${esc(l.scale)}, ${esc(lensDomain(l))}${
             l.higher_is === "good" ? " · higher is better" : l.higher_is === "bad" ? " · higher is worse" : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
       }).join("")}`,
     Resources: () => {

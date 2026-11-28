@@ -5,8 +5,9 @@
 // lenses.json, no DOM, so it is easy to check from the console (`window.__app.reports`). The second half renders.
 import { edition } from "../app/edition.js";
 import { LABEL_YEARS, NATION, TERMS, defaults, txt } from "../app/text.js";
-import { employedBase, employedPeriod, employedYear, nationalUnemployment, unemploymentYear } from "../app/years.js";
-import { compact, dollars, esc, int, isMoney, money, pct } from "../format.js";
+import { employedBase, employedPeriod, employedYear, nationalUnemployment, popYear as popYearOf, unemploymentYear } from "../app/years.js";
+import { enoughToRank, ownYear } from "../app/slots.js";
+import { compact, dollars, esc, int, isMoney, money, pct, perWhom } from "../format.js";
 import { hasIcon } from "../icons.js";
 import { icon, glyph } from "./icon.js";
 import { DISTRICT_ICON } from "./infoPanel.js";
@@ -32,6 +33,9 @@ const ADVISOR_FOR = {
 const advisorApp = () => (typeof window !== "undefined" && window.__app?.hasMode?.("advisor") ? window.__app : null);
 
 const fin = Number.isFinite;
+// What the edition calls its city areas, as a tab or a heading ("Metros", "Cities").
+const AREAS = TERMS.area.many.charAt(0).toUpperCase() + TERMS.area.many.slice(1);
+const areas_ = TERMS.area.many;
 const ratio = (a, b) => (fin(a) && fin(b) && b > 0 ? a / b : null);
 export const signedPct = (g, d = 1) => (fin(g) ? `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(d)}%` : "–");
 
@@ -56,7 +60,7 @@ export function fmtStat(def, v) {
 }
 
 defaults({
-  "report.population.description": "Residents.",
+  "report.population.description": "Everyone living in the country in {year}.",
   "report.unemployment.description": "Unemployed ÷ labour force.",
   "report.growth_source": "population estimates",
   "report.gdp_breakdown_note": "",
@@ -121,16 +125,24 @@ function areas(states, cities) {
   return { st, metros };
 }
 
-// Top TOP rows by valueOf(o); null values are skipped. opts: {asc, min (population), fmt, exact (full-precision
-// text for the row's tooltip), subOf}
-function rank(list, valueOf, { asc = false, min = 0, fmt = count3, exact = int, subOf = null } = {}) {
-  return list
+// Top TOP rows by valueOf(o); null values are skipped, and a board of fewer than two rows is no ranking (empty).
+// opts: {asc, min (population), fmt, exact (full-precision text for the row's tooltip), subOf, noteOf (a note after
+// the value, such as a population's own year)}
+function rank(list, valueOf, { asc = false, min = 0, fmt = count3, exact = int, subOf = null, noteOf = null } = {}) {
+  const rows = list
     .filter((r) => !min || (r.o.population ?? 0) >= min)
     .map((r) => ({ r, v: valueOf(r.o) }))
-    .filter((x) => fin(x.v))
+    .filter((x) => fin(x.v));
+  if (!enoughToRank(rows.length)) return [];
+  return rows
     .sort((a, b) => (asc ? a.v - b.v : b.v - a.v))
     .slice(0, TOP)
-    .map(({ r, v }, i) => ({ rank: i + 1, kind: r.kind, ref: r.ref, name: r.name, sub: subOf ? subOf(r.o) : r.sub, value: v, text: fmt(v), exact: exact ? exact(v) : "" }));
+    .map(({ r, v }, i) => {
+      const note = noteOf ? noteOf(r.o) : null;
+      // An estimated figure is shown to three figures, not to the last unit.
+      return { rank: i + 1, kind: r.kind, ref: r.ref, name: r.name, sub: subOf ? subOf(r.o) : r.sub, value: v,
+        text: fmt(v) + (note ? ` (${note})` : ""), exact: exact && !r.o.estimated ? exact(v) : "" };
+    });
 }
 
 // Which regions the region rankings cover: those in states.json, drawn on the map. A region the manifest names as
@@ -203,7 +215,9 @@ function reportPopulation(rep, nation, n, st, metros) {
   // that year's population (employed_population, census_population), so the ratio does not divide one year by another.
   const emp = ratio(n.employed, employedBase(n));
   const census = LABEL_YEARS ? employedYear(nation) : null;
-  if (emp != null) rep.context.push(census ? `${compact(n.employed)} employed in ${census}, ${pct(emp)} of residents then` : `${compact(n.employed)} employed, ${pct(emp)} of residents`);
+  // The divisor is named when it is not the population shown (the residents of the part of the country covered).
+  const of = employedBase(n) !== n.population ? `the ${compact(employedBase(n))} residents` : "residents";
+  if (emp != null) rep.context.push(census ? `${compact(n.employed)} employed in ${census}, ${pct(emp)} of ${of} then` : `${compact(n.employed)} employed, ${pct(emp)} of ${of}`);
 
   const g = (o) => o.growth;
   const row = (x, prefix = "") => ({
@@ -219,13 +233,15 @@ function reportPopulation(rep, nation, n, st, metros) {
     groups.push({ title: bottom.every((x) => x.v < 0) ? `Shrinking ${what}` : `Slowest-growing ${what}`, rows: bottom.map((x) => row(x)) });
   };
   extremes(sorted(st, g), TERMS.region.many.toLowerCase());
-  extremes(sorted(metros, g, METRO_MIN), `metros (${compact(METRO_MIN)}+)`);
+  extremes(sorted(metros, g, METRO_MIN), `${areas_} (${compact(METRO_MIN)}+)`);
   if (groups.length) rep.breakdown = { title: yrs ? `Population change ${yrs[0]}–${yrs[1]}` : "Population change", note: rep.scope.note, groups };
 
   rep.boards.modes = [
-    { id: "abs", label: "Largest", states: rank(st, (o) => o.population), metros: rank(metros, (o) => o.population) },
+    // A population counted in another year than the nation's names its year (Crimea's 2014 count among 2022's).
+    { id: "abs", label: "Largest", states: rank(st, (o) => o.population, { noteOf: (o) => ownYear(popYearOf(o), nation.year) }),
+      metros: rank(metros, (o) => o.population, { noteOf: (o) => ownYear(popYearOf(o), nation.year) }) },
     {
-      id: "rel", label: "Fastest growing", hint: `Population change${since}; metros of ${compact(METRO_MIN)}+ people.`,
+      id: "rel", label: "Fastest growing", hint: `Population change${since}; ${areas_} of ${compact(METRO_MIN)}+ people.`,
       states: rank(st, g, { fmt: signedPct, exact: (v) => signedPct(v, 2) }), metros: rank(metros, g, { fmt: signedPct, exact: (v) => signedPct(v, 2), min: METRO_MIN }),
     },
   ];
@@ -258,13 +274,13 @@ function reportUnemployment(rep, n, st, metros) {
   if (fin(n.unemployment)) groups.push({ rows: [{ label: NATION.name, value: n.unemployment, text: pct(n.unemployment), strong: true }] });
   const sRows = spread(ss), mRows = spread(sorted(metros, u, BIG_METRO_MIN));
   if (sRows.length) groups.push(group(rep.scope.label, sYear, sRows));
-  if (mRows.length) groups.push(group(`Large metros (${compact(BIG_METRO_MIN)}+)`, mYear, mRows));
+  if (mRows.length) groups.push(group(`Large ${areas_} (${compact(BIG_METRO_MIN)}+)`, mYear, mRows));
   if (groups.length) rep.breakdown = { title: "Spread", note: rep.scope.note, groups };
 
   const yearsHint = mYear != null || sYear != null
     ? ` ${txt("report.unemployment_years_hint", { regions: TERMS.region.many, year: sYear ?? n.unemployment_year ?? "", metro_year: mYear ?? n.unemployment_year ?? "" })}`
     : "";
-  const hint = `Metros of ${compact(BIG_METRO_MIN)}+ people.${yearsHint}`;
+  const hint = `${AREAS} of ${compact(BIG_METRO_MIN)}+ people.${yearsHint}`;
   const o = { fmt: pct, exact: (v) => pct(v, 2) };
   rep.boards.modes = [
     { id: "abs", label: "Highest", hint, states: rank(st, u, o), metros: rank(metros, u, { ...o, min: BIG_METRO_MIN }) },
@@ -280,7 +296,9 @@ function reportGold(rep, nation, n, st, metros) {
   const pp = ratio(rep.total, n.gdp_population ?? n.population);
   // GDP and population can come from different years (BEA GDP lags the ACS by a year): say which.
   const popYear = n.gdp_population != null ? n.gdp_year : fin(nation.year) ? nation.year : null; // the year the per-person figure divides by
-  const years = n.gdp_year && popYear && n.gdp_year !== popYear ? `${n.gdp_year} GDP ÷ ${popYear} residents` : "GDP ÷ residents";
+  // The divisor is named when it is not the population shown (format.js perWhom).
+  const base = perWhom(n.gdp_population, n.population) ? `${compact(n.gdp_population)} ` : "";
+  const years = n.gdp_year && popYear && n.gdp_year !== popYear ? `${n.gdp_year} GDP ÷ ${base}${popYear} residents` : `GDP ÷ ${base}residents`;
   if (pp != null) rep.context.push(`${currency(pp)} per person (${years})`);
   if (n.gdp_year) rep.context.push(`Year ${n.gdp_year}, ${txt("report.gold_basis", { currency: edition.currency?.words || "dollars" })}`);
 
@@ -299,18 +317,19 @@ function reportGold(rep, nation, n, st, metros) {
     if (note) rep.breakdown.note = note;
   }
 
-  const perPerson = (o) => ratio(gdp(o), o.gdp_population ?? o.population);
+  // An estimated area carries its region's per-person figure, so it is not ranked by it.
+  const perPerson = (o) => (o.estimated ? null : ratio(gdp(o), o.gdp_population ?? o.population));
   // Canadian metro GDP ends earlier than provincial GDP: the hint gives both years.
   const metroYear = metros.find((r) => fin(r.o.gdp) && r.o.gdp_year)?.o.gdp_year;
   const yearsHint = metroYear && metroYear !== n.gdp_year ? txt("report.gdp_years_hint", { regions: TERMS.region.many, year: n.gdp_year, metro_year: metroYear }) : "";
   rep.boards.modes = [
-    { id: "abs", label: "Largest GDP", hint: yearsHint, states: rank(st, gdp, { fmt: currency, exact: exactCurrency }), metros: rank(metros, gdp, { fmt: currency, exact: exactCurrency }) },
+    { id: "abs", label: `Largest ${TERMS.gdp.regional}`, hint: yearsHint, states: rank(st, gdp, { fmt: currency, exact: exactCurrency }), metros: rank(metros, gdp, { fmt: currency, exact: exactCurrency }) },
     {
       // Canada: each board divides by the population of its own GDP year (CMAs end earlier), so neither mixes years.
       id: "rel", label: "Per person", hint: n.gdp_population != null
         ? txt("report.gdp_per_person_hint", { regions: TERMS.region.many, year: n.gdp_year })
           + (metroYear ? txt("report.gdp_per_person_hint.metros", { metro_year: metroYear, min: compact(METRO_MIN) }) : "")
-        : `${years}; metros of ${compact(METRO_MIN)}+ people.`,
+        : `${years}; ${areas_} of ${compact(METRO_MIN)}+ people.`,
       states: rank(st, perPerson, { fmt: currency, exact: exactCurrency }), metros: rank(metros, perPerson, { fmt: currency, exact: exactCurrency, min: METRO_MIN }),
     },
   ];
@@ -347,10 +366,11 @@ function reportJobs(rep, def, nation, n, st, metros) {
     })
     .filter(Boolean)
     .sort((a, b) => b.value - a.value);
-  if (rows.length) rep.breakdown = { title: "Workers by industry", note: "Employed residents, where they live.", groups: [{ rows }] };
+  if (rows.length) rep.breakdown = { title: "Workers by industry", note: `${TERMS.workers.Many}, ${TERMS.workers.where}.`, groups: [{ rows }] };
 
   const y = (o) => o.yields?.[key];
-  const lq = (o) => (nShare ? ratio(ratio(y(o), o.employed), nShare) : null);
+  // An estimated area carries its region's industry mix, so its quotient would restate the region's.
+  const lq = (o) => (nShare && !o.estimated ? ratio(ratio(y(o), o.employed), nShare) : null);
   const shareSub = (o) => {
     const s = ratio(y(o), o.employed);
     return s != null ? `${pct(s)} of jobs` : "";
@@ -361,7 +381,7 @@ function reportJobs(rep, def, nation, n, st, metros) {
     { id: "abs", label: "Most workers", states: rank(st, y), metros: rank(metros, y) },
     {
       id: "rel", label: "Specialisation",
-      hint: `Share of the area's employed in ${def.label.toLowerCase()} jobs ÷ the ${NATION.adj} share (${pct(nShare)}); metros of ${compact(METRO_MIN)}+ people.`,
+      hint: `Share of the area's employed in ${def.label.toLowerCase()} jobs ÷ the ${NATION.adj} share (${pct(nShare)}); ${areas_} of ${compact(METRO_MIN)}+ people.`,
       states: rank(st, lq, { fmt: fmtLq, exact: exactLq, subOf: shareSub }), metros: rank(metros, lq, { fmt: fmtLq, exact: exactLq, subOf: shareSub, min: METRO_MIN }),
     },
   ];
@@ -480,7 +500,7 @@ export function initYieldReports(opts) {
         <div class="yr-controls">
           <div class="yr-tabs" role="tablist" aria-label="Areas">
             <button role="tab" id="yr-tab-states" data-tab="states" aria-controls="yr-board" aria-selected="${tab === "states"}" tabindex="${tab === "states" ? 0 : -1}" ${hasStates ? "" : "disabled"}>${esc(TERMS.region.many)}</button>
-            <button role="tab" id="yr-tab-metros" data-tab="metros" aria-controls="yr-board" aria-selected="${tab === "metros"}" tabindex="${tab === "metros" ? 0 : -1}" ${hasMetros ? "" : "disabled"}>Metros</button>
+            <button role="tab" id="yr-tab-metros" data-tab="metros" aria-controls="yr-board" aria-selected="${tab === "metros"}" tabindex="${tab === "metros" ? 0 : -1}" ${hasMetros ? "" : "disabled"}>${esc(AREAS)}</button>
           </div>
           ${modes.length > 1 ? `<div class="yr-modes" role="group" aria-label="Ranking">${modes
             .map((x) => `<button data-mode="${x.id}" aria-pressed="${x.id === mode}">${esc(x.label)}</button>`).join("")}</div>` : ""}

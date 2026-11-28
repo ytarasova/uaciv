@@ -8,7 +8,8 @@ export function renderTopbar(nation) {
     const ic = d.yield ? glyph(d.yield, 17) : icon(d.iconId, d.emoji, { size: 17 });
     const value = fmtStat(d, d.value);
     // Canadian stats come from different years (ui/yieldReport.js statDefs): each shows its year, as '21.
-    const when = d.period ? ` (${d.period})` : "";
+    // A name that already ends in brackets ("Gold (GDP)") takes its period after a comma, not in a second pair.
+    const when = !d.period ? "" : /\)$/.test(d.name) ? `, ${d.period}` : ` (${d.period})`;
     const year = d.year ? `<span class="stat-yr" aria-hidden="true">’${esc(String(d.year).slice(-2))}</span>` : "";
     const tip = `${d.name}${when}: ${d.description} Click for the report.`;
     return `<button type="button" class="yield" data-report="${esc(d.key)}" aria-expanded="false" aria-haspopup="dialog" aria-controls="yield-report"
