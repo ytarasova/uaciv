@@ -892,6 +892,17 @@ class CityViewTest(unittest.TestCase):
 
 
 
+class DataLicenceTest(unittest.TestCase):
+    """OpenStreetMap-derived databases are published under the ODbL, as its share-alike term asks, beside the data."""
+
+    def test_odbl_notice_names_every_derived_file(self):
+        notice = (DATA / "DATA-LICENSE.md").read_text(encoding="utf-8")
+        self.assertIn("Open Database License (ODbL) 1.0", notice)
+        for name in ("infrastructure.json", "districts.json", "cities.json"):
+            self.assertIn(name, notice)
+        self.assertIn("DATA-LICENSE.md", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
