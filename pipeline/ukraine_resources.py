@@ -68,8 +68,8 @@ TYPES = {
               "has none for 2021."),
 }
 # Mineral sites: OSM resource tag -> type. Sizes are reserves, derived; the line says so, and that no output exists.
-MINERAL_NOTE = ("Mines from OpenStreetMap (2022), sized by explored reserves (Derzhgeonadra, 2021) where a deposit "
-                "matches by name: derived, not output. No open dataset gives each mine's output.")
+MINERAL_NOTE = ("Mines from OpenStreetMap (2022), sized by explored reserves (Derzhgeonadra, 2021) where one balance "
+                "entry has the mine's name: derived. No open dataset gives each mine's output.")
 MINERALS = {
     "coal": ("Coal mine", "⛏️", "#9a9284", "Вугілля", ("coal",)),
     "iron_ore": ("Iron ore mine", "⛏️", "#9a4a2c", "Руди заліза", ("iron_ore", "iron")),
@@ -177,7 +177,7 @@ PLACE_WORDS = {
     "Afanasiyivka": "Afanasiivka", "Beregovaya": "Berehova", "Blagodatniy": "Blahodatne", "Boguslav": "Bohuslav",
     "Bolgrad": "Bolhrad", "Botievo": "Botiieve", "Chigirin": "Chyhyryn", "Dmitrievskaya": "Dmytrivka",
     "Dodron": "Dobron", "Dunayskaya": "Dunaiska", "Ganska": "Hanska", "Gnatkiv": "Hnatkiv", "Kerchensky": "Kerch",
-    "Krasnodonskiy": "Krasnodon", "Limanskaya": "Lymanska", "Lutuginskiy": "Lutuhyne", "Mityaevo": "Mytiaieve",
+    "Krasnodonskiy": "Sorokyne", "Yuzhne": "Pivdenne", "Limanskaya": "Lymanska", "Lutuginskiy": "Lutuhyne", "Mityaevo": "Mytiaieve",
     "Nikolayevka": "Mykolaivka", "Novotroitsk": "Novotroitske", "Ohotnikovo": "Okhotnykove", "Orlovka": "Orlivka",
     "Overyanovska": "Overianivka", "Panovtsy": "Panivtsi", "Perovo": "Perove", "Pokrovs'Ka": "Pokrovska",
     "Primorskaya": "Prymorska", "Priozernaya": "Pryozerna", "Progressovka": "Prohresivka",
@@ -185,7 +185,9 @@ PLACE_WORDS = {
     "Tryfanovka": "Tryfonivka", "Tuzlovskaya": "Tuzla", "Voshod": "Voskhod", "Zaychevskoe": "Zaichivske",
 }
 # Owner names: towns in the national transliteration. Private persons and occupation bodies are never named.
-OWNER_WORDS = {"Zaporizhia": "Zaporizka", "Severodonetsk": "Siverskodonetsk", "Kurahivska": "Kurakhivska"}
+OWNER_WORDS = {"Zaporizhia": "Zaporizka", "Severodonetsk": "Siverskodonetsk", "Kurahivska": "Kurakhivska",
+               "Donbass": "Donbas", "Ochakovskiy": "Ochakivskyi", "Orlovskaya": "Orlivska",
+               "Vozrozhdeniye": "Vidrodzhennia"}
 BUILT_UNDER_OCCUPATION = 2014  # Crimea and Sevastopol: units started from this year have no Ukrainian source
 
 
@@ -313,6 +315,11 @@ def steel_sites(source_dir, inside):
     return out
 
 
+# GEM's field names -> the national transliteration (Кегичівське, Опішнянське, Тимофіївське, Комишнянське).
+GAS_NAMES = {"Kegychivske": "Kehychivske", "Opishnyanske": "Opishnianske", "Tymofiyivske": "Tymofiivske",
+             "Komyshnyanske": "Komyshnianske"}
+
+
 def gas_sites(source_dir, inside):
     from .malaysia_layers import read_xlsx
 
@@ -330,7 +337,7 @@ def gas_sites(source_dir, inside):
         value, year = output[r["GEM Unit ID"]]
         detail = " · ".join(filter(None, [r.get("Operator") or "", f"output of {year}",
                                           f"since {r['Production start year']}" if r.get("Production start year") else ""]))
-        out.append(("gas", f"{r['Unit name']} gas field", float(r["Longitude"]), float(r["Latitude"]), value, detail,
+        out.append(("gas", f"{GAS_NAMES.get(r['Unit name'], r['Unit name'])} gas field", float(r["Longitude"]), float(r["Latitude"]), value, detail,
                     int(region)))
     return out
 
@@ -357,7 +364,7 @@ MINE_WORDS = re.compile(r"шахт|рудник|розріз|ГЗК|ГОК|ка�
 NOT_A_MINE = re.compile(r"гран|пісок|піск|піщ|песч|глин|вапня|известн|щеб|каолін|каолин|базальт|гіпс|гипс|крейд|мерг|"
                         r"кварц|камен|каменол|катакомб|торф|охров|вохр|доломіт|флюс|огнеуп|вогнетрив|копанк|покинут|"
                         r"заброш|недобуд|відвал|отвал|нелегал|контур|сервіс|сервис|СхідГЗК|ВостГОК|цех|завод|заправк|"
-                        r"ДФ-|ствол|стовбур|шурф|вентиляц", re.I)
+                        r"ДФ-|ствол|стовбур|шурф|вентиляц|закрит|закрыт", re.I)
 # Zhovti Vody, inside the Kryvbas box: its mines are SkhidGZK's uranium workings, not iron ore.
 NOT_IN_BASIN = [(33.44, 48.32, 33.58, 48.40)]
 LATIN_LOOKALIKES = str.maketrans("iIaAeEoOcCpPxXyKkHMT", "іІаАеЕоОсСрРхХуКкНМТ")
@@ -417,10 +424,12 @@ def shoelace_km2(pts):
 
 
 def reserves(path):
-    """[(balance, deposit text, A+B+C1 reserves in kt)] of Derzhgeonadra's solid-minerals balance. The file's
-    quoting is broken (names hold unescaped quotes and commas), so each line is split on commas and read from both
-    ends: five codes, then the name and quality, then the unit and nine numbers."""
-    out = []
+    """{(balance, normalised entry name): {deposit number: A+B+C1 reserves in kt}} of Derzhgeonadra's solid-minerals
+    balance, and each key's entry name as written. An entry is a deposit, or a mine field or block of one ("Ділянка
+    X <DEPOSIT>"), whose rows (one per quality) are summed. The file's quoting is broken (names hold unescaped quotes
+    and commas), so each line is split on commas and read from both ends: five codes, the name, then the unit and
+    nine numbers."""
+    table, written = defaultdict(lambda: defaultdict(float)), {}
     for line in path.read_bytes().decode("cp1251").splitlines()[1:]:
         f = line.rstrip(";").split(",")
         if len(f) < 15:
@@ -429,39 +438,68 @@ def reserves(path):
             total = float(f[-5])
         except ValueError:
             continue
-        out.append((f[0].strip(), ",".join(f[5:-9]), total))
-    return out
+        key = (f[0].strip(), normal_name(f[5]))
+        if key[1]:
+            table[key][f[1]] += total
+            written.setdefault(key, re.sub(r"\s+", " ", f[5]).strip())
+    return table, written
 
 
-# Words that name a kind of working, a company form or a place shared by many deposits, never one mine.
-GENERIC = {"шахта", "шахти", "шахты", "шахт", "рудник", "рудники", "розріз", "кар'єр", "карьер", "гзк", "гок", "поле",
-           "ділянка", "бдок", "імені", "имени", "глибока", "глубокая", "східна", "західна", "північна", "південна",
-           "нова", "новая", "центральна", "центральная", "донбас", "донбасу", "донбаса", "донбасса", "вугільна",
-           "компанія", "комбінат", "гірничо", "збагачувальний", "вугілля", "буровугільний", "вугільний", "родовище"}
+# Words that name a kind of working, a company form, a block or an honorific: never part of a mine's own name.
+GENERIC = {"шахта", "шахти", "шахты", "шахт", "рудник", "рудники", "кар'єр", "карьер", "кар'ер", "гзк", "гок", "поле",
+           "поля", "ділянка", "бдок", "ім", "им", "імені", "имени", "вп", "дп", "оп", "пат", "прат", "тов", "тдв",
+           "дтек", "дтэк", "дват", "ват", "пао", "колишня", "кол"}
 FOLD = str.maketrans({"ы": "и", "э": "е", "ё": "е", "ъ": "", "’": "'", "`": "'", "ʼ": "'"})
 
 
-def proper_word(name):
-    """The mine's own name: the first word of six or more letters that is not a kind of working or a shared place
-    name, Russian letters folded ("Межирічанська" for 'ВП Шахта "Межирічанська"'), or None."""
-    for w in re.findall(r"[а-яіїєґ'-]+", name.lower().translate(FOLD)):
-        w = w.strip("'-")
-        if len(w) >= 6 and w not in GENERIC and not w.startswith(("донбас", "донецьк", "луганськ", "дтек", "дтэк")):
-            return w
-    return None
+def normal_name(name):
+    """A mine's or balance entry's own name, compared exactly: lower case, Russian letters folded, the deposit in
+    <angle brackets> and any (bracketed note) dropped, kinds of working, company forms and honorifics dropped.
+    'ВП Шахта "Межирічанська"' and 'Межирічанська' both give 'межирічанська'."""
+    s = re.sub(r"<[^>]*>|\([^)]*\)", " ", (name or "").lower().translate(FOLD))
+    words = [w.strip("'-.") for w in re.findall(r"[а-яіїєґ0-9'.-]+", s)]
+    return " ".join(w for w in words if w and w not in GENERIC and not re.fullmatch(r"[а-яіїєґ]\.?", w))
 
 
-def match_reserves(key, name, table):
-    """kt of reserves of the deposits of this mineral that name the site's own word, or None. The word is compared
-    without its last two letters (Ukrainian and Russian endings differ)."""
-    balance, word = MINERALS[key][3], proper_word(name)
-    if not balance or not word:
+def match_entry(key, names, table):
+    """The one balance entry of this mineral whose name equals a site feature's, exactly once in the balance:
+    (balance, name) or None."""
+    balance = MINERALS[key][3]
+    hits = {(balance, normal_name(n)) for n in names
+            if n and len(re.sub(r"[^а-яіїєґ]", "", normal_name(n))) >= 4 and (balance, normal_name(n)) in table}
+    if len(hits) != 1:
         return None
-    stem = word[:-2]
-    hits = [v for b, text, v in table if b == balance
-            and any(w.startswith(stem) and len(w) <= len(word) + 2
-                    for w in re.findall(r"[а-яіїєґ'-]+", text.lower().translate(FOLD)))]
-    return round(sum(hits), 1) if hits else None
+    hit = hits.pop()
+    return hit if len(table[hit]) == 1 else None  # the same name under two deposits: ambiguous
+
+
+# OpenStreetMap names in Russian, or honouring a Soviet figure or date (names the 2015 decommunisation laws removed),
+# -> the mine's name in the national transliteration. None: no current official name found, so the site is named by
+# its mineral and nearest city.
+MINE_NAMES = {
+    'Гидрошахта "Пионер"': "Pioner hydraulic mine", "Шахта БЕЛОРЕЧЕНСКАЯ": "Bilorichenska mine",
+    'ДТЭК Шахта "Новодонецкая"': "Novodonetska mine", 'ЦОФ "Дуванская"': "Duvanska coal preparation plant",
+    'Шахта "Самарская"': "Samarska mine", 'Шахта «Бутовская»': "Butivska mine",
+    "Шахта Ясиновская-Глубокая": "Yasynivska-Hlyboka mine",
+    "Свято-Андреевская и Ждановская шахти": "Sviato-Andriivska and Zhdanivska mines",
+    'Шахта "Холодная Балка-3"': "Kholodna Balka mine", "Шахта Моспинская": "Mospynska mine",
+    'Шахта "Южно-Донбасская № 1"': "Pivdennodonbaska No. 1 mine", 'Шахта "Россия"': "Rosiia mine",
+    'шахта "Металлист"': "Metalist mine",
+    "Шахта им. Н.И.Сташкова": "Stashkova mine", 'ВПС 2 ПАО Шахтоуправление "Покровское"': "Pokrovske mine, shaft 2",
+    'ОП "Шахта"імені Ф.Е. ТорецЬкого" ДП "ТорецЬквугілля"': "Toretska mine",
+    'ПАО "АрслорМиттал Кривой Рог", ГОК': "ArcelorMittal Kryvyi Rih mining and processing plant",
+    "Грушевський кар'єр": "Hrushivskyi quarry",
+    "Мокрокалигірське родовище бурового вугілля": "Mokrokalyhirske lignite deposit",
+    'Шахта "Краснолучская"': None, "Шахта Октябрьская": None, "шахта Октябрьская": None, "Октябрьский": None,
+    "ДВАТ «Шахта імені Артема»": None, "Шахта імені Артема": None, "шахта им. Я.м. Свердлова": None,
+    "Шахта имени Карла Маркса": None, "Шахта юг": None, "шахта \"Известий'": None,
+    'Центральна збагачувальна фабрика "Шахтарська"': "Shakhtarska central coal preparation plant", 'шахта ім. А.Г. Стаханова + ЦОФ "Комсомольська"': None,
+    "ДТЭК Шахта «Комсомолец Донбасса»": None, 'Шахта "Комсомолець"': None,
+}
+# A Russian form or a renamed place left in a name or detail (tests/test_ukraine_edition.py uses the same pattern).
+RUSSIAN_FORM = re.compile(r"(?i)(sk(aya|oye|aia|oe|ii)\b|\w(aya|aia)\b|\w(skiy|sky)\b|krasno|dzerzh|artyom|"
+                          r"\bkirov(?!ohrad oblast)|\Bye|(?<![rR])\Byo|ye\b|kryvoi|krivoy|\brog\b|ilyich|zaporozh|"
+                          r"donbass|yuzhn|severo|imeni|\bimeny\b|\by?m\.|shakhty\b)")
 
 
 # Ukrainian and Russian letters -> the national transliteration (resolution No. 55): word-initial forms first.
@@ -490,6 +528,8 @@ def latin(text):
 def site_name(key, name, near):
     """A visitor's name for a mine: its OSM name in Latin letters without company forms and quotes, "Shakhta X" as
     "X mine"; else the type and the nearest city."""
+    if name in MINE_NAMES:
+        return MINE_NAMES[name] or f"{MINERALS[key][0]} near {near}"
     name = re.sub(r"[«»\"“”]", "", name or "").strip()
     suffix = ""
     for pattern, repl in KINDS:
@@ -501,19 +541,20 @@ def site_name(key, name, near):
         m = re.search(pattern, name, re.I)
         if m:
             name, suffix = name[:m.start()].strip(), repl
-    if not proper_word(name) and not re.search(r"\d", name):
+    if not normal_name(name) and not re.search(r"\d", name):
         return f"{MINERALS[key][0]} near {near}"
-    text = latin(name).replace("№ ", "No. ").replace("№", "No. ")
+    text = latin(re.sub(r"(?i)кар.?[єеэ]р", "quarry", name)).replace("№ ", "No. ").replace("№", "No. ")
     if text.startswith("No."):  # a number, not a name
         return f"{(suffix or MINERALS[key][0]).capitalize()} {text} near {near}"
-    return f"{text[:1].upper()}{text[1:]} {suffix}".strip()
+    bare = not re.search(r"(?i)комбінат|ГЗК|ГОК|quarry|фабрик|ЦОФ|родовищ|шахт|рудник|розріз", name)
+    text = f"{text[:1].upper()}{text[1:]} {suffix or ('mine' if bare else '')}".strip()
+    return f"{MINERALS[key][0]} near {near}" if RUSSIAN_FORM.search(text) else text
 
 
 def mineral_sites(source_dir, inside, places, xy):
     from .ukraine_layers import OSM_FILE
 
     found = osm_mines(source_dir / OSM_FILE)
-    table = reserves(source_dir / RESERVES_FILE)
     regions = inside([f[2] for f in found], [f[3] for f in found])
     cities = [(c["name"], c["x"], c["y"]) for c in places]
     out = []
@@ -522,7 +563,7 @@ def mineral_sites(source_dir, inside, places, xy):
             continue
         x, y = xy(lon, lat)
         near = min(cities, key=lambda c: math.dist((c[1], c[2]), (x, y)))[0]
-        out.append((key, name, lon, lat, area, int(region), match_reserves(key, name, table), near))
+        out.append((key, name, lon, lat, area, int(region), near))
     return out
 
 
@@ -618,21 +659,38 @@ def resources_doc(source_dir, grid, xy, owners, states, inside, places, pct, no_
         cell, x, y, _ = land.place(*xy(lon, lat), name)
         items.append({"type": key, "name": name, "x": x, "y": y, "cell": cell, "value": value, "detail": detail,
                       "state": states[region]["abbr"], "cbsa": None})
-    # Mineral sites: one per mineral and hex, named after its largest feature, sized by the reserves matched to any.
+    # Mineral sites: one per mineral and hex, named after its largest named feature. A site is sized by the balance
+    # entry its features name exactly, only when no other site names the same entry; a shared entry's total is
+    # stated once, on the first of its sites, and sizes none of them.
+    table, written = reserves(source_dir / RESERVES_FILE)
     by_hex = defaultdict(list)
-    for key, name, lon, lat, area, region, kt, near in mineral_sites(source_dir, inside, places, xy):
+    for key, name, lon, lat, area, region, near in mineral_sites(source_dir, inside, places, xy):
         cell, x, y, _ = land.place(*xy(lon, lat), name or key)
-        by_hex[(key, cell)].append((area, bool(name), name, x, y, region, kt, near))
+        by_hex[(key, cell)].append((area, bool(name), name, x, y, region, near))
+    mines = []
     for (key, cell), group in sorted(by_hex.items()):
         group.sort(key=lambda g: (-g[1], -g[0], g[2]))
-        _, _, name, x, y, region, _, near = group[0]
-        matched = [g[6] for g in group if g[6] is not None]
+        _, _, name, x, y, region, near = group[0]
         named = sorted({g[2] for g in group if g[2]})
-        detail = " · ".join(filter(None, [f"{len(named)} named workings" if len(named) > 1 else "",
-                                          "reserves (derived)" if matched else "no matching deposit"]))
-        items.append({"type": key, "name": site_name(key, name, near), "x": x, "y": y, "cell": cell,
-                      "value": max(matched) if matched else None, "detail": detail, "state": states[region]["abbr"],
-                      "cbsa": None})
+        mines.append((key, cell, name, x, y, region, near, named, match_entry(key, [name], table)))
+    claims = Counter(m[8] for m in mines if m[8])
+    stated = set()
+    for key, cell, name, x, y, region, near, named, entry in mines:
+        value, note = None, "no balance entry of the same name"
+        if entry and claims[entry] == 1:
+            (value,) = table[entry].values()
+            value = round(value, 1)
+            whole = not re.match(r"(?i)\s*(ділянка|бдок|поле|поля)", written[entry]) and "<" not in written[entry]
+            note = f"{'deposit' if whole else 'mine field'} reserves (derived)"
+        elif entry:
+            (total,) = table[entry].values()
+            note = (f"shares one balance entry with {claims[entry] - 1} other site{'s' if claims[entry] > 2 else ''}: "
+                    f"{round(total):,} kt reserves in all (derived)".replace(",", " ")) if entry not in stated else \
+                "shares a balance entry with another site: no size of its own"
+            stated.add(entry)
+        detail = " · ".join(filter(None, [f"{len(named)} named workings" if len(named) > 1 else "", note]))
+        items.append({"type": key, "name": site_name(key, name, near), "x": x, "y": y, "cell": cell, "value": value,
+                      "detail": detail, "state": states[region]["abbr"], "cbsa": None})
     city_cells = {cell for c in places for cell in c.get("footprint") or []}
     items += farm_items(source_dir, grid, owners, states, pct, city_cells | {it["cell"] for it in items}, no_figures)
     owner_of = {}

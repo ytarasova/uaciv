@@ -140,9 +140,10 @@ farms as they stood in 2021, from public international datasets, in place of WRI
   1,231). Wind farms and gas-fired heat and power plants, which WRI lacked, are now there.
 * 10 steel works with their 2021 crude steel output and 16 gas fields with their 2019 output (Global Energy Monitor).
 * 77 mines from OpenStreetMap: coal in the Donbas, the Lviv-Volyn basin and the Dnipro lignite basin, iron ore in the
-  Kryvbas and at Horishni Plavni, manganese at Pokrov and Marhanets, uranium, titanium and salt. 44 are sized by the
-  explored reserves of a deposit with a matching name (Derzhgeonadra), marked "derived": no open dataset gives a
-  mine's output.
+  Kryvbas and at Horishni Plavni, manganese at Pokrov and Marhanets, uranium, titanium and salt. 16 are sized by the
+  explored reserves of the one balance entry that has exactly their name (Derzhgeonadra), marked "derived": no open
+  dataset gives a mine's output. Every name is in the national transliteration; Soviet-era names give way to the
+  mineral and the nearest city.
 * 61 farm markers: each oblast's two or three leading products of 2021 (wheat, maize, sunflower, sugar beet, cattle,
   pigs, poultry), on its cropland, with the oblast's harvest or herd and its share of Ukraine's (SSSU).
 * The app says "Pre-war (2021) data from public international datasets" in the Energy advisor and the Almanac.
@@ -398,12 +399,25 @@ country field (rule 1); each type's `description` is one visitor line with its s
   clay, illegal pits, shafts, service yards and old workings are left out by name (`NOT_A_MINE`), and so is Zhovti
   Vody (SkhidGZK's uranium town inside the Kryvbas box). One item per mineral and hex, named after its largest named
   feature in Latin letters ("Shakhta X" reads "X mine").
-* **Mine sizes are derived**: Derzhgeonadra's balance of reserves (1 January 2021) has no positions and no output. A
-  mine takes the A+B+C1 reserves (thousand tonnes) of the balance rows of its mineral that contain its own name word
-  (the first word of six letters or more that is not a kind of working or a shared place name, compared without its
-  last two letters), else no figure. 44 of 72 coal, iron-ore and manganese sites match. The balance lists no uranium or
-  titanium, and OpenStreetMap has no amber workings and neither titanium mine at Irshansk or Vilnohirsk, so those
-  types have few or no sites. The file's quoting is broken; lines are read from both ends (`reserves`).
+* **Mine names**: the OSM name (`name:uk` first) in the national transliteration, company forms and quotes dropped,
+  "Shakhta X" read as "X mine". Russian-language names are replaced from a hand table (`MINE_NAMES`: Rosiia,
+  Novodonetska, Yasynivska-Hlyboka, ArcelorMittal Kryvyi Rih); names honouring Soviet figures or dates, which the
+  2015 decommunisation laws removed and whose current name was not found (Oktiabrska, Karla Marksa, Sverdlova,
+  Artema, Komsomolets Donbasa, Krasnoluchska), become "Coal mine near <nearest city>". A name that still matches the
+  Russian-form pattern (`RUSSIAN_FORM`: -skaya, -skoye, -aia, Krasno-, Dzerzh-, Artyom, Kirov, ye or yo inside a word)
+  falls back the same way, and a test rejects the pattern in every name and detail of `resources.json`.
+* **Mine sizes are derived, and only from one entry**: Derzhgeonadra's balance of reserves (1 January 2021) has no
+  positions and no output. Its rows are summed per entry: a deposit, or a mine field or block of one. A site takes
+  the A+B+C1 reserves (thousand tonnes) of the entry of its mineral whose normalised name equals that of the site's
+  naming feature (lower case, Russian letters folded, kinds of working, company forms, honorifics and bracketed notes
+  dropped: 'ВП Шахта "Межирічанська"' and 'Межирічанська' are equal), only when that name is one entry in the balance
+  and no other mapped site claims it. Otherwise the site has no size; an entry two sites claim is stated once, on the
+  first of them, as the entry's total. The detail says "deposit reserves" or "mine field reserves" by what the entry
+  is. 16 of the 72 coal, iron-ore and manganese sites are sized (15 coal, 1 manganese), the largest Zakhidno-Donbaska
+  at 201,729 kt; a test holds each under the largest entry of its mineral in the balance (Dobropilska Kapitalna mine
+  field, 898,780 kt of coal; the Huliaipilske iron-ore deposit, 1,522,939 kt) and rejects a figure on two sites. The
+  balance lists no uranium or titanium, and OpenStreetMap has no amber workings and neither titanium mine at Irshansk
+  or Vilnohirsk, so those types have few or no sites. The file's quoting is broken; lines are read from both ends.
 * **Farm markers**: wheat (C_0040), maize (C_0110), sunflower (C_0520) and sugar beet (C_0750) from SSSU's SDMX crop
   file, which ships no code list: the codes are those whose 2021 national totals match SSSU's published harvests, and
   the build checks grain, sunflower and sugar beet against table 168 (the SDMX file counts thousand centners). Cattle,
