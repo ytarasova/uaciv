@@ -511,8 +511,9 @@ def build_lenses(regions, raion_codes, raion_region, area_km2, pop_raions, state
              by_region([a and round(a["older"], 4) for a in region_ages]), "sssu_population_series"),
         lens("wage", "Average wage", "l-income", "💵", "average monthly wage of employees, UAH", "usd", "good",
              "Average monthly wage of employees in 2021 in the raion that covers most of the hex (SSSU Enterprise "
-             "Labour Survey: legal entities with 10 or more employees). By raion; SSSU suppresses some raions, and "
-             "has none for the parts of Donetsk and Luhansk oblasts outside government control." + NO_DATA,
+             "Labour Survey: legal entities with 10 or more employees). By raion. SSSU publishes no 2021 raion wage "
+             "for Kyiv and Kirovohrad oblasts, nor for the raions of Donetsk and Luhansk oblasts outside government "
+             "control: they are blank." + NO_DATA,
              by_raion([None if w is None else round(w) for w in wages]), "sssu_enterprise_labour", group="prosperity"),
         lens("unemployment", "Unemployment", "l-poverty", "📉", "unemployed ÷ labour force, ages 15-70", "pct", "bad",
              "ILO unemployment rate of residents aged 15-70 in 2021 (SSSU Labour Force Survey) in the oblast that covers "

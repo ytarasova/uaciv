@@ -68,6 +68,25 @@
       "author_twitter_source": "https://github.com/earthciv/earthciv/pull/38#issuecomment-7229938110"
     },
     {
+      "id": "ua",
+      "name": "Ukraine",
+      "emblem": "🌻",
+      "status": "merged",
+      "editionId": "ua",
+      "scope": "country",
+      "region": "Europe",
+      "countries": ["UA"],
+      "center": [31.2, 48.5],
+      "languages": ["en"],
+      "license": "MIT",
+      "repo": "earthciv/earthciv",
+      "author": "UACiv",
+      "author_github": null,
+      "url": null,
+      "embed": true,
+      "description": "Ukraine within its internationally recognised borders, before the full-scale invasion: 27 regions, 136 raions and 183 cities and towns from SSSU open data (population on 1 January 2022, the economy in 2021)."
+    },
+    {
       "id": "europeciv",
       "name": "Europe Civilization",
       "emblem": "🇪🇺",
