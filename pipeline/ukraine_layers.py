@@ -20,7 +20,7 @@ from urllib.parse import quote
 import numpy as np
 
 from .build.infrastructure import hex_distance, hex_walk, links_of, sample_cells
-from .malaysia_layers import EARTH, OURAIRPORTS_URL, RAIL_MAIN_SCALERANK, RAIL_TIERS, Places, dbf_rows, shp_lines
+from .malaysia_layers import EARTH, OURAIRPORTS_URL, RAIL_MAIN_SCALERANK, Places, dbf_rows, shp_lines
 
 HUBS = {"L": "5 million passengers or more in 2021", "M": "1 to 5 million passengers", "S": "100,000 to 1 million passengers",
         "N": "Under 100,000 passengers, or no 2021 figure"}
