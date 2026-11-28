@@ -235,7 +235,7 @@ def sdmx(path, want):
         dims = {n: values[i][int(j)] for i, (n, j) in enumerate(zip(names, key.split(":")))}
         if any(dims.get(k) not in (v if isinstance(v, tuple) else (v,)) for k, v in want.items()):
             continue
-        for o, obs in series["observations"].items():
+        for o, obs in series.get("observations", {}).items():
             out.append((dims, periods[int(o)], number(obs[0])))
     return out
 

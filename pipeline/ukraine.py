@@ -460,7 +460,8 @@ def build(radius):
         "Sea beside land, or averaging up to 200 m deep (the whole Sea of Azov).",
         "Inland water from Natural Earth and the land-cover map; a lake hex's depth is shown as 0 m or below.",
     ))]
-    resources = ukraine_resources.resources_doc(SOURCE_DIR, grid, xy, owners, states, inside, places)
+    resources = ukraine_resources.resources_doc(SOURCE_DIR, grid, xy, owners, states, inside, places, pct,
+                                                 NO_DATA_SINCE_2014)
     ukraine_resources.state_fields(state_data, owners, pct, metrics["cover"], resources, NO_DATA_SINCE_2014)
     write("resources", resources)
     counties = [{"geoid": c, "name": raion_name(f), "state": REGIONS[f["properties"]["adm1_pcode"]][0]}

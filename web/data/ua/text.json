@@ -4,7 +4,7 @@
   "almanac.amenities": "<p>Each figure is labelled with its year. Population is SSSU's present population on 1 January {year}. GRP (Gold) is SSSU's gross regional product for {gdp_year} at current prices, counted where the work is done; per person divides by the residents on 1 January {year}. Food, Production, Science and Culture count employees of legal entities with 10 or more employees in 2021 (SSSU Enterprise Labour Survey), where they work: small firms, sole proprietors and informal work are not counted. Unemployment is the ILO rate of residents aged 15-70, Labour Force Survey {unemployment_year}. There are no rent or home-value figures.</p>\n<p>City figures other than Kyiv's are estimated from their oblast's figures by population share; in Donetsk and Luhansk oblasts the share is of the government-controlled population, and the cities occupied since 2014 have no economic figures.</p>",
   "almanac.beyond_borders": "Neighbouring land (Poland, Slovakia, Hungary, Romania, Moldova, Belarus and Russia) is shaded for geographic context, from Natural Earth's Ukraine point-of-view file.",
   "almanac.lenses_intro": "<p>Lenses recolour the map by one measure. Population density, urban share and average wage are by raion (OCHA's 2020 raions); population change (1 January 2011 to 1 January 2022), children, older people and unemployment are by oblast, as SSSU publishes them; land cover is by hex. Crimea and Sevastopol have no value on the population and economic lenses. Where a lens has no fixed scale, its colours span the 2nd–98th percentile of hexes, and values beyond are drawn at the end colours.</p>",
-  "almanac.resources_intro": "<p>Resource markers show power plants of 25 MW or more as the World Resources Institute listed them (database v1.3.0, of about 2017-2019, before the full-scale invasion; no wind farms). A plant is kept by its position inside Ukraine's borders. <b>Not on the map:</b> coal mines and oil and gas fields, for which no open dataset gives output with positions. Press <b>R</b> to show or hide them.</p>",
+  "almanac.resources_intro": "<p><b>Pre-war (2021) data from public international datasets.</b> Resource markers show power plants in service in 2021 (Global Energy Monitor), steel works with their 2021 output and gas fields with their 2019 output (Global Energy Monitor), mines from OpenStreetMap sized by their explored reserves (Derzhgeonadra: derived, not output), and each oblast's two or three leading farm products of 2021 (SSSU). Every site is kept by its position inside Ukraine's borders. <b>Not on the map:</b> substations, power lines, fuel depots, pipelines, military land, grain elevators and bridges. Press <b>R</b> to show or hide them.</p>",
   "panel.city_foot": "Population: {population_vintage}. {gdp} Unemployment: {unemployment} Green ×N = this industry's share of employees is N× Ukraine's share.",
   "panel.city_foot.gdp": "GRP {gdp_year} at current prices. Except for Kyiv, a city's GRP, employees and yields are estimated from its oblast's figures by population share.",
   "panel.city_foot.no_gdp": "SSSU publishes no GRP for this area.",
@@ -91,12 +91,21 @@
   ],
   "advisor.prosperity.unemployment_note": "Unemployed ÷ labour force: {unemployment_vintage}. By oblast only: SSSU publishes no city rates.",
   "advisor.energy.sources": [
-    "wri_plants"
+    "gem_power",
+    "gem_steel",
+    "gem_gas",
+    "osm_minerals",
+    "geonadra_reserves",
+    "sssu_crops",
+    "sssu_livestock"
   ],
   "advisor.energy.caveats": [
-    "Power plants are those of 25 MW or more in WRI's Global Power Plant Database v1.3.0 (data of about 2017-2019): it has no wind farms and few gas-fired plants, and plants built, closed or destroyed since are not reflected.",
-    "Crimea's plants are shown where WRI lists them (solar parks built in 2011-2013), but Crimea and Sevastopol carry no capacity total, as they carry no other figure.",
-    "Coal mines, oil and gas fields are not mapped: no open dataset gives their output with positions."
+    "Pre-war (2021) data from public international datasets. Plants built, closed or destroyed since are not reflected.",
+    "Power plants are the units Global Energy Monitor lists as in service in 2021, summed per plant: installed capacity, not output, which no open dataset gives per plant.",
+    "In Crimea and Sevastopol only plants built before 2014 are shown, and the two carry no capacity total, as they carry no other figure.",
+    "Mines come from OpenStreetMap. Their size is the explored reserves of a deposit with a matching name (derived); no open dataset gives each mine's output.",
+    "Farm markers stand for a whole oblast: its 2021 harvest or herd and its share of Ukraine's, placed on its cropland.",
+    "Substations, power lines, fuel depots, pipelines, military land, grain elevators and bridges are left out on purpose."
   ],
   "advisor.land.sources": [
     "esri_cover",
@@ -118,7 +127,7 @@
   "cv.growth_source": "SSSU present population on 1 January",
   "cv.no_gdp_industries": "SSSU publishes no GRP by industry below the national level.",
   "advisor.people.growth_note": "Population change {years} (1 January each year), by oblast. Crimea and Sevastopol, which have no 2022 figure, are left out, including from Ukraine's total.",
-  "advisor.energy.blurb": "Power plants of 25 MW or more, and where they stand.",
+  "advisor.energy.blurb": "Power plants, steel works, gas fields, mines and farm products in 2021, and where they stand.",
   "advisor.economy.blurb": "GRP by oblast and employees by industry, 2021.",
   "advisor.people.blurb": "Where people live and how that changed, 2011–2022.",
   "advisor.prosperity.blurb": "Wages and unemployment by oblast and raion, 2021.",

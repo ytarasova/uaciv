@@ -291,6 +291,11 @@ play hexes, or when that state is not on the map, the state owning its `cell`; a
 in a hex another state owns) and `"cbsa": "38060"` (the id of the
 cities.json city whose member counties contain the county at the cell's centre, `world.county[cell]`, or `null`).
 
+A type's `icon` names an `icons.js` id (`r-nuclear`) or an art-kit resource icon (`wheat`, `coal`, `steel`: the ids of
+`ICONS.resource` in `web/js/render/art/kit-icons.js`); the engine draws whichever exists, the kit's on the same
+medallion. An item may carry `share` (0..1), its value's share of the country's total, when the item stands for a whole
+region's output (the Ukraine edition's farm markers).
+
 Items are the meaningful sites only (thresholds are documented in each type's `description`). The frontend draws at most
 one icon per cell at low zoom (the highest-ranked type wins) and may show more when zoomed in.
 
