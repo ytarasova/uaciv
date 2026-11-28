@@ -1,0 +1,6 @@
+[
+  {"views": "ua/*", "kinds": ["requests"], "reason": "the map loads data/motifs.json, the art kit's motif library, because the Ukraine edition's wonders name kit motifs"},
+  {"views": "ua/home", "kinds": ["pixels"], "within": [[210, 266, 622, 340]], "reason": "the wooden church and the onion domes are drawn by the art kit: kit shading on the same layout"},
+  {"views": "ua/zoom-1-*", "kinds": ["pixels"], "within": [[640, 398, 708, 464]], "reason": "Kyiv's onion domes drawn by the art kit"},
+  {"views": "ua/zoom-3-*", "kinds": ["pixels"], "within": [[536, 338, 634, 400]], "reason": "the wooden church drawn by the art kit"}
+]

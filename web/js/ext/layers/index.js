@@ -8,7 +8,7 @@
 // view in: see each layer's minRpx), trade routes off.
 import { hasText, txt } from "../../app/text.js";
 import { declares } from "../../app/edition.js";
-import { createModel } from "./model.js";
+import { createModel, motifsReady } from "./model.js";
 import { makeLayers } from "./layers.js";
 import { tips } from "./tips.js";
 
@@ -41,8 +41,11 @@ export function install(app) {
   for (const t of toggleDefs) addToggle(t);
 
   const apply = (name, data) => {
-    model.setData(name, data);
-    app.requestDraw();
+    // wonders wait for the kit motifs they name, so a wonder never flashes a stand-in motif
+    (name === "wonders" ? motifsReady(data) : Promise.resolve()).then(() => {
+      model.setData(name, data);
+      app.requestDraw();
+    });
     // Infrastructure without ports: the hubs switch is for airports only (added again under the same id, in place).
     const hubs = toggleDefs.find((t) => t.id === "hubs");
     if (name === "infrastructure" && hubs && data && !(data.ports || []).length) addToggle({ ...hubs, label: "Airports", icon: "t-airport" });

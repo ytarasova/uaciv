@@ -1,0 +1,37 @@
+{
+  "about": "OSM building tags for city hexes, as an extract gives them, for render/art/skyline.js (tests/js/kit.test.mjs).",
+  "cities": {
+    "onion_centre": [
+      {"building": "cathedral", "amenity": "place_of_worship", "religion": "christian", "denomination": "ukrainian_orthodox", "roof:shape": "onion", "roof:colour": "gold", "height": "40"},
+      {"building": "apartments", "building:levels": "5", "roof:shape": "flat"},
+      {"building": "house", "roof:shape": "gabled"}
+    ],
+    "orthodox_untagged_roof": [
+      {"building": "church", "amenity": "place_of_worship", "denomination": "orthodox"},
+      {"building": "house"}
+    ],
+    "green_onion": [
+      {"building": "yes", "roof:shape": "onion", "roof:colour": "green", "height": "22"}
+    ],
+    "catholic_old_town": [
+      {"building": "church", "amenity": "place_of_worship", "denomination": "roman_catholic", "height": "58"},
+      {"building": "yes", "building:levels": "4", "roof:shape": "gabled", "building:colour": "yellow"},
+      {"building": "yes", "building:levels": "4", "roof:shape": "flat"}
+    ],
+    "towers": [
+      {"building": "apartments", "building:levels": "16"},
+      {"building": "office", "height": "120"},
+      {"building": "industrial"},
+      {"building": "yes", "building:levels": "9"}
+    ],
+    "many": [
+      {"building": "house"}, {"building": "house"}, {"building": "house"}, {"building": "house"}, {"building": "house"},
+      {"building": "house"}, {"building": "house"}, {"building": "house"}, {"building": "house"}, {"building": "house"},
+      {"building": "church", "roof:shape": "onion"}, {"building": "apartments", "building:levels": "12"}
+    ],
+    "junk": [
+      {"building": "yes", "building:levels": "lots", "height": "-4", "roof:shape": "weird", "roof:colour": "#123456"},
+      {}
+    ]
+  }
+}

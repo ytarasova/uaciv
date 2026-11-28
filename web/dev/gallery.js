@@ -21,6 +21,7 @@ import { drawFort, drawWonder, drawPlaque, WONDER_MOTIFS, MOTIF_LABELS } from ".
 import { drawCitizen, citizenSVG, CITIZEN_KINDS, CITIZEN_ROWS } from "../js/render/art/people.js";
 import { createModel, SITE_RULES } from "../js/ext/layers/model.js";
 import { makeLayers } from "../js/ext/layers/layers.js";
+import { loadMotifLibrary } from "../js/render/art/kit.js";
 
 const R = 25; // km, as in world.json
 const TIERS = [8, 14, 28, 60]; // hex radius in css px: far, mid, near, close
@@ -685,6 +686,7 @@ async function renderAll() {
   const main = document.getElementById("gallery");
   main.innerHTML = '<p class="muted" id="status">Rendering…</p>';
   const t0 = performance.now();
+  await loadMotifLibrary().catch((err) => console.warn("motifs.json", err)); // the kit motifs (domes, tserkva, ruins …)
   const steps = [renderTerrain, renderScene, renderCities, renderWater, renderLayers, renderSites, renderCitizens, renderIcons, renderBanners];
   for (const step of steps) {
     try {

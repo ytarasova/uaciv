@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "about": "Wonder motifs drawn by the art kit (web/js/render/art/kit.js) from lists of parts. A wonders.json row names one in its `motif` field. `ref` is the photo or print each was drawn from by eye (never traced): a Wikimedia Commons file, public domain or CC0.",
+  "motifs": {
+    "domes": {
+      "label": "Onion domes", "kind": "landmark",
+      "parts": [
+        {"part": "wall", "x": 0, "y": 0.36, "w": 1.68, "h": 0.66, "role": "wall", "windows": 4, "door": true, "cornice": "copper"},
+        {"part": "drum", "x": -0.56, "y": -0.3, "w": 0.22, "h": 0.32, "windows": 0},
+        {"part": "onion", "x": -0.56, "y": -0.62, "w": 0.275, "h": 0.3, "role": "copper"},
+        {"part": "drum", "x": 0.56, "y": -0.3, "w": 0.22, "h": 0.32, "windows": 0},
+        {"part": "onion", "x": 0.56, "y": -0.62, "w": 0.275, "h": 0.3, "role": "copper"},
+        {"part": "drum", "x": -0.3, "y": -0.3, "w": 0.2, "h": 0.4, "windows": 0},
+        {"part": "onion", "x": -0.3, "y": -0.7, "w": 0.25, "h": 0.3, "role": "gold"},
+        {"part": "drum", "x": 0.3, "y": -0.3, "w": 0.2, "h": 0.4, "windows": 0},
+        {"part": "onion", "x": 0.3, "y": -0.7, "w": 0.25, "h": 0.3, "role": "gold"},
+        {"part": "drum", "x": 0, "y": -0.3, "w": 0.34, "h": 0.52, "windows": 2},
+        {"part": "onion", "x": 0, "y": -0.82, "w": 0.42, "h": 0.44, "role": "gold"}
+      ]
+    },
+    "tserkva": {
+      "label": "Wooden church", "kind": "landmark",
+      "parts": [
+        {"part": "roof", "x": 0, "y": 0, "w": 1.92, "h": 0.14, "ridge": 1.6, "role": "shingle"},
+        {"part": "wall", "x": -0.52, "y": 0.36, "w": 0.36, "h": 0.48, "role": "wood", "windows": 0, "courses": true},
+        {"part": "tiers", "x": -0.52, "y": -0.12, "w": 0.48, "tiers": 2},
+        {"part": "wall", "x": 0.52, "y": 0.36, "w": 0.36, "h": 0.48, "role": "wood", "windows": 0, "courses": true},
+        {"part": "tiers", "x": 0.52, "y": -0.12, "w": 0.48, "tiers": 2},
+        {"part": "wall", "x": 0, "y": 0.36, "w": 0.44, "h": 0.48, "role": "wood", "windows": 0, "courses": true, "door": true, "doorRole": "dark"},
+        {"part": "tiers", "x": 0, "y": -0.12, "w": 0.56, "tiers": 3}
+      ]
+    },
+    "ruins": {
+      "label": "Ancient ruins", "kind": "landmark",
+      "parts": [
+        {"part": "platform", "x": 0, "y": 0.36, "w": 1.8, "h": 0.16, "top": 1.72, "role": "marble-dim"},
+        {"part": "platform", "x": 0, "y": 0.2, "w": 1.6, "h": 0.12, "top": 1.52, "role": "marble"},
+        {"part": "ruin", "x": -0.62, "y": 0.08, "h": 0.5},
+        {"part": "ruin", "x": -0.36, "y": 0.08, "h": 0.72},
+        {"part": "ruin", "x": -0.1, "y": 0.08, "h": 0.72},
+        {"part": "ruin", "x": 0.16, "y": 0.08, "h": 0.4, "broken": true},
+        {"part": "ruin", "x": 0.82, "y": 0.08, "h": 0.22, "broken": true},
+        {"part": "wall", "x": -0.23, "y": -0.64, "w": 0.42, "h": 0.12, "role": "marble", "windows": 0},
+        {"part": "ruin", "x": -0.86, "y": 0.2, "w": 0.08, "h": 0.2, "lying": true, "min": "mid"},
+        {"part": "arch", "x": 0.5, "y": 0.08, "w": 0.4, "h": 0.58, "open": 0.6, "role": "marble-dim", "openRole": null},
+        {"part": "bell", "x": 0.5, "y": -0.16, "w": 0.16, "h": 0.22}
+      ]
+    },
+    "castle_rock": {
+      "label": "Castle on a rock", "kind": "landmark",
+      "ref": {"file": "File:Kamyanets Podilsky Castle from west.JPG", "license": "CC0", "of": "Kamianets-Podilskyi Castle"},
+      "parts": [
+        {"part": "rocks", "x": 0, "y": 0.36, "w": 1.9, "h": 0.34, "role": "rock-light"},
+        {"part": "battlement", "x": 0.05, "y": 0.06, "w": 1.1, "h": 0.36, "merlons": 7},
+        {"part": "tower", "x": -0.55, "y": 0.1, "w": 0.3, "h": 0.72, "shape": "round", "windows": 2},
+        {"part": "spire", "x": -0.55, "y": -0.62, "w": 0.36, "h": 0.52, "finial": "ball"},
+        {"part": "tower", "x": -0.16, "y": 0.02, "w": 0.2, "h": 0.56, "shape": "round"},
+        {"part": "spire", "x": -0.16, "y": -0.54, "w": 0.26, "h": 0.38, "finial": "ball"},
+        {"part": "tower", "x": 0.6, "y": 0.14, "w": 0.5, "h": 0.66, "shape": "round", "crenels": true, "windows": 2},
+        {"part": "grass", "y": 0.42, "tufts": 5, "min": "mid"}
+      ]
+    },
+    "fortress_river": {
+      "label": "Fortress over a river", "kind": "landmark",
+      "ref": {"file": "File:Хотинська Фортеця, вид з гірки.jpg", "license": "CC0", "of": "Khotyn Fortress"},
+      "parts": [
+        {"part": "water", "y": 0.44},
+        {"part": "hill", "x": -0.05, "y": 0.46, "w": 1.8, "h": 0.2, "role": "grass"},
+        {"part": "wall", "x": 0.05, "y": 0.2, "w": 0.9, "h": 0.86, "role": "sand", "windows": 3, "rows": 2, "arched": false, "courses": true},
+        {"part": "roof", "x": 0.05, "y": -0.66, "w": 0.96, "h": 0.26, "ridge": 0.5, "role": "roof"},
+        {"part": "tower", "x": -0.5, "y": 0.24, "w": 0.28, "h": 0.86, "shape": "round", "role": "sand", "windows": 2},
+        {"part": "spire", "x": -0.5, "y": -0.62, "w": 0.34, "h": 0.32, "role": "slate"},
+        {"part": "tower", "x": 0.6, "y": 0.24, "w": 0.28, "h": 0.74, "shape": "round", "role": "sand", "windows": 2},
+        {"part": "spire", "x": 0.6, "y": -0.5, "w": 0.34, "h": 0.3, "role": "slate"},
+        {"part": "battlement", "x": 0.05, "y": 0.32, "w": 1.34, "h": 0.22, "role": "sand", "merlons": 9}
+      ]
+    },
+    "castle_brick": {
+      "label": "Brick castle", "kind": "landmark",
+      "ref": {"file": "File:Lutsk castle (2016-08-24) 01.jpg", "license": "CC0", "of": "Lubart's Castle, Lutsk"},
+      "parts": [
+        {"part": "tower", "x": -0.56, "y": 0.26, "w": 0.36, "h": 0.8, "role": "brick", "crenels": true, "windows": 2},
+        {"part": "tower", "x": 0.36, "y": 0.26, "w": 0.44, "h": 1.08, "role": "brick", "crenels": true, "windows": 3},
+        {"part": "flag", "x": 0.36, "y": -0.86, "h": 0.42},
+        {"part": "battlement", "x": 0, "y": 0.4, "w": 1.84, "h": 0.36, "role": "brick", "merlons": 11},
+        {"part": "arch", "x": 0.36, "y": 0.4, "w": 0.4, "h": 0.36, "role": "brick-dim", "open": 0.5}
+      ]
+    },
+    "baroque_church": {
+      "label": "Baroque church", "kind": "landmark",
+      "ref": {"file": "File:St. Andrew church from Zamkova.JPG", "license": "CC0", "of": "St Andrew's Church, Kyiv"},
+      "parts": [
+        {"part": "hill", "x": 0, "y": 0.36, "w": 1.9, "h": 0.28, "role": "grass"},
+        {"part": "wall", "x": 0, "y": 0.2, "w": 1.12, "h": 0.5, "role": "azure", "windows": 2, "door": true, "cornice": "wall"},
+        {"part": "pediment", "x": 0, "y": -0.36, "w": 0.6, "h": 0.18, "role": "azure"},
+        {"part": "drum", "x": -0.48, "y": -0.36, "w": 0.14, "h": 0.28, "role": "azure", "windows": 1},
+        {"part": "cupola", "x": -0.48, "y": -0.64, "w": 0.18, "h": 0.4, "role": "copper-dark"},
+        {"part": "drum", "x": 0.48, "y": -0.36, "w": 0.14, "h": 0.28, "role": "azure", "windows": 1},
+        {"part": "cupola", "x": 0.48, "y": -0.64, "w": 0.18, "h": 0.4, "role": "copper-dark"},
+        {"part": "drum", "x": 0, "y": -0.44, "w": 0.38, "h": 0.28, "role": "azure", "windows": 3},
+        {"part": "cupola", "x": 0, "y": -0.72, "w": 0.52, "h": 0.56, "role": "copper-dark"}
+      ]
+    },
+    "opera": {
+      "label": "Opera house", "kind": "landmark",
+      "ref": {"file": "File:Lviv opera.JPG", "license": "Public domain", "of": "Lviv Opera House"},
+      "parts": [
+        {"part": "dome", "x": 0, "y": -0.3, "w": 0.74, "h": 0.36, "role": "copper", "ribs": 3, "lantern": "copper"},
+        {"part": "roof", "x": -0.6, "y": -0.24, "w": 0.5, "h": 0.12, "ridge": 0.3, "role": "slate"},
+        {"part": "roof", "x": 0.6, "y": -0.24, "w": 0.5, "h": 0.12, "ridge": 0.3, "role": "slate"},
+        {"part": "wall", "x": 0, "y": 0.36, "w": 1.74, "h": 0.6, "role": "stone", "windows": 6, "rows": 2},
+        {"part": "colonnade", "x": 0, "y": 0.0, "w": 0.78, "h": 0.28, "n": 6, "role": "wall", "back": "stone-dark"},
+        {"part": "arch", "x": 0, "y": 0.36, "w": 0.78, "h": 0.36, "role": "stone", "open": 0.3, "min": "mid"},
+        {"part": "wall", "x": 0, "y": -0.28, "w": 0.9, "h": 0.1, "role": "stone", "windows": 0},
+        {"part": "figure", "x": 0, "y": -0.38, "h": 0.42, "role": "gold", "pose": "raised"},
+        {"part": "figure", "x": -0.4, "y": -0.38, "h": 0.26, "role": "gold", "pose": "standing", "min": "mid"},
+        {"part": "figure", "x": 0.4, "y": -0.38, "h": 0.26, "role": "gold", "pose": "standing", "min": "mid"}
+      ]
+    },
+    "constructivist": {
+      "label": "Constructivist blocks", "kind": "landmark",
+      "ref": {"file": "File:Building of Derzhprom.jpg", "license": "Public domain", "of": "Derzhprom, Kharkiv"},
+      "parts": [
+        {"part": "block", "x": -0.62, "y": 0.36, "w": 0.48, "h": 0.8, "floors": 6},
+        {"part": "block", "x": 0.6, "y": 0.36, "w": 0.48, "h": 0.68, "floors": 5},
+        {"part": "wall", "x": -0.34, "y": -0.24, "w": 0.3, "h": 0.1, "role": "stone", "windows": 0},
+        {"part": "wall", "x": 0.33, "y": -0.16, "w": 0.3, "h": 0.1, "role": "stone", "windows": 0},
+        {"part": "block", "x": -0.02, "y": 0.36, "w": 0.54, "h": 1.24, "floors": 9},
+        {"part": "finial", "x": -0.02, "y": -0.88, "h": 0.36, "role": "iron", "style": "ball", "min": "mid"}
+      ]
+    },
+    "stairs": {
+      "label": "Grand stairs", "kind": "landmark",
+      "ref": {"file": "File:Odessa giant stairs 1931.jpg", "license": "Public domain", "of": "Potemkin Stairs, Odesa"},
+      "parts": [
+        {"part": "wall", "x": -0.58, "y": -0.44, "w": 0.6, "h": 0.32, "role": "plaster", "windows": 3, "cornice": "stone"},
+        {"part": "wall", "x": 0.58, "y": -0.44, "w": 0.6, "h": 0.32, "role": "plaster", "windows": 3, "cornice": "stone"},
+        {"part": "tree", "x": -0.82, "y": 0.34, "h": 0.5},
+        {"part": "tree", "x": 0.84, "y": 0.36, "h": 0.44},
+        {"part": "stairs", "x": 0, "y": 0.42, "w": 1.3, "h": 0.86, "top": 0.5, "steps": 14, "landings": 3},
+        {"part": "platform", "x": 0, "y": -0.44, "w": 0.18, "h": 0.12, "top": 0.14},
+        {"part": "figure", "x": 0, "y": -0.56, "h": 0.38, "role": "copper", "pose": "raised"}
+      ]
+    },
+    "column_statue": {
+      "label": "Column monument", "kind": "landmark",
+      "ref": {"file": "File:Майдан Незалежності 20.02.2016 6.JPG", "license": "CC0", "of": "Independence Monument, Kyiv"},
+      "parts": [
+        {"part": "platform", "x": 0, "y": 0.36, "w": 1.1, "h": 0.08, "role": "marble-dim"},
+        {"part": "colonnade", "x": 0, "y": 0.28, "w": 0.62, "h": 0.36, "n": 5, "role": "marble", "back": "marble-dim"},
+        {"part": "dome", "x": 0, "y": -0.08, "w": 0.5, "h": 0.14, "role": "gold"},
+        {"part": "tower", "x": 0, "y": -0.16, "w": 0.12, "h": 0.9, "role": "marble", "windows": 0},
+        {"part": "wall", "x": 0, "y": -1.06, "w": 0.2, "h": 0.06, "role": "gold", "windows": 0},
+        {"part": "figure", "x": 0, "y": -1.12, "h": 0.28, "role": "gold", "pose": "both"}
+      ]
+    },
+    "khan_palace": {
+      "label": "Khan's palace", "kind": "landmark",
+      "ref": {"file": "File:Big mosque in Bakhchisaray Palace.JPG", "license": "CC0", "of": "Khan's Palace, Bakhchysarai"},
+      "parts": [
+        {"part": "tree", "x": -0.8, "y": 0.32, "h": 0.9, "kind": "poplar"},
+        {"part": "tree", "x": 0.84, "y": 0.34, "h": 0.8, "kind": "poplar"},
+        {"part": "minaret", "x": -0.4, "y": 0.2, "w": 0.1, "h": 1.42},
+        {"part": "minaret", "x": 0.62, "y": -0.1, "w": 0.07, "h": 0.86, "min": "mid"},
+        {"part": "wall", "x": 0.14, "y": 0.36, "w": 1.2, "h": 0.5, "role": "wall", "windows": 5, "rows": 2, "arched": true},
+        {"part": "colonnade", "x": 0.14, "y": 0.36, "w": 1.2, "h": 0.22, "n": 7, "role": "wall", "back": "wood-dark"},
+        {"part": "roof", "x": 0.14, "y": -0.14, "w": 1.38, "h": 0.2, "ridge": 0.7, "role": "roof"}
+      ]
+    },
+    "observatory": {
+      "label": "Mountain observatory", "kind": "landmark",
+      "ref": {"file": "File:Піп-іван.jpg", "license": "CC0", "of": "Pip Ivan, Chornohora"},
+      "parts": [
+        {"part": "rocks", "x": -0.5, "y": 0.36, "w": 1.0, "h": 0.56, "kind": "peak", "role": "foliage-dim"},
+        {"part": "rocks", "x": 0.06, "y": 0.36, "w": 1.86, "h": 0.98, "kind": "peak", "role": "grass-dim"},
+        {"part": "wall", "x": 0.02, "y": -0.6, "w": 0.4, "h": 0.18, "role": "stone", "windows": 3, "arched": false},
+        {"part": "tower", "x": 0.12, "y": -0.74, "w": 0.13, "h": 0.2, "role": "stone", "windows": 0},
+        {"part": "dome", "x": 0.12, "y": -0.94, "w": 0.16, "h": 0.1, "role": "slate", "slit": true},
+        {"part": "tree", "x": -0.7, "y": 0.4, "h": 0.4, "kind": "pine"},
+        {"part": "tree", "x": 0.74, "y": 0.42, "h": 0.36, "kind": "pine"}
+      ]
+    },
+    "cossack_fort": {
+      "label": "Cossack fortress", "kind": "landmark",
+      "ref": {"file": "File:Zaporozhian Sich rada.jpg", "license": "Public domain", "of": "the Zaporozhian Sich"},
+      "parts": [
+        {"part": "hill", "x": 0, "y": 0.36, "w": 1.9, "h": 0.16, "role": "grass"},
+        {"part": "wall", "x": -0.32, "y": 0.1, "w": 0.42, "h": 0.22, "role": "wall", "windows": 1},
+        {"part": "roof", "x": -0.32, "y": -0.12, "w": 0.52, "h": 0.18, "ridge": 0.12, "role": "straw"},
+        {"part": "wall", "x": 0.26, "y": 0.1, "w": 0.3, "h": 0.36, "role": "wood", "windows": 0, "courses": true},
+        {"part": "tiers", "x": 0.26, "y": -0.26, "w": 0.42, "tiers": 2, "h": 0.18},
+        {"part": "palisade", "x": 0, "y": 0.42, "w": 1.8, "h": 0.32},
+        {"part": "tower", "x": -0.76, "y": 0.44, "w": 0.26, "h": 0.62, "role": "wood", "windows": 1},
+        {"part": "roof", "x": -0.76, "y": -0.18, "w": 0.36, "h": 0.24, "role": "shingle"},
+        {"part": "tower", "x": 0.76, "y": 0.44, "w": 0.26, "h": 0.62, "role": "wood", "windows": 1},
+        {"part": "roof", "x": 0.76, "y": -0.18, "w": 0.36, "h": 0.24, "role": "shingle"},
+        {"part": "flag", "x": -0.76, "y": -0.42, "h": 0.4, "role": "red", "role2": "red-dark", "min": "mid"}
+      ]
+    },
+    "stone_hill": {
+      "label": "Stone hill and idols", "kind": "natural",
+      "ref": {"file": "File:KM-Gallery07.jpg", "license": "Public domain", "of": "Kamiana Mohyla"},
+      "parts": [
+        {"part": "grass", "y": 0.2, "tufts": 6},
+        {"part": "rocks", "x": 0.06, "y": 0.34, "w": 1.5, "h": 0.8, "kind": "boulders", "role": "sand"},
+        {"part": "idol", "x": -0.66, "y": 0.5, "h": 0.52},
+        {"part": "idol", "x": 0.7, "y": 0.52, "h": 0.44, "role": "rock-light"}
+      ]
+    },
+    "steppe_horses": {
+      "label": "Steppe with wild horses", "kind": "natural",
+      "ref": {"file": "File:Equus ferus przewalskii 2.jpg", "license": "Public domain", "of": "Przewalski's horse at Askania-Nova"},
+      "parts": [
+        {"part": "grass", "y": 0.0, "tufts": 9},
+        {"part": "hill", "x": -0.52, "y": 0.12, "w": 0.7, "h": 0.2, "role": "grass-dim"},
+        {"part": "tower", "x": 0.64, "y": 0.06, "w": 0.16, "h": 0.6, "shape": "round", "role": "brick", "windows": 1, "min": "mid"},
+        {"part": "spire", "x": 0.64, "y": -0.54, "w": 0.22, "h": 0.16, "role": "roof", "min": "mid"},
+        {"part": "horse", "x": -0.3, "y": 0.46, "s": 0.36, "dir": 1, "role": "hide-light"},
+        {"part": "horse", "x": 0.4, "y": 0.3, "s": 0.28, "dir": -1, "role": "hide-light"}
+      ]
+    },
+    "delta": {
+      "label": "Wetland delta", "kind": "natural",
+      "ref": {"file": "File:Вилкове.jpg", "license": "CC0", "of": "Vylkove in the Danube Delta"},
+      "parts": [
+        {"part": "water", "y": -0.1},
+        {"part": "tree", "x": -0.56, "y": 0.06, "h": 0.74, "kind": "willow"},
+        {"part": "reeds", "x": 0.6, "y": 0.2, "w": 0.5, "n": 8, "h": 0.5},
+        {"part": "boat", "x": 0.06, "y": 0.22, "w": 0.52},
+        {"part": "reeds", "x": -0.2, "y": 0.48, "w": 0.44, "n": 6, "h": 0.36},
+        {"part": "bird", "x": 0.36, "y": -0.62, "s": 0.1},
+        {"part": "bird", "x": 0.62, "y": -0.8, "s": 0.08, "min": "mid"}
+      ]
+    },
+    "landscape_park": {
+      "label": "Landscape park", "kind": "natural",
+      "ref": {"file": "File:Landschaftspark Sofijiwka Uman S. 101.jpg", "license": "Public domain", "of": "Sofiyivka Park, Uman"},
+      "parts": [
+        {"part": "water", "y": 0.12},
+        {"part": "tree", "x": -0.22, "y": 0.06, "h": 0.96, "kind": "poplar"},
+        {"part": "rocks", "x": -0.62, "y": 0.26, "w": 0.6, "h": 0.42, "caves": 1},
+        {"part": "hill", "x": 0.16, "y": 0.24, "w": 0.52, "h": 0.1, "role": "grass"},
+        {"part": "colonnade", "x": 0.16, "y": 0.18, "w": 0.34, "h": 0.28, "n": 4, "role": "marble"},
+        {"part": "dome", "x": 0.16, "y": -0.1, "w": 0.34, "h": 0.14, "role": "marble"},
+        {"part": "tree", "x": 0.72, "y": 0.32, "h": 0.72, "kind": "willow"},
+        {"part": "tree", "x": -0.9, "y": 0.34, "h": 0.4, "min": "mid"}
+      ]
+    },
+    "university_red": {
+      "label": "Red university", "kind": "university",
+      "ref": {"file": "File:KNU panorama.jpg", "license": "CC0", "of": "the Red Building of Kyiv University"},
+      "parts": [
+        {"part": "roof", "x": 0, "y": -0.26, "w": 1.9, "h": 0.08, "ridge": 1.8, "role": "slate"},
+        {"part": "wall", "x": 0, "y": 0.36, "w": 1.86, "h": 0.62, "role": "red", "windows": 8, "rows": 2, "arched": false},
+        {"part": "colonnade", "x": 0, "y": 0.36, "w": 0.72, "h": 0.62, "n": 8, "role": "red", "back": "red-dim", "caps": "dark"},
+        {"part": "pediment", "x": 0, "y": -0.26, "w": 0.8, "h": 0.18, "role": "red"},
+        {"part": "tree", "x": -0.9, "y": 0.46, "h": 0.42, "min": "mid"},
+        {"part": "tree", "x": 0.9, "y": 0.46, "h": 0.42, "min": "mid"}
+      ]
+    },
+    "monastery": {
+      "label": "Monastery with bell tower", "kind": "landmark",
+      "ref": {"file": "File:1846 10-20 Taras Shevcenko Pochaiv to West.jpg", "license": "Public domain", "of": "Pochaiv Lavra (Taras Shevchenko's watercolour)"},
+      "parts": [
+        {"part": "hill", "x": 0, "y": 0.36, "w": 1.9, "h": 0.3, "role": "grass"},
+        {"part": "wall", "x": -0.22, "y": 0.12, "w": 1.0, "h": 0.5, "role": "wall", "windows": 4, "door": true, "cornice": "copper"},
+        {"part": "drum", "x": -0.56, "y": -0.38, "w": 0.14, "h": 0.16, "windows": 0},
+        {"part": "onion", "x": -0.56, "y": -0.54, "w": 0.2, "h": 0.22},
+        {"part": "drum", "x": 0.12, "y": -0.38, "w": 0.14, "h": 0.16, "windows": 0},
+        {"part": "onion", "x": 0.12, "y": -0.54, "w": 0.2, "h": 0.22},
+        {"part": "drum", "x": -0.22, "y": -0.38, "w": 0.26, "h": 0.28, "windows": 2},
+        {"part": "onion", "x": -0.22, "y": -0.66, "w": 0.34, "h": 0.38},
+        {"part": "tower", "x": 0.58, "y": 0.14, "w": 0.3, "h": 0.66, "role": "wall", "windows": 2},
+        {"part": "tower", "x": 0.58, "y": -0.52, "w": 0.22, "h": 0.32, "role": "wall", "windows": 0},
+        {"part": "bell", "x": 0.58, "y": -0.6, "w": 0.1, "h": 0.12, "min": "near"},
+        {"part": "cupola", "x": 0.58, "y": -0.84, "w": 0.26, "h": 0.42, "role": "gold", "cap": "gold"}
+      ]
+    },
+    "cave_town": {
+      "label": "Cave town", "kind": "landmark",
+      "ref": {"file": "File:Вид Чуфут-Кале.jpg", "license": "Public domain", "of": "Chufut-Kale"},
+      "parts": [
+        {"part": "rocks", "x": 0.05, "y": 0.36, "w": 1.72, "h": 0.8, "role": "stone-dim", "caves": 6},
+        {"part": "battlement", "x": 0.32, "y": -0.42, "w": 0.7, "h": 0.18, "role": "stone", "merlons": 5},
+        {"part": "ruin", "x": -0.32, "y": -0.42, "w": 0.16, "h": 0.28, "broken": true, "role": "stone"},
+        {"part": "tree", "x": -0.82, "y": 0.42, "h": 0.4},
+        {"part": "tree", "x": 0.86, "y": 0.44, "h": 0.34, "role": "foliage-dark"}
+      ]
+    }
+  }
+}

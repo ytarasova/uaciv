@@ -7,12 +7,14 @@
 //   each site item: {kind, data, cell, x, y (km, where it is drawn), size(Rpx) → css px, minRpx, prio}
 //   visibleSites(model, layerId, Rpx) → items drawn at this zoom (decluttered, cached per zoom bucket)
 //   wonderMotif(wonder) → the sprite motif for a wonders.json row (WONDER_MOTIF_BY_ID, else a generic one by kind)
+//   motifsReady(wondersData) → Promise   resolves once the kit motifs the rows name are loaded (data/motifs.json)
 //
 // Sites whose true hex is a city tile (or a big metro's spill tile, or the hexes its banner covers) are drawn on the
 // nearest free hex one ring out, leaning toward their true point; item.cell stays the true hex and item.drawCell is
 // where the glyph stands (item.nudged = true). Tooltips always describe the true site.
 import { prepareNetwork, prepareMetro, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
-import { prepareCellSet, fortKind, isAirfieldName, MOTIF_LABELS } from "../../render/art/sites.js";
+import { prepareCellSet, fortKind, isAirfieldName, MOTIF_LABELS, hasPainter } from "../../render/art/sites.js";
+import { motifSpec, loadMotifLibrary } from "../../render/art/kit.js";
 import { metroSpill } from "../../render/art/city.js";
 import { VIEW } from "../../app/text.js";
 
@@ -49,11 +51,17 @@ export const WONDER_MOTIF_BY_ID = {
 const UNI_MOTIFS = ["hall", "redhall", "spire"];
 
 export function wonderMotif(x) {
-  if (x?.motif && MOTIF_LABELS[x.motif]) return x.motif; // the edition's data names the motif
+  if (x?.motif && (MOTIF_LABELS[x.motif] || motifSpec(x.motif))) return x.motif; // the edition's data names the motif
   const m = WONDER_MOTIF_BY_ID[x?.id];
   if (m) return m;
   if (x?.kind === "university") return UNI_MOTIFS[hashStr(x.id) % 3];
   return null; // drawWonder falls back to a generic motif by kind and variant
+}
+
+/** Load the shared motif library (data/motifs.json) when a wonders.json row names a motif with no painter in sites.js. */
+export function motifsReady(data) {
+  const needs = (data?.wonders || []).some((x) => x.motif && !hasPainter(x.motif));
+  return needs ? loadMotifLibrary().catch((err) => console.warn("map layers: motifs.json failed to load", err)) : Promise.resolve();
 }
 
 // Slots inside a hex, in hex radii from the centre: the centre (only when the hex has no city and no resource), then
