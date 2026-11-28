@@ -50,6 +50,9 @@ SERIAL_COMPONENTS = {  # UNESCO id -> (component, lon, lat, short name)
 }
 SHORT = {"527": "Kyiv Sophia & Lavra", "865": "Old Town of Lviv", "1330": "Chernivtsi Residence",
          "1411": "Tauric Chersonese", "1703": "Odesa centre"}
+# What each property looks like on the map: a motif of render/art/sites.js WONDER_MOTIFS, picked from what the site is.
+MOTIF = {"1411": "ruins", "1133": "forest", "527": "domes", "865": "quarter", "1330": "brickhall", "1187": "obelisk",
+         "1424": "tserkva", "1703": "quarter"}
 NOT_UKRAINIAN = {"588": "Danube Delta: a property of Romania alone on UNESCO's list (Wikidata gives Ukraine as a country "
                         "of the delta, not of the property)"}
 
@@ -171,7 +174,8 @@ def wonders_doc(source_dir, where):
         short = SERIAL_COMPONENTS[uid][3] if uid in SERIAL_COMPONENTS else SHORT.get(uid, name)
         metrics = {"inscribed": year, "unesco_id": uid, **({"component": component} if component else {})}
         out.append(dict(id=f"unesco-{uid}", name=name, short=short, kind="landmark" if uid != "1133" else "natural",
-                        rule="world_heritage", rank=k, metrics=metrics, **at, cells=None, curated=False))
+                        rule="world_heritage", rank=k, metrics=metrics, motif=MOTIF[uid], **at, cells=None,
+                        curated=False))
     print(f"    wonders: {len(out)} World Heritage properties")
     return {
         "version": 1, "vintage": {"world_heritage": "UNESCO World Heritage List, via Wikidata, as retrieved"},

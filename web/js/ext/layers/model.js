@@ -12,7 +12,7 @@
 // nearest free hex one ring out, leaning toward their true point; item.cell stays the true hex and item.drawCell is
 // where the glyph stands (item.nudged = true). Tooltips always describe the true site.
 import { prepareNetwork, prepareRoutes, portTier, airportTier } from "../../render/art/improvements.js";
-import { prepareCellSet, fortKind, isAirfieldName } from "../../render/art/sites.js";
+import { prepareCellSet, fortKind, isAirfieldName, MOTIF_LABELS } from "../../render/art/sites.js";
 import { metroSpill } from "../../render/art/city.js";
 import { VIEW } from "../../app/text.js";
 
@@ -21,7 +21,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /**
  * What each wonder looks like, by wonders.json id: the motif names a sprite in render/art/sites.js WONDER_MOTIFS.
  * Picked by hand from what the site is (a canyon, a forest, a statue, …); ids not listed get a generic motif for
- * their kind (see sites.js drawWonder).
+ * their kind (see sites.js drawWonder). A wonders.json row's own `motif` field, when it names a known motif, wins.
  */
 export const WONDER_MOTIF_BY_ID = {
   // national parks and park units
@@ -49,6 +49,7 @@ export const WONDER_MOTIF_BY_ID = {
 const UNI_MOTIFS = ["hall", "redhall", "spire"];
 
 export function wonderMotif(x) {
+  if (x?.motif && MOTIF_LABELS[x.motif]) return x.motif; // the edition's data names the motif
   const m = WONDER_MOTIF_BY_ID[x?.id];
   if (m) return m;
   if (x?.kind === "university") return UNI_MOTIFS[hashStr(x.id) % 3];

@@ -479,7 +479,7 @@ export const WONDER_KINDS = {
 export const WONDER_MOTIFS = {
   natural: ["peak", "canyon", "forest", "desert", "geyser", "coast", "bridge", "dam", "arch", "obelisk"],
   university: ["hall", "redhall", "spire"],
-  landmark: ["statue", "mission", "gantry", "mound", "adobe", "ballpark", "brickhall", "rotunda", "carved", "quarter", "flight", "spike", "dam", "obelisk", "arch", "memorial"],
+  landmark: ["statue", "mission", "gantry", "mound", "adobe", "ballpark", "brickhall", "rotunda", "carved", "quarter", "flight", "spike", "dam", "obelisk", "arch", "memorial", "domes", "tserkva", "ruins"],
 };
 export const MOTIF_LABELS = {
   peak: "Snow peak", canyon: "Canyon", forest: "Forest", desert: "Desert", geyser: "Hot springs & geysers", coast: "Coast & lighthouse",
@@ -487,6 +487,7 @@ export const MOTIF_LABELS = {
   spire: "Bell tower", statue: "Statue", mission: "Mission", gantry: "Launch tower", mound: "Earth mound", adobe: "Pueblo",
   ballpark: "Ballpark", brickhall: "Brick hall", rotunda: "Rotunda", carved: "Carved mountain", quarter: "Old quarter",
   flight: "First flight", spike: "Golden spike", memorial: "Memorial arch",
+  domes: "Onion domes", tserkva: "Wooden church", ruins: "Ancient ruins",
 };
 const FALLBACK = { natural: ["peak", "forest", "canyon"], university: ["hall", "redhall", "spire"], landmark: ["obelisk", "memorial", "rotunda"] };
 
@@ -1251,6 +1252,116 @@ function paintSpike(g, upx) {
   g.fillRect(0.32, -0.96, 0.03, 0.9);
 }
 
+/** An onion dome on a drum top at (cx, y): w wide, h tall, with a cross on its tip. */
+function onion(g, upx, cx, y, w, h, fill) {
+  g.beginPath();
+  g.moveTo(cx - w * 0.42, y);
+  g.bezierCurveTo(cx - w * 0.78, y - h * 0.42, cx - w * 0.2, y - h * 0.66, cx, y - h);
+  g.bezierCurveTo(cx + w * 0.2, y - h * 0.66, cx + w * 0.78, y - h * 0.42, cx + w * 0.42, y);
+  g.closePath();
+  fillInk(g, upx, fill, 0.9);
+  g.fillStyle = "rgba(255,250,220,.45)"; // highlight
+  g.beginPath(); g.ellipse(cx - w * 0.16, y - h * 0.42, w * 0.07, h * 0.16, -0.3, 0, TAU); g.fill();
+  g.strokeStyle = "#8a6a1e";
+  g.lineWidth = Math.max(1.1 / upx, 0.035);
+  g.beginPath();
+  g.moveTo(cx, y - h); g.lineTo(cx, y - h - 0.16);
+  g.moveTo(cx - 0.05, y - h - 0.11); g.lineTo(cx + 0.05, y - h - 0.11);
+  g.stroke();
+}
+
+function paintDomes(g, upx) {
+  // a white cathedral with gold and green onion domes on drums (Saint Sophia of Kyiv, the Lavra)
+  const wall = "#f3eee2", gold = "#e3b23c", green = "#5f9a72";
+  g.beginPath(); g.rect(-0.84, -0.3, 1.68, 0.66);
+  fillInk(g, upx, wall, 1);
+  g.fillStyle = "rgba(120,100,60,.16)";
+  g.fillRect(0.4, -0.3, 0.44, 0.66);
+  g.fillStyle = "#6f9a80"; // pale green roof line
+  g.fillRect(-0.88, -0.36, 1.76, 0.07);
+  g.fillStyle = "#4a5a6a"; // arched windows
+  for (const x of [-0.66, -0.42, 0.36, 0.6]) {
+    g.beginPath(); g.moveTo(x - 0.06, 0.1); g.lineTo(x - 0.06, -0.08); g.arc(x, -0.08, 0.06, Math.PI, 0); g.lineTo(x + 0.06, 0.1); g.closePath(); g.fill();
+  }
+  g.beginPath(); g.moveTo(-0.13, 0.36); g.lineTo(-0.13, 0.06); g.arc(0, 0.06, 0.13, Math.PI, 0); g.lineTo(0.13, 0.36); g.closePath();
+  fillInk(g, upx, "#5a3e22", 0.9);
+  // side drums with green domes, then the central drum with the big gold dome
+  for (const [x, w, top, col] of [[-0.56, 0.22, -0.62, green], [0.56, 0.22, -0.62, green], [-0.3, 0.2, -0.7, gold], [0.3, 0.2, -0.7, gold]]) {
+    g.beginPath(); g.rect(x - w / 2, top, w, -0.3 - top);
+    fillInk(g, upx, wall, 0.8);
+    onion(g, upx, x, top, w * 1.25, 0.3, col);
+  }
+  g.beginPath(); g.rect(-0.17, -0.82, 0.34, 0.52);
+  fillInk(g, upx, wall, 0.9);
+  g.fillStyle = "#4a5a6a";
+  for (const x of [-0.08, 0.04]) g.fillRect(x, -0.72, 0.05, 0.14);
+  onion(g, upx, 0, -0.82, 0.42, 0.44, gold);
+}
+
+function paintTserkva(g, upx) {
+  // a wooden church of the Carpathians: three log frames in a row under tiered shingle roofs, the middle one tallest
+  const log = "#8a5a34", shingle = "#4a3626", dark = "#2e2016";
+  const frame = (x, w, tiers) => {
+    g.beginPath(); g.rect(x - w / 2, -0.12, w, 0.48);
+    fillInk(g, upx, log, 0.9);
+    g.strokeStyle = "rgba(40,24,10,.45)"; // log courses
+    g.lineWidth = Math.max(0.8 / upx, 0.02);
+    g.beginPath();
+    for (let y = -0.04; y < 0.36; y += 0.08) { g.moveTo(x - w / 2, y); g.lineTo(x + w / 2, y); }
+    g.stroke();
+    let y = -0.12, half = w / 2 + 0.06;
+    for (let t = 0; t < tiers; t++) {
+      const h = 0.2, next = half * 0.62;
+      poly(g, [x - half, y, x - next, y - h, x + next, y - h, x + half, y]); // a sloped tier of shingles
+      fillInk(g, upx, shingle, 0.9);
+      y -= h;
+      if (t < tiers - 1) { // a short log drum between tiers
+        g.beginPath(); g.rect(x - next * 0.8, y - 0.07, next * 1.6, 0.07);
+        fillInk(g, upx, log, 0.7);
+        y -= 0.07;
+      }
+      half = next;
+    }
+    onion(g, upx, x, y, half * 2.2, 0.14, shingle); // a small shingled cupola
+  };
+  // the skirt roof (opasannia) running round all three frames
+  poly(g, [-0.96, 0.0, -0.8, -0.14, 0.8, -0.14, 0.96, 0.0]);
+  fillInk(g, upx, shingle, 0.9);
+  frame(-0.52, 0.36, 2);
+  frame(0.52, 0.36, 2);
+  frame(0, 0.44, 3);
+  g.beginPath(); g.rect(-0.07, 0.12, 0.14, 0.24);
+  g.fillStyle = dark; g.fill();
+}
+
+function paintRuins(g, upx) {
+  // ancient Greek ruins on a stone platform: columns, some broken, one span of architrave, and the fog bell on its arch
+  const marble = "#ece4d0", shade = "#cfc4aa";
+  poly(g, [-0.9, 0.36, -0.86, 0.2, 0.86, 0.2, 0.9, 0.36]);
+  fillInk(g, upx, shade, 0.9);
+  poly(g, [-0.8, 0.2, -0.76, 0.08, 0.76, 0.08, 0.8, 0.2]);
+  fillInk(g, upx, marble, 0.9);
+  const col = (x, top) => {
+    g.beginPath(); g.rect(x - 0.055, top, 0.11, 0.08 - top);
+    fillInk(g, upx, marble, 0.8);
+    g.strokeStyle = "rgba(120,100,70,.5)"; // flutes
+    g.lineWidth = Math.max(0.7 / upx, 0.015);
+    g.beginPath(); g.moveTo(x - 0.02, top + 0.04); g.lineTo(x - 0.02, 0.06); g.moveTo(x + 0.02, top + 0.04); g.lineTo(x + 0.02, 0.06); g.stroke();
+  };
+  col(-0.62, -0.42); col(-0.36, -0.64); col(-0.1, -0.64); col(0.16, -0.3); col(0.66, -0.14);
+  g.beginPath(); g.rect(-0.44, -0.76, 0.42, 0.12); // the architrave across two columns
+  fillInk(g, upx, marble, 0.9);
+  g.beginPath(); g.rect(0.3, 0.0, 0.18, 0.08); // a fallen drum
+  fillInk(g, upx, shade, 0.7);
+  // the bell of Chersonese hanging in a small stone arch
+  g.beginPath(); g.moveTo(0.3, 0.08); g.lineTo(0.3, -0.5); g.lineTo(0.7, -0.5); g.lineTo(0.7, 0.08);
+  g.lineTo(0.62, 0.08); g.lineTo(0.62, -0.42); g.lineTo(0.38, -0.42); g.lineTo(0.38, 0.08); g.closePath();
+  fillInk(g, upx, shade, 0.9);
+  g.beginPath();
+  g.moveTo(0.42, -0.16); g.quadraticCurveTo(0.42, -0.36, 0.5, -0.38); g.quadraticCurveTo(0.58, -0.36, 0.58, -0.16); g.closePath();
+  fillInk(g, upx, "#8a6a2e", 0.8);
+}
+
 const MOTIF_PAINT = {
   peak: paintPeak,
   canyon: paintCanyon, forest: paintForest, desert: paintDesert, geyser: paintGeyser, coast: paintCoast, bridge: paintBridge,
@@ -1263,7 +1374,7 @@ const MOTIF_PAINT = {
   spire: (g, upx) => paintUniversity(g, upx, 2),
   statue: paintStatue, mission: paintMission, gantry: paintGantry, mound: paintMound, adobe: paintAdobe,
   ballpark: paintBallpark, brickhall: paintBrickHall, carved: paintCarved, quarter: paintQuarter, flight: paintFlight,
-  spike: paintSpike,
+  spike: paintSpike, domes: paintDomes, tserkva: paintTserkva, ruins: paintRuins,
 };
 
 // --- plaques --------------------------------------------------------------------------------------------------------
