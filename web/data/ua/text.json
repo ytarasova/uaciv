@@ -3,7 +3,7 @@
   "almanac.regions": "<p>Click a land hex to see its oblast, or Kyiv or Sevastopol. Population is SSSU's present population on 1 January {year}; GRP, employees, wages and unemployment are for 2021. Ranks are among the 25 regions with figures (1 = largest).</p>\n<p>Crimea and Sevastopol show their population on 1 January 2014, SSSU's last, and no other figure. Ukraine's total population ({year}) is the sum of the other 25 regions, as SSSU publishes it; it leaves Crimea and Sevastopol out.</p>\n<p>In Donetsk and Luhansk oblasts the population shown is the whole oblast's, while GRP, employees and wages cover only the government-controlled part, so GRP per person divides by that part's residents (its settlements not on the Ministry for Reintegration's list of territories occupied since 2014).</p>",
   "almanac.amenities": "<p>Each figure is labelled with its year. Population is SSSU's present population on 1 January {year}. GRP (Gold) is SSSU's gross regional product for {gdp_year} at current prices, counted where the work is done; per person divides by the residents on 1 January {year}. Food, Production, Science and Culture count employees of legal entities with 10 or more employees in 2021 (SSSU Enterprise Labour Survey), where they work: small firms, sole proprietors and informal work are not counted. Unemployment is the ILO rate of residents aged 15-70, Labour Force Survey {unemployment_year}. There are no rent or home-value figures.</p>\n<p>City figures other than Kyiv's are estimated from their oblast's figures by population share; in Donetsk and Luhansk oblasts the share is of the government-controlled population, and the cities occupied since 2014 have no economic figures.</p>",
   "almanac.beyond_borders": "Neighbouring land (Poland, Slovakia, Hungary, Romania, Moldova, Belarus and Russia) is shaded for geographic context, from Natural Earth's Ukraine point-of-view file.",
-  "almanac.lenses_intro": "<p>Lenses recolour the map by one measure. Population density, urban share and average wage are by raion (OCHA's 2020 raions); population change (1 January 2011 to 1 January 2022), children, older people and unemployment are by oblast, as SSSU publishes them; land cover is by hex. Crimea and Sevastopol have no value on the population and economic lenses.</p>",
+  "almanac.lenses_intro": "<p>Lenses recolour the map by one measure. Population density, urban share and average wage are by raion (OCHA's 2020 raions); population change (1 January 2011 to 1 January 2022), children, older people and unemployment are by oblast, as SSSU publishes them; land cover is by hex. Crimea and Sevastopol have no value on the population and economic lenses. Where a lens has no fixed scale, its colours span the 2nd–98th percentile of hexes, and values beyond are drawn at the end colours.</p>",
   "almanac.resources_intro": "<p>Resource markers show power plants of 25 MW or more as the World Resources Institute listed them (database v1.3.0, of about 2017-2019, before the full-scale invasion; no wind farms). A plant is kept by its position inside Ukraine's borders. <b>Not on the map:</b> coal mines, oil and gas fields and ports, for which no open dataset gives output with positions. Press <b>R</b> to show or hide them.</p>",
   "panel.city_foot": "Population: {population_vintage}. {gdp} Unemployment: {unemployment} Green ×N = this industry's share of employees is N× Ukraine's share.",
   "panel.city_foot.gdp": "GRP {gdp_year} at current prices. Except for Kyiv, a city's GRP, employees and yields are estimated from its oblast's figures by population share.",
@@ -24,7 +24,7 @@
   "report.unemployment_years_hint": "{regions}: {year}. Cities: not published (Kyiv: its own).",
   "fields.gdp": "Gross regional product, {year}, current hryvnias. Cities other than Kyiv: estimated from their oblast's figure by population share.",
   "fields.gdp_pc": "GRP ÷ residents on 1 January 2022. Donetsk and Luhansk: GRP of the government-controlled part ÷ that part's residents (the oblast's settlements not occupied since 2014).",
-  "fields.unemployment": "ILO unemployment rate, ages 15-70 ({unemployment_vintage}).",
+  "fields.unemployment": "Unemployed ÷ labour force, by oblast: {unemployment_vintage}.",
   "fields.land_source": "Sentinel-2 10 m land cover",
   "advisor.people.sources": [
     "sssu_population_2022",
@@ -89,7 +89,7 @@
     "Unemployment: {unemployment_vintage}, by oblast; Donetsk and Luhansk cover the government-controlled parts. Cities other than Kyiv have no rate.",
     "Average wage is the monthly wage of employees of firms with 10 or more employees in 2021, by raion (the Average wage lens). There is no household income, poverty or rent figure."
   ],
-  "advisor.prosperity.unemployment_note": "ILO unemployment rate, ages 15-70 ({unemployment_vintage}). Regions only: SSSU publishes no city rates.",
+  "advisor.prosperity.unemployment_note": "Unemployed ÷ labour force: {unemployment_vintage}. By oblast only: SSSU publishes no city rates.",
   "advisor.energy.sources": [
     "wri_plants"
   ],

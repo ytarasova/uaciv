@@ -15,10 +15,9 @@ from collections import Counter, defaultdict
 from .malaysia_resources import FUELS, MIN_PLANT_MW, WRI_URL, Land, summarize
 
 FUELS = {**FUELS, "Nuclear": ("nuclear", "Nuclear power plant", "#e8d44d", "r-nuclear", "☢️")}
-PLANT_NOTE = ("Capacity of at least 25 MW as listed in WRI's Global Power Plant Database v1.3.0, which records no capacity "
-              "year for Ukrainian plants (its data are of about 2017-2019, before the full-scale invasion). It has no wind "
-              "farms and few gas-fired combined heat and power plants; plants built, closed or destroyed since are not "
-              "reflected.")
+# One line per type; the database's caveats (no wind farms, few gas-fired plants, changes since) are in the Energy
+# advisor's "Read with care" and the Almanac (text.json advisor.energy.caveats, almanac.resources_intro).
+PLANT_NOTE = "Plants of 25 MW or more in WRI's Global Power Plant Database v1.3.0 (data of about 2017-2019)."
 
 # WRI's plant names in Ukraine's national transliteration (Cabinet of Ministers resolution No. 55 of 27 January 2010),
 # as the operators name them in English (Energoatom, Ukrhydroenergo, DTEK, Centrenergo, Donbasenergo), with the town's

@@ -36,7 +36,7 @@ from shapely.geometry import shape
 from . import build_world_outlines
 from . import ukraine_economy as economy
 from . import ukraine_layers, ukraine_resources
-from .build.lenses import DOMAIN_NOTE, percentile_domain
+from .build.lenses import percentile_domain
 from .build.world import (
     COAST,
     COAST_DEPTH_M,
@@ -508,7 +508,7 @@ def build_lenses(regions, raion_codes, raion_region, area_km2, pop_raions, state
              domain=None):
         return {"id": id, "group": group, "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt,
                 "scale": scale, "higher_is": higher, "ramp": RAMPS[id if id in RAMPS else "developed"],
-                "source": source, "description": description + ("" if domain else DOMAIN_NOTE),
+                "source": source, "description": description,  # the percentile note is in almanac.lenses_intro
                 "domain": domain or percentile_domain(values, scale == "log"), "values": values}
 
     raion_pop = [pop_raions.get(c, {}).get("total") for c in raion_codes]

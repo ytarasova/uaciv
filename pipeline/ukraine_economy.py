@@ -94,33 +94,27 @@ INDUSTRIES = {
 }
 YIELD_INDUSTRIES = {"food": ["agriculture"], "production": ["mining", "manufacturing", "utilities", "construction"],
                     "science": ["information", "professional", "education"], "culture": ["accommodation", "arts"]}
-WORKERS_NOTE = ("Average registered employees in 2021 (SSSU Enterprise Labour Survey), counted where they work. The survey "
-                "covers only legal entities with 10 or more employees: small firms, sole proprietors and the informal "
-                "sector are not in it. Donetsk and Luhansk cover the government-controlled parts only; Crimea and "
-                "Sevastopol have no figures. A city's figure is its oblast's shared out by its share of the oblast's "
-                "people: an estimate.")
+# One short line per yield; the survey's full caveat (small firms, sole proprietors and informal work left out; Donetsk
+# and Luhansk government-controlled parts only) is said once, in the Almanac (text.json almanac.amenities).
+WORKERS_NOTE = "2021, firms with 10 or more employees, counted where they work. Cities other than Kyiv: estimates."
 YIELDS = [
     {"key": "food", "icon": "y-food", "emoji": "🌾", "label": "Food", "color": "#7fbf3f", "unit": "workers",
      "industries": YIELD_INDUSTRIES["food"],
-     "description": "Employees in agriculture, forestry and fishing (KVED section A). " + WORKERS_NOTE},
+     "description": "Employees in agriculture, forestry and fishing (KVED A), " + WORKERS_NOTE},
     {"key": "production", "icon": "y-production", "emoji": "⚙️", "label": "Production", "color": "#d9823b",
      "unit": "workers", "industries": YIELD_INDUSTRIES["production"],
-     "description": "Employees in mining, manufacturing, energy, water and construction (KVED sections B to F). "
-                    + WORKERS_NOTE},
+     "description": "Employees in mining, manufacturing, energy, water and construction (KVED B to F), " + WORKERS_NOTE},
     {"key": "gold", "icon": "y-gold", "emoji": "💰", "label": "Gold", "color": "#f2c94c", "unit": "uah",
      "industries": [],
-     "description": "Gross regional product in 2021 at current prices, in hryvnias (SSSU). Donetsk and Luhansk cover the "
-                    "government-controlled parts only; Crimea and Sevastopol have none since 2014. A city's GRP is its "
-                    "oblast's shared out by its share of the oblast's people: an estimate. At the NBU's 2021 average "
-                    f"rate, {USD_RATE_2021} hryvnias buy one U.S. dollar."},
+     "description": "Gross regional product in 2021 at current prices (SSSU). Cities other than Kyiv: estimates. "
+                    f"₴{USD_RATE_2021} bought one U.S. dollar (NBU, 2021 average)."},
     {"key": "science", "icon": "y-science", "emoji": "🔬", "label": "Science", "color": "#4fa3e0", "unit": "workers",
      "industries": YIELD_INDUSTRIES["science"],
-     "description": "Employees in information & communication, professional, scientific & technical activities and "
-                    "education (KVED sections J, M and P). " + WORKERS_NOTE},
+     "description": "Employees in information, professional and scientific work and education (KVED J, M and P), "
+                    + WORKERS_NOTE},
     {"key": "culture", "icon": "y-culture", "emoji": "🎭", "label": "Culture", "color": "#b07ce0", "unit": "workers",
      "industries": YIELD_INDUSTRIES["culture"],
-     "description": "Employees in accommodation & food service and in arts, entertainment & recreation (KVED sections "
-                    "I and R). " + WORKERS_NOTE},
+     "description": "Employees in hotels, restaurants, arts and recreation (KVED I and R), " + WORKERS_NOTE},
 ]
 YIELD_KEYS = ("food", "production", "gold", "science", "culture")
 
@@ -460,7 +454,7 @@ class Economy:
 
     def meta(self):
         return {"gdp_vintage": f"SSSU gross regional product, {ECON_YEAR}, current prices",
-                "unemployment_vintage": f"Labour Force Survey (ILO), {ECON_YEAR}, ages 15-70",
+                "unemployment_vintage": f"Labour Force Survey {ECON_YEAR}, ILO rate, ages 15-70",
                 "employed_year": ECON_YEAR,
                 "employed_vintage": f"Enterprise Labour Survey, {ECON_YEAR} (employees of firms with 10+ employees)",
                 "usd_rate": {"year": ECON_YEAR, "uah_per_usd": self.usd_rate, "source": "nbu_rate"},
