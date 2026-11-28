@@ -32,6 +32,7 @@ export const CATEGORY_COLOR = {
   workforce: {
     executive: "#3d4f86", engineer: "#2f8fc4", scholar: "#8a5bc4", healer: "#d8dde4", service: "#d07a3a",
     clerk: "#c9a23a", farmer: "#6c9a3a", builder: "#e0b020", maker: "#8a5a3a",
+    laborer: "#7a7468", // ISCO 9, elementary occupations (the Ukrainian edition's ISCO groups)
   },
   age: { child: "#7cc4e8", young: "#5fae6a", midlife: "#c08a4a", elder: "#a8a4b8" },
   commute: {

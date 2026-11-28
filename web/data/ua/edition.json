@@ -59,7 +59,9 @@
     "sources",
     "counties",
     "infrastructure",
-    "wonders"
+    "wonders",
+    "districts",
+    "citizens"
   ],
   "text": "text.json",
   "view": {
@@ -74,7 +76,8 @@
       "gdp": "sssu_grp",
       "cover": "esri_cover",
       "power": "wri_plants",
-      "unemployment": "sssu_lfs"
+      "unemployment": "sssu_lfs",
+      "citizens": "unfpa_population"
     }
   }
 }

@@ -131,6 +131,9 @@ Where editions differ in what their data means, the data says so, and the code f
 | `districts.json` `rule.counts: "workers"` | district figures count residents who work, not jobs | `ext/cityView/districts.js`, `ext/advisors/core/data.js` |
 | `districts.json` `rule.military_encampments: false` | no Encampment district from military jobs | `ext/cityView/screen.js` |
 | `districts.json` `national.avg_pay` | pay columns are shown only when present | `ext/cityView/districts.js` |
+| `districts.json` districts' `cell`, `rule.positions: "real"` | a district stands on the hex its data gives, and the City View says positions are real | `ext/cityView/model.js`, `districts.js`, `index.js` |
+| `districts.json` districts' `area_km2` | the district card shows its land | `ext/cityView/districts.js` |
+| `citizens.json` rows' `note` | the row's basis ("Lviv Oblast's mix") follows its caption | `ext/cityView/citizens.js` |
 | `wonders.json` `rules[].measure`, `among` | what a wonder ranking measures, and among which sites | `ext/layers/tips.js` |
 | `nation.json` `income_year` | the year incomes refer to, when it is not the survey year | `ui/infoPanel.js`, `ext/cityView/screen.js` |
 | `cities.json`, `states.json` `population_year` | the year a row's population is from, when it is not the end of `growth_years` (Ukraine's Crimea: 2014) | `app/years.js`, `ui/infoPanel.js`, `ui/tooltip.js` |
