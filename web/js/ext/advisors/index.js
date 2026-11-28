@@ -7,6 +7,7 @@
 // ctx = {app, data, el, link, params, on(name, fn), bubbles(id, opts), tip, setResourceFilter, setShowResources,
 //        switchTo(id, params)} — everything registered through ctx is undone when the view goes away.
 import { hasText, rich, txt, defaults } from "../../app/text.js";
+import { declares } from "../../app/edition.js";
 
 defaults({ "advisor.council.note": "All figures are public data. Each dashboard lists its sources and caveats at the bottom." });
 import { buildData } from "./core/data.js";
@@ -31,9 +32,14 @@ const VIEWS = {
   explorer: () => import("./views/explorer.js"),
 };
 export const ADVISORS = ROSTER.map((a) => ({ ...a, load: VIEWS[a.id] }));
+// The data files an advisor reports on: one whose files the edition's manifest declares none of has nothing to say,
+// and is left out of the council (an edition without military.json has no General).
+const NEEDS = { military: ["military"], commerce: ["trade", "infrastructure"], culture: ["wonders", "disasters"], energy: ["resources"] };
 // An edition's text pack can reword a blurb so it only promises what its data has ("advisor.<id>.blurb"; Canada: no
 // broadband or wellbeing figures, no defence spending by province, freight routes between provinces).
-const availableAdvisors = ADVISORS.map((a) => (hasText(`advisor.${a.id}.blurb`) ? { ...a, blurb: txt(`advisor.${a.id}.blurb`) } : a));
+const availableAdvisors = ADVISORS
+  .filter((a) => !NEEDS[a.id] || NEEDS[a.id].some(declares))
+  .map((a) => (hasText(`advisor.${a.id}.blurb`) ? { ...a, blurb: txt(`advisor.${a.id}.blurb`) } : a));
 const byId = new Map(availableAdvisors.map((a) => [a.id, a]));
 // The council picker groups its advisors (any advisor not listed here is added to the last group).
 const COUNCIL = (() => {
@@ -60,6 +66,12 @@ function injectCss() {
 }
 
 export function install(app) {
+  // Without its own wording, the Culture blurb promises only what the edition has: faith figures, disaster records.
+  const culture = byId.get("culture");
+  if (culture && !hasText("advisor.culture.blurb")) {
+    const parts = ["Wonders of the land", app.lensById?.has("faith") && "faith and wellbeing", declares("disasters") && "the disasters places endure"].filter(Boolean);
+    culture.blurb = `${parts.length > 2 ? `${parts.slice(0, -1).join(", ")}, and ${parts.at(-1)}` : parts.join(" and ")}.`;
+  }
   // The General's view follows military.json: personnel by duty state and spending (the U.S. files), or bases with
   // census counts of serving members and veterans (Canada's).
   const mil = byId.get("military");

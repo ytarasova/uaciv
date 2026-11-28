@@ -7,6 +7,7 @@ import { barList, shareBar, histogram } from "../core/charts.js";
 import { createTable } from "../core/table.js";
 import { section, tiles, segmented, mapPicker, sourcesHtml } from "../core/view.js";
 import { TERMS, defaults, rich, richText, textList, txt } from "../../../app/text.js";
+import { declares } from "../../../app/edition.js";
 
 defaults({
   "advisor.culture.park_visits_sub": "all national parks, {year}",
@@ -59,9 +60,14 @@ export async function mount(ctx) {
       ? { label: "Disasters", value: int(dis.cdd.national.events), sub: `${dis.cdd.years?.join("–") || ""} · ${money(dis.cdd.national.cost_cad)}` }
       : dis?.noaa?.national
         ? { label: "$1B+ disasters", value: int(dis.noaa.national.events), sub: `${dis.noaa.years?.join("–") || ""} · ${money(dis.noaa.national.cost_usd)}` }
-        : { label: txt("advisor.culture.faith_tile_label"), value: fin(adherents) ? `${adherents.toFixed(0)} / 100` : "–", sub: txt("advisor.culture.faith_tile_sub") };
+        : { label: txt("advisor.culture.faith_tile_label"), value: fin(adherents) ? `${adherents.toFixed(0)} / 100` : null, sub: txt("advisor.culture.faith_tile_sub") };
     tileEl.innerHTML = tiles([
-      { label: "Wonders", value: int(wonders.length), sub: (() => { const byRule = (...ids) => wonders.filter((w) => ids.includes(w.rule)).length; return `${byRule("national_park", "park_unit")} park units · ${byRule("research_university")} universities · ${byRule("landmark")} landmarks${byRule("world_heritage") ? ` · ${byRule("world_heritage")} World Heritage` : ""}`; })() },
+      // The sub-line names only the rules the data has wonders for.
+      { label: "Wonders", value: int(wonders.length), sub: (() => {
+        const byRule = (...ids) => wonders.filter((w) => ids.includes(w.rule)).length;
+        return [[["national_park", "park_unit"], "park units"], [["research_university"], "universities"], [["landmark"], "landmarks"], [["world_heritage"], "World Heritage"]]
+          .map(([ids, what]) => [byRule(...ids), what]).filter(([n]) => n > 0).map(([n, what]) => `${n} ${what}`).join(" · ");
+      })() },
       ...(won?.national?.park_visits != null ? [{ label: "Park visits", value: count3(won.national.park_visits), sub: txt("advisor.culture.park_visits_sub", { year: won.national.park_visits_year || "" }) }] : []),
       third,
     ]);
@@ -86,7 +92,7 @@ export async function mount(ctx) {
   let wonderBars = [];
   const bubbles = ctx.bubbles("wonders", {
     rMax: 9, minR: 9, alpha: 0.28,
-    tip: (b) => `<b>${esc(b.it.name)}</b><br>${esc(RULE_TITLE[b.it.rule] || b.it.kind)} #${b.it.rank} · ${esc(metricText(b.it))}${b.it.curated ? `<br><span class="sub">hand-picked, not ranked by data</span>` : ""}`,
+    tip: (b) => `<b>${esc(b.it.name)}</b><br>${esc(RULE_TITLE[b.it.rule] || b.it.kind)}${b.it.rank != null ? ` #${b.it.rank}` : ""}${metricText(b.it) ? ` · ${esc(metricText(b.it))}` : ""}${b.it.curated ? `<br><span class="sub">hand-picked, not ranked by data</span>` : ""}`,
     onHover: (b) => { for (const w of wonderBars) w.setHot(b ? b.key : null); },
     onClick: (b) => flyTo(b.it),
   });
@@ -107,14 +113,15 @@ export async function mount(ctx) {
       for (const rule of won.rules || []) {
         const list = vis.filter((w) => w.rule === rule.id);
         if (!list.length) continue;
-        wHost.insertAdjacentHTML("beforeend", `<h4 class="adv-h4">${esc(RULE_TITLE[rule.id] || rule.id)}</h4><p class="adv-note adv-rule">${esc(rule.text)}</p>`);
+        wHost.insertAdjacentHTML("beforeend", `<h4 class="adv-h4">${esc(RULE_TITLE[rule.id] || rule.id)}</h4><p class="adv-note adv-rule">${esc(rule.label ?? rule.text)}</p>`);
         const host = mk("div");
         wHost.appendChild(host);
         // Canadian universities rank by doctoral students (no research spending by institution is published).
         const val = (w) => (rule.measure_name && fin(w.metrics?.[rule.measure]) ? w.metrics[rule.measure] : w.kind === "university" ? w.metrics?.rd_usd ?? w.metrics?.doctoral : w.kind === "natural" ? w.metrics?.visits : w.metrics?.visits ?? null);
         wonderBars.push(barList(host, {
           rank: !rule.curated && !rule.listed, compact: true, ariaLabel: RULE_TITLE[rule.id] || rule.id,
-          rows: list.map((w) => ({ key: w.key, label: w.short || w.name, full: w.name, sub: w.state, value: val(w), text: metricText(w, rule), color: KIND[w.kind]?.color })),
+          // A serial property shared with other countries says which of its sites the map shows (metrics.component).
+          rows: list.map((w) => ({ key: w.key, label: w.short || w.name, full: w.name, sub: [w.state, w.metrics?.component && `shown at ${w.metrics.component}`].filter(Boolean).join(" · "), value: val(w), text: metricText(w, rule), color: KIND[w.kind]?.color })),
           onHover: (r) => {
             const w = r ? wonders.find((x) => x.key === r.key) : null;
             link.hover(w ? { cells: new Set(w.cells && w.cells.length ? w.cells : w.cell != null ? [w.cell] : []), label: w.short || w.name } : null);
@@ -126,8 +133,10 @@ export async function mount(ctx) {
       bubbles.set(vis.filter((w) => fin(w.x) && fin(w.y)).map((w) => ({ key: w.key, x: w.x, y: w.y, value: 1, color: KIND[w.kind]?.color || "#ccc", it: w })), { vMax: 1 });
     }
     drawWonders();
-    wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">Map markers: <i class="dot" style="background:${KIND.natural.color}"></i>natural · <i class="dot" style="background:${KIND.university.color}"></i>university · <i class="dot" style="background:${KIND.landmark.color}"></i>landmark.</p>`);
-  } else el.insertAdjacentHTML("beforeend", `<p class="adv-empty pad">wonders.json is not built.</p>`);
+    // The marker key names only the kinds on this map.
+    const keyed = [["natural", "natural"], ["university", "university"], ["landmark", "landmark"]].filter(([k]) => byKind(k));
+    if (keyed.length) wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">Map markers: ${keyed.map(([k, word]) => `<i class="dot" style="background:${KIND[k].color}"></i>${word}`).join(" · ")}.</p>`);
+  }
   function flyTo(w) {
     if (!w) return;
     if (w.cells && w.cells.length > 2) {
@@ -209,7 +218,8 @@ export async function mount(ctx) {
   }
 
   // --- disasters (lazy) -----------------------------------------------------------------------------------------
-  const dSec = section(el, { title: "Disasters", kicker: txt("advisor.culture.disasters_kicker") });
+  // Disasters only where the edition ships its records.
+  const dSec = declares("disasters") ? section(el, { title: "Disasters", kicker: txt("advisor.culture.disasters_kicker") }) : null;
   if (dSec) dSec.innerHTML = `<p class="adv-loading">Reading the disaster records…</p>`;
   const srcEl = mk("div");
   el.appendChild(srcEl);
@@ -226,7 +236,7 @@ export async function mount(ctx) {
   // The disaster records arrive after the rest of the dashboard is up (the view may be gone by then).
   disastersP.then((dis) => {
     if (!active()) return;
-    if (dSec && !dis) dSec.innerHTML = `<p class="adv-empty">disasters.json is not built.</p>`;
+    if (dSec && !dis) dSec.innerHTML = `<p class="adv-empty">The disaster records could not be read.</p>`;
     else if (dSec) drawDisasters(dis);
     drawTiles(dis);
     drawSources(dis);

@@ -9,12 +9,13 @@ import { rowsHighlight } from "../core/data.js";
 import { icon } from "../../../ui/icon.js";
 import { hasIcon } from "../../../icons.js";
 import { edition } from "../../../app/edition.js";
-import { LABEL_YEARS, NATION, defaults, rich, txt } from "../../../app/text.js";
+import { LABEL_YEARS, NATION, TERMS, defaults, rich, txt } from "../../../app/text.js";
+import { compact } from "../../../format.js";
 
 defaults({
   "advisor.economy.gdp_kicker": "{name}",
   "advisor.economy.gdp_note": "Value added by each industry, where the work is done. Hover an industry to light up the regions where it is the biggest share of the economy; click it to rank the metros that specialise in it.",
-  "advisor.economy.workers_note": "Employed residents by industry, where they live. Hover an industry to light up the regions where it is the biggest share of jobs; click it to rank the metros that specialise in it.",
+  "advisor.economy.workers_note": "{workers} by industry, {where}. Hover an industry to light up the regions where it is the biggest share of jobs; click it to rank the metros that specialise in it.",
 });
 
 export const METRO_MIN = 250000;
@@ -38,7 +39,9 @@ export function mount(ctx) {
   const topJob = Object.entries(n.jobs || {}).filter(([, v]) => fin(v)).sort((a, b) => b[1] - a[1])[0];
   el.insertAdjacentHTML("beforeend", tiles([
     { label: `GDP ${n.gdp_year || ""}`, value: money(n.gdp), sub: `current ${edition.currency?.words || "dollars"}` },
-    { label: "Per person", value: money(ratio(n.gdp, n.gdp_population ?? n.population)), sub: "GDP ÷ residents" },
+    // The divisor is named when it is not the population shown (the residents of the part of the country covered).
+    { label: "Per person", value: money(ratio(n.gdp, n.gdp_population ?? n.population)),
+      sub: fin(n.gdp_population) && Math.abs(n.gdp_population / n.population - 1) > 0.001 ? `GDP ÷ ${compact(n.gdp_population)} residents` : "GDP ÷ residents" },
     byGdp || !topJob
       ? { label: "Top industry", value: topInd ? short(nation.gdp_industries?.[topInd[0]] || topInd[0]) : "–", sub: topInd ? `${pct(topInd[1] / gdpBase)} of GDP${LABEL_YEARS && n.gdp_industry_year ? ` (${n.gdp_industry_year})` : ""}` : "" }
       : { label: "Top industry", value: short(nation.industries?.[topJob[0]] || topJob[0]), sub: `${pct(topJob[1] / n.employed)} of workers` },
@@ -48,7 +51,7 @@ export function mount(ctx) {
   const stRows = data.levels.states.rows;
   const indBody = section(el, byGdp
     ? { title: "GDP by industry", kicker: txt("advisor.economy.gdp_kicker", { name: NATION.name, year: n.gdp_industry_year ?? "" }), note: rich("advisor.economy.gdp_note") }
-    : { title: "Workers by industry", kicker: NATION.name, note: rich("advisor.economy.workers_note") });
+    : { title: "Workers by industry", kicker: NATION.name, note: rich("advisor.economy.workers_note", { workers: TERMS.workers.Many, where: TERMS.workers.where }) });
   const indRows = byGdp ? Object.entries(gdpInd).filter(([, v]) => fin(v)).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({
     key: k, label: short(nation.gdp_industries?.[k] || k), full: nation.gdp_industries?.[k], value: v, text: money(v), sub: pct(v / gdpBase), icon: indIcon(k),
   })) : Object.entries(n.jobs || {}).filter(([, v]) => fin(v)).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({
@@ -108,7 +111,7 @@ export function mount(ctx) {
   });
 
   // --- specialisation -------------------------------------------------------------------------------------------
-  const specBody = section(el, { title: "Who specialises in what", note: `Location quotient: the share of a metro's employed residents in the industry ÷ the ${NATION.adj} share. ×2 means twice as concentrated as the country. Metros of ${count3(METRO_MIN)}+ people; the 15 most specialised are outlined on the map.` });
+  const specBody = section(el, { title: "Who specialises in what", note: `Location quotient: the share of a metro's ${TERMS.workers.many} in the industry ÷ the ${NATION.adj} share. ×2 means twice as concentrated as the country. Metros of ${count3(METRO_MIN)}+ people; the 15 most specialised are outlined on the map.` });
   let industry = params.industry && jobInd.includes(params.industry) ? params.industry : "manufacturing";
   const indSel = selectBox(specBody, {
     label: "Industry", value: industry,
@@ -121,7 +124,8 @@ export function mount(ctx) {
   const lq = (r, k = industry) => {
     const o = r.ref;
     const us = ratio(n.jobs?.[k], n.employed);
-    return us ? ratio(ratio(o.jobs?.[k], o.employed), us) : null;
+    // An estimated area carries its region's industry mix: its quotient would restate the region's.
+    return us && !o.estimated ? ratio(ratio(o.jobs?.[k], o.employed), us) : null;
   };
   const specTable = createTable(specBody, {
     caption: "Most specialised metros", rank: true, maxHeight: 260, rows: [],

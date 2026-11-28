@@ -108,6 +108,7 @@ export async function mount(ctx) {
   fieldInfo.className = "adv-fieldinfo";
   cBody.appendChild(fieldInfo);
   const scatter = createScatter(scatterHost, {
+    keepWhenEmpty: true,
     height: 320, points: [],
     onHover: (p) => { link.hover(p ? rowsHighlight(L(), [p.row]) : null); table?.setHot(p ? p.key : null, false); },
     onClick: (p) => L().focus(p.row),

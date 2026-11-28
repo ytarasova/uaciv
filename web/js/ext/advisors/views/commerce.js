@@ -34,7 +34,7 @@ export async function mount(ctx) {
   const { app, el, link, data } = ctx;
   const [trade, infra] = await Promise.all([app.loadData("trade"), app.loadData("infrastructure")]);
   if (!trade && !infra) {
-    el.innerHTML = `<p class="adv-empty pad">trade.json and infrastructure.json are not built, so the Master of Trade has nothing to report.</p>`;
+    el.innerHTML = `<p class="adv-empty pad">No freight routes, ports or airports in this map's data.</p>`;
     return {};
   }
   const grid = app.w.grid;
@@ -49,7 +49,8 @@ export async function mount(ctx) {
     // A tile appears only when its file has something to report (an edition without trade.json or ports skips it).
     ...(trade ? [{ label: "Domestic freight", value: fin(nm.domestic) ? money(nm.domestic * MUSD) : "–", sub: `${esc(trade?.vintage || "FAF")} · by value` }] : []),
     ...(topPort ? [{ label: "Busiest port", value: `${count3(topPort.tons)} t`, sub: topPort.name }] : []),
-    { label: "Busiest airport", value: topAir ? count3(topAir.enplanements) : "–", sub: topAir ? `${topAir.id} boardings ${topAir.year}` : "" },
+    // Busiest by boardings only where the data counts them (a list of airports without traffic has no busiest).
+    { label: "Busiest airport", value: fin(topAir?.enplanements) ? count3(topAir.enplanements) : null, sub: topAir ? `${topAir.id} boardings ${topAir.year}` : "" },
   ]) + (trade ? `<p class="adv-callout">${rich("advisor.commerce.callout", { year: trade.year ?? "", imports: money(nm.import * MUSD), exports: money(nm.export * MUSD) })}</p>` : ""));
 
   // --- trade routes ---------------------------------------------------------------------------------------------
@@ -280,8 +281,9 @@ export async function mount(ctx) {
     const v = infra.vintage || {};
     // Ports split into domestic, imports and exports where the data has the split (the U.S.; Canada publishes totals).
     const portSplit = (infra.ports || []).some((p) => p.domestic != null);
-    const pBody = section(el, { title: "Ports", kicker: esc(v.ports || ""), note: `${esc(infra.rules?.ports || "")}${portSplit ? " Bars split each port's tonnage into domestic, imports and exports." : ""}` });
     const ports = (infra.ports || []).map((p) => ({ ...p, key: `p${p.id}` }));
+    // No ports in the data: the section keeps only the data's own word on why (rules.ports), if it has one.
+    const pBody = ports.length || infra.rules?.ports ? section(el, { title: "Ports", kicker: esc(v.ports || ""), note: `${esc(ruleText(infra, "ports"))}${portSplit ? " Bars split each port's tonnage into domestic, imports and exports." : ""}` }) : null;
     const ranked = ports.filter((p) => fin(p.tons)); // a port shown without a tonnage is not ranked
     const PK = [{ key: "domestic", label: "Domestic", color: "#8fcbb8" }, { key: "imports", label: "Imports", color: "#4f9ad6" }, { key: "exports", label: "Exports", color: "#d9a457" }];
     const portHover = (p) => {
@@ -302,13 +304,16 @@ export async function mount(ctx) {
     });
     if (ports.length) pBody.insertAdjacentHTML("beforeend", (portSplit ? swatchLegend(PK) : "") + `<p class="adv-note">Top 15 of ${int(ports.length)} ${esc(txt("advisor.commerce.ports_what"))}.</p>`);
 
-    const aBody = section(el, { title: "Airports", kicker: esc(v.airports || ""), note: esc(infra.rules?.airports || "") });
+    const aBody = section(el, { title: "Airports", kicker: esc(v.airports || ""), note: esc(ruleText(infra, "airports")) });
     const airports = (infra.airports || []).map((a) => ({ ...a, key: `a${a.id}` }));
     // Air cargo in tonnes (cargo_t; Canada) or in pounds landed (cargo_lbs; the U.S. FAA figure).
     const cargoKey = airports.some((x) => x.cargo_t != null) ? "cargo_t" : "cargo_lbs";
-    let aMode = "pax";
+    // The rankings the data can make: by boardings, by cargo, or neither (then the airports are listed by class).
+    const measures = [{ value: "pax", label: "Passengers", key: "enplanements" }, { value: "cargo", label: "Cargo", key: cargoKey }]
+      .filter((m) => airports.some((a) => fin(a[m.key])));
+    let aMode = measures[0]?.value ?? null;
     const aHost = mk("div");
-    segmented(aBody, { label: "Rank by", value: aMode, options: [{ value: "pax", label: "Passengers" }, { value: "cargo", label: "Cargo" }], onChange: (x) => { aMode = x; drawAir(); } });
+    if (measures.length > 1) segmented(aBody, { label: "Rank by", value: aMode, options: measures, onChange: (x) => { aMode = x; drawAir(); } });
     aBody.appendChild(aHost);
     const airHover = (a) => {
       link.hover(a ? { cells: new Set(a.cell != null ? [a.cell] : []), label: `${a.id} · ${a.name}` } : null);
@@ -316,6 +321,15 @@ export async function mount(ctx) {
     };
     function drawAir() {
       aHost.innerHTML = "";
+      if (!aMode) {
+        airBars = barList(aHost, {
+          ariaLabel: "Airports",
+          rows: airports.map((a) => ({ key: a.key, label: `${a.id} ${a.city || a.name}`, full: a.name, value: null, text: infra.hubs?.[a.hub] || "", color: AIR_COLOR })),
+          onHover: (r) => airHover(r ? airports.find((a) => a.key === r.key) : null),
+          onClick: (r) => flyTo(airports.find((a) => a.key === r.key)),
+        });
+        return;
+      }
       const k = aMode === "pax" ? "enplanements" : cargoKey;
       const list = airports.filter((a) => fin(a[k])).sort((a, b) => b[k] - a[k]).slice(0, 15);
       airBars = barList(aHost, {
@@ -339,13 +353,17 @@ export async function mount(ctx) {
     drawAir();
 
     // On the map: circles for ports (tons) and airports (boardings or cargo).
+    // Only the circles the data can size: ports by tonnage, airports by boardings; "Routes only" where there are routes.
+    const hasPorts = ports.some((p) => fin(p.tons)), hasAir = airports.some((a) => fin(a.enplanements) && a.hub && a.hub !== "N");
     const mBody = section(el, { title: "On the map" });
     let show = "both";
-    segmented(mBody, {
-      label: "Show", value: show,
-      options: [{ value: "both", label: "Ports & airports" }, { value: "ports", label: "Ports" }, { value: "air", label: "Airports" }, { value: "none", label: "Routes only" }],
-      onChange: (x) => { show = x; drawSites(); },
-    });
+    const showOptions = [
+      ...(hasPorts && hasAir ? [{ value: "both", label: "Ports & airports" }] : []), ...(hasPorts ? [{ value: "ports", label: "Ports" }] : []),
+      ...(hasAir ? [{ value: "air", label: "Airports" }] : []), ...(trade ? [{ value: "none", label: "Routes only" }] : []),
+    ];
+    if (!hasPorts || !hasAir) show = hasPorts ? "ports" : hasAir ? "air" : "none";
+    if (showOptions.length > 1) segmented(mBody, { label: "Show", value: show, options: showOptions, onChange: (x) => { show = x; drawSites(); } });
+    else mBody.closest(".adv-sec").hidden = !hasPorts && !hasAir;
     const sizeBox = mk("div");
     mBody.appendChild(sizeBox);
     portBubbles = ctx.bubbles("ports", {
@@ -377,7 +395,7 @@ export async function mount(ctx) {
     for (const r of infra.rail || []) nRail[r[2]] = (nRail[r[2]] || 0) + 1;
     const toggles = (() => { try { return app.ui.mapToggles?.() || []; } catch { return []; } })();
     nBody.innerHTML = `<p class="adv-note">${(infra.road_classes || []).map((c, i) => `<b>${esc(c.name)}</b>: ${int(nRoad[i] || 0)} hex links`).join(" · ")}<br>${(infra.rail_tiers || []).map((c, i) => `<b>${esc(c.name)}</b>: ${int(nRail[i] || 0)} hex links`).join(" · ")}</p>
-      <p class="adv-note">${esc(infra.rules?.roads || "")}</p><p class="adv-note">${esc(infra.rules?.rail || "")}</p>
+      <p class="adv-note">${esc(ruleText(infra, "roads"))}</p><p class="adv-note">${esc(ruleText(infra, "rail"))}</p>
       ${toggles.length ? `<p class="adv-note">Switch the road, rail and site art on or off from the <b>Map</b> menu beside Resources.</p>` : ""}`;
   }
   function flyTo(p) {
@@ -423,6 +441,10 @@ export async function mount(ctx) {
     return m ? zoneOfCity.get(m.key) ?? null : null;
   }
 }
+
+// A rule as a visitor reads it: its short label where the data gives one (infrastructure.json rule_labels,
+// docs/DATA_CONTRACTS.md), else the rule's full text.
+const ruleText = (infra, key) => infra?.rule_labels?.[key] ?? infra?.rules?.[key] ?? "";
 
 /** A smooth Path2D through hex-centre points (quadratic curves through the midpoints), in km. */
 function smoothPath(pts) {

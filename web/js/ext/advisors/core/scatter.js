@@ -11,6 +11,7 @@
 //   labels: [key]                                   points to label with their name
 //   height = 300, ariaLabel
 //   onHover(point|null), onClick(point), onBrush(Set<key>|null)
+import { enoughToRank, plural } from "../../../app/slots.js";
 import { esc, fin, clamp, scale, ticks, logTicks, pad, extent, sizeCanvas, onWidth } from "./util.js";
 
 const M = { l: 52, r: 12, t: 10, b: 38 };
@@ -61,7 +62,11 @@ export function createScatter(host, opts) {
     byKey = new Map(pts.map((q) => [q.p.key, q]));
     root._count = valid.length;
     cv.setAttribute("aria-label", o.ariaLabel || `Scatter plot of ${valid.length} points: ${o.y?.label || "y"} against ${o.x?.label || "x"}`);
-    hint.textContent = o.brush === false ? "" : `${valid.length.toLocaleString("en-US")} points · drag to select`;
+    hint.textContent = o.brush === false ? "" : `${plural(valid.length, "point")} · drag to select`;
+    // A chart of fewer than two points shows nothing: its whole section is hidden until it has them (unless the
+    // section is where the viewer picks the axes: opts.keepWhenEmpty, the Explorer's).
+    const sec = o.keepWhenEmpty ? null : host.closest?.(".adv-sec");
+    if (sec) sec.hidden = !enoughToRank(valid.length);
     baseDirty = true;
     draw();
   }

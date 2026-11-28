@@ -15,9 +15,9 @@ export function section(parent, { title, note = "", kicker = "", cls = "", open 
   return s.querySelector(".adv-sec-body");
 }
 
-/** Headline tiles: [{label, value, sub, color}] → html */
+/** Headline tiles: [{label, value, sub, color}] → html. A tile whose value is null (no data) is left out. */
 export function tiles(items) {
-  return `<div class="adv-tiles">${items.map((t) => `<div class="adv-tile"${t.color ? ` style="--tc:${esc(t.color)}"` : ""}>
+  return `<div class="adv-tiles">${items.filter((t) => t && t.value != null).map((t) => `<div class="adv-tile"${t.color ? ` style="--tc:${esc(t.color)}"` : ""}>
     <span class="k">${esc(t.label)}</span><b title="${esc(t.value)}">${esc(t.value)}</b>${t.sub ? `<span class="s" title="${esc(t.sub)}">${esc(t.sub)}</span>` : ""}</div>`).join("")}</div>`;
 }
 
