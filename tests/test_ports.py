@@ -110,16 +110,17 @@ class PortsCatalogTest(unittest.TestCase):
 
 
 class WorldHomeTest(unittest.TestCase):
-    """The deployed page opens on the world map; the editions live at ?country=<id>."""
+    """This fork's deployed page (UACiv) opens on the Ukraine edition; the world map and the other editions stay
+    reachable at ?country=<id> and from the menus. EarthCiv's own deployment opens on the world map instead."""
 
     def read(self, *parts):
         return (ROOT.joinpath("web", *parts)).read_text(encoding="utf-8")
 
-    def test_index_opens_on_the_world_map(self):
+    def test_index_opens_on_the_ukraine_edition(self):
         html = self.read("index.html")
-        self.assertIn('data-home="world"', html)
-        # The default edition stays declared: old links without ?country= (/#city=…) still open it.
-        self.assertIn('data-default-country="us"', html)
+        self.assertNotIn('data-home="world"', html)
+        # The default edition stays declared: links without ?country= (/#city=…) open it.
+        self.assertIn('data-default-country="ua"', html)
         self.assertIn('<script type="module" src="js/boot.js"></script>', html)
         self.assertNotIn('src="js/main.js"', html)
 

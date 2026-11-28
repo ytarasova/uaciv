@@ -419,9 +419,9 @@ class CanadianCityViewTest(unittest.TestCase):
 
 
 class DefaultEditionTest(unittest.TestCase):
-    def test_legacy_links_default_to_us_with_visible_country_switcher(self):
+    def test_legacy_links_default_to_ua_with_visible_country_switcher(self):
         html = (ROOT / "web" / "index.html").read_text()
-        self.assertIn('data-default-country="us"', html)
+        self.assertIn('data-default-country="ua"', html)  # this fork (UACiv) deploys the Ukraine edition
         self.assertTrue((ROOT / "web" / "og-image.png").exists())
         self.assertTrue((ROOT / "web" / "og-image-ca.png").exists())
         self.assertIn('class="country-switcher"', html)
