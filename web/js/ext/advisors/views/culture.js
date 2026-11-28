@@ -29,7 +29,7 @@ const KIND = {
   natural: { label: "Nature", color: "#6aa84f" },
   university: { label: "Universities", color: "#4a86d6" },
   landmark: { label: "Landmarks", color: "#e0b54c" },
-  habitat: { label: "Biosphere reserves", color: "#3fb39b" },
+  habitat: { label: "Habitats", color: "#3fb39b" }, // biosphere reserves, Ramsar wetlands
 };
 const RULE_TITLE = { world_heritage: "World Heritage", national_park: "National parks", park_unit: "Other park units", research_university: "Research universities", landmark: "Landmarks" };
 const DIS_COLOR = { hurricane: "#4f9ad6", flood: "#2fa4b8", fire: "#e8774a", severe_storm: "#9a7bc9", winter: "#c9dcef", other: "#9a9aa8" };

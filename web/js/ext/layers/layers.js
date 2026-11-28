@@ -1,17 +1,18 @@
 // Static map layers for the map art, as factories over a model (model.js) and a switch state, so the app
 // (index.js) and the art gallery (web/dev/gallery.js) draw exactly the same thing.
 //
-//   makeLayers(model, on, {tips}) → [layer, …]   on = {roads, rail, hubs, military, wonders, trade} (booleans, read live)
+//   makeLayers(model, on, {tips}) → [layer, …]   on = {roads, rail, hubs, military, wonders, wildlife, trade} (booleans, read live)
 //
 // z slots (render/map.js Z): roads 55 and rail 56 (above rivers and borders, under city tiles), metro 62 (over city
 // tiles), protected land 57 and
 // restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
-// name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
+// name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), animals 69, trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
 import { drawRoads, drawRail, drawMetro, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX, METRO_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
+import { drawKitIcon } from "../../render/art/kit-icons.js";
 
 const inVp = (it, vp, padKm) => it.x > vp.x0 - padKm && it.x < vp.x1 + padKm && it.y > vp.y0 - padKm && it.y < vp.y1 + padKm;
 
@@ -134,6 +135,19 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     hit: (x, y, Rpx) => hitSites(wonders.list(Rpx), x, y, Rpx, grid()),
     tooltip: (it) => moved(it, tips.wonder?.(it.data, m) ?? null),
   };
+  // Signature animals: the art-kit icon on a disk, on the hex the data gives (suitable land in the region).
+  const animals = {
+    id: "animals", z: 69, minRpx: 3,
+    visible: () => !!on.wildlife && m.animals.length > 0,
+    sig: ver,
+    list: (Rpx) => visibleSites(m, "animals", m.animals, Rpx),
+    draw(ctx, vp, w, o) {
+      drawSites(ctx, vp, o, animals.list(o.Rpx), (it, size) => drawKitIcon(ctx, "animal", it.data.icon, it.x, it.y, size, { disk: "azure" }));
+    },
+    warm(ctx, vp, w, o) { animals.draw(ctx, vp, w, o); },
+    hit: (x, y, Rpx) => hitSites(animals.list(Rpx), x, y, Rpx, grid()),
+    tooltip: (it) => tips.animal?.(it.data, m) ?? null,
+  };
   const trade = {
     id: "trade", z: 85, minRpx: 2,
     visible: () => !!on.trade && m.routes.length > 0,
@@ -228,5 +242,5 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     o.world();
   }
 
-  return [roads, rail, metro, protectedLand, restricted, hubs, forts, wonders, plates, trade];
+  return [roads, rail, metro, protectedLand, restricted, hubs, forts, wonders, plates, animals, trade];
 }

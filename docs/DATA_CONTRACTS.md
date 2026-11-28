@@ -868,7 +868,7 @@ print it.
 Further optional fields, any edition may use (the Ukrainian edition does):
 
 * `kind: "habitat"`: a biosphere reserve or other wildlife habitat, drawn on a teal plinth (`sites.js` `WONDER_KINDS`)
-  and listed by the Culture advisor as "Biosphere reserves". A rule allowing it lists it in `kinds`.
+  and listed by the Culture advisor as "Habitats". A rule allowing it lists it in `kinds`.
 * `rules[].measure_by`: the words after "#N by" in the tooltip when `measure_name` alone reads badly ("#3 by area",
   then "41,000 hectares").
 * `metrics.submitted`: the year a Tentative List entry was submitted, printed for a `listed` rule as "submitted 2007"

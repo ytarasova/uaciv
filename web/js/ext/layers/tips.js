@@ -15,10 +15,12 @@ defaults({
   "layers.fort_source": "Sized by area: no per-base headcount is published.",
   "layers.range_source": "One of the largest military properties.",
   "layers.route_value": "<b>{value}</b> of freight in {year}, {tons} tonnes",
+  "layers.animal_signature": "Signature animal of {region}",
   "layers.route_note": "Both directions summed. Drawn between each zone's largest city: the data records where freight starts and ends, not its route.",
 });
 import { FORT_KINDS, fortKind, WONDER_KINDS } from "../../render/art/sites.js";
 import { MODE_STYLE } from "../../render/art/improvements.js";
+import { recordsText } from "../../ui/wildlife.js";
 
 const muted = (s) => `<span class="muted">${s}</span>`;
 const num = (n, d = 1) => (n == null || !Number.isFinite(n) ? "–" : compact(n));
@@ -91,8 +93,9 @@ export const tips = {
     ].join("<br>");
   },
   wonder(x, m) {
-    const k = WONDER_KINDS[x.kind]?.name || "Wonder";
     const rule = m.data.wonders?.rules?.find((r) => r.id === x.rule);
+    // a rule may name its wonders in its own words (wonders.json rules[].kind_name: "Ramsar wetland")
+    const k = rule?.kind_name || WONDER_KINDS[x.kind]?.name || "Wonder";
     const mt = x.metrics || {};
     const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
     // A rule says what it ranks by (wonders.json rules[].measure; Canada's: fiscal-year attendance and doctoral
@@ -133,6 +136,19 @@ export const tips = {
     else if (rule?.label) lines.push(muted(esc(rule.label)));
     else if (rule?.text) lines.push(muted(esc(rule.text)));
     if (mt.component) lines.push(muted(`Shown at ${esc(mt.component)}`));
+    // Ramsar wetlands inside this reserve or park (wonders.json metrics.ramsar)
+    if (Array.isArray(mt.ramsar) && mt.ramsar.length) lines.push(muted(`Ramsar wetland${mt.ramsar.length > 1 ? "s" : ""}: ${mt.ramsar.map((r) => esc(r.name)).join(", ")}`));
+    return lines.join("<br>");
+  },
+  // A region's signature animal (animals.json): what it is, its records and that the icon stands for the region.
+  animal(a, m) {
+    const doc = m.data.animals || {};
+    const region = m.w.raw.states?.find((s) => s.abbr === a.abbr)?.name || a.abbr;
+    const lines = [`<b>${esc(a.name)}</b> ${muted(`<i>${esc(a.species)}</i>`)}`, esc(txt("layers.animal_signature", { region }))];
+    lines.push(esc(a.text));
+    lines.push(`${esc(recordsText(doc, a))}${a.red_data_book ? ` · ${esc(txt("wildlife.red_data_book"))}` : ""}`);
+    if (doc.placement) lines.push(muted(esc(doc.placement)));
+    if (doc.credit) lines.push(muted(esc(doc.credit)));
     return lines.join("<br>");
   },
   route(rt, m) {
