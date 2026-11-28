@@ -35,7 +35,7 @@ from shapely.geometry import shape
 
 from . import build_world_outlines
 from . import ukraine_economy as economy
-from . import ukraine_cityview, ukraine_culture, ukraine_layers, ukraine_resources
+from . import ukraine_cityview, ukraine_culture, ukraine_layers, ukraine_resources, ukraine_wonders
 from .build.lenses import percentile_domain
 from .build.world import (
     COAST,
@@ -138,6 +138,7 @@ source("natural_earth", "Natural Earth v5.1.2 (Ukraine point of view)", "Natural
 economy.register_sources(source)
 ukraine_resources.register_inputs(source)
 ukraine_layers.register_inputs(source)
+ukraine_wonders.register_inputs(source)
 ukraine_cityview.register_sources(source)
 ukraine_culture.register_inputs(source)
 
