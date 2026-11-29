@@ -1124,6 +1124,11 @@ class GreatPeopleTest(unittest.TestCase):
     # Zakharchenko, Chikatilo. All but Kaganovich rank high enough to be on a list, so the record names them.
     EXCLUDED = {"Q33391", "Q186185", "Q523723", "Q462207", "Q215705", "Q765165", "Q191702", "Q17488307", "Q44496"}
     RECORDED = EXCLUDED - {"Q215705"}
+    # The owner's review: CPSU Central Committee members stay out (Kravchuk, Bazhan, Malinovsky, Yeryomenko,
+    # Moskalenko, Gorshkov); struck: Voskoboinik, Zvierev (Nazi collaboration), Zhuravko, Meshkov (sided with Russia).
+    REVIEW_OUT = {"Q189732", "Q1345193", "Q204338", "Q48084", "Q48053", "Q370815",
+                  "Q2856627", "Q4189557", "Q12104870", "Q4292478"}
+    CONSTRUCTED = ("eo", "io", "ia", "ie", "vo", "nov", "lfn", "jbo")
     # The owner's named contested figures: Bandera, Petliura, Makhno, Khmelnytsky.
     CONTESTED = {"Q157280", "Q212676", "Q47900", "Q203808"}
     FREE = r"^(Public domain|PD\b|PD-|CC0|CC BY(-SA)? \d|CC BY(-SA)?$|CC-BY|Attribution|Copyrighted free use|FAL|GFDL|No restrictions)"
@@ -1168,7 +1173,10 @@ class GreatPeopleTest(unittest.TestCase):
     def test_no_excluded_person_appears(self):
         listed_excluded = set(re.findall(r"wikidata\.org/wiki/(Q\d+)\) \|", self.excluded_doc.split("## ")[0]))
         self.assertLessEqual(self.RECORDED, listed_excluded, "the owner's named exclusions are recorded with a reason")
-        self.assertFalse((listed_excluded | self.EXCLUDED) & self.listed)
+        self.assertFalse((listed_excluded | self.EXCLUDED | self.REVIEW_OUT) & self.listed)
+        self.assertLessEqual(self.REVIEW_OUT, listed_excluded, "each of the owner's review exclusions has a reason")
+        self.assertIn("members of the CPSU Central Committee", self.doc["rule"])
+        self.assertIn("members of the CPSU Central Committee", self.excluded_doc)
         self.assertEqual(self.doc["excluded"], len(listed_excluded))
 
     def test_nobody_is_alive(self):
@@ -1239,6 +1247,9 @@ class GreatPeopleTest(unittest.TestCase):
         self.assertTrue(sources["wikidata_people"]["files"] and sources["commons_people"]["files"], "fetched and logged")
         for f in sources["wikidata_people"]["files"]:
             self.assertRegex(f["url"], r"^https://query\.wikidata\.org/")
+            if f["file"].startswith("people/born_"):  # the rank counts Wikipedias in natural languages only
+                for code in self.CONSTRUCTED:
+                    self.assertIn(f"{code}.wikipedia.org", f["url"], code)
 
 
 class EditionTest(unittest.TestCase):

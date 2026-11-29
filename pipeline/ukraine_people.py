@@ -66,6 +66,12 @@ WORKS_PER_PERSON = 2
 # Russian Empire, uezd, voivodeship, historical, ethnographic or cultural region, territory.
 COARSE = ("Q47530375 Q86622 Q3024240 Q368716 Q1620908 Q84582639 Q82794 Q18867465 Q4835091 Q183366 Q7270 Q6256 "
           "Q3624078 Q179164 Q3502482 Q57450823 Q19698023 Q934951 Q619610 Q4209223 Q19953632").split()
+# Wikipedias in constructed languages, left out of the rank (the owner's review): Esperanto, Ido, Interlingua,
+# Interlingue (Occidental), Volapuk, Novial, Lingua Franca Nova, Lojban and Kotava. A person counts the Wikipedias of
+# natural languages only, so a constructed language's makers and speakers do not rise on its own wikis.
+CONSTRUCTED = ("eo", "io", "ia", "ie", "vo", "nov", "lfn", "jbo", "avk")
+NATURAL_WP = ('FILTER(CONTAINS(STR(?site), ".wikipedia.org") && ?site NOT IN ('
+              + ", ".join(f"<https://{c}.wikipedia.org/>" for c in CONSTRUCTED) + "))")
 # Longitude bands (lat 44-53) small enough for the query service's 60-second limit.
 BANDS = ((22, 24), (24, 26), (26, 29), (29, 32), (32, 36), (36, 41))
 BAND_RQ = """SELECT ?p ?place ?coord ?sl (COUNT(DISTINCT ?a) AS ?wp) WHERE {
@@ -75,8 +81,8 @@ BAND_RQ = """SELECT ?p ?place ?coord ?sl (COUNT(DISTINCT ?a) AS ?wp) WHERE {
   ?p wdt:P19 ?place ; wdt:P31 wd:Q5 ; wdt:P570 [] ; wikibase:sitelinks ?sl .
   FILTER(?sl >= 5)
   FILTER NOT EXISTS { ?place wdt:P31 ?coarse . VALUES ?coarse { %s } }
-  OPTIONAL { ?a schema:about ?p ; schema:isPartOf ?site . FILTER(CONTAINS(STR(?site), ".wikipedia.org")) }
-} GROUP BY ?p ?place ?coord ?sl"""
+  OPTIONAL { ?a schema:about ?p ; schema:isPartOf ?site . NATURAL_WP }
+} GROUP BY ?p ?place ?coord ?sl""".replace("NATURAL_WP", NATURAL_WP)
 # The 27 regions' Wikidata items, for birthplaces in Ukraine (P17) without coordinates (rule 1).
 REGION_ITEMS = {
     "Q756294": "CRI", "Q166709": "VIN", "Q167859": "VOL", "Q170672": "DNI", "Q2012050": "DON", "Q40637": "ZHY",
@@ -91,8 +97,8 @@ FALLBACK_RQ = """SELECT ?p ?place ?region ?sl (COUNT(DISTINCT ?a) AS ?wp) WHERE 
   ?p wdt:P19 ?place ; wdt:P31 wd:Q5 ; wdt:P570 [] ; wikibase:sitelinks ?sl . FILTER(?sl >= 5)
   ?place wdt:P131+ ?region . FILTER(?region IN (%s))
   FILTER NOT EXISTS { ?place wdt:P31 ?coarse . VALUES ?coarse { %s } }
-  OPTIONAL { ?a schema:about ?p ; schema:isPartOf ?site . FILTER(CONTAINS(STR(?site), ".wikipedia.org")) }
-} GROUP BY ?p ?place ?region ?sl"""
+  OPTIONAL { ?a schema:about ?p ; schema:isPartOf ?site . NATURAL_WP }
+} GROUP BY ?p ?place ?region ?sl""".replace("NATURAL_WP", NATURAL_WP)
 # Details of the candidates: labels, descriptions, dates with their precision, and the claims the rules read.
 CLAIMS = ("P106", "P39", "P102", "P463", "P108", "P1399", "P800", "P18", "P19")
 DETAILS_RQ = """SELECT ?p ?k ?v ?l WHERE {
@@ -334,6 +340,18 @@ PROXY = re.compile(
     r"Donetsk People's Republic|Luhansk People's Republic|Lugansk People's Republic|Donetsk Republic|\bDPR\b|\bLPR\b|"
     r"Novorossiya|Peace to Luhanshchyna|Republic of Crimea \(Russia\)|Head of the Republic of Crimea|"
     r"State Council of the Republic of Crimea|military-civil(ian)? administration|occupation administration", re.I)
+# Collaboration with Nazi occupation administrations (the owner's review): heads of collaborationist administrations
+# or units in occupied territory, by office (P39, P463, P102) or by the English description.
+NAZI_COLLABORATION = re.compile(
+    r"collaborat\w* with (the )?(Nazi|German)|Nazi collaborat|German collaborat|collaborationist|"
+    r"Lokot|Russian Liberation Army|Committee for the Liberation of the Peoples of Russia|Reichskommissariat|"
+    r"auxiliary police|Hilfspolizei|Schutzmannschaft", re.I)
+# Pro-Russian separatists and officials who sided with Russia against Ukraine (the owner's review): Crimean separatist
+# leaders, officials of Russian occupation administrations, MPs who went over to Russia after 2014.
+SIDED_WITH_RUSSIA = re.compile(
+    r"President of Crimea|Republic of Crimea \(Russia\)|pro-Russian|separatist|sided with Russia|defected to Russia|"
+    r"Russian occupation|occupation authorit|Governor of Sevastopol|"
+    r"Zaporozhye Oblast \(Russia\)|Kherson Oblast \(Russia\)", re.I)
 # Convictions for violent crimes (P1399).
 VIOLENT = re.compile(r"murder|homicide|manslaughter|rape|assault|war crime|crimes? against humanity|genocide|"
                      r"terroris|robbery|banditry|kidnapping|torture|bodily (harm|injury)|killing", re.I)
@@ -345,6 +363,7 @@ HAND_EXCLUDED = {
                "'spy' and 'diplomat')",  # Anatoli Yatskov
     "Q1990775": "Soviet nomenklatura: deputy People's Commissar for Military and Naval Affairs (by hand)",  # Sklyansky
     "Q366790": "Soviet nomenklatura: chairman of the Petrograd Cheka (by hand)",  # Moisei Uritsky
+    "Q12104870": "sided with Russia: a Verkhovna Rada member who went over to Russia after 2014 (owner's review)",
 }
 
 
@@ -355,7 +374,8 @@ def exclusion(q, d):
     for prop, what in (("P39", "held"), ("P463", "was a member of"), ("P108", "worked for")):
         for v, label in d.get(prop, []):
             if NOMENKLATURA.search(label):
-                return f"Soviet nomenklatura: {what} {label} ({prop})"
+                cc = " (a member of the CPSU Central Committee)" if "Central Committee" in label else ""
+                return f"Soviet nomenklatura{cc}: {what} {label} ({prop})"
     for v, label in d.get("P106", []):
         if re.search(r"Chekist|NKVD|KGB", label):
             return f"Soviet nomenklatura: occupation {label} (P106)"
@@ -363,6 +383,15 @@ def exclusion(q, d):
         for v, label in d.get(prop, []):
             if PROXY.search(label):
                 return f"Russian proxy entity: {what} {label} ({prop})"
+    claims = [(prop, label) for prop in ("P39", "P102", "P463") for _, label in d.get(prop, [])]
+    desc = d.get("desc_en") or ""
+    for rx, why in ((NAZI_COLLABORATION, "collaborated with the Nazi occupation"),
+                    (SIDED_WITH_RUSSIA, "sided with Russia against Ukraine")):
+        for prop, label in claims:
+            if rx.search(label):
+                return f"{why}: {label} ({prop})"
+        if rx.search(desc):
+            return f"{why}: \"{desc}\" (description)"
     for v, label in d.get("P1399", []):
         if VIOLENT.search(label):
             return f"convicted of a violent crime: {label} (P1399)"
@@ -620,8 +649,9 @@ def read_texts():
 LABELS_RQ = """SELECT ?p ?k ?l WHERE { VALUES ?p { %s }
   ?p rdfs:label ?l . FILTER(LANG(?l) IN ("en", "uk")) BIND(CONCAT("label_", LANG(?l)) AS ?k) }"""
 RULE = ("Great People are deceased people born on the land of today's Ukraine, of any era, ranked by the number of "
-        "Wikipedia language editions about them: five per region, three per city. Soviet party and security "
-        "officials, leaders of Russian proxy entities and people convicted of violent crimes are left out.")
+        "Wikipedias in natural languages about them: five per region, three per city. Left out: Soviet party and "
+        "security officials (members of the CPSU Central Committee among them), Nazi collaborators, people who sided "
+        "with Russia against Ukraine, leaders of Russian proxy entities and people convicted of violent crimes.")
 VINTAGE = "Wikidata and Wikimedia Commons, retrieved {retrieved}."
 INTERIM = HERE.parent / "data" / "interim"
 
