@@ -1113,6 +1113,134 @@ class CultureTest(unittest.TestCase):
         self.assertIn("culture_picks", sources)
 
 
+class GreatPeopleTest(unittest.TestCase):
+    """Great People (people.json): deceased people born on Ukrainian land, of any era, ranked by Wikipedia editions;
+    five per region, three per city; the Soviet nomenklatura, Russian proxies and violent criminals left out by rule;
+    contested national figures kept with a note; portraits only under free licences, kept with the site."""
+
+    CLASSES = {"writer", "artist", "musician", "scientist", "engineer", "general", "statesman", "merchant", "prophet",
+               "athlete"}
+    # The owner's named exclusions: Trotsky, Voroshilov, Shcherbytsky, Sudoplatov, Kaganovich, Brezhnev, Timoshenko,
+    # Zakharchenko, Chikatilo. All but Kaganovich rank high enough to be on a list, so the record names them.
+    EXCLUDED = {"Q33391", "Q186185", "Q523723", "Q462207", "Q215705", "Q765165", "Q191702", "Q17488307", "Q44496"}
+    RECORDED = EXCLUDED - {"Q215705"}
+    # The owner's named contested figures: Bandera, Petliura, Makhno, Khmelnytsky.
+    CONTESTED = {"Q157280", "Q212676", "Q47900", "Q203808"}
+    FREE = r"^(Public domain|PD\b|PD-|CC0|CC BY(-SA)? \d|CC BY(-SA)?$|CC-BY|Attribution|Copyrighted free use|FAL|GFDL|No restrictions)"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load("people")
+        cls.people = cls.doc["people"]
+        cls.listed = {q for qs in [*cls.doc["regions"].values(), *cls.doc["cities"].values()] for q in qs}
+        cls.excluded_doc = (ROOT / "docs" / "UKRAINE_PEOPLE_EXCLUDED.md").read_text(encoding="utf-8")
+
+    def test_manifest_lists_the_file(self):
+        self.assertIn("people", load("edition")["files"])
+
+    def test_five_per_region_and_up_to_three_per_city(self):
+        self.assertEqual(set(self.doc["regions"]), {s["abbr"] for s in load("states")})
+        for abbr, qs in self.doc["regions"].items():
+            self.assertEqual(len(qs), 5, abbr)
+        city_ids = {c["id"] for c in load("cities")}
+        self.assertLessEqual(set(self.doc["cities"]), city_ids)
+        for cid, qs in self.doc["cities"].items():
+            self.assertTrue(1 <= len(qs) <= 3, cid)
+        for cid in ("ua-kyiv", "ua-sevastopol"):
+            self.assertEqual(len(self.doc["cities"][cid]), 3, cid)
+        self.assertEqual(set(self.people), self.listed, "every record is on a list, every listed person has a record")
+        for qs in [*self.doc["regions"].values(), *self.doc["cities"].values()]:
+            self.assertEqual(len(set(qs)), len(qs))
+            ranks = [self.people[q]["sitelinks"] for q in qs]
+            self.assertEqual(ranks, sorted(ranks, reverse=True), "ranked by Wikipedia editions")
+
+    def test_born_inside_ukraine_in_the_region_of_their_list(self):
+        cities = {c["id"]: c for c in load("cities")}
+        for abbr, qs in self.doc["regions"].items():
+            for q in qs:
+                self.assertEqual(self.people[q]["region"], abbr, q)
+        for cid, qs in self.doc["cities"].items():
+            for q in qs:
+                self.assertIn(self.people[q]["region"], cities[cid]["states"], (cid, q))
+        for q, p in self.people.items():
+            self.assertTrue(p["birthplace"], q)
+
+    def test_no_excluded_person_appears(self):
+        listed_excluded = set(re.findall(r"wikidata\.org/wiki/(Q\d+)\) \|", self.excluded_doc.split("## ")[0]))
+        self.assertLessEqual(self.RECORDED, listed_excluded, "the owner's named exclusions are recorded with a reason")
+        self.assertFalse((listed_excluded | self.EXCLUDED) & self.listed)
+        self.assertEqual(self.doc["excluded"], len(listed_excluded))
+
+    def test_nobody_is_alive(self):
+        for q, p in self.people.items():
+            with self.subTest(person=q):
+                self.assertIn("died", p)
+                self.assertNotRegex(p["years"], r"–$")
+                if p["died"] is not None:
+                    self.assertLessEqual(p["died"], 2026)
+                    if p["born"] is not None:
+                        self.assertLess(p["born"], p["died"])
+
+    def test_every_person_has_a_class_and_a_line_of_their_own(self):
+        texts = []
+        for q, p in self.people.items():
+            with self.subTest(person=q):
+                self.assertRegex(q, r"^Q\d+$")
+                self.assertEqual(p["qid"], q)
+                self.assertTrue(p["name"].strip())
+                self.assertIn(p["class"], self.CLASSES)
+                self.assertTrue(0 < len(p["text"]) <= 160, p["text"])
+                self.assertNotRegex(p["text"], "[А-Яа-яІіЇїЄєҐґ]", "the line is in English")
+                self.assertIsInstance(p["sitelinks"], int)
+                texts.append(p["text"])
+                for w in p.get("works", []):
+                    self.assertTrue(w["name"].strip())
+                    self.assertIn(w["kind"], {"work", "invention"})
+                self.assertLessEqual(len(p.get("works", [])), 2)
+        self.assertEqual(len(set(texts)), len(texts), "every person has their own line")
+
+    def test_contested_figures_are_kept_with_a_note(self):
+        self.assertLessEqual(self.CONTESTED, self.listed)
+        for q, p in self.people.items():
+            if "note" in p:
+                self.assertTrue(20 < len(p["note"]) <= 200, p["note"])
+                self.assertRegex(p["note"], r"disputed|contested", q)
+        for q in self.CONTESTED:
+            self.assertIn("note", self.people[q], q)
+
+    def test_pictures_are_free_and_kept_with_the_site(self):
+        pictures = [(q, p["portrait"]) for q, p in self.people.items() if "portrait" in p]
+        pictures += [(w["qid"], w["image"]) for p in self.people.values() for w in p.get("works", []) if "image" in w]
+        self.assertGreater(len(pictures), 100)
+        files, total = set(), 0
+        for q, pic in pictures:
+            with self.subTest(picture=q):
+                self.assertRegex(pic["licence"], self.FREE)
+                self.assertRegex(pic["file"], r"^people/Q\d+\.jpg$")
+                self.assertRegex(pic["url"], r"^https://commons\.wikimedia\.org/wiki/File:")
+                if re.match(r"CC BY|CC-BY", pic["licence"]):
+                    self.assertTrue(pic.get("author"), "a CC BY picture names its author")
+                path = DATA / pic["file"]
+                self.assertTrue(path.exists(), pic["file"])
+                self.assertLess(path.stat().st_size, 40_000)
+                total += path.stat().st_size
+                files.add(path.name)
+        for w in (w for p in self.people.values() for w in p.get("works", []) if "image" in w):
+            self.assertRegex(w["image"]["licence"], r"^(Public domain|PD|CC0)", "a painting's picture is public domain")
+        self.assertLess(total, 6_000_000)
+        self.assertEqual({f.name for f in (DATA / "people").glob("*")}, files, "no stray files")
+        self.assertNotRegex(json.dumps(self.doc), r"upload\.wikimedia\.org", "no picture is hot-linked")
+
+    def test_rule_is_plain_and_sources_cited(self):
+        VisitorTextTest().assert_plain(self.doc["rule"], "people rule")
+        self.assertEqual(self.doc["version"], 1)
+        sources = {s["id"]: s for s in load("sources")}
+        self.assertEqual(sources["wikidata_people"]["license"], "CC0 1.0")
+        self.assertTrue(sources["wikidata_people"]["files"] and sources["commons_people"]["files"], "fetched and logged")
+        for f in sources["wikidata_people"]["files"]:
+            self.assertRegex(f["url"], r"^https://query\.wikidata\.org/")
+
+
 class EditionTest(unittest.TestCase):
     def test_manifest_and_index(self):
         index = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
