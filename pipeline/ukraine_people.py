@@ -460,6 +460,7 @@ CLASS_OVERRIDES = {
     "Q49086": ("statesman", "Simon Wiesenthal: a Nazi hunter, known for his public work rather than his books"),
     "Q4256794": ("general", "Irina Levchenko: a tank officer and wartime medic, Hero of the Soviet Union"),
     "Q12074246": ("general", "Olha Ilkiv: a member of the UPA underground, as other underground fighters are"),
+    "Q4152919": ("general", "Daria Husiak: a UPA courier, as other underground fighters are"),
     "Q182417": ("statesman", "Yuriy Kravchenko: Minister of Internal Affairs; 'police officer' gave General"),
     "Q175372": ("statesman", "Rachel Yanait Ben-Zvi: a Zionist leader and First Lady of Israel, not a scientist"),
     "Q168125": ("statesman", "Zbigniew Messner: Prime Minister of Poland"),
