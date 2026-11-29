@@ -203,8 +203,12 @@ SPECIES = [
 ]
 # The query behind every count: usable records only. limit=0 asks for counts, never for a single occurrence.
 COUNT_PARAMS = {"gadmLevel0Gid": "UKR", "license": ["CC0_1_0", "CC_BY_4_0"], "hasCoordinate": "true",
-                "hasGeospatialIssue": "false", "occurrenceStatus": "PRESENT", "year": f"{YEARS[0]},{YEARS[1]}",
+                "hasGeospatialIssue": "false", "occurrenceStatus": "PRESENT", "year": "1990,2021",  # YEARS
                 "facet": ["gadmLevel1Gid", "datasetKey"], "facetLimit": 1000, "limit": 0}
+
+
+if COUNT_PARAMS["year"] != f"{YEARS[0]},{YEARS[1]}":
+    raise ValueError("COUNT_PARAMS year differs from YEARS")
 
 
 def count_file(key):
