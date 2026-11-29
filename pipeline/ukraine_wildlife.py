@@ -193,7 +193,8 @@ def add_ramsar(doc, source_dir, where, region_of):
         raise ValueError(f"RAMSAR entries outside the top {RAMSAR_TOP}: {sorted(unused)}")
     merged = sum(rid in SAME_SITE for rid, *_ in top)
     rule = {"id": "ramsar", "tile": "Ramsar wetlands", "kind": "natural", "kinds": ["habitat"], "measure": "area_ha",
-            "measure_name": "hectares", "measure_by": "area", "kind_name": "Ramsar wetland",
+            "measure_name": "hectares", "measure_by": "area", "ranked": False, "measure_unit": "ha",
+            "kind_name": "Ramsar wetland",
             "title": "Ramsar wetlands", "label": "A wetland of international importance (Ramsar)",
             "text": f"The {RAMSAR_TOP} largest of Ukraine's 50 Ramsar Wetlands of International Importance, by official "
                     f"area. The {merged} that lie in a reserve or park shown above are named on it, so {len(rows)} "

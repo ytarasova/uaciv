@@ -113,7 +113,7 @@ sites, each chosen by a published rule (`wonders.json` `rules`, the Culture advi
   see "Wonders" below). 54.
 * **Universities**: the 10 with the most full-time entrants in 2019 (Ministry of Education admissions data) and the
   largest in each other region: 30, with Chernivtsi University shown as the World Heritage residence it occupies.
-* **Landmarks**: 8 hand-picked by this project and marked so: Khortytsia, the Lviv Opera, Pyrohiv, Pochaiv Lavra,
+* **Landmarks**: 8 chosen by hand: Khortytsia, the Lviv Opera, Pyrohiv, Pochaiv Lavra,
   Khotyn Fortress, Lubart's Castle, the Independence Monument and the Pip Ivan observatory.
 
 Every wonder has a description written for this map and a drawing from the art kit; a new kit motif, **steppe**
@@ -513,6 +513,13 @@ The rule texts the visitor sees (`infrastructure.json` `rules`, `wonders.json` `
 sentences; each wonders rule also has a short `label` for the wonder tooltip. The method above is kept here and in
 the Almanac's source entries (`sources.json` descriptions), whose vintages give the date each file was retrieved.
 
+A wonder's tooltip says what the site is, not how it was chosen (owner's review, 29 November 2026). Every rule but the
+two UNESCO lists is `ranked: false`: the tooltip and the Culture advisor show no rank and no count of Wikipedia pages
+or entrants, only the kind (`kind_name`, "Monument of national significance") and, for reserves, parks and Ramsar
+wetlands, the area (`measure_unit: "ha"`). Each description is two or three sentences, 170 to 420 characters, written
+from the site's Wikipedia article (English, or Ukrainian where the English is thin) or, for the Ramsar wetlands, its
+RSIS page; only facts those pages give are kept.
+
 ## City View (`cities.json` `footprint`, `districts.json`, `citizens.json`)
 
 Built by `pipeline/ukraine_cityview.py`.
@@ -688,7 +695,7 @@ Zakarpattia border, is Ivano-Frankivsk's. Names are this project's English in th
    files it in. The East Ukrainian University worked in Sievierodonetsk in 2019 (Wikidata's point is its old Luhansk
    building): placed there from the OCHA gazetteer. Chernivtsi University's main building is the World Heritage
    residence, so it is shown as that wonder.
-7. **Landmarks** (8, at most 12): `CURATED`, `curated: true`, "Hand-picked by this project", for famous places no rule
+7. **Landmarks** (8, at most 12): `CURATED`, `curated: true`, "A famous place", chosen by hand for famous places no rule
    above catches. The Motherland Monument is Soviet and not picked; the Potemkin Stairs and the Odesa Opera are part of
    Odesa's World Heritage centre, Sofiyivka and Derzhprom are on the Tentative List, and Swallow's Nest is one of
    Crimea's two monuments.

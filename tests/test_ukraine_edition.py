@@ -522,6 +522,13 @@ class WonderTooltipTest(unittest.TestCase):
             with self.subTest(rule=rule["id"]):
                 self.assertTrue(rule.get("label"), "a wonder rule needs a short label")
                 self.assertNotIn("order", rule["label"], "the label is about one wonder, not the list")
+        # A rule whose measure only chose its sites shows no rank and no count of pages about the site.
+        self.assertIn("if (rule?.ranked === false) {", tips)
+        rules = {r["id"]: r for r in json.loads((DATA / "wonders.json").read_text(encoding="utf-8"))["rules"]}
+        for rid in ("strict_reserve", "national_park", "ramsar", "monument", "university", "landmark"):
+            self.assertIs(rules[rid]["ranked"], False, rid)
+        self.assertEqual(rules["national_park"]["measure_unit"], "ha")
+        self.assertNotIn("measure_unit", rules["monument"], "page counts are not a fact about the site")
 
     def test_a_citizen_row_no_area_has_is_not_shown(self):
         js = (ROOT / "web" / "js" / "ext" / "cityView" / "citizens.js").read_text(encoding="utf-8")
@@ -533,7 +540,8 @@ class WonderTooltipTest(unittest.TestCase):
         self.assertEqual(len(set(texts)), len(wonders), "each wonder describes itself")
         for w, t in zip(wonders, texts):
             with self.subTest(wonder=w["short"]):
-                self.assertTrue(60 <= len(t) <= 260, t)
+                self.assertTrue(170 <= len(t) <= 420, t)  # two or three sentences of what the site is
+                self.assertNotRegex(t, r"(?i)sitelink|wikipedia|this project|iconic|stunning", "no popularity talk or filler")
                 self.assertNotRegex(t, r"(?i)wikidata|unesco id|pipeline|hex", "a description is about the site")
 
 class WonderRulesTest(unittest.TestCase):
@@ -593,7 +601,9 @@ class WonderRulesTest(unittest.TestCase):
                 self.assertTrue(w["description"] and w["motif"])
                 self.assertTrue(rules[w["rule"]]["label"])
                 self.assertIn(w["kind"], rules[w["rule"]]["kinds"])
-        self.assertEqual(rules["landmark"]["label"], "Hand-picked by this project")
+        self.assertEqual(rules["landmark"]["label"], "A famous place")
+        for r in rules.values():
+            self.assertNotIn("this project", r["label"] + r["text"], "the method is said plainly")
 
     def test_no_soviet_or_russian_imperial_monument(self):
         # Read the review table from the source: the pipeline module needs the build group (numpy), which the deploy's

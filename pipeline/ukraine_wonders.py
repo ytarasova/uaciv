@@ -11,7 +11,7 @@ The rules, in the order the map lists them (docs/UKRAINE.md, "Wonders", gives th
 5. Monuments of national significance: the 2 in each region with the most Wikidata sitelinks, after the review below.
 6. Universities: the 10 with the most full-time entrants in 2019 (Ministry of Education admissions data, CC BY 4.0) and
    the one with the most in each region not yet covered.
-7. Landmarks hand-picked by this project (at most 12), for famous places no rule catches.
+7. Landmarks chosen by hand (at most 12), for famous places no rule catches.
 
 A site appears once, under the first rule that holds it (Askania-Nova is a Tentative List entry, not a reserve). Every
 point is kept by its position inside Ukraine's OCHA borders, never by a country code (rule 1, docs/UKRAINE.md); Crimea
@@ -76,22 +76,36 @@ MOTIF = {"1411": "ruins", "1133": "forest", "527": "domes", "865": "quarter", "1
 # What each property is, in this project's own words (facts from each property's UNESCO page,
 # whc.unesco.org/en/list/<id>; UNESCO's own descriptions are not copied). Shown in the wonder's tooltip.
 DESCRIPTION = {
-    "1411": "Ruins of a Greek city founded by Dorian settlers in the 5th century BC on the Heracles peninsula, with the "
-            "farmland around it still divided into the plots its citizens laid out.",
-    "1133": "Old-growth beech forest of the Carpathians, untouched since the last Ice Age; part of a property shared "
-            "by 18 European countries.",
-    "527": "Saint Sophia Cathedral, built in the 11th century under Yaroslav the Wise with its mosaics and frescoes, "
-           "and the Kyiv-Pechersk Lavra, the cave monastery founded in 1051.",
-    "865": "Lviv's old centre: a medieval trading town around Market Square, with Renaissance and Baroque houses and "
-           "the cathedrals of the Armenian, Catholic and Orthodox churches side by side.",
-    "1330": "The brick and coloured-tile residence the Czech architect Josef Hlávka built in 1864-1882 for the "
-            "Orthodox metropolitans of Bukovina; today the main building of Chernivtsi University.",
-    "1187": "A chain of survey points that Friedrich Georg Wilhelm Struve laid out in 1816-1855 across 2,820 km, from "
-            "Norway to the Black Sea, to measure the shape of the Earth.",
-    "1424": "Wooden churches of the Ukrainian and Polish Carpathians, built from the 16th to the 19th century in log, "
-            "with tiered roofs and domes; eight of the sixteen are in Ukraine.",
-    "1703": "The port city founded in 1794, laid out on a grid, with its Opera House, the Potemkin Stairs and streets "
-            "of 19th-century buildings; listed as World Heritage in Danger in 2023.",
+    "1411": "The ruins of Chersonesus, a Greek colony founded by Dorian settlers in the 5th century BC on "
+            "the edge of present-day Sevastopol. For much of its history it was a democracy governed by "
+            "elected archons, and the oath its citizens swore from the 3rd century BC survives.",
+    "1133": "Old-growth European beech forest in the Zakarpattia Carpathians, part of a World Heritage "
+            "property of 93 forests in 18 countries. Many of the Carpathian stands have grown without a "
+            "break since the last ice age, and they record how beech spread back across Europe after the "
+            "glaciers retreated.",
+    "527": "Saint Sophia Cathedral, the 11th-century cathedral of Kyivan Rus' with its bell tower and the "
+           "House of the Metropolitan, and the Kyiv Pechersk Lavra, a monastery that began in caves above "
+           "the Dnipro in the 11th century. The Lavra's printing house was an early centre of printing in "
+           "Ukraine.",
+    "865": "The medieval centre of Lviv, with the High Castle hill, the Pidzamche quarter and Market Square "
+           "with its town hall, plus St George's Cathedral on its hill. Communities of different faiths and "
+           "origins built side by side here, mixing eastern European traditions with Italian and German "
+           "ones; inscribed in 1998.",
+    "1330": "A brick residence built in 1864-1882 for the Orthodox metropolitans of Bukovina, to designs by "
+            "the Czech architect Josef Hlávka. Since the Second World War its buildings have housed "
+            "Chernivtsi University, and the ensemble was inscribed as World Heritage in 2011.",
+    "1187": "A chain of survey triangles that Friedrich Georg Wilhelm Struve laid out in 1816-1855 over "
+            "2,820 km from Hammerfest in Norway to the Black Sea, giving the first accurate measurement of a "
+            "meridian arc. Its southernmost point is in Ukraine; 34 of the original stations form the "
+            "property.",
+    "1424": "Sixteen wooden churches of the Carpathians, eight in Ukraine and eight in Poland, built of "
+            "horizontal logs between the 16th and 19th centuries by Orthodox and Greek Catholic communities. "
+            "Their tiered roofs, domes and painted interiors follow Orthodox church design with local "
+            "building traditions; inscribed in 2013.",
+    "1703": "The centre of Odesa, founded in 1794 as a warm-water port on the site of a Turkish fortress. "
+            "Its grid of wide, tree-lined streets holds theatres, churches, palaces, banks and tenement "
+            "houses built by architects from Italy and elsewhere; inscribed in 2023 and placed at once on "
+            "the List of World Heritage in Danger.",
 }
 NOT_UKRAINIAN = {"588": "Danube Delta: a property of Romania alone on UNESCO's list (Wikidata gives Ukraine as a country "
                         "of the delta, not of the property)"}
@@ -140,65 +154,82 @@ def short_name(uid, name):
 TENTATIVE = [
     (("668",), 1989, "Historic Centre of Chernihiv, 9th-13th centuries", "Old Chernihiv", "Q1165571",
      "Transfiguration Cathedral", "landmark", "domes",
-     "Chernihiv's old centre above the Desna, a princely capital of Kyivan Rus', with the 11th-century Transfiguration "
-     "Cathedral and the 12th-century Cathedral of Saints Borys and Hlib."),
+     "Chernihiv's old centre, a princely capital of Kyivan Rus', shown at the Transfiguration Cathedral in "
+     "Dytynets Park. Begun in the 1030s by Prince Mstyslav and finished by Sviatoslav Yaroslavych, it is the "
+     "oldest building in Chernihiv and was the burial church of the princes of Chernihiv."),
     (("670",), 1989, "Cultural Landscape of the Canyon in Kamianets-Podilskyi", "Kamianets-Podilskyi", "Q2375603",
      "Kamianets-Podilskyi Castle", "landmark", "castle_rock",
-     "The old town of Kamianets-Podilskyi on a rock island in a loop of the Smotrych canyon, joined by a bridge to its "
-     "medieval castle on the cliff opposite."),
+     "The canyon of the Smotrych at Kamianets-Podilskyi, whose loop forms a rock island holding the Old "
+     "Town. Its castle, recorded since the early 14th century and rebuilt by each power that took it, guards "
+     "the bridge between the town and the mainland."),
     (("672",), 1989, "Taras Shevchenko's Grave and Museum-Reserve", "Shevchenko's grave", "Q13365510", None,
      "landmark", "column_statue",
-     "The grave of the poet Taras Shevchenko on Chernecha Hill above the Dnipro at Kaniv, where he was reburied in "
-     "1861, with his statue, a museum and a park around it."),
+     "Chernecha Hill above the Dnipro at Kaniv, where the poet Taras Shevchenko was reburied in 1861 after "
+     "his death in St Petersburg. A museum-reserve for him was created in 1926, and a bronze statue by "
+     "Matvei Manizer and a new museum building were added in 1939."),
     (("673",), 1989, "Askania-Nova Biosphere Reserve", "Askania-Nova", "Q708096", None, "natural", "steppe_horses",
-     "Virgin feather-grass steppe in Kherson Oblast, protected since Friedrich Falz-Fein set it aside in 1898, with "
-     "an old zoo park and free-roaming herds of Przewalski's horses."),
+     "A biosphere reserve in the dry steppe of Kherson Oblast, founded in 1898 by Friedrich Falz-Fein. It "
+     "keeps more than 33,000 ha of grassland, including untouched steppe, a zoological park, botanical "
+     "gardens and herds of rare hoofed animals from around the world; it is also a research institute."),
     (("674",), 2000, "Sofiyivka Dendrological Park", "Sofiyivka park", "Q2297522", None, "natural", "landscape_park",
-     "The landscape park at Uman laid out from 1796 by Count Stanisław Szczęsny Potocki for his wife Sofia, with "
-     "ponds, grottoes, waterfalls and some two thousand kinds of plants."),
+     "A landscape park at Uman laid out at the turn of the 19th century, with ponds, grottoes and waterfalls "
+     "in the style of an English garden. It holds over 2,000 kinds of trees and shrubs, local and exotic, "
+     "and is a research institute of the National Academy of Sciences."),
     (("1820",), 2003, "Bakhchysarai Palace of the Crimean Khans", "Khan's Palace", "Q743881", None, "landmark",
      "khan_palace",
-     "The palace of the Crimean Khans in Bakhchysarai, built from the 16th century, with its mosques, harem, "
-     "walled courtyards and the Fountain of Tears; their residence for some 250 years."),
+     "The palace in Bakhchysarai that was home to the Crimean Khans of the Giray dynasty from 1532 to 1783, "
+     "the only palace of Crimean Tatar architecture in the world. Its walls enclose a mosque, a harem, a "
+     "cemetery, living quarters and gardens."),
     (("5075",), 2006, "Kamiana Mohyla Archaeological Site", "Kamiana Mohyla", "Q926255", None, "landmark",
      "stone_hill",
-     "A low hill of sandstone blocks by the Molochna river near Melitopol, whose caves and grottoes hold thousands of "
-     "rock carvings, the oldest from the Old Stone Age."),
+     "A hill of sandstone blocks up to 12 m high in the Molochna valley near Melitopol, once an island in "
+     "the river. Its grottoes and caves hold petroglyphs from the Upper Palaeolithic to the Middle Ages; "
+     "since 2008 it has been a national historical and archaeological reserve."),
     (("5116",), 2007, "Mykolaiv Astronomical Observatory", "Mykolaiv Observatory", "Q4320429", None, "landmark",
      "observatory",
-     "Founded in 1821 as a naval observatory at the shipbuilding port of Mykolaiv, with a Classical main building and "
-     "telescope pavilions from the early 20th century."),
+     "The first observatory in Ukraine, founded in 1821 by Admiral Aleksey Greig to give the Black Sea Fleet "
+     "time, charts and astronomical navigation. It stands on Spaskyi Hill, Mykolaiv's highest point, in a "
+     "main building by Fyodor Wunsch, architect of the Black Sea Admiralty."),
     (("5117", "5575"), 2007, "Sudak Fortress, 6th-16th centuries", "Sudak Fortress", "Q4135567", None, "landmark",
      "castle_rock",
-     "Walls and towers on a sea cliff at Sudak, begun by the Byzantines and mostly built by Genoa in the 14th-15th "
-     "centuries; also put forward with Genoa's other trading posts."),
+     "A fortress of the Genoese on a cone-shaped hill, an ancient coral reef, above the bay of Sudak. Its "
+     "walls and towers were built from 1371 to 1460 and enclose almost 30 ha. It is also put forward with "
+     "Genoa's other trading posts around the Mediterranean."),
     (("5267",), 2008, "Astronomical Observatories of Ukraine", "Crimean Observatory", "Q936126",
      "Crimean Astrophysical Observatory", "landmark", "observatory",
-     "Four Ukrainian observatories of the 19th and 20th centuries put forward with others abroad; the map shows the "
-     "Crimean Astrophysical Observatory in the hills near Bakhchysarai."),
+     "Ukraine's old astronomical observatories, put forward as one entry and shown at the Crimean "
+     "Astrophysical Observatory at Nauchnyi near Bakhchysarai, 600 m up in the Crimean Mountains. It has "
+     "worked there since the 1950s, before that at Simeiz, and is one of the world's most productive "
+     "discovery sites for minor planets."),
     (("5423",), 2009, "Kyiv: St Cyril's and St Andrew's Churches", "Kyiv churches", "Q167321",
      "St Andrew's Church", "landmark", "baroque_church",
-     "Two churches proposed for Kyiv's World Heritage site: 12th-century St Cyril's, and St Andrew's, built in "
-     "1747-1762 to Bartolomeo Rastrelli's design on a hill above Podil."),
+     "Two Kyiv churches put forward together: St Cyril's, from the 12th century, and St Andrew's, built in "
+     "1747-1754 to a design by Bartolomeo Rastrelli on a steep hill above Podil. St Andrew's is a rare "
+     "Ukrainian Baroque church, on the hill where Andrew the Apostle is said to have foretold Kyiv's rise."),
     (("5773",), 2012, "Cave Towns of Crimean Gothia", "Crimean Gothia", "Q988400", "Mangup", "landmark", "cave_town",
-     "The cave towns of the Crimean Goths cut into flat-topped hills: Mangup, capital of the Principality of Theodoro "
-     "until 1475, and Eski-Kermen."),
+     "The cave towns of Crimean Gothia, shown at Mangup, a fortress town on a plateau near Bakhchysarai. It "
+     "was the capital of the Principality of Theodoro and later an Ottoman fortress, and has stood empty for "
+     "several centuries."),
     (("5774",), 2012, "Historical Surroundings of the Crimean Khans' Capital in Bakhchysarai", "Bakhchysarai surroundings",
      "Q1017178", "Chufut-Kale", "landmark", "cave_town",
-     "The old Crimean Tatar capital around Bakhchysarai: the cliff-top town of Chufut-Kale, later home of the "
-     "Karaites, and the Salachik and Eski-Yurt quarters below it."),
+     "The old surroundings of Bakhchysarai, capital of the Crimean Khanate, shown at Chufut-Kale, a ruined "
+     "medieval fortress town on a cliff 3 km east of the town. Its Crimean Tatar name means Jewish Fortress, "
+     "and the Crimean Karaites regard it as the historic centre of their community."),
     (("6249",), 2017, "Derzhprom, the State Industry Building", "Derzhprom", "Q1975624", None, "landmark",
      "constructivist",
-     "Kharkiv's State Industry Building on Freedom Square, put up in 1925-1928 as one of the first big constructivist "
-     "buildings, its blocks joined by bridges high above the street."),
+     "Kharkiv's State Industry Building on Freedom Square, built in 1925-1928 in the Constructivist style as "
+     "the first modern skyscraper of the Soviet Union. Its blocks rise to 13 storeys and are joined by "
+     "bridges above the street. A Russian bomb badly damaged it on 28 October 2024."),
     (("6426",), 2019, "Tyras-Bilhorod (Akkerman)", "Akkerman Fortress", "Q1968086", "Bilhorod-Dnistrovskyi Fortress",
      "landmark", "fortress_river",
-     "The Greek colony of Tyras, founded in the 6th century BC on the Dniester estuary, and beside it the Akkerman "
-     "fortress with Genoese, Moldavian and Ottoman walls."),
+     "The Akkerman fortress at Bilhorod-Dnistrovskyi, the largest fortress in Ukraine, built in the "
+     "13th-15th centuries under the Principality of Moldavia on the Dniester estuary. It stands on the ruins "
+     "of Tyras, an ancient Greek city, which the nomination includes."),
     (("7016",), 2026, "Cucuteni-Trypillia Culture", "Trypillia culture", "Q20081879", "Maidanetske settlement",
      "landmark", "ruins",
-     "Settlements of the Trypillia farmers of about 5500-2750 BC, put forward with Moldova and Romania; the map shows "
-     "Maidanetske, one of their giant towns of some 3,000 houses."),
+     "Settlements of the Trypillia culture of about 5050-2950 BC, put forward with Moldova and Romania; the "
+     "map shows Maidanetske in Cherkasy Oblast. Magnetic surveys there found up to 2,900 houses in four "
+     "rings on about 200 ha, one of the largest settlements in Europe of its time."),
 ]
 
 # ------------------------------------------------------------------------------------- 3-4. reserves and parks
@@ -213,84 +244,113 @@ CADASTRE_YEAR = 2025  # the cadastre is as of 1 January 2025; Crimea's and Sevas
 STRICT = [
     ("Q864741", "habitat", [("Закарпатська", r"Карпатський біосферний")], "Carpathian Biosphere Reserve",
      "Carpathian reserve", "peak",
-     "Separate massifs of the Zakarpattia Carpathians, from beech forest to the alpine meadows of Chornohora; founded "
-     "in 1968 and a UNESCO biosphere reserve since 1992."),
+     "Eight separate massifs and two botanical reserves in eastern Zakarpattia, from beech forest to the "
+     "alpine meadows of Chorna Hora. Founded in 1968 and a UNESCO biosphere reserve since 1992, it is mostly "
+     "virgin forest, and much of it has been part of the World Heritage beech forests since 2007."),
     ("Q864774", "habitat", [("Херсонська", r"^Чорноморський$"), ("Миколаївська", r"Чорноморського біосферного")],
      "Black Sea Biosphere Reserve", "Black Sea reserve", "coast",
-     "Bays, sandy islands and spits of the north-western Black Sea, from Tendra to the Yahorlyk bay, where sea birds "
-     "nest and winter; protected since 1927."),
+     "The coast and shallow waters of the north-western Black Sea in Kherson and Mykolaiv oblasts, including "
+     "Tendra Bay and Yahorlyk Bay, with sandy islands and spits. It is run by the National Academy of "
+     "Sciences of Ukraine."),
     ("Q7277101", "habitat", [("Одеська", r"Дунайський біосферний")], "Danube Biosphere Reserve", "Danube reserve",
      "delta",
-     "Ukraine's part of the Danube delta around Vylkove: reed beds, willow islands and new land the river builds each "
-     "year, with pelicans and other water birds; founded in 1998."),
+     "The north-eastern Danube delta around Vylkove in Odesa Oblast, bordered by the Black Sea and Romania. "
+     "It covers the young sea delta of the Kiliia arm, the Zhebriiany ridge, floodplain marshes and Yermakiv "
+     "Island, and since 2004 also the upper Lake Sasyk and the Dzhantsheiskyi lyman."),
     ("Q23928179", "habitat", [("Київська", r"Чорнобильський радіаційно-екологічний")],
      "Chornobyl Radiation and Ecological Biosphere Reserve", "Chornobyl reserve", "forest",
-     "Created in 2016 in the zone emptied after the 1986 Chornobyl disaster, where forest and wetland have returned "
-     "with wolves, elk and Przewalski's horses."),
+     "A biosphere reserve created on 26 April 2016, thirty years after the disaster, inside the Chornobyl "
+     "exclusion zone and resettlement zone in the Ivankiv and Polissia districts of Kyiv Oblast. Covering "
+     "226,270 ha, it is the largest protected area in Ukraine."),
     ("Q708096", "habitat", [("Херсонська", r"Асканія")], "Askania-Nova Biosphere Reserve", "Askania-Nova", None, None),
     ("Q4242947", "natural", [("АР Крим", r"^Кримський$")], "Crimean Nature Reserve", "Crimean reserve", "peak",
-     "Beech and pine forest and high mountain plateaus of the Crimean Mountains around Roman-Kosh, Crimea's highest "
-     "peak; protected since 1923."),
+     "One of the largest and oldest nature reserves in Ukraine, covering part of the Crimean Mountains above "
+     "the south coast near Massandra. It protects oak, beech and Crimean pine forests, relict groves of yew "
+     "and tall juniper, and nesting places of water birds."),
     ("Q4369780", "natural", [("Житомирська", r"Поліський природний заповідник")], "Polissia Nature Reserve",
      "Polissia reserve", "forest",
-     "Pine forest, sand dunes and raised bogs of the Polissia lowland on the Belarusian border in Zhytomyr Oblast, "
-     "protected since 1968."),
+     "Pine forest and woodland marshes of the Polissia lowland in the Olevsk and Ovruch districts of "
+     "Zhytomyr Oblast, on the Belarusian border, set aside to protect and study the forest bogs of the Pinsk "
+     "Marshes region."),
     ("Q4167847", "natural", [("Житомирська", r"Древлянський")], "Drevlianskyi Nature Reserve", "Drevlianskyi reserve",
      "forest",
-     "Polissia forests and bogs in Zhytomyr Oblast along the edge of the Chornobyl zone, made a nature reserve in "
-     "2009 and named after the Derevlianians who lived here."),
+     "Forests and wetlands of Polissia along the Uzh river and its tributaries around Narodychi, Zhytomyr "
+     "Oblast, about 80 km west of Chornobyl. The area was contaminated in the 1986 disaster and is now "
+     "protected as a nature reserve."),
     ("Q4395251", "natural", [("Рівненська", r"Рівненський природний заповідник")], "Rivne Nature Reserve",
      "Rivne reserve", "delta",
-     "Four tracts of Polissia raised bog, lakes and pine forest in the north of Rivne Oblast, founded in 1999."),
+     "The second-largest nature reserve in Ukraine, set up in 1999 in the north of Rivne Oblast to protect "
+     "and study the landscape of Polissia: raised bogs, lakes and pine forest, in separate tracts in the "
+     "Varash and Sarny districts."),
     ("Q4537466", "natural", [("АР Крим", r"^Ялтинськ")], "Yalta Mountain-Forest Nature Reserve", "Yalta reserve",
      "peak",
-     "Pine and beech forest on the mountain slopes above Yalta, up to the cliffs of the Ai-Petri plateau; protected "
-     "since 1973."),
+     "Pine and beech forest on the south-western ranges of the Crimean Mountains above Yalta, from near the "
+     "coast up to the cliffs of the Ai-Petri plateau, in the Yalta municipality; a nature reserve since "
+     "1973."),
     ("Q7225713", "natural", [("Тернопільська", r"Медобори")], "Medobory Nature Reserve", "Medobory reserve",
      "forest",
-     "Wooded limestone hills of the Tovtry ridge, the remains of an ancient coral reef, in Ternopil Oblast; protected "
-     "since 1990."),
+     "A reserve on the Tovtry, rocky limestone ridges of the Podolian Upland in the Chortkiv and Ternopil "
+     "districts. Set up to keep the Medobory hills in their natural state, it has nature trails to Hostra "
+     "Skelia and other rocks; the Kremenets Hills were its branch until 2010."),
     ("Q4212392", "natural", [("Черкаська", r"Канівський природний заповідник")], "Kaniv Nature Reserve",
      "Kaniv reserve", "forest",
-     "Wooded hills, ravines and islands on the Dnipro by Kaniv, run by Kyiv University and protected since 1923."),
+     "Forest-steppe on the right bank of the Dnipro near Kaniv and two floodplain islands in the river, run "
+     "by Taras Shevchenko National University of Kyiv. Its wooded hills and ravines are also rich in "
+     "archaeological sites going back to the Palaeolithic."),
     ("Q4267931", "natural", [("Луганська", r"Луганський природний заповідник")], "Luhansk Nature Reserve",
      "Luhansk reserve", "steppe",
-     "Separate tracts of virgin steppe and of the Siverskyi Donets floodplain in Luhansk Oblast, protected since "
-     "1968."),
+     "Four separate reserves in Luhansk Oblast, each showing a different kind of eastern steppe: floodplain "
+     "forest-steppe at Stanytsia Luhanska, ravine steppe at Provallia, and the grass steppes of "
+     "Striltsivskyi and Trokhizbenskyi. Public access is barred; the area has been hit by fighting since "
+     "2014."),
     ("Q4143781", "natural", [("Івано-Франківська", r"Горгани")], "Gorgany Nature Reserve", "Gorgany reserve", "peak",
-     "Old spruce and Swiss pine forest on the scree-covered ridges of the Gorgany in Ivano-Frankivsk Oblast, "
-     "protected since 1996."),
+     "A strict reserve in the Gorgany range of the Outer Eastern Carpathians, Ivano-Frankivsk Oblast, "
+     "created in 1996 to protect relict stands of Swiss stone pine. Almost half of it is old-growth forest, "
+     "one of the last large stands of its kind in Europe."),
     ("Q778759", "natural", [("Дніпропетровська", r"Дніпровсько-Орільський")], "Dnipro-Oril Nature Reserve",
      "Dnipro-Oril reserve", "delta",
-     "Floodplain woods, lakes and river channels where the Oril meets the Dnipro upstream of Dnipro city, protected "
-     "since 1990."),
+     "The Dnipro valley and floodplain of the Protovch, the old bed of the Oril, upstream of Dnipro city, "
+     "protected since 1990. It keeps floodplain forests, groves and meadows with feather grass, pasque "
+     "flowers and tulips, and 12 plant species of the Red Data Book of Ukraine."),
     ("Q4470604", "natural", [("Донецька", r"^Український степовий"), ("Запорізька", r"Кам.яні могили.*Український")],
      "Ukrainian Steppe Nature Reserve", "Ukrainian Steppe", "steppe",
-     "Separate tracts of virgin steppe in Donetsk and Zaporizhzhia oblasts, among them Khomutovskyi Steppe and the "
-     "granite outcrops of Kamiani Mohyly."),
+     "Separate tracts of virgin steppe of the Azov Upland, each a different kind of Ukrainian steppe. The "
+     "reserve joined Khomutovskyi Steppe (protected since 1926), Kamiani Mohyly (1927) and others in 1961, "
+     "and later added a chalk-flora branch."),
     ("Q12073274", "natural", [("Миколаївська", r"Єланецький степ")], "Yelanets Steppe Nature Reserve",
      "Yelanets Steppe", "steppe",
-     "Feather-grass steppe on the slopes of the Yelanets valley in Mykolaiv Oblast, a nature reserve since 1996."),
+     "Part of the largest virgin steppe tract on the northern Black Sea coast, in Mykolaiv Oblast; the only "
+     "steppe nature reserve west of the Dnipro. A herd of American bison has been brought in and lives on "
+     "its grassland."),
     ("Q4512747", "natural", [("Волинська", r"Черемський")], "Cheremskyi Nature Reserve", "Cheremskyi reserve",
-     "delta", "Lakes, bogs and pine woods of the Polissia lowland in Volyn Oblast, made a nature reserve in 2001."),
+     "delta", "Forest, lakes and bogs of Western Polissia in the north of the Manevychi district, Volyn "
+              "Oblast. Lying where several ecological zones meet, the 2,976 ha reserve has a high variety of "
+              "plants and animals."),
     ("Q4213742", "natural", [("АР Крим", r"^Карадазький")], "Karadag Nature Reserve", "Karadag reserve", "peak",
-     "An extinct volcano on the Black Sea coast by Koktebel, with sea cliffs, rock arches and a research station "
-     "founded in 1914; a nature reserve since 1979."),
+     "Mountains, forest-steppe, sea cliffs and coastal waters of an old volcanic massif on the south-east "
+     "coast of Crimea, 36 km south-west of Feodosia. It holds many of Crimea's endemic species and large "
+     "bird colonies, and has been studied by scientists for over a century."),
     ("Q12123792", "natural", [("Сумська", r"Михайлівська цілина")], "Mykhailivska Tsilyna Nature Reserve",
      "Mykhailivska Tsilyna", "steppe",
-     "A patch of never-ploughed meadow steppe in Sumy Oblast, protected since 1928 and a nature reserve since 2009."),
+     "Meadow steppe and forest-steppe in the west of the Lebedyn district, Sumy Oblast, near the Russian "
+     "border, where plants of both the northern and southern steppes grow. First protected in 1928, it "
+     "became a nature reserve of its own in 2009."),
     ("Q4390628", "natural", [("Львівська", r"^Розточчя$")], "Roztochia Nature Reserve", "Roztochia reserve", "forest",
-     "Beech and pine forest on the Roztochia hills west of Lviv, run by the Lviv forestry university and protected "
-     "since 1984."),
+     "Beech and pine forest on the Roztochia hills in the Yavoriv district, about 20 km from Lviv, run by "
+     "the National Forestry University of Ukraine. It lies at the heart of the Roztochia biosphere reserve, "
+     "part of a UNESCO reserve shared with Poland since 2019."),
     ("Q4335539", "natural", [("АР Крим", r"^Опукський")], "Opuk Nature Reserve", "Opuk reserve", "coast",
-     "Mount Opuk and its cliffs on the south coast of the Kerch peninsula, with steppe slopes, the ruins of an "
-     "ancient town and the Ship Rocks islets offshore."),
+     "Mount Opuk, a limestone massif rising from the plains of the Kerch peninsula on the Black Sea, with "
+     "the salt lake Koiashske beside it. The reserve keeps typical Crimean steppe and its sea waters, and is "
+     "a Ramsar wetland."),
     ("Q4207875", "natural", [("АР Крим", r"^Казантипський")], "Kazantyp Nature Reserve", "Kazantyp reserve", "coast",
-     "Cape Kazantyp on the Azov coast of the Kerch peninsula, a ring of limestone reef ridges with steppe flowers; "
-     "protected since 1998."),
+     "Cape Kazantyp on the Azov coast of the Kerch peninsula and its coastal waters, a nature reserve since "
+     "1998. Despite covering only 4.5 km2, it holds 486 species of Crimean vascular plants, most of them of "
+     "the steppe."),
     ("Q4309484", "natural", [("АР Крим", r"Март.ян")], "Cape Martyan Nature Reserve", "Cape Martyan", "coast",
-     "A small cape near Yalta with Crimean juniper, wild pistachio and strawberry-tree forest above a protected strip "
-     "of sea; a reserve since 1973."),
+     "Cape Martyan on the south coast of Crimea, beside the Nikitsky Botanical Garden near Yalta. Its forest "
+     "and coastal waters hold plants and animals of the region's Mediterranean climate, and it is used for "
+     "conservation and research."),
 ]
 # The national nature parks of the cadastre down to 15,000 ha (a full scan of its sheets found no other park that
 # large; the 20th largest has 21,311 ha), so the 20 largest are among them. Parks below the cut need no drawing.
@@ -298,71 +358,93 @@ STRICT = [
 PARKS = [
     ("Q1964845", [("Хмельницька", r"Подільські Товтри")], "Podilski Tovtry National Nature Park", "Podilski Tovtry",
      "canyon",
-     "Ukraine's largest national park, created in 1996 along the Dniester and its canyons in Khmelnytskyi Oblast, "
-     "with the Tovtry limestone ridge, old towns and castles."),
+     "The largest protected area in Ukraine, created in 1996 in the Khmelnytskyi and Kamianets-Podilskyi "
+     "districts to protect the landscape of Podillia. It follows the Tovtry limestone ridge and the canyons "
+     "of the Dniester's tributaries, past old towns and castles."),
     ("Q25434630", [("Херсонська", r"^Нижньодніпровський$")], "Lower Dnipro National Nature Park", "Lower Dnipro",
      "delta",
-     "The lower Dnipro below Kherson, with floodplain forest, channels, islands and reed beds of the Dnipro delta; "
-     "created in 2015."),
+     "The lower Dnipro around Kherson and Nova Kakhovka, with floodplain forests, channels, islands and reed "
+     "beds of the Dnipro delta, set up on 24 November 2015 across the Beryslav, Bilozerka, Hola Prystan and "
+     "Oleshky districts."),
     ("Q891589", [("Запорізька", r"Приазовський")], "Azov National Nature Park", "Azov park", "coast",
-     "Sand spits, lagoons and the Molochnyi estuary on the Sea of Azov coast of Zaporizhzhia Oblast, on a great bird "
-     "migration route; created in 2010."),
+     "The estuaries of the Molochna and Utliuk, coastal plains and spits on the north-west coast of the Sea "
+     "of Azov, in Zaporizhzhia Oblast. It protects steppe and water habitats and the zones between them, "
+     "where very large numbers of water birds nest and stop on migration."),
     ("Q3743102", [("Херсонська", r"Азово-Сиваськ")], "Azov-Syvash National Nature Park", "Azov-Syvash", "coast",
-     "The Biriuchyi Island spit and the shallow, salty Syvash lagoons of the Sea of Azov, with steppe, salt flats "
-     "and red deer; a national park since 1993."),
+     "Biriuchyi Island, a spit in the north-western Sea of Azov in Henichesk district, Kherson Oblast, with "
+     "steppe, salt flats and the shallow lagoons of the Syvash. Over a million migrating birds stop here "
+     "each year; the park was created on 25 February 1993."),
     ("Q4215646", [("Івано-Франківська", r"^Карпатський$")], "Carpathian National Nature Park", "Carpathian park",
      "peak",
-     "Ukraine's first national park, created in 1980 around Yaremche and reaching up to Hoverla, the country's "
-     "highest peak."),
+     "Ukraine's first national park, created on 3 June 1980 in Ivano-Frankivsk Oblast to protect landscapes "
+     "of the Carpathian Mountains, with its headquarters at Yaremche. Its forests reach up to Hoverla, the "
+     "highest peak in Ukraine."),
     ("Q1321012", [("Волинська", r"Шацький")], "Shatsk National Nature Park", "Shatsk lakes", "forest",
-     "The Shatsk lakes in pine forest near the Polish and Belarusian borders of Volyn Oblast, among them Svitiaz, one "
-     "of Ukraine's deepest lakes; created in 1983."),
+     "The Shatsk lakes in pine forest in the north-west of Volyn Oblast, near the Polish and Belarusian "
+     "borders, among them Svitiaz, one of the deepest lakes in Ukraine. Created on 28 December 1983, it has "
+     "the Svitiazianka and Lisova Pisnia nature trails."),
     ("Q4469611", [("Закарпатська", r"^Ужанський")], "Uzhanskyi National Nature Park", "Uzhanskyi park", "forest",
-     "Beech forest and mountain meadows of the upper Uzh valley in the far west of the Ukrainian Carpathians, by the "
-     "Polish and Slovak borders; created in 1999."),
+     "Primeval beech forest and mountain meadows of the upper Uzh valley in Zakarpattia, on the Polish and "
+     "Slovak borders, created on 5 August 1999. Since 2007 its forests have been part of the World Heritage "
+     "beech forests, and it belongs to the East Carpathian Biosphere Reserve."),
     ("Q4420168", [("Закарпатська", r"Синевир")], "Synevyr National Nature Park", "Synevyr", "forest",
-     "Carpathian forest in Zakarpattia around Lake Synevyr, the largest mountain lake in Ukraine; created in 1989."),
+     "Carpathian forest in the Khust district of Zakarpattia around Lake Synevyr, the largest mountain lake "
+     "in Ukraine, with a brown bear sanctuary. Four of its forests have been part of the World Heritage "
+     "beech forests since 13 July 2017."),
     ("Q4411701", [("Донецька", r"^Святі Гори")], "Holy Mountains National Nature Park", "Holy Mountains", "forest",
-     "Chalk cliffs and pine forest along the Siverskyi Donets around the Sviatohirsk Lavra in Donetsk Oblast; "
-     "created in 1997."),
+     "Chalk cliffs, pine forest and river terraces along the Siverskyi Donets in the north of Donetsk "
+     "Oblast, created on 13 February 1997. It holds many archaeological and historic sites, among them the "
+     "Sviatohirsk Lavra monastery on the chalk cliffs."),
     ("Q12132944", [("Волинська", r"Прип.ять-Стохід")], "Prypiat-Stokhid National Nature Park", "Prypiat-Stokhid",
      "delta",
-     "The braided channels, oxbows and wet meadows of the Stokhid and Prypiat in Volyn Oblast, a breeding ground for "
-     "water birds; created in 2007."),
+     "The braided channels, oxbows and wet meadows of the Prypiat and Stokhid valleys in north-western Volyn "
+     "Oblast, joined into one park in 2007. Its two Ramsar wetlands form, with Belarus, one cross-border "
+     "Ramsar site, and its meadows and marshes are a breeding ground for water birds."),
     ("Q12501413", [("Львівська", r"Сколівські Бескиди")], "Skole Beskids National Nature Park", "Skole Beskids",
      "forest",
-     "Beech and fir forest of the Beskids around Skole in Lviv Oblast, with waterfalls and the rock fortress of "
-     "Tustan; created in 1999."),
+     "The Skole Beskids range of the Carpathians in the south of Lviv Oblast, around the upper Stryi and "
+     "Opir rivers, created in 1999 to protect beech and beech-fir forest. It also takes in waterfalls and "
+     "the rock fortress of Tustan."),
     ("Q12132939", [("Миколаївська", r"Білобережжя Святослава")], "Sviatoslav's White Coast National Nature Park",
      "Sviatoslav's Coast", "coast",
-     "The Kinburn spit and the shores of the Dnipro-Buh estuary in Mykolaiv Oblast, with sandy steppe, salt lakes "
-     "and wild orchids; created in 2009."),
+     "The Kinburn peninsula, parts of the Dnipro-Buh estuary and Yahorlyk Bay on the Black Sea coast of "
+     "Mykolaiv Oblast, next to the Black Sea Biosphere Reserve. Its tracts keep the dry steppe of southern "
+     "Ukraine, with sandy steppe and salt lakes, and the coastal waters beside it."),
     ("Q16722736", [("Волинська", r"Цуманська пуща")], "Tsumanska Pushcha National Nature Park", "Tsumanska Pushcha",
      "forest",
-     "Oak, pine and alder forest with lakes and springs around Tsuman in Volyn Oblast, created in 2010."),
+     "The Tsuman forest near the village of Tsuman in the east of Volyn Oblast, between the Styr and Horyn, "
+     "with oak, pine and alder woods, lakes and springs. In 2023 the royal fern Osmunda regalis was found "
+     "here for the first time in Ukraine."),
     ("Q117974", [("Івано-Франківська", r"^.?Гуцульщина")], "Hutsulshchyna National Nature Park", "Hutsulshchyna",
      "peak",
-     "The Carpathian foothills of the Hutsul region around Kosiv, with forest, river valleys and old Hutsul villages; "
-     "created in 2002."),
+     "The Pokuttia-Bukovyna Carpathians of the Kosiv district, created on 14 May 2002 to keep the forests, "
+     "river valleys and wildlife of the Hutsul region together with its ethnic culture and old Hutsul "
+     "villages."),
     ("Q4288990", [("Чернігівська", r"^Мезинський")], "Mezyn National Nature Park", "Mezyn park", "forest",
-     "The hilly right bank of the Desna in Chernihiv Oblast, with old oak woods and the Mezyn Stone Age site, known "
-     "for its dwellings of mammoth bones; created in 2006."),
+     "Forest and floodplain terraces of the hilly right bank of the Desna in Novhorod-Siverskyi district, "
+     "Chernihiv Oblast. The park protects sensitive ecological and archaeological sites, among them the "
+     "Mezyn Stone Age site, known for its dwellings built of mammoth bones."),
     ("Q154678", [("Одеська", r"Тузловські лимани")], "Tuzly Lagoons National Nature Park", "Tuzly Lagoons", "coast",
-     "A chain of salt lagoons between the Danube and Dniester mouths, cut off from the Black Sea by sandbars, a "
-     "stopover for migrating birds; created in 2010."),
+     "The Tuzly group of salt lagoons between the Danube and Dniester mouths in Bilhorod-Dnistrovskyi "
+     "district, cut off from the Black Sea by sandbars, and a stopover for migrating birds. The park was set "
+     "up by presidential decree on 1 January 2010."),
     ("Q63284229", [("Рівненська", r"^Нобельський$")], "Nobel National Nature Park", "Nobel park", "delta",
-     "Polissia lakes, bogs and forest along the Prypiat and Styr in the north of Rivne Oblast, around Lake Nobel; "
-     "created in 2019."),
+     "Polissia lakes, bogs and forest along the Prypiat and Styr in the Varash district of Rivne Oblast, "
+     "around Lake Nobel, created in 2019. It borders the Prypiat-Stokhid National Park and the Rivne Nature "
+     "Reserve."),
     ("Q116977273", [("Рівненська", r"Пуща Радзівіла")], "Pushcha Radzivila National Nature Park",
      "Pushcha Radzivila", "forest",
-     "A large Polissia forest in the north of Rivne Oblast that once belonged to the Radziwiłł princes, made a "
-     "national park in 2022."),
+     "A large Polissia forest in the Sarny district of Rivne Oblast that once belonged to the Radziwiłł "
+     "princes and still bears their name. It was made a national park in 2022."),
     ("Q12095915", [("Сумська", r"^.?Гетьманський.?$")], "Hetman National Nature Park", "Hetman park", "forest",
-     "Floodplain meadows, oxbow lakes and oak woods along the Vorskla near Okhtyrka in Sumy Oblast; created in 2009."),
+     "Floodplain meadows, oxbow lakes and oak woods on the right bank of the Vorskla, from the Russian "
+     "border downstream past Okhtyrka in Sumy Oblast. Created on 27 April 2009, it keeps typical landscapes "
+     "of the Left Bank forest-steppe."),
     ("Q4318770", [("Одеська", r"^Нижньодністровський")], "Lower Dniester National Nature Park", "Lower Dniester",
      "delta",
-     "The floodplain of the lower Dniester and its estuary in Odesa Oblast, with flooded forest, reed beds and "
-     "lakes; created in 2008."),
+     "Much of the lower Dniester and its estuary, about 30 km west of Odesa, with flooded forest, reed beds "
+     "and lakes. Its waters are important for nesting and wintering water birds and for spawning fish, with "
+     "over 70 fish species, and it includes two Ramsar wetlands."),
     ("Q4290708", [("Донецька", r"^Меотида")], "Meotyda National Nature Park", "Meotyda", None, None),
     ("Q6372740", [("Вінницька", r"Кармелюкове Поділля")], "Karmeliukove Podillia National Nature Park", None, None,
      None),
@@ -441,166 +523,236 @@ CENTRE_KM = {"unesco-865": 1.2, "unesco-1703": 1.5, "tentative-668": 2.5}
 # the build, so every monument on the map has been looked at.
 MONUMENT_TEXT = {
     "Q732489": ("Mariinskyi Palace", "Mariinskyi Palace", "hall",
-                "A Baroque palace above the Dnipro in Kyiv, begun in 1752 to a design by Bartolomeo Rastrelli and now "
-                "the ceremonial residence of the President of Ukraine."),
+                "The official ceremonial residence of the President of Ukraine, a Baroque palace on the "
+                "right bank of the Dnipro in Kyiv beside the parliament building. It was built in 1750-1755 "
+                "to a model of a palace Bartolomeo Rastrelli designed, on a site Empress Elizabeth chose "
+                "herself in 1744."),
     "Q1353643": ("Swallow's Nest", "Swallow's Nest", "castle_rock",
-                 "A small neo-Gothic castle of 1912 on the edge of Aurora Cliff at Haspra, between Yalta and Alupka, "
-                 "high above the Black Sea."),
+                 "A small neo-Gothic castle built in 1911-1912 by the architect Leonid Sherwood on the edge "
+                 "of the 40 m Aurora Cliff at Haspra, between Yalta and Alupka. It looks out over Cape "
+                 "Ai-Todor and the Black Sea, near the remains of the Roman fort of Charax, and has become "
+                 "the emblem of Crimea's south coast."),
     "Q1427503": ("Golden Gate of Kyiv", "Golden Gate", "castle_brick",
-                 "The main gate of Yaroslav the Wise's walls of Kyiv, built in the 11th century; its ruins stand inside "
-                 "a pavilion of 1982 that shows how the gate may have looked."),
+                 "The main gate of the 11th-century walls of Kyiv, named after the Golden Gate of "
+                 "Constantinople, and one of the oldest dated buildings in Eastern Europe. Its ruins are "
+                 "enclosed in a full reconstruction of 1982, though no picture of the original survives, "
+                 "which now holds a museum."),
     "Q943794": ("Pidhirtsi Castle", "Pidhirtsi Castle", "castle_brick",
-                "A palace-fortress in Lviv Oblast built in 1635-1640 for Hetman Stanisław Koniecpolski, with bastions, "
-                "a terraced Italian garden and a Baroque church nearby."),
+                "A palace-fortress 80 km east of Lviv, built in 1635-1640 by Guillaume Le Vasseur de "
+                "Beauplan for Hetman Stanisław Koniecpolski on the site of an older fortress. It is counted "
+                "the most valuable palace and garden ensemble of the eastern borderlands of the old "
+                "Polish-Lithuanian Commonwealth."),
     "Q772781": ("Yeni-Kale Fortress", "Yeni-Kale", "fortress_river",
-                "The ruins of an Ottoman fortress built about 1700 on the shore of the Kerch Strait to guard the way "
-                "from the Black Sea into the Sea of Azov."),
+                "An Ottoman fortress on the shore of the Kerch Strait, the New Fortress of its Turkish name. "
+                "With Perekop and Arabat it guarded Crimea from the north and east and controlled the "
+                "strait; it is the only fortress in Ukraine built in the Western European manner of the "
+                "early 18th century."),
     "Q785544": ("Olesko Castle", "Olesko Castle", "castle_rock",
-                "A castle on a hill in Lviv Oblast first recorded in the 14th century, birthplace of King Jan III "
-                "Sobieski and now a museum of the Lviv Art Gallery."),
+                "One of the oldest castles in Ukraine, on a hill at Olesko in the Zolochiv district, first "
+                "recorded in 1390. Built and rebuilt from the 13th to the 18th century, it was the "
+                "birthplace of King Jan III Sobieski and is now a museum of the Lviv Art Gallery."),
     "Q1013472": ("Palanok Castle", "Palanok Castle", "castle_rock",
-                 "A castle on a volcanic hill above Mukachevo, rebuilt in the 14th-17th centuries, famous for Ilona "
-                 "Zrínyi's three-year defence against the Habsburg army in 1685-1688."),
+                 "A castle on a 68 m former volcanic hill above Mukachevo, in three parts: the high, middle "
+                 "and low castle. Mixing several styles of medieval fortification, it is famous for Ilona "
+                 "Zrínyi's defence against the Habsburg army in 1685-1688."),
     "Q140998": ("Ostroh Castle", "Ostroh Castle", "castle_brick",
-                "The seat of the Ostrozkyi princes in Rivne Oblast, with its 14th-century Murovana Tower, the New "
-                "Tower and the Epiphany Church on a hill above the Viliia."),
+                "The seat of the Ostrozkyi princes on a 20 m hill above the Viliia in Ostroh, built on the "
+                "site of a wooden fort the Mongols destroyed in 1241. Its oldest part is the Murovana Tower, "
+                "a keep; the Round Tower, the fortress-church of the Epiphany and the gate tower complete "
+                "it, and a local museum is inside."),
     "Q4369380": ("Intercession Cathedral, Kharkiv", "Intercession Cathedral", "domes",
-                 "Kharkiv's oldest surviving building, built in 1689 in the Ukrainian Baroque style with three "
-                 "domes, next to the monastery of the Intercession."),
+                 "The oldest cathedral in Kharkiv, built in 1689 in the Ukrainian Baroque style, and the "
+                 "only part of the town's 17th-century fortress to survive. It stands in the Intercession "
+                 "Monastery with the seminary, the bishop's residence and the Ozerianska church."),
     "Q2015425": ("Transfiguration Cathedral, Dnipro", "Transfiguration Cathedral", "domes",
-                 "Dnipro's Classical cathedral with its tall dome and bell tower, finished in 1835 on the city's "
-                 "Cathedral Square."),
+                 "The main Orthodox church of Dnipro, on Cathedral Square. Catherine II laid its first stone "
+                 "in 1787 for a church Potemkin wanted taller than St Peter's in Rome; only the foundation "
+                 "was built, and a smaller Classical cathedral was finished on a new site in 1835."),
     "Q4423856": ("Slovo Building", "Slovo Building", "constructivist",
-                 "A constructivist block of flats built in Kharkiv in 1927-1930 for Ukrainian writers, many of whom "
-                 "were arrested and shot in the Stalinist terror of the 1930s."),
+                 "A block of flats in Kharkiv built in the late 1920s for Ukrainian writers, with more than "
+                 "sixty flats, its plan shaped like the letter С for слово, word. Many of its writers and "
+                 "poets were later shot by the Soviet authorities, the generation now called the Executed "
+                 "Renaissance."),
     "Q832656": ("Uzhhorod Castle", "Uzhhorod Castle", "castle_brick",
-                "A stone castle on a hill above the Uzh, rebuilt by the Drugeth family in the 16th-17th centuries "
-                "with four corner bastions; today the Zakarpattia regional museum."),
+                "A citadel on a hill in Uzhhorod, built in a mix of styles from the 13th to the 18th "
+                "century; the city's name means the Uzh castle. Charles I of Hungary gave it to the Italian "
+                "Drugeth family, who rebuilt it; today it houses the regional museum."),
     "Q1473716": ("Great Synagogue of Lutsk", "Lutsk Synagogue", "castle_brick",
-                 "A fortified stone synagogue built in Lutsk in 1626-1629, with a tower and battlements so that it "
-                 "could serve in the town's defence."),
+                 "A Renaissance fortress synagogue in the Jewish quarter of Lutsk, built in 1626 with a "
+                 "defensive tower. It was the religious, educational and community centre of the town's Jews "
+                 "until the Second World War, was partly destroyed in 1942 and was restored in the 1970s."),
     "Q2658050": ("Dubno Castle", "Dubno Castle", "castle_brick",
-                 "The castle of the Ostrozkyi princes at Dubno in Rivne Oblast, founded in 1492 on a cape in the "
-                 "Ikva marshes, with bastions and a palace of the Lubomirskis."),
+                 "The castle Prince Konstantin Ostrozkyi founded in 1492 on a promontory over the Ikva at "
+                 "Dubno, rebuilt in stone in the early 16th century. It had a church, a two-storey palace "
+                 "and 73 cannon, and kept the Ostrozkyi family treasury; it later passed to the Lubomirskis."),
     "Q4504808": ("Dominican Church, Ternopil", "Ternopil Cathedral", "baroque_church",
-                 "A Late Baroque church with two towers built in Ternopil in 1749-1779 for the Dominicans, now the "
-                 "Greek Catholic cathedral of the Immaculate Conception."),
+                 "A Late Baroque church built in 1749-1779 for the Dominican monastery of Ternopil at the "
+                 "order of Józef Potocki. Destroyed in the fighting of 1944 and rebuilt in 1957, it is now "
+                 "the Greek Catholic cathedral of the Immaculate Conception."),
     "Q4463558": ("Holy Trinity Cathedral, Samar", "Samar Trinity Cathedral", "tserkva",
-                 "A nine-domed wooden cathedral built in 1775-1778 in Samar by the Cossack master Yakym Pohribniak, "
-                 "without a single nail, legend says."),
+                 "A wooden cathedral built in 1772-1781 by the folk architect Yakym Pohribniak at Samar, "
+                 "centre of the Samara district of the Zaporozhian Sich. It is the only surviving nine-domed "
+                 "wooden church in Ukraine."),
     "Q2387627": ("Medzhybizh Castle", "Medzhybizh Castle", "castle_brick",
-                 "A stone castle where the Buh meets the Buzhok in Khmelnytskyi Oblast, rebuilt in the 16th "
-                 "century; the town was also home to the Baal Shem Tov, founder of Hasidism."),
+                 "A 16th-century fortress on the cape where the Buzhok meets the Southern Buh at Medzhybizh, "
+                 "30 km east of Khmelnytskyi. Its long triangle of walls up to 4 m thick has corner towers "
+                 "that jut out beyond the walls, in styles from Lithuanian masonry to the Renaissance; it is "
+                 "now a historical reserve."),
     "Q6403227": ("Khutir Nadia", "Khutir Nadia", "landscape_park",
-                 "The farmstead near Kropyvnytskyi where the playwright Ivan Karpenko-Karyi lived and wrote, with his "
-                 "house, garden and the trees he planted; a museum-reserve."),
+                 "The estate of the playwright and theatre man Ivan Karpenko-Karyi in the village of "
+                 "Mykolaivka, 29 km west of Kropyvnytskyi, where he lived at the turn of the 20th century. "
+                 "It is now a museum-reserve devoted to him."),
     "Q4081707": ("Bilhorod Kyivskyi", "Bilhorod Kyivskyi", "ruins",
-                 "The ramparts of a Kyivan Rus' fortress town founded by Prince Volodymyr in 991 on the Irpin river, "
-                 "now the village of Bilohorodka near Kyiv."),
+                 "The site of a fortress town of Kyivan Rus' founded in 991 on the right bank of the Irpin, "
+                 "on the road from Kyiv to Zhytomyr and Halych. Destroyed by the Tatars, its remains lie by "
+                 "the village of Bilohorodka near Kyiv."),
     "Q4240405": ("Exaltation of the Cross Monastery, Poltava", "Poltava Monastery", "monastery",
-                 "A Cossack Baroque convent on a hill outside Poltava, founded in 1650, whose cathedral of the "
-                 "Exaltation of the Cross has seven domes."),
+                 "A convent founded in the 17th century on Monastyrska Hill in the Chervonyi Shliakh "
+                 "neighbourhood of Poltava, which it dominates from above, with its cathedral of the "
+                 "Exaltation of the Cross."),
     "Q12085299": ("Poltava Zemstvo Building", "Poltava Zemstvo", "hall",
-                  "Built in 1903-1908 to Vasyl Krychevskyi's design, the first big building of the Ukrainian Art "
-                  "Nouveau, with folk ornament in its majolica tiles; now the regional museum."),
+                  "The building of the Poltava provincial zemstvo, put up in 1903-1908 to a design by Vasyl "
+                  "Krychevskyi, the first work of Ukrainian Art Nouveau architecture. It now houses the "
+                  "Poltava Museum of Local Lore."),
     "Q2075617": ("Nikonion", "Nikonion", "ruins",
-                 "Remains of an ancient Greek town founded in the 6th century BC on the left bank of the Dniester "
-                 "estuary, across the water from Tyras."),
+                 "The ruins of Nikonion, an ancient Greek city on the east bank of the Dniester estuary, 300 "
+                 "m north-west of the village of Roksolany in Odesa Oblast, across the water from Tyras."),
     "Q2629344": ("Berezhany Castle", "Berezhany Castle", "castle_brick",
-                 "The castle of the Sieniawski family in Berezhany, Ternopil Oblast, built in 1534-1554 on an island "
-                 "in the Zolota Lypa, with a Renaissance chapel."),
+                 "A castle built in the 1530s and 1540s by Mikołaj Sieniawski on an island in the Zolota "
+                 "Lypa, around which the town of Berezhany grew up. Its Holy Trinity church of 1554 was the "
+                 "family's mausoleum, and its walls, strengthened in 1630, held out against every siege."),
     "Q3087789": ("Cathedral of the Resurrection, Ivano-Frankivsk", "Resurrection Cathedral", "baroque_church",
-                 "A Baroque church with two towers and a central dome, built in Ivano-Frankivsk in 1752-1763 for the "
-                 "Jesuits; now the Greek Catholic cathedral."),
+                 "The former Jesuit church of Ivano-Frankivsk, built in the 18th century in the Baroque "
+                 "style after an earlier church of 1720-1729 on the site had to be taken down. It has "
+                 "belonged to the Greek Catholic Church since 1849 and is now its cathedral."),
     "Q1571231": ("Halych Castle", "Halych Castle", "castle_rock",
-                 "The ruins of a 14th-17th-century castle on a hill above the Dniester at Halych, the town that gave "
-                 "the old principality of Galicia its name."),
+                 "The ruins of the castle of the Halych starostas on a high hill on the right bank of the "
+                 "Dniester above Halych. The first castle here was built in the 14th century by King Casimir "
+                 "III of Poland to guard the borders of his kingdom."),
     "Q2424081": ("Oleksandriia Arboretum", "Oleksandriia", "landscape_park",
-                 "A landscape park laid out from 1793 at Bila Tserkva for Countess Oleksandra Branicka, with ponds, "
-                 "follies and colonnades; run by the Academy of Sciences."),
+                 "A landscape park of the late 18th century at Bila Tserkva, 80 km south of Kyiv, the "
+                 "second-largest park in Ukraine. It combines plants with pavilions, colonnades, sculpture, "
+                 "ponds and the river Ros, and is the state arboretum of the National Academy of Sciences."),
     "Q4299085": ("Mohyla Mechetna", "Mohyla Mechetna", "mound",
-                 "The highest point of the Donets ridge and of Luhansk Oblast, 367 m, crowned by an ancient burial "
-                 "mound in the steppe."),
+                 "The highest point of the Donets ridge, 367 m, near Petrovo-Krasnosillia in Luhansk Oblast, "
+                 "on the divide between the Dnipro and the Don. It is crowned by a burial ground of mounds, "
+                 "an archaeological site of the 4th millennium BC to the 10th century BC."),
     "Q187699": ("Lutsk Brotherhood Church of the Holy Cross", "Lutsk Brotherhood", "domes",
-                "The church of the Orthodox brotherhood of Lutsk, built in the 17th century in the old town, where "
-                "the brotherhood also ran a school and a hospital."),
+                "The church of the Holy Cross and the monastery of the Orthodox brotherhood of Lutsk, built "
+                "in the 1630s and 1640s between Market Square and Bratskyi Mist. It was the political centre "
+                "of the Orthodox of Volyn until the brotherhood declined at the turn of the 18th century."),
     "Q1327066": ("Transfiguration Cathedral, Zhytomyr", "Zhytomyr Cathedral", "domes",
-                 "Zhytomyr's Orthodox cathedral of the Transfiguration, built in 1866-1874 with five domes in the "
-                 "city centre."),
+                 "One of the largest Orthodox churches in Ukraine, on the old market square of Zhytomyr. "
+                 "Building began in 1851 to a plan drawn in St Petersburg, but the nearly finished church "
+                 "collapsed in 1853 because of errors in the calculations and had to be built again."),
     "Q4178404": ("Zhvanets Castle", "Zhvanets Castle", "fortress_river",
-                 "A ruined castle tower above the Dniester at Zhvanets in Khmelnytskyi Oblast, facing Khotyn across "
-                 "the river; the Cossacks besieged the Polish camp here in 1653."),
+                 "The remains of a castle of the 15th century, rebuilt several times in the 16th-17th "
+                 "centuries and badly damaged in the 20th, on the Zhvanchyk at Zhvanets, between "
+                 "Kamianets-Podilskyi and Khotyn."),
     "Q4800841": ("Intercession Cathedral, Okhtyrka", "Okhtyrka Cathedral", "domes",
-                 "A Baroque cathedral with five domes on a hill at Okhtyrka in Sumy Oblast, built in 1753-1768."),
+                 "A cathedral of the mid-18th-century Ukrainian Baroque on a hill in Okhtyrka, the centre of "
+                 "an ensemble built in 1753-1825 with the Presentation church and bell tower of 1784 and the "
+                 "Nativity church of 1825. It is a monument of national significance."),
     "Q12143967": ("Transfiguration Cathedral, Bolhrad", "Bolhrad Cathedral", "domes",
-                  "The cathedral of Bolhrad in Odesa Oblast, built in 1833-1838 for the Bulgarian settlers who "
-                  "founded the town in southern Bessarabia."),
+                  "The cathedral of Bolhrad, built in 1833-1838 to a design by Avraam Melnikov by the town's "
+                  "Bulgarian community, who raised the whole cost themselves. Services were held in "
+                  "Bulgarian, then Romanian and Church Slavonic; it is one of six Bolhrad buildings marked "
+                  "with the Blue Shield."),
     "Q12168504": ("Church of the Presentation, Beryslav", "Beryslav Church", "domes",
-                  "A Classical church of the late 18th century in Beryslav on the high right bank of the Dnipro, "
-                  "Kherson Oblast."),
+                  "An oak church built in 1725 in the Cossack fortress of Perevolochna and floated down the "
+                  "Dnipro by Cossacks to Beryslav in 1784. It burned down in 2026 after a Russian drone "
+                  "strike."),
     "Q12170034": ("Olha Kobylianska Theatre", "Chernivtsi Theatre", "opera",
-                  "Chernivtsi's theatre, built in 1904-1905 by the Viennese architects Fellner and Helmer, with a "
-                  "sculpted front and a bust of Schiller; named after the writer Olha Kobylianska."),
+                  "Chernivtsi's theatre, a Neo-Baroque building of 1905 by the Viennese architects Fellner & "
+                  "Helmer, listed as a monument of national significance. Its first professional company "
+                  "came in 1940, and in 1954 it was named after the writer Olha Kobylianska."),
     "Q4104846": ("St Basil's Church, Ovruch", "St Basil's, Ovruch", "domes",
-                 "A 12th-century church of the Kyivan Rus' prince Riuryk Rostyslavych at Ovruch, Zhytomyr Oblast, "
-                 "rebuilt on its old walls in 1907-1909."),
+                 "A church of Kyivan Rus' in the centre of Ovruch, one of the oldest in Ukraine, with a "
+                 "half-legendary history of over a thousand years. What stands today is a reconstruction of "
+                 "the old church made in the early 20th century by the architect Oleksii Shchusev."),
     "Q4320534": ("St Nicholas Cathedral, Nizhyn", "Nizhyn Cathedral", "domes",
-                 "A Cossack Baroque cathedral of 1658-1668 in Nizhyn, Chernihiv Oblast, with five domes, one of the "
-                 "first stone churches of the Hetmanate."),
+                 "The cathedral of Nizhyn, a five-domed brick church 55 m high from the early Ukrainian "
+                 "Baroque, which reproduces the techniques of wooden folk churches. It became the model for "
+                 "the stone five-domed cruciform churches of the Ukrainian Baroque."),
     "Q4463567": ("Holy Trinity Cathedral, Sumy", "Sumy Cathedral", "domes",
-                 "Sumy's cathedral, built in 1902-1914 in the Classical style with a great dome and a tall bell "
-                 "tower, on the city's central square."),
+                 "The cathedral of Sumy, built on the model of St Isaac's and the Trinity cathedrals of St "
+                 "Petersburg. A four-tier bell tower with Corinthian pilasters stands at its west end, and "
+                 "its chapels and ornament mix Classical and Baroque styles."),
     "Q7288415": ("St George's Cathedral, Kaniv", "Kaniv Cathedral", "domes",
-                 "A stone cathedral built in 1144 by Prince Vsevolod Olhovych at Kaniv on the Dnipro, later rebuilt "
-                 "in the Baroque style; Taras Shevchenko lay in state here."),
+                 "The oldest building in Cherkasy Oblast, a cross-domed church built in 1144 by Prince "
+                 "Vsevolod Olhovych at Kaniv. The Cossack leader Ivan Pidkova was buried here in 1587; in "
+                 "1678 Tatar and Turkish troops set fire to it with townspeople sheltering inside."),
     "Q12170025": ("Chernivtsi City Hall", "Chernivtsi City Hall", "spire",
-                  "The town hall on Chernivtsi's Central Square, built in 1843-1847 with a tall tower from which a "
-                  "trumpeter plays a tune every day at noon."),
+                  "Chernivtsi's Neoclassical town hall on Central Square, built in 1843-1847 by the "
+                  "architect Andreas Mikulicz. It is still the seat of the city council and the mayor's "
+                  "office."),
     "Q4211337": ("Kamianska Sich", "Kamianska Sich", "cossack_fort",
-                 "The site of a Zaporozhian Sich by the Dnipro in Kherson Oblast, where the Cossacks lived in exile "
-                 "after Hetman Mazepa's rising, in 1709-1711 and 1728-1734."),
+                 "The site of the Zaporozhian Sich at the mouth of the Kamianka on the Dnipro, near "
+                 "Respublikanets in Kherson Oblast, the Cossacks' centre while they lived under the "
+                 "protection of the Crimean Khanate in the early 18th century. A national nature park was "
+                 "created around it in 2019."),
     "Q4211418": ("Kamianske Hillfort", "Kamianske Hillfort", "mound",
-                 "The earth ramparts of a vast Scythian town of the 5th-3rd centuries BC on the Dnipro near "
-                 "Kamianka-Dniprovska, a centre of their iron working."),
+                 "The remains of a vast Scythian town on the left bank of the Dnipro at Kamianka-Dniprovska, "
+                 "founded around 400 BC on a dune cape and probably the capital of King Ateas. Its 12 km2 "
+                 "were walled off from the steppe by an earth rampart; most of it now lies under the "
+                 "Kakhovka Reservoir."),
     "Q4238477": ("Krasnohirskyi Monastery", "Krasnohirskyi Monastery", "monastery",
-                 "An Orthodox convent on the Red Hill at Zolotonosha in Cherkasy Oblast, known since the 17th "
-                 "century, with churches of the 18th to the early 20th century."),
+                 "A convent near Zolotonosha in Cherkasy Oblast on Krasna Hirka, the Red Hill. By tradition "
+                 "it began around 1600 with a monk from Constantinople living in a cave he dug, on land of "
+                 "the Cossack Ivan Shebet-Sliuzhka, who turned it into a monastery."),
     "Q4411438": ("Transfiguration Cathedral, Vinnytsia", "Vinnytsia Cathedral", "baroque_church",
-                 "Built in 1758-1761 as the church of a Dominican monastery in the walled 'Mury' quarter of "
-                 "Vinnytsia, now the Orthodox cathedral."),
+                 "Built as the Dominican church of the Annunciation in Mury, the walled quarter of Jesuit, "
+                 "Dominican and Capuchin monasteries in the centre of Vinnytsia. It became an Orthodox "
+                 "cathedral in 1990 and has belonged to the Orthodox Church of Ukraine since 2018."),
     "Q4505075": ("St Nicholas Church, Vinnytsia", "Vinnytsia St Nicholas", "tserkva",
-                 "A wooden church built in 1746 on the bank of the Southern Buh in Vinnytsia, with tiered roofs in "
-                 "the Podillia folk style."),
+                 "The oldest church in Vinnytsia and its only one in Ukrainian folk architecture: three log "
+                 "cabins with three domes on the left bank of the Southern Buh, built without nails. Legend "
+                 "says monks of the Kyiv Pechersk Lavra fleeing the Mongols built the first church here."),
     "Q12085263": ("Kochubei House, Baturyn", "Kochubei House", "brickhall",
-                  "The brick house of the 17th century that belonged to Vasyl Kochubei, general judge of the "
-                  "Hetmanate, in Baturyn, the hetmans' capital; now a museum."),
+                  "A brick house of the late 17th century in Baturyn, the hetmans' capital, that held the "
+                  "General Court of Left-Bank Ukraine and belonged to the general judge Vasyl Kochubei. It "
+                  "is now a museum of the Hetman's Capital reserve."),
     "Q4186919": ("Zaporizhzhia Regional Museum", "Zaporizhzhia Museum", "hall",
-                 "The regional museum of Zaporizhzhia, founded in 1921, in a building listed as an architectural "
-                 "monument; its collections reach from the Scythians to the Cossacks."),
+                 "The regional museum of Zaporizhzhia, founded in 1921 by the historian Yakiv Novytskyi, its "
+                 "first director, whose name it has borne since 2025. Its collections cover the history, "
+                 "culture and ethnography of the Zaporizhzhia land."),
     "Q4425961": ("Nativity Cathedral, Kropyvnytskyi", "Kropyvnytskyi Cathedral", "domes",
-                 "A Classical church of the early 19th century in Kropyvnytskyi, built for the town's Greek "
-                 "merchants and known as the Greek church."),
+                 "The cathedral of Kropyvnytskyi in the city centre, a Classical church built for the town's "
+                 "Greek community and still called the Greek church. It is the only church in the city that "
+                 "never closed, even in Soviet times, and it keeps relics of saints of the Kyiv Pechersk "
+                 "Lavra."),
     "Q12151121": ("St Nicholas Greek Church, Mykolaiv", "Mykolaiv Greek Church", "domes",
-                  "A Classical church built in 1817 for the Greek community of Mykolaiv, the oldest church in the "
-                  "city."),
+                  "A Classical church built for the Greek community of Mykolaiv, an architectural monument "
+                  "of national significance. Plans for a church of St Nicholas in the city go back to "
+                  "Potemkin in the late 18th century, when a monastery for veterans of the wars with the "
+                  "Turks was proposed here."),
     "Q20719686": ("Church of Saints Peter and Paul, Sevastopol", "Peter and Paul Church", "hall",
-                  "A church built in 1840-1844 in the form of an ancient Greek temple, ringed by Doric columns, on "
-                  "one of Sevastopol's central hills."),
+                  "A church on Sevastopol's Central Hill above the South Bay, built in 1840-1844 by the "
+                  "architect Vasilii Rulev in the form of an ancient Greek temple ringed by columns. It "
+                  "replaced a small wooden church of 1792 that a storm destroyed in 1837."),
     "Q4306165": ("Nemyrovych-Danchenko Estate Museum", "Neskuchne estate", "hall",
-                 "The manor at Neskuchne in Donetsk Oblast where the theatre director Volodymyr Nemyrovych-Danchenko "
-                 "spent his summers and wrote; a museum since 1993."),
+                 "The manor at Neskuchne in Donetsk Oblast where the theatre director Volodymyr "
+                 "Nemyrovych-Danchenko spent his summers. A memorial museum since 1992, a branch of the "
+                 "Donetsk regional museum, it was destroyed in the fighting of the Russian invasion."),
     "Q12168598": ("Church of the Dormition, Osynove", "Osynove Church", "domes",
-                  "A village church of the Dormition at Osynove in the north of Luhansk Oblast, listed as an "
-                  "architectural monument of national significance."),
+                  "A stone church with three side altars at Osynove, near where the Kamianka flows into the "
+                  "Aidar in the north of Luhansk Oblast. It replaced a wooden church in the mid-18th century "
+                  "and was rebuilt from 1791, probably because of the damp site by the rivers."),
     "Q30017836": ("St Nicholas Cathedral, Ochakiv", "Ochakiv Cathedral", "domes",
-                  "Ochakiv's Orthodox cathedral, built in the early 19th century from a former Ottoman mosque of the "
-                  "fortress town at the mouth of the Dnipro estuary."),
+                  "Ochakiv's Orthodox cathedral, once a mosque built inside the Ottoman fortress of Ochakiv, "
+                  "which the Crimean Khan Meñli I Giray had founded as Kara-Kermen in 1492 and the Turks "
+                  "enlarged. Its wooden minarets were later rebuilt in brick; the Russian army stormed the "
+                  "fortress in 1788."),
     "Q19688965": ("Mosaics of School No. 5, Donetsk", "Donetsk school mosaics", "brickhall",
-                  "Nine mosaic panels made in 1965-1966 on the walls of a Donetsk school by artists led by H. Synytsia, "
-                  "showing the nature and working people of the region."),
+                  "Nine mosaic panels made in 1965-1966 on the walls of School No. 5 in Donetsk by a team of "
+                  "artists led by Hryhorii Synytsia, on the theme of the region's living nature and working "
+                  "people. A first design for the central panel, Ukraine as a woman with children, was "
+                  "banned by the authorities."),
     "Q122729194": ("Tower of the Winds, Sevastopol", "Tower of the Winds", "spire",
-                   "A small octagonal tower of 1849 in Sevastopol, modelled on the Tower of the Winds in Athens, "
-                   "built to ventilate the stacks of the city's old library."),
+                   "A small octagonal tower of 1849 in Sevastopol, one of the few buildings left from the "
+                   "city's early years, built to ventilate the stacks of the Naval Library. It copies the "
+                   "Tower of the Winds in Athens, with a winged figure of the wind on each of its eight "
+                   "sides."),
 }
 
 # ------------------------------------------------------------------------------------------------ 6. universities
@@ -621,95 +773,128 @@ MON_REGIONS = {"ВІННИЦЬКА": "VIN", "ВОЛИНСЬКА": "VOL", "ДНІ
 # and a settlement (OCHA gazetteer code) where the university stood in 2019 if Wikidata's point is elsewhere.
 UNIVERSITIES = {
     "41": ("Q84151", "Taras Shevchenko National University of Kyiv", "Kyiv University", "university_red",
-           "Ukraine's leading classical university, founded in 1834, whose red main building on Volodymyrska Street "
-           "is one of Kyiv's landmarks.", None),
+           "Ukraine's third-oldest university, founded in 1834 as the St Vladimir Imperial University of "
+           "Kyiv and named after Taras Shevchenko since 1939. It has 15 faculties and five institutes, and "
+           "its red main building on Volodymyrska Street is one of Kyiv's landmarks.", None),
     "174": ("Q85449", "Ihor Sikorskyi Kyiv Polytechnic Institute", "Kyiv Polytechnic", "redhall",
-            "Ukraine's largest technical university, founded in 1898, on a park campus in western Kyiv; named after "
-            "the aircraft designer Ihor Sikorskyi, its graduate.", None),
+            "Ukraine's leading technical university, founded in Kyiv in 1898, long counted the country's "
+            "best engineering school, with a major part in its science and technology. It is named after the "
+            "aircraft designer Ihor Sikorskyi, one of its students.", None),
     "97": ("Q1817355", "Lviv Polytechnic National University", "Lviv Polytechnic", "hall",
-           "One of the oldest engineering schools in Central Europe, founded in 1844 as a technical academy, with a "
-           "neo-Renaissance main building of the 1870s.", None),
+           "An engineering university in Lviv founded in 1816, the largest place of study in Ukraine by "
+           "number of students and one of the largest by faculties and departments. Times Higher Education "
+           "ranked it first among Ukraine's technical universities in 2024.", None),
     "282": ("Q80207", "Ivan Franko National University of Lviv", "Lviv University", "hall",
-            "Founded in 1661, one of the oldest universities in Central Europe; its main building is the former "
-            "Galician Diet of 1881, facing Ivan Franko Park.", None),
+            "One of the oldest universities in Central Europe, whose first royal charter was granted in 1661 "
+            "by King John II Casimir. Its work was often broken off by political upheaval, yet it kept its "
+            "traditions, and it has been named after the poet Ivan Franko since 1940.", None),
     "62": ("Q1458695", "Vasyl Karazin Kharkiv National University", "Karazin University", "spire",
-           "Founded in 1804 on the initiative of the scholar Vasyl Karazin, the oldest university of eastern Ukraine, "
-           "on Freedom Square in Kharkiv.", None),
+           "Founded in Kharkiv in 1804 through the efforts of Vasyl Karazin, the second-oldest university of "
+           "present-day Ukraine and the oldest to have worked without a break. During the Russian invasion "
+           "every one of its buildings was partly or wholly destroyed.", None),
     "7": ("Q4315124", "National University of Life and Environmental Sciences of Ukraine", "Life Sciences University",
           "hall",
-          "Ukraine's main university of farming, forestry and veterinary science, in the Holosiiv woods of Kyiv; it "
-          "traces its roots to 1898.", None),
+          "Ukraine's leading university of farming, forestry and veterinary science, in Kyiv, established in "
+          "1898. It was the Ukrainian Agricultural Academy until 1992 and the National Agricultural "
+          "University until 2008.", None),
     "183": ("Q2387454", "Kyiv Aviation University", "Aviation University", "hall",
-            "Founded in 1933 as an aviation institute, it trains pilots, engineers and air-traffic controllers on a "
-            "campus in Kyiv's Solomianskyi district.", None),
+            "Kyiv's aviation university, which began in 1933 as the Kyiv Aviation Institute, formed from the "
+            "mechanical department of the Kyiv Machine-Building Institute. It has five institutes and ten "
+            "faculties, with its own flight training centre and aviation medical centre.", None),
     "196": ("Q694219", "State University of Trade and Economics", "Trade University", "hall",
-            "Kyiv's university of trade, economics and law, founded in 1946 and until 2022 the Kyiv National "
-            "University of Trade and Economics.", None),
+            "A university of trade and economics in Kyiv, founded in 1946 as a branch of the All-Union "
+            "Correspondence Institute of Soviet Trade and known until 2022 as Kyiv National University of "
+            "Trade and Economics. Its campus is in the Lisovyi Masyv area of Desnianskyi district.", None),
     "104": ("Q1164068", "National Technical University \"Kharkiv Polytechnic Institute\"", "Kharkiv Polytechnic",
             "redhall",
-            "Founded in 1885 as the Kharkiv Technological Institute, one of the oldest engineering universities in "
-            "Ukraine.", None),
+            "A technical university in Kharkiv founded in 1885 as the Kharkiv Technological Institute, the "
+            "second-oldest technical university of the former Russian Empire, after St Petersburg's, and of "
+            "Ukraine, after Lviv Polytechnic.", None),
     "61": ("Q1551183", "Yurii Fedkovych Chernivtsi National University", "Chernivtsi University", None, None, None),
     "341": ("Q1131169", "Vasyl Stefanyk Carpathian National University", "Carpathian University", "hall",
-            "Ivano-Frankivsk's classical university, founded in 1940 as a teachers' institute and named after the "
-            "writer Vasyl Stefanyk.", None),
+            "Ivano-Frankivsk's university, founded on 15 March 1940 as the Stanislav Teacher Training "
+            "Institute and one of the oldest places of higher education in western Ukraine. It was named "
+            "after the writer Vasyl Stefanyk in 1971 and renamed Carpathian National University in 2025.", None),
     "20": ("Q4111614", "Mykola Pyrohov Vinnytsia National Medical University", "Vinnytsia Medical", "hall",
-           "Vinnytsia's medical university, named after the surgeon Mykola Pyrohov, who spent his last years on his "
-           "estate by the city.", None),
+           "Vinnytsia's medical university, founded in 1921 and named in 1960 after the surgeon Mykola "
+           "Pyrohov, who spent his last years on his estate by the city. It became a university in 1994 and "
+           "a national university in 2002.", None),
     "44": ("Q43659", "Lesia Ukrainka Volyn National University", "Volyn University", "hall",
-           "Lutsk's classical university, founded in 1940 as a teachers' institute and named after the poet Lesia "
-           "Ukrainka, who grew up in Volyn.", None),
+           "Lutsk's university, founded in 1940 as the Lutsk State Teachers' Institute and named after the "
+           "writer Lesia Ukrainka. It went through several names, among them Eastern European National "
+           "University, before returning to Volyn National University in 2020.", None),
     "111": ("Q1989628", "Oles Honchar Dnipro National University", "Dnipro University", "hall",
-            "The classical university of Dnipro, founded in 1918 and named after the writer Oles Honchar, one of its "
-            "graduates.", None),
+            "The classical university of Dnipro, founded in 1918 with faculties of history and linguistics, "
+            "law, medicine, and physics and mathematics. It now has 14 faculties and about 10,700 students, "
+            "and is named after the writer Oles Honchar, one of its graduates.", None),
     "42": ("Q4377610", "Pryazovskyi State Technical University", "Pryazovskyi University", "hall",
-           "Mariupol's technical university, founded in 1930 as a metallurgical institute for the city's steelworks; "
-           "it moved to Dnipro in 2022.", None),
+           "One of the oldest universities of Donetsk Oblast, founded in Mariupol in 1930 as a metallurgical "
+           "institute for the city's steelworks. Its buildings were hit by heavy aerial bombs in March 2022, "
+           "some destroyed outright, and it moved to Dnipro.", None),
     "229": ("Q12104644", "Polissia National University", "Polissia University", "hall",
-            "Zhytomyr's university of farming, forestry and veterinary science, founded in 1922 and formerly Zhytomyr "
-            "National Agroecological University.", None),
+            "Zhytomyr's university of farming, forestry and veterinary science, founded on 1 September 1922 "
+            "and known until 2020 as Zhytomyr National Agroecological University. Its eight faculties, from "
+            "agronomy to veterinary medicine, train specialists for the Polissia oblasts.", None),
     "207": ("Q4469637", "Uzhhorod National University", "Uzhhorod University", "hall",
-            "The main university of Zakarpattia, founded in Uzhhorod in 1945, with faculties from medicine to "
-            "Hungarian studies.", None),
+            "The main university of Zakarpattia, in Uzhhorod, a state university with faculties from "
+            "medicine to Hungarian studies, founded in 1945. Since 2026 it has been called simply Uzhhorod "
+            "University.", None),
     "73": ("Q4186920", "Zaporizhzhia National University", "Zaporizhzhia University", "hall",
-           "Zaporizhzhia's classical university, founded in 1930 as a teachers' institute in the city of the "
-           "DniproHES dam.", None),
+           "Zaporizhzhia's classical university, with 12 faculties and colleges of economics and law, trade, "
+           "hydropower and metallurgy, and an engineering institute named after Yurii Potebnia. It is a "
+           "centre of education and Ukrainian culture for the Dnipro region.", None),
     "362": ("Q12086829", "Bila Tserkva National Agrarian University", "Bila Tserkva Agrarian", "hall",
-            "An agricultural university in Bila Tserkva, the largest in Kyiv Oblast by 2019 entrants, tracing its "
-            "roots to 1920.", None),
+            "An agricultural university in Bila Tserkva, Kyiv Oblast, joining five colleges, five research "
+            "institutes, 13 laboratories and working farms, with about 10,000 students. It has Ukraine's "
+            "only institute for the further training of veterinary managers and specialists.", None),
     "90": ("Q4221598", "Central Ukrainian National Technical University", "Central Ukrainian Technical", "hall",
-           "Kropyvnytskyi's technical university, which grew from an institute of farm machinery and trains "
-           "engineers for the farming region around it.", None),
+           "Kropyvnytskyi's technical university, which began in April 1929 as an evening workers' institute "
+           "of farm machine-building in what was then Zinovievsk. It trained engineers in foundry, forging "
+           "and woodworking for the farm machinery works.", None),
     "21": ("Q1960862", "Volodymyr Dahl East Ukrainian National University", "East Ukrainian University", "hall",
-           "Named after the lexicographer Volodymyr Dahl, born in Luhansk; it moved from Luhansk to Sievierodonetsk in "
-           "2014, where the map shows it, and to Kyiv in 2022.", "UA4412011001"),
+           "A university founded in Luhansk in 1920, the first in which machine-building engineers were "
+           "trained, and named in 1991 after the lexicographer Volodymyr Dahl, born in Luhansk. It moved to "
+           "Sievierodonetsk, where the map shows it, after the occupation of 2014, and to Kyiv in 2022.",
+           "UA4412011001"),
     "105": ("Q348791", "Admiral Makarov National University of Shipbuilding", "Shipbuilding University", "hall",
-            "Mykolaiv's university of shipbuilding and marine engineering, founded in 1920 in a city that has built "
-            "ships since the 18th century.", None),
+            "Mykolaiv's university of shipbuilding, founded in 1920, which trains engineers for "
+            "shipbuilding, the maritime economy and allied industries. It is named after Admiral Stepan "
+            "Makarov, who was born in the city.", None),
     "192": ("Q4314963", "National University \"Odesa Law Academy\"", "Odesa Law Academy", "hall",
-            "A law university in Odesa that traces its roots to the law department of the Richelieu Lyceum, opened in "
-            "1847.", None),
+            "A university of law in Odesa, set up as an academy in 1997 from the Law Institute of Odesa's "
+            "Mechnikov University. It is now a centre of legal education, culture and science in Ukraine and "
+            "one of its leading law schools.", None),
     "225": ("Q15008084", "Yurii Kondratiuk Poltava Polytechnic National University", "Poltava Polytechnic", "hall",
-            "Poltava's technical university, founded in 1930 and named after Yurii Kondratiuk, the self-taught space "
-            "flight pioneer born in Poltava.", None),
+            "Poltava's technical university, named after Yurii Kondratiuk, the self-taught space-flight "
+            "pioneer born in Poltava. Its main building, Classical work of the first half of the 19th "
+            "century built as the Institute for Noble Maidens to a design by Aleksandr Shtaubert, is part of "
+            "Poltava's Empire-style ensemble.", None),
     "9": ("Q4315125", "National University of Water and Environmental Engineering", "Water University", "hall",
-          "Rivne's university of water management, land reclamation, building and the environment, which traces its "
-          "roots to 1915.", None),
+          "The only university in Ukraine that trains specialists for water management, in Rivne. It grew "
+          "from a hydrotechnical college into a university of water engineering, land reclamation, building "
+          "and the environment.", None),
     "168": ("Q4446047", "Sumy State University", "Sumy University", "spire",
-            "The main university of Sumy, founded in 1948 as a branch of the Kharkiv Polytechnic Institute.", None),
+            "The main university of Sumy, founded in 1948 as a branch of the Kharkiv Polytechnic Institute. "
+            "About 12,000 students study here in 55 majors, among them some 1,900 from almost 50 countries.", None),
     "171": ("Q4456097", "West Ukrainian National University", "West Ukrainian University", "hall",
-            "Ternopil's university of economics, law and computing, founded in 1966 and formerly Ternopil National "
-            "Economic University.", None),
+            "Ternopil's university of economics, law and computing, founded in 1966 and formerly Ternopil "
+            "National Economic University. It has signed the Magna Charta of European universities, and "
+            "Viktor Yushchenko, President of Ukraine in 2005-2010, studied here.", None),
     "48": ("Q4497356", "Kherson State University", "Kherson University", "hall",
-           "Kherson's classical university, founded in 1917 as a teachers' institute; it worked from Ivano-Frankivsk "
-           "while Kherson was occupied in 2022.", None),
+           "One of the oldest universities of southern Ukraine, in Kherson, founded in 1917 as a teachers' "
+           "institute. It teaches 51 specialities to about 8,000 students, and while Kherson was occupied in "
+           "2022 it worked from Ivano-Frankivsk.", None),
     "138": ("Q23985", "Khmelnytskyi National University", "Khmelnytskyi University", "hall",
-            "The main university of Khmelnytskyi, founded in 1962 as a technological institute.", None),
+            "The largest university of Khmelnytskyi Oblast, founded in 1962 as the general technical faculty "
+            "of the Ukrainian Printing Institute. It has seven faculties teaching 154 programmes, with over "
+            "5,000 students in 2019.", None),
     "88": ("Q3700286", "Pavlo Tychyna Uman State Pedagogical University", "Uman Pedagogical", "hall",
-           "A teachers' university in Uman, founded in 1930 and named after the poet Pavlo Tychyna; the largest in "
-           "Cherkasy Oblast by 2019 entrants.", None),
+           "A teachers' university in Uman, Cherkasy Oblast, named after the poet Pavlo Tychyna, with 11 "
+           "faculties, an institute and 38 departments. More than 10,000 students study here full-time and "
+           "by correspondence, and since 2013 it has included the Kaniv college of culture and arts.", None),
     "140": ("Q4513533", "Chernihiv Polytechnic National University", "Chernihiv Polytechnic", "hall",
-            "Chernihiv's technical university, founded in 1960 as a branch of the Kyiv Polytechnic Institute.", None),
+            "Chernihiv's technical university, founded in 1960 as the general technical faculty of the Kyiv "
+            "Polytechnic Institute, now teaching engineering, economics and social sciences.", None),
 }
 
 # --------------------------------------------------------------------------------------- 7. curated landmarks
@@ -717,29 +902,35 @@ CURATED_MAX = 12
 # (Wikidata item, name, short, motif, description): famous places none of the rules above shows.
 CURATED = [
     ("Q914907", "Khortytsia Island", "Khortytsia", "cossack_fort",
-     "The largest island on the Dnipro, at Zaporizhzhia, where the Zaporozhian Cossacks had their first Sich in the "
-     "16th century; a national reserve with a rebuilt Cossack fortress."),
+     "The largest island on the Dnipro, 12.5 km long and up to 2.5 km wide, below the DniproHES dam in "
+     "Zaporizhzhia. It played a central part in the history of the Zaporozhian Cossacks, and its oak groves, "
+     "meadows and steppe are a national reserve with a rebuilt Cossack fortress."),
     ("Q1246092", "Lviv Opera House", "Lviv Opera", "opera",
-     "Lviv's opera and ballet theatre, opened in 1900 to designs by Zygmunt Gorgolewski, with a richly sculpted front "
-     "at the head of Svobody Avenue."),
+     "Lviv's opera and ballet theatre, opened in 1900 to designs by Zygmunt Gorgolewski, at the head of "
+     "Svobody Avenue in the UNESCO-listed old city. It is named after the soprano Solomiia Krushelnytska."),
     ("Q1857990", "Pyrohiv Museum of Folk Architecture", "Pyrohiv", "tserkva",
-     "An open-air museum in the south of Kyiv with some 300 wooden houses, churches and windmills brought from every "
-     "region of Ukraine."),
+     "An open-air museum of 133.5 ha at Pyrohiv in the south of Kyiv, whose houses, churches and windmills "
+     "come from every historical and ethnographic region of Ukraine, arranged by region in their own "
+     "landscape."),
     ("Q1595364", "Pochaiv Lavra", "Pochaiv Lavra", "monastery",
-     "An Orthodox monastery on a hill above Pochaiv in Ternopil Oblast, with the Baroque Dormition Cathedral of "
-     "1771-1783 and its tall bell tower."),
+     "An Orthodox monastery on a 60 m hill above Pochaiv, 18 km south-west of Kremenets, the largest "
+     "Orthodox shrine of western Ukraine. It was Orthodox until 1720, Greek Catholic until 1831 and then "
+     "Orthodox again; its Baroque Dormition Cathedral dates from 1771-1783."),
     ("Q141012", "Khotyn Fortress", "Khotyn Fortress", "fortress_river",
-     "A stone fortress on a cliff over the Dniester at Khotyn, rebuilt in the 13th-15th centuries, where Polish and "
-     "Cossack armies held off the Ottomans in 1621."),
+     "A stone fortress on the right bank of the Dniester at Khotyn, built by the Moldavian princes between "
+     "the 13th and the 16th century. In 1621 Polish and Cossack armies held off the Ottomans here."),
     ("Q1866166", "Lubart's Castle", "Lutsk Castle", "castle_brick",
-     "The brick castle of Lutsk, built in the 14th century by Prince Liubart of Lithuania and Volhynia, its walls and "
-     "three towers around the cathedral yard."),
+     "The upper castle of Lutsk, begun in the mid-14th century as the seat of Liubart, son of Gediminas and "
+     "last ruler of united Galicia-Volhynia. One of the largest, oldest and best-preserved castles in "
+     "Ukraine, it appears on the 200-hryvnia note."),
     ("Q3917633", "Independence Monument", "Independence Monument", "column_statue",
-     "A column topped by the figure of a woman holding a guelder-rose branch, put up on Kyiv's Maidan Nezalezhnosti "
-     "in 2001 for ten years of independence."),
+     "A 61 m column on Kyiv's Maidan Nezalezhnosti, put up in 2001 for the 10th anniversary of Ukraine's "
+     "independence. It mixes Ukrainian Baroque and Empire style, is faced with white Italian marble, and is "
+     "crowned by Berehynia, a woman holding a branch of guelder rose."),
     ("Q177817", "Pip Ivan Observatory", "White Elephant", "observatory",
-     "A stone astronomical and weather observatory built in 1938 on the 2,028 m summit of Pip Ivan in Chornohora, "
-     "known as the White Elephant."),
+     "An astronomical and weather observatory of the University of Warsaw, built in 1938 on the 2,028 m "
+     "summit of Pip Ivan in Chornohora and known as the White Elephant. Long abandoned, it is now a mountain "
+     "shelter with a rescue post, under restoration since 2012."),
 ]
 
 # ------------------------------------------------------------------------------------------ Wikidata items
@@ -1011,27 +1202,32 @@ def rules(n_heritage, count):
          "text": "The 17 sites Ukraine has put forward for the World Heritage List, in alphabetical order. Those "
                  "shared with other countries are shown at one site in Ukraine, and the Sudak fortress stands for two."},
         {"id": "strict_reserve", "tile": "reserves", "kind": "natural", "kinds": ["habitat", "natural"], "measure": "area_ha",
-         "measure_name": "hectares", "measure_by": "area", "title": "Strict nature reserves",
+         "measure_name": "hectares", "measure_by": "area", "ranked": False, "measure_unit": "ha",
+         "kind_name": "Strict nature reserve", "title": "Strict nature reserves",
          "label": "A biosphere or nature reserve, the strictest protection",
          "text": f"Ukraine's 5 biosphere reserves and 19 nature reserves, the strictest protected land, by area in "
                  f"the state cadastre of 1 January 2025. Askania-Nova is shown with the Tentative List, so "
                  f"{count['strict_reserve']} appear here."},
         {"id": "national_park", "tile": "national parks", "kind": "natural", "kinds": ["natural"], "measure": "area_ha", "measure_name": "hectares",
-         "measure_by": "area", "title": "National nature parks", "label": "One of Ukraine's 20 largest national parks",
+         "measure_by": "area", "ranked": False, "measure_unit": "ha",
+         "kind_name": "National nature park", "title": "National nature parks",
+         "label": "One of Ukraine's 20 largest national parks",
          "text": "The 20 largest of Ukraine's national nature parks, by area in the state cadastre of 1 January 2025."},
         {"id": "monument", "tile": "monuments", "kind": "landmark", "kinds": ["landmark"], "measure": "sitelinks",
          "measure_name": "pages on Wikipedia and its sister sites", "measure_by": "how widely Wikipedia covers it",
+         "ranked": False, "kind_name": "Monument of national significance",
          "title": "Monuments of national significance", "label": "A monument of national significance",
          "text": f"The {PER_REGION} monuments of national significance in each region with the most pages about them on "
                  "Wikipedia and its sister projects. Soviet and Russian imperial military memorials are left out, and a "
                  "site another rule shows is passed over."},
         {"id": "university", "tile": "universities", "kind": "university", "kinds": ["university"], "measure": "entrants",
-         "measure_name": "full-time entrants", "measure_by": "full-time entrants", "title": "Universities",
+         "measure_name": "full-time entrants", "measure_by": "full-time entrants", "ranked": False,
+         "kind_name": "University", "title": "Universities",
          "label": "One of Ukraine's largest universities",
          "text": f"The {TOP_UNIVERSITIES} universities with the most full-time entrants in {ENTRANTS_YEAR}, and the "
                  "largest in each other region; there are no Ukrainian figures for Crimea and Sevastopol. Chernivtsi "
                  "University is shown as the World Heritage residence that is its main building."},
-        {"id": "landmark", "tile": "landmarks", "kind": "landmark", "kinds": ["landmark"], "curated": True, "title": "Landmarks",
-         "label": "Hand-picked by this project",
-         "text": "Hand-picked by this project: famous places that none of the rules above includes."},
+        {"id": "landmark", "tile": "landmarks", "kind": "landmark", "kinds": ["landmark"], "curated": True,
+         "ranked": False, "kind_name": "Landmark", "title": "Landmarks", "label": "A famous place",
+         "text": "Famous places that none of the rules above includes, chosen by hand."},
     ]
