@@ -186,6 +186,31 @@ const ICONS = {
       fill("M8.6 11.6C7.2 9 7.4 6.4 8.4 5L9.8 5.6C9 7.4 9.2 9.4 10.4 11.2Z", "dark"),
       fill(poly(8.4, 4.6, 2.6, 7.4, 8.4, 6.2), "red"), fill(circ(9.2, 5.2, 1.5), "dark"), fill(circ(9, 5, 0.5), "gold-light", { ink: 0 }),
     ] },
+    // the moose (elk) of the Polissia forests and bogs: humped shoulders, a long muzzle, a dewlap, palmate antlers
+    moose: { label: "Moose", shapes: () => [
+      fill("M18.2 7.8C16.6 7.6 15.2 6.4 14.6 4.4L15.8 5.2 15.8 3.6 16.8 5 17.2 3.4C17.8 5 18.6 6.4 18.8 7.6Z", "straw-light", { ink: 0.8 }),
+      fill("M19.2 7.6C19.6 5.8 20.8 4.4 22.4 3.8L22.2 5.2 23.6 4.8 23 6.4C22.2 7.2 21 7.8 19.8 8Z", "straw-light", { ink: 0.8 }),
+      fill("M2.6 12.6C2.6 10.4 4.2 9.4 6.6 9.4C8.4 7.6 11.6 7.2 14 8L16.4 7.6C17.6 7.4 18.6 7.8 19.4 8.6L22.4 11C22.8 11.6 22.4 12.4 21.6 12.4L19.8 12.2L18.6 13.4L18.4 21.6H16.6L16.2 15.8C13.6 16.4 10.2 16.4 7.8 15.8L7.4 21.6H5.6L5.4 15.2C3.6 14.6 2.6 13.8 2.6 12.6Z", "hide-dark", { shade: "round" }),
+      fill("M18.8 12.8L19.2 15.2 18 14.2Z", "hide-deep", { ink: 0.6 }), eye(19.4, 9.8, 0.55),
+    ] },
+    // the great bustard of the southern steppe: a heavy ground bird, grey head and neck, barred rufous back, white belly
+    bustard: { label: "Great bustard", shapes: () => [
+      lines("M10.6 17.2L10 22M13.4 17.2L13.8 22", "sand-deep", 1, { wu: 1 }),
+      fill("M3 12.4C3.6 10.2 6 8.8 9.4 8.8C11.6 8.8 13.4 9.4 14.6 10.4L16 7.4C16.2 5.4 17.4 3.8 19 3.8C20.2 3.8 21 4.6 21.2 5.6L22.8 6.4 21 6.8C20.6 7.8 19.8 8.6 19 9.4L18.4 12.4C17.8 15.6 15.2 17.6 11.6 17.6C7.6 17.6 4.6 16 3 12.4Z", "plaster", { shade: "round" }),
+      fill("M16 7.4C16.2 5.4 17.4 3.8 19 3.8C20.2 3.8 21 4.6 21.2 5.6L22.8 6.4 21 6.8C20.6 7.8 19.8 8.6 19 9.4L18.4 12 15 10.6Z", "rock-light", { ink: 0 }),
+      fill("M7 15.6C9.6 17 13.6 17.2 16.4 15.4C15 17 13.4 17.6 11.6 17.6C9.8 17.6 8.2 17 7 15.6Z", "wall", { ink: 0 }),
+      lines("M6 11.2L8 10.4M8.6 12.4L10.6 11.4M11.4 13.2L13.4 12.2", "wood-dark", 1, { wu: 0.7 }), eye(19.4, 5.6, 0.5),
+    ] },
+    // the common crane: tall and grey, a black and white neck, a red crown and a bushy tail
+    crane: { label: "Common crane", shapes: () => [
+      lines("M11.6 16L11 22.4M13.4 16L14.2 22.4", "dark", 1, { wu: 0.9 }),
+      fill("M6 13.4C6 10.6 8.6 9.2 11.8 9.4C14.4 9.6 16 11 16.4 12.6L15.6 15.4C13.6 16.6 9.8 16.6 7.4 15.8C6.6 15.4 6 14.6 6 13.4Z", "rock-light", { shade: "round" }),
+      fill("M5.2 13.6C4.4 15.2 4.8 17 6.2 18C6.6 16.6 7.4 15.8 8.4 15.4Z", "slate", { ink: 0.6 }),
+      fill("M14.4 10.2C15.6 7.6 16 5.2 15.6 3.6L17.2 3.4C17.8 5.6 17.2 8.4 16.2 11Z", "dark"),
+      lines("M15.9 6.6Q16.4 8.2 15.6 9.8", "wall", 1, { wu: 0.8 }),
+      fill(circ(16.6, 3.6, 1.5), "dark"), fill(circ(16.8, 2.9, 0.7), "red", { ink: 0 }),
+      fill(poly(17.8, 3.2, 21.8, 4.4, 17.8, 4.2), "rock-dark"), fill(circ(17, 3.7, 0.4), "gold-light", { ink: 0 }),
+    ] },
     dolphin: { label: "Dolphin", shapes: () => [
       lines("M2 21.4Q5 19.8 8 21.4Q11 23 14 21.4Q17 19.8 20 21.4", "water", 1, { wu: 1.2 }),
       fill("M3 18.5L4.6 15.6C5.4 11.4 9.6 7.6 15 7.6C15.6 6.4 16.8 5.4 18 5.4L17.6 8C19.6 8.8 21.2 10.4 21.8 12.2L23.2 13 21.6 13.6C21 12.8 19.8 12.6 18.6 13C16 14.6 12 14.8 9.4 14.2L10.4 16.6 7.6 14.4C6.6 14.8 5.6 15.4 5.2 16.2L6 18.8 4.6 17.4Z", "slate-light", { shade: "round" }),
