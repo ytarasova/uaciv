@@ -3,7 +3,7 @@
 // or on each other.
 //
 //   createModel(w) → model; model.setData(name, data) (re-runs the placement); model.version (bumps on change)
-//   model fields: net, metro (prepareMetro), ports, airports, installations, ranges (cell sets), parks (cell sets), wonders, routes, data
+//   model fields: net, metro (prepareMetro), ports, airports, installations, ranges (cell sets), parks (cell sets), wonders, routes, animals, data
 //   each site item: {kind, data, cell, x, y (km, where it is drawn), size(Rpx) → css px, minRpx, prio}
 //   visibleSites(model, layerId, Rpx) → items drawn at this zoom (decluttered, cached per zoom bucket)
 //   wonderMotif(wonder) → the sprite motif for a wonders.json row (WONDER_MOTIF_BY_ID, else a generic one by kind)
@@ -84,6 +84,11 @@ export const SITE_RULES = {
     minRpx: (f) => (f.tier === "major" ? 8 : f.tier === "base" ? 22 : 40),
     size: (tier, Rpx) => clamp(Rpx * (tier === "major" ? 1.0 : tier === "base" ? 0.8 : 0.62), 12, tier === "major" ? 66 : 52),
   },
+  // a region's signature animal (animals.json): one per region, so it can show from the country view
+  animal: {
+    minRpx: () => 3,
+    size: (Rpx) => clamp(Rpx * 1.3, 21, 52),
+  },
   wonder: {
     minRpx: () => 2.4,
     size: (rank, Rpx) => clamp(Rpx * 1.3, rank <= 5 ? 15 : 13, 88),
@@ -93,7 +98,7 @@ export const SITE_RULES = {
 export function createModel(w) {
   const m = {
     w, version: 0, data: {},
-    net: null, metro: [], ports: [], airports: [], hubs: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
+    net: null, metro: [], ports: [], airports: [], hubs: [], installations: [], ranges: [], parks: [], wonders: [], routes: [], animals: [],
     rangeById: new Map(),
     _vis: new Map(),
   };
@@ -125,6 +130,11 @@ export function createModel(w) {
       }));
       m.parks = (data?.wonders || []).filter((x) => x.kind === "natural" && Array.isArray(x.cells) && x.cells.length > 1)
         .map((x) => ({ wonder: x, ...prepareCellSet(w, x.cells) }));
+    } else if (name === "animals") {
+      // the hex is the pipeline's pick of suitable land in the region (never a record's place); slots as for any site
+      m.animals = Object.entries(data?.regions || {}).map(([abbr, a]) => ({ ...a, abbr })).filter(okCell(w)).map((a, k) => ({
+        kind: "animal", data: a, cell: a.cell, prio: 100 + k, minRpx: SITE_RULES.animal.minRpx(), pref: 270,
+      }));
     } else if (name === "trade") {
       // An edition can keep every arc on one side (manifest view.trade_arcs_one_side; Canada's curve north, over Canada).
       m.routes = data ? prepareRoutes(w, data, { oneSide: !!VIEW.trade_arcs_one_side }) : [];
@@ -234,7 +244,7 @@ function chooseCell(m, it, blocked, load) {
 function place(m) {
   const { grid } = m.w;
   const R = grid.R;
-  const all = [...m.wonders, ...m.installations, ...m.ports, ...m.airports].sort((a, b) => a.prio - b.prio);
+  const all = [...m.animals, ...m.wonders, ...m.installations, ...m.ports, ...m.airports].sort((a, b) => a.prio - b.prio);
   const res = m.w.resources?.byCell;
   const blocked = blockedCells(m.w);
   const load = new Map(); // drawCell → sites so far
@@ -279,6 +289,7 @@ export function siteSize(it, Rpx) {
   if (it.kind === "port") return k * SITE_RULES.port.size(it.tier, Rpx);
   if (it.kind === "airport") return k * SITE_RULES.airport.size(it.tier, Rpx);
   if (it.kind === "fort") return k * SITE_RULES.fort.size(it.tier, Rpx);
+  if (it.kind === "animal") return k * SITE_RULES.animal.size(Rpx);
   return k * SITE_RULES.wonder.size(it.data.rank || 99, Rpx);
 }
 

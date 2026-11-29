@@ -118,7 +118,7 @@
   "layers.toggle.roads": "Main roads from OpenStreetMap, 1 January 2022",
   "layers.toggle.rail": "Main rail lines and the metros from OpenStreetMap, 1 January 2022",
   "layers.toggle.hubs": "Seaports by 2021 cargo (USPA) and airports by 2021 passengers (CFTS)",
-  "layers.toggle.wonders": "World Heritage and Tentative List sites, reserves, national parks, monuments, universities and landmarks",
+  "layers.toggle.wonders": "World Heritage and Tentative List sites, reserves, national parks, Ramsar wetlands, monuments, universities and landmarks",
   "layers.toggle.military": "Not built for Ukraine: no open list of bases was used, so this switch draws nothing",
   "layers.toggle.trade": "Not built for Ukraine: no open freight flows between oblasts were found, so this switch draws nothing",
   "layers.airport_source": "Passengers in 2021 (CFTS); boardings are half of them, an estimate. Size classes are by passengers: large 5 million or more, medium 1 million, small 100,000.",
@@ -301,5 +301,8 @@
   },
   "terms.gdp": "GRP",
   "almanac.figures_heading": "How the figures are counted",
-  "credits": "UACiv is a fork of <a href=\"https://github.com/earthciv/earthciv\" target=\"_blank\">EarthCiv</a> (MIT), which grew from <a href=\"https://karpathy.ai/usaciv\" target=\"_blank\">usaciv</a> by Andrej Karpathy. Source: <a href=\"https://github.com/ytarasova/uaciv\" target=\"_blank\">github.com/ytarasova/uaciv</a>."
+  "credits": "UACiv is a fork of <a href=\"https://github.com/earthciv/earthciv\" target=\"_blank\">EarthCiv</a> (MIT), which grew from <a href=\"https://karpathy.ai/usaciv\" target=\"_blank\">usaciv</a> by Andrej Karpathy. Source: <a href=\"https://github.com/ytarasova/uaciv\" target=\"_blank\">github.com/ytarasova/uaciv</a>.",
+  "layers.toggle.wildlife": "Each oblast's signature animal",
+  "wildlife.red_data_book": "Red Data Book of Ukraine",
+  "advisor.land.wildlife_kicker": "A signature animal for each oblast"
 }

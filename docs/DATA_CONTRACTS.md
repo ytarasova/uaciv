@@ -361,7 +361,7 @@ a `check(web_dir)` (see Pipeline conventions). Shared rules:
   or a `suppressed` count).
 * Rules that pick things (districts, wonders, routes) are published inside the file as text (`rule` / `rules`) so the UI
   and the Almanac can quote them.
-* **Loading** (browser): `infrastructure`, `military`, `wonders`, `trade`, `culture` load eagerly right after the first
+* **Loading** (browser): `infrastructure`, `military`, `wonders`, `trade`, `culture`, `animals` load eagerly right after the first
   frame (keep each **under ~300 kB**); `citizens`, `districts`, `disasters` load on demand with `app.loadData(name)`.
 
 ### citizens.json (lazy)
@@ -813,6 +813,46 @@ Regional culture section are not shown. Built for Ukraine by `pipeline/ukraine_c
 * Text pack keys: `culture.title` ("Culture"), `culture.region_title` ("Culture of {region}"), `culture.national`
   ("Across the country"; Ukraine: "Across Ukraine").
 
+### animals.json (eager)
+
+One signature animal per region. Any edition may ship it; without it (not in `edition.json` `files`) the map's Wildlife
+switch, the region panel's Wildlife section and the Land advisor's Wildlife section are not shown. Built for Ukraine by
+`pipeline/ukraine_wildlife.py` (docs/UKRAINE.md, "Wildlife"). About 10 kB.
+
+```jsonc
+{
+  "version": 1,
+  "vintage": "GBIF.org records from 1990 to 2021, retrieved 28 November 2026; …",
+  "sources": ["gbif_occurrences", "gbif_redbook"],          // sources.json ids
+  "credit": "GBIF.org occurrence data, CC0/CC BY datasets",  // printed under every animal
+  "rule": "The animal most typical of the oblast, by open records 1990-2021: …",  // for visitors
+  "placement": "Shown for the oblast, not at a site: …",     // where the icon stands, printed with every animal
+  "years": [1990, 2021], "min_records": 10,
+  "regions": {                                               // keyed by the region's abbr (world.json states)
+    "IVF": {
+      "species": "Ursus arctos", "name": "Brown bear",
+      "icon": "brown_bear",                                  // the art kit's iconFor("animal", icon)
+      "gbif_key": 2433433, "records": 503,                   // usable records in the region in `years`
+      "share": 0.615,                                        // the region's share of the species' records in the country
+      "specialisation": 13.0,                                // that share ÷ the region's share of all shortlisted records
+      "text": "Europe's largest land predator, …",           // one line, the project's own words
+      "red_data_book": true, "sensitive": true, "sensitive_why": "listed in the Red Data Book of Ukraine",
+      "cell": 5614, "x": 512.3, "y": 640.0,                  // the hex the icon stands on: its centre, never a record's place
+      "credit": "GBIF.org occurrence data, CC0/CC BY datasets"
+    }
+  }
+}
+```
+
+* No occurrence, coordinate or date finer than the region is ever in the file: `cell` is a hex of suitable land cover in
+  the region, chosen from the map's own land cover, and `x`, `y` are its centre.
+* Text pack keys: `wildlife.title` ("Wildlife"), `wildlife.signature` ("Signature animal"), `wildlife.records`
+  ("{n} records, {from}–{to}"), `wildlife.red_data_book` ("Red Data Book"; Ukraine: "Red Data Book of Ukraine"),
+  `wildlife.sensitive` ("Sensitive: {why}"), `layers.animal_signature`, `advisor.land.wildlife_kicker` and
+  `advisor.land.wildlife_bar`.
+* `sources.json` may give a source a `datasets` list (`key`, `title`, `publisher`, `license`, `records`, `doi`): the
+  datasets behind aggregated counts, such as GBIF's.
+
 ### disasters.json (lazy)
 
 Built by `pipeline/build/disasters.py` from the sources `fema_declarations` (`pipeline/sources/openfema.py`) and
@@ -868,7 +908,7 @@ print it.
 Further optional fields, any edition may use (the Ukrainian edition does):
 
 * `kind: "habitat"`: a biosphere reserve or other wildlife habitat, drawn on a teal plinth (`sites.js` `WONDER_KINDS`)
-  and listed by the Culture advisor as "Biosphere reserves". A rule allowing it lists it in `kinds`.
+  and listed by the Culture advisor as "Habitats". A rule allowing it lists it in `kinds`.
 * `rules[].measure_by`: the words after "#N by" in the tooltip when `measure_name` alone reads badly ("#3 by area",
   then "41,000 hectares").
 * `metrics.submitted`: the year a Tentative List entry was submitted, printed for a `listed` rule as "submitted 2007"
@@ -877,6 +917,10 @@ Further optional fields, any edition may use (the Ukrainian edition does):
   `rules[].tile`: the word for the rule in the Wonders tile ("54 monuments"). When any rule has a `tile`, the tile
   lists only the rules that have one.
 * `metrics.qid`: the wonder's Wikidata item; `metrics.region_rank`: a monument's rank within its region.
+* `rules[].kind_name`: the tooltip's word for the rule's wonders, in place of the kind's ("Ramsar wetland" rather than
+  "Biosphere reserve").
+* `metrics.ramsar`: Ramsar wetlands that lie in this wonder's reserve or park (`[{id, name, area_ha}]`), named in its
+  tooltip instead of shown as wonders of their own.
 
 ## sources.json
 

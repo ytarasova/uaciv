@@ -3,7 +3,7 @@
 A Ukraine edition of EarthCiv: Ukraine within its internationally recognised borders, its 24 oblasts, the Autonomous
 Republic of Crimea and the two cities with the status of a region (Kyiv and Sevastopol), their 136 raions and 183
 cities and towns, as they were before the full-scale invasion: population on 1 January 2022, the economy in 2021. Built
-by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py`, `ukraine_layers.py`, `ukraine_cityview.py` and `ukraine_culture.py`) into
+by `pipeline/ukraine.py` (with `ukraine_economy.py`, `ukraine_resources.py`, `ukraine_layers.py`, `ukraine_cityview.py`, `ukraine_culture.py` and `ukraine_wildlife.py`) into
 `web/data/ua/`. This fork opens on it by default (`web/data/editions.json` `"default": "ua"`).
 
 Run `uv run python -m pipeline serve` from the project root and open
@@ -157,6 +157,33 @@ sites; zoom in for every site, up to three per hex. Hover a marker for its name,
 Energy & Resources advisor to filter by type (Power plants, Hydro, Wind & solar, Steel works, Gas fields, Mines, Farm
 products), rank the sites and read "Read with care". A farm marker stands for its whole oblast, not one farm.
 
+**Wildlife (28 November 2026).** Wetlands and a signature animal for every region:
+
+* **Ramsar wetlands**: the 25 largest of Ukraine's 50 Wetlands of International Importance, by official area, from the
+  Ramsar Sites Information Service. 10 of them lie inside the OpenStreetMap boundary of a reserve or park the map
+  already shows (Tendrivska Bay in the Black Sea reserve, the Kyliiske Mouth in the Danube reserve, four Polissia
+  mires in the Rivne reserve …): they are named in that wonder's tooltip. The other 15 are new habitat wonders, each
+  described from its own Ramsar summary, from the Eastern Syvash (165,000 ha) and Karkinitska Bay in Crimea and
+  Kherson to the Azov spits, the Dniester delta and the Polissia floodplains. Only points, names and areas are used:
+  the service states no licence, so no Ramsar boundary is shipped.
+* **Signature animals**: each of the 27 regions shows the animal most typical of it, by open records 1990-2021: of
+  18 shortlisted species, the one whose openly licensed GBIF records are most concentrated in the region compared
+  with the country (with at least 10 records there). The brown bear in Ivano-Frankivsk, the lynx in Zakarpattia,
+  Przewalski's horse in Kyiv Oblast, the moose in Zhytomyr and Rivne, the common crane in Volyn, Poltava,
+  Dnipropetrovsk and Kirovohrad, the great bustard in Donetsk, Zaporizhzhia and Mykolaiv, the steppe marmot in
+  Kharkiv and Luhansk, the Dalmatian pelican in Odesa, the great white pelican in Kherson, the harbour porpoise in
+  Crimea, the common dolphin in Sevastopol, the sterlet in Chernihiv, Sumy and Chernivtsi, the grey wolf in Cherkasy
+  and the black stork in Lviv, Ternopil, Khmelnytskyi, Vinnytsia and Kyiv. The icon stands on suitable land in the
+  region, never where an animal was recorded.
+* Turn on **Wildlife** in the Map menu (on by default) for the icons; hover one for the animal, its records and its
+  Red Data Book status. Click a region for its "Signature animal" line, or open the Land advisor's Wildlife section to
+  compare regions and fly to one.
+
+Engine: an optional `animals.json` any edition may ship (`docs/DATA_CONTRACTS.md`), drawn as its own map layer with a
+Wildlife switch, a Wildlife section in the region panel and the Land advisor; a wonder rule's own `kind_name` for its
+tooltip, a wonder's `metrics.ramsar`, and the Culture advisor's kind "Habitats" (biosphere reserves and Ramsar
+wetlands). New kit icons: the **black stork**, the **moose**, the **great bustard** and the **common crane**.
+
 ## Rules
 
 These are the owner's rules; `tests/test_ukraine_edition.py` has one test class for each.
@@ -220,6 +247,9 @@ These are the owner's rules; `tests/test_ukraine_edition.py` has one test class 
 | [Ministry of Culture and Strategic Communications: State Register of Immovable Monuments, national significance](https://mincult.gov.ua/kulturna-spadshchyna/derzhavnyy-reiestr-nerukhomykh-pam-iatok-ukrainy/) | Regional lists of 2023-2026 | CC BY 4.0 | The designation of the monument wonders |
 | [Ministry of Education and Science (EDEBO), via data.gov.ua: Admissions to higher education by specialty](https://data.gov.ua/dataset/caa6a9a2-16b9-491d-8a49-6fa64ef770ed) | 2019 admissions | Creative Commons Attribution (data.gov.ua) | University wonders |
 | [Ministry of Culture of Ukraine: National List of Intangible Cultural Heritage Elements of Ukraine](https://mincult.gov.ua/kulturna-spadshchyna/natsionalnyy-perelik-elementiv-nematerialnoi-kulturnoi-spadshchyny-ukrainy/) | Consolidated list, order of 25 September 2026 | CC BY 4.0 | Culture: the 129 elements and their regions |
+| [Ramsar Convention Secretariat: Ramsar Sites Information Service](https://rsis.ramsar.org/), site centroids (WFS) | Date retrieved (in the Almanac) | Not stated (site points and facts only) | Ramsar wetland wonders: point, name and area only |
+| [GBIF.org: occurrence counts](https://www.gbif.org/), from datasets under CC0 1.0 or CC BY 4.0 (each listed in the Almanac) | Records 1990-2021, date retrieved | CC0 1.0 and CC BY 4.0 datasets only | Signature animals and their record counts |
+| [GBIF.org: List of animal species included into the Red Data Book of Ukraine](https://www.gbif.org/dataset/bca0cf23-b459-4164-a552-9b90825ee255) | Checklist of 9 March 2023 | CC0 1.0 | Red Data Book status of the animals |
 | [UNESCO: Intangible Cultural Heritage elements of Ukraine](https://ich.unesco.org/en/state/ukraine-UA), via data.unesco.org (dataset ich001) | Date retrieved (in the Almanac) | CC BY-SA 4.0 | Culture: the 7 elements on UNESCO's lists, their titles and years |
 | Regional picks, each citing its page (Ukrainian and English Wikipedia, Dzerkalo Tyzhnia, UNIAN, Ukrainer) | As each page states | Facts cited from each page, text written by this project | Culture of Kherson, Sevastopol, Khmelnytskyi and Kirovohrad |
 
@@ -649,6 +679,74 @@ Zakarpattia border, is Ivano-Frankivsk's. Names are this project's English in th
 `place`, nudged off city tiles), and zoomed out the lower `rank` of each rule wins a crowded spot, so the first of each
 list shows first. Kyiv holds 11 wonders; at the oblast view a few of them show, the rest from the city view in.
 
+## Wildlife (`wonders.json` rule `ramsar`, `animals.json`)
+
+Built by `pipeline/ukraine_wildlife.py`: `add_ramsar` from `ukraine_layers.write_layers`, `animals_doc` from
+`ukraine.build`. Inputs are fetched with the client name `UACiv-pipeline/1.0` over HTTPS and pinned under
+`data/raw/ukraine/` (`manifest.json` logs each file's URL, date and SHA-256).
+
+**Ramsar wetlands** (rule `ramsar`, kind `habitat`, after the national parks).
+
+1. The Ramsar Sites Information Service's WFS layer `features_centroid_published`, filtered to `iso3='UKR'`: all 50
+   Ukrainian sites, each a point with its Ramsar id, official name and area. Crimea's sites (the Syvash,
+   Karkinitska Bay, Cape Opuk, Kazantyp, Karadag) are Ukraine's, as the service lists them. The service states no
+   licence (its capabilities say only "AccessConstraints: NONE", which is not a licence), so the map uses each site's
+   point, name and area as facts with the credit "Ramsar Sites Information Service": no Ramsar boundary is shipped,
+   and the boundary layer (`features_published`) is never fetched. Ask boundaries@ramsar.org before adding them.
+2. The 25 largest by official area (`RAMSAR_TOP`): all 50 would crowd the Carpathians with sites of a few hectares
+   (Black Bog 15 ha, Romania-Friendship Cave 0.13 ha), most of them inside the Carpathian reserve or a park already
+   shown.
+3. A wetland whose RSIS centroid lies inside the OpenStreetMap boundary (`boundary=protected_area`,
+   `leisure=nature_reserve` or `boundary=national_park` in the pinned 1 January 2022 extract) of a reserve or park
+   another rule shows is named on that wonder (`metrics.ramsar`, the tooltip's "Ramsar wetland: …") instead of drawn
+   twice. `SAME_SITE` names each pair with the boundary's OSM id, and the build checks the centroid is inside it:
+   Central Syvash (Azov-Syvash park), Tendrivska Bay (Black Sea reserve), the Kyliiske Mouth (Danube reserve), the
+   Dnipro delta (Lower Dnipro park), the Shatsk Lakes (Shatsk park), the Shagany-Alibei-Burnas lakes (Tuzly Lagoons)
+   and the Perebrody, Somyne, Syra Pohonia and Bile Lake mires (Rivne reserve). Near misses are wonders of their own:
+   Yahorlytska Bay (3 km outside the Black Sea reserve's boundary), the Prypiat floodplains (1.8 km outside
+   Prypiat-Stokhid), the Stokhid floodplains (17 km), Molochnyi Lyman (11 km outside the Azov park) and the northern
+   Dniester Lyman and Dniester-Turunchuk area (0.8 and 0.3 km outside the Lower Dniester park). 15 remain, ranked by
+   area; each has a name in the national transliteration, a motif (`coast` for bays, spits and lagoons, `delta` for
+   lakes, estuaries and floodplains) and a description written here from the facts of the site's own summary in the
+   Ramsar Sites Information Service (`https://rsis.ramsar.org/ris/<id>`, cited beside each entry of `RAMSAR`).
+
+**Signature animals** (`animals.json`).
+
+1. **The shortlist** (`SPECIES`): 18 species the art kit can draw: brown bear, lynx, wolf, European bison,
+   Przewalski's horse, moose, Dalmatian and great white pelican, steppe marmot, great bustard, black stork, common
+   crane, bottlenose and common dolphin, harbour porpoise, Russian sturgeon, beluga and sterlet. The moose, the great
+   bustard and the common crane were added (with new icons) so that no species holds most regions. The saker falcon
+   has no icon and is left out; the white stork is left out on purpose (a village bird found everywhere).
+2. **Usable records**, counted by GBIF's occurrence API (`COUNT_PARAMS`): licence CC0 1.0 or CC BY 4.0 only (CC BY-NC
+   and unlicensed records are dropped), with coordinates and no geospatial issue, recorded as present, from 1990 to
+   2021 (the pre-war baseline; records from 2022 on are thin for steppe and sea species). They are located by GBIF's
+   GADM regions (`gadmLevel0Gid=UKR`, `UKR.*`), never by the `country` code: about 2,300 records inside Crimea are
+   coded RU and are kept, Ukraine's internationally recognised borders apply (rule 1). Kyiv (`UKR.11_1`) and
+   Sevastopol (`UKR.20_1`) are GBIF regions of their own and get their own animal. Each request asks for facets
+   only (`limit=0`): no occurrence, no coordinate and no date is downloaded.
+3. **The rule** (`choose`), for visitors "the animal most typical of the oblast, by open records 1990-2021": among
+   the species with at least 10 usable records in the region (`MIN_RECORDS`), the highest specialisation,
+   (the species' records in the region / its records in Ukraine) ÷ (all shortlisted records in the region / all
+   shortlisted records in Ukraine); ties by records. Every region has a candidate. The result: black stork 5 regions,
+   common crane 4, great bustard 3, sterlet 3, moose 2, steppe marmot 2, and one each for the brown bear, lynx, grey
+   wolf, Przewalski's horse, both pelicans, the harbour porpoise and the common dolphin. A rare species with few
+   records can win where they cluster (the sterlet in Chernivtsi, 19 records, over the brown bear's 102): that is
+   what "most typical" means here, and the record count is shown beside every animal.
+4. **Sensitivity.** No occurrence point is ever shown or shipped. Every animal is shown for its region: the icon goes
+   on a hex of suitable land cover in the region (`HABITAT`: forest for the bear, lynx, wolf and bison, forest and
+   wetland for the black stork and the moose, grassland for Przewalski's horse, grassland and cropland for the marmot
+   and the bustard, wetland and water for the pelicans and the crane, the coast for dolphins and the porpoise, water
+   for the sturgeons), the best-scoring hex with its neighbours from the map's own Sentinel-2 cover, off city and
+   wonder hexes, never at a record's location. The visitor text says "shown for the oblast, not at a site". Species on
+   the Red Data Book of Ukraine (GBIF checklist bca0cf23-b459-4164-a552-9b90825ee255, CC0, 687 species: it has no
+   regions and no categories, so only "listed" is shown), sturgeons, cranes, bustards and colony-nesting birds
+   (pelicans) are marked `sensitive`; raptors are not on the shortlist.
+5. **Credits**: "GBIF.org occurrence data, CC0/CC BY datasets" under every animal; the Almanac's GBIF entry lists the
+   datasets behind the shown species' counts with their keys, titles, publishers, licences and record counts
+   (`sources.json` `datasets`, from GBIF's registry). GBIF filters by each record's own licence, so a dataset under a
+   stricter licence as a whole (iNaturalist's, CC BY-NC) adds only its CC0 and CC BY records, and says so. The Red
+   Data Book checklist and the Ramsar service are cited as their own sources.
+
 ## Left out, and why
 
 * **Substations, power lines, fuel depots, pipeline routes, military land, grain elevators and bridges as markers**:
@@ -667,8 +765,12 @@ list shows first. Kyiv holds 11 wonders; at the oblast view a few of them show, 
   for them, and military land is never read); job counts for ports and airports (SSSU publishes transport as a whole).
 * **Visitor numbers for parks and reserves**: none are open for 2019-2021, so parks and reserves rank by area.
   Polygons of the reserves and parks: the cadastre has none, and WDPA is not usable; the wonders are points.
-* **Ramsar wetlands and Emerald sites**: the Ramsar service states no licence for its data, and the Emerald Network's
-  licence (Council of Europe) could not be confirmed.
+* **Ramsar boundaries and Emerald sites**: the Ramsar service states no licence for its data, so only its site points,
+  names and areas are used and no Ramsar boundary is shipped; the Emerald Network's licence (Council of Europe) could
+  not be confirmed.
+* **Occurrence points**: GBIF records are never shown or shipped, not even generalised: only counts by region are
+  fetched (see "Wildlife"). BirdLife's bird areas, the Key Biodiversity Areas and IUCN range maps forbid
+  redistribution.
 * **Ethnicity, language and religion lenses**: not in this first version.
 * **Crimean towns**: see "Cities".
 * **Household income, poverty, rent, home value**: not published by region as open data; the fields are null.

@@ -758,6 +758,9 @@ button, select, input, a, label, [role="button"], [role="tab"], [role="option"] 
 .cu-badge.cu-unesco { border-color: #4a86d6; color: #9cc3f5; }
 .cu-badge.cu-selected { border-style: dashed; color: var(--ink-dim); }
 a.cu-badge:hover, a.cu-badge:focus-visible { background: rgba(201, 164, 92, 0.18); }
+.cu-badge.wl-rdb { border-color: #c25b5b; color: #f0a3a3; }
+.cu-badge.wl-sens { border-style: dashed; color: var(--ink-dim); }
+.cu-note { margin: 4px 0 0; font-size: 11px; }
 .cu-national { font-size: 11.5px; color: var(--ink-dim); margin: 6px 0 4px; line-height: 1.8; }
 .cu-nat-h { color: var(--ink); }
 .cu-chip { display: inline-flex; align-items: center; gap: 3px; margin-right: 6px; white-space: nowrap; }

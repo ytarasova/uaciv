@@ -6,12 +6,17 @@ import { createTable } from "../core/table.js";
 import { section, tiles, segmented, lensButton, editionSources, topBy, frameBtn } from "../core/view.js";
 import { LAND_KEYS, LAND_LABEL, LAND_COLOR, rowsHighlight } from "../core/data.js";
 import { NATION, TERMS, defaults, hasText, rich, txt } from "../../../app/text.js";
+import { declares } from "../../../app/edition.js";
+import { kitIconSVG } from "../../../render/art/kit-icons.js";
+import { animalOf, recordsText } from "../../../ui/wildlife.js";
 
 defaults({
   "advisor.land.farmland_sub": "crops + pasture",
   "advisor.land.cover_note": "Share of the land in each cover type, averaged over every hex. Hover a type to light up the hexes where it is the largest cover; click to keep them lit.",
   "advisor.land.regions_title": "The regions' make-up",
   "advisor.land.regions_note": "Each region's land by cover type. Sort by any cover; hover one to outline it, click to open it.",
+  "advisor.land.wildlife_kicker": "A signature animal for each region",
+  "advisor.land.wildlife_bar": "The bar is the share of the species' records in the country that the region holds. Hover a region to outline it, click to open it.",
 });
 
 // NRCan's land cover has no pasture class (its cropland includes hay and pasture), so the Canadian edition drops it.
@@ -149,6 +154,25 @@ export function mount(ctx) {
     });
   }
   drawShape();
+
+  // --- wildlife (animals.json, only where the edition ships it) ---------------------------------------------------
+  if (declares("animals")) {
+    const wBody = section(el, { title: txt("wildlife.title"), kicker: txt("advisor.land.wildlife_kicker") });
+    Promise.resolve(app.loadData("animals")).then((doc) => {
+      if (!doc?.regions) { wBody.closest("section")?.remove(); return; }
+      wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">${esc(doc.rule || "")} ${esc(doc.placement || "")}</p>`);
+      const host = document.createElement("div");
+      wBody.appendChild(host);
+      const list = states.rows.map((r) => ({ r, a: animalOf(doc, r.v.abbr || r.key) })).filter((x) => x.a).sort((p, q) => q.a.share - p.a.share || p.r.name.localeCompare(q.r.name));
+      barList(host, {
+        compact: true, ariaLabel: txt("wildlife.title"), max: 1,
+        rows: list.map(({ r, a }) => ({ key: r.key, label: r.name, sub: a.name, icon: kitIconSVG("animal", a.icon, { size: 20 }), value: a.share, text: recordsText(doc, a), color: "#3fb39b", row: r })),
+        onHover: (x) => link.hover(x ? rowsHighlight(states, [x.row]) : null),
+        onClick: (x) => states.focus(x.row),
+      });
+      wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">${esc(txt("advisor.land.wildlife_bar"))} ${esc(doc.credit || "")}.</p>`);
+    }, () => wBody.closest("section")?.remove());
+  }
 
   // --- who works the land ---------------------------------------------------------------------------------------
   const food = app.data.nation.yields?.find((y) => y.key === "food");

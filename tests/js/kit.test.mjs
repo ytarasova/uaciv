@@ -101,7 +101,7 @@ test("paths: the SVG subset parses, bounds cover the points, and arcs become SVG
 test("every icon kind listed for the next data files has art, inside its box, in palette colours", () => {
   const want = {
     resource: ["wheat", "sunflower", "maize", "sugar_beet", "cattle", "pigs", "poultry", "iron_ore", "manganese", "coal", "gas", "oil", "salt", "titanium", "uranium", "amber", "steel"],
-    animal: ["brown_bear", "lynx", "wolf", "bison", "przewalski_horse", "pelican", "steppe_marmot", "stork", "dolphin", "sturgeon"],
+    animal: ["brown_bear", "lynx", "wolf", "bison", "przewalski_horse", "pelican", "steppe_marmot", "stork", "black_stork", "moose", "bustard", "crane", "dolphin", "sturgeon"],
     person: ["writer", "artist", "musician", "scientist", "engineer", "general", "statesman", "merchant", "prophet", "athlete"],
     culture: ["dish", "craft", "music", "rite", "festival"],
   };

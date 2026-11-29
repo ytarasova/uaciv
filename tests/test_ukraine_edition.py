@@ -537,7 +537,7 @@ class WonderTooltipTest(unittest.TestCase):
                 self.assertNotRegex(t, r"(?i)wikidata|unesco id|pipeline|hex", "a description is about the site")
 
 class WonderRulesTest(unittest.TestCase):
-    """The seven wonder rules (docs/UKRAINE.md, "Wonders"): counts, one site per wonder, the owner's review."""
+    """The eight wonder rules (docs/UKRAINE.md, "Wonders"): counts, one site per wonder, the owner's review."""
 
     COUNTS = {"world_heritage": 8, "tentative": 16, "strict_reserve": 23, "national_park": 20, "university": 30}
     KAMIANETS_CASTLE = "Q2375603"
@@ -552,7 +552,8 @@ class WonderRulesTest(unittest.TestCase):
 
     def test_counts_per_rule(self):
         self.assertEqual([r["id"] for r in self.doc["rules"]], ["world_heritage", "tentative", "strict_reserve",
-                                                               "national_park", "monument", "university", "landmark"])
+                                                               "national_park", "ramsar", "monument", "university",
+                                                               "landmark"])
         for rule, n in self.COUNTS.items():
             self.assertEqual(len(self.by_rule(rule)), n, rule)
         tentative = [i for w in self.by_rule("tentative") for i in w["metrics"].get("unesco_ids", [w["metrics"]["unesco_id"]])]
@@ -562,7 +563,7 @@ class WonderRulesTest(unittest.TestCase):
         self.assertLessEqual(len(self.by_rule("landmark")), 12)
         self.assertTrue(all(w["curated"] for w in self.by_rule("landmark")))
         self.assertFalse(any(w["curated"] for w in self.wonders if w["rule"] != "landmark"))
-        self.assertTrue(140 <= len(self.wonders) <= 170, len(self.wonders))
+        self.assertTrue(150 <= len(self.wonders) <= 185, len(self.wonders))
 
     def test_two_monuments_per_region(self):
         from collections import Counter

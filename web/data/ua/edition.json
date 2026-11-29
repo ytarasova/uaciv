@@ -62,7 +62,8 @@
     "wonders",
     "districts",
     "citizens",
-    "culture"
+    "culture",
+    "animals"
   ],
   "text": "text.json",
   "view": {

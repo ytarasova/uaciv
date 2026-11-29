@@ -19,7 +19,7 @@ from datetime import date
 import numpy as np
 
 from .build.infrastructure import hex_distance, hex_walk, links_of, sample_cells
-from . import ukraine_wonders
+from . import ukraine_wildlife, ukraine_wonders
 from .malaysia_layers import EARTH, OURAIRPORTS_URL, RAIL_MAIN_SCALERANK, Places, dbf_rows, shp_lines
 
 HUBS = {"L": "5 million passengers or more in 2021", "M": "1 to 5 million passengers", "S": "100,000 to 1 million passengers",
@@ -548,7 +548,7 @@ def infrastructure_doc(source_dir, grid, xy, owners, water, crimea, places, wher
 
 
 def write_layers(write, source_dir, grid, xy, owners, water, states, county, counties, places, inside):
-    """Build and write infrastructure.json and wonders.json."""
+    """Build and write infrastructure.json and wonders.json (with the Ramsar wetlands)."""
     where = Places(grid, xy, owners, states, county, counties, places)
     crimea = {k for k, s in enumerate(states) if s["abbr"] in ("CRI", "SEV")}
     write("infrastructure", infrastructure_doc(source_dir, grid, xy, owners, water, crimea, places, where, inside))
@@ -556,4 +556,5 @@ def write_layers(write, source_dir, grid, xy, owners, water, states, county, cou
         k = inside([lon], [lat])[0]
         return states[k]["abbr"] if k >= 0 else None
 
-    write("wonders", ukraine_wonders.wonders_doc(source_dir, where, region_of))
+    write("wonders", ukraine_wildlife.add_ramsar(ukraine_wonders.wonders_doc(source_dir, where, region_of), source_dir,
+                                                 where, region_of))
