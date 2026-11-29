@@ -363,6 +363,8 @@ HAND_EXCLUDED = {
                "'spy' and 'diplomat')",  # Anatoli Yatskov
     "Q1990775": "Soviet nomenklatura: deputy People's Commissar for Military and Naval Affairs (by hand)",  # Sklyansky
     "Q366790": "Soviet nomenklatura: chairman of the Petrograd Cheka (by hand)",  # Moisei Uritsky
+    "Q294234": "Soviet nomenklatura: Deputy Chairman of the Supreme Soviet of the USSR (owner's review: Wikidata has no "
+               "office statement for it)",
     "Q12104870": "sided with Russia: a Verkhovna Rada member who went over to Russia after 2014 (owner's review)",
 }
 

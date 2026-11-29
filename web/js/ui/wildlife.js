@@ -29,7 +29,8 @@ export function badges(a) {
   return out.join(" ");
 }
 
-/** A region's panel block: "Signature animal: …", its line, its records and where the icon stands. */
+/** A region's panel block: "Signature animal: …", its line and its records. The placement note and the credit are
+ * said once, in the Land advisor and the Almanac. */
 export function animalHtml(doc, abbr) {
   const a = animalOf(doc, abbr);
   if (!a) return "";
@@ -37,6 +38,6 @@ export function animalHtml(doc, abbr) {
     <span class="cu-ico">${kitIconSVG("animal", a.icon, { size: 26, title: a.name })}</span>
     <span class="cu-body"><b class="cu-name">${esc(txt("wildlife.signature"))}: ${esc(a.name)}</b> <i class="muted">${esc(a.species)}</i> ${badges(a)}
       <span class="cu-text">${esc(a.text)}</span>
-      <span class="cu-text muted">${esc(recordsText(doc, a))} · ${esc(doc.credit || "")}</span></span>
-  </li></ul><p class="muted cu-note">${esc(doc.placement || "")}</p>`;
+      <span class="cu-text muted">${esc(recordsText(doc, a))}</span></span>
+  </li></ul>`;
 }
