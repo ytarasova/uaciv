@@ -514,9 +514,17 @@ def works_details(source_dir, ids):
 
 
 def work_year(d):
-    found = [int(m.group(1)) for k in ("P577", "P571", "P575", "P585", "P580") for v in d.get(k, [])
-             if (m := re.match(r"(\d{3,4})-", v.lstrip("+")))]
-    return min(found) if found else None
+    """The year of publication, else of discovery, inception, the point in time or the start (the first one given)."""
+    for k in ("P577", "P575", "P571", "P585", "P580"):
+        found = [int(m.group(1)) for v in d.get(k, []) if (m := re.match(r"(\d{3,4})-", v.lstrip("+")))]
+        if found:
+            return min(found)
+    return None
+
+
+def work_name(d):
+    """The work's name, without a year Wikidata puts in its label ("Black Square (1915)"): the year is shown apart."""
+    return re.sub(r"\s*\(\d{4}\)$", "", name_of(d) or "")
 
 
 def pick_works(d, wd):
@@ -696,7 +704,7 @@ def people_doc(source_dir, inside, abbrs, cities):
             kept_images.add(q)
         items = []
         for w in works[q]:
-            wrow = {"qid": w, "name": name_of(wd[w]), "year": work_year(wd[w]),
+            wrow = {"qid": w, "name": work_name(wd[w]), "year": work_year(wd[w]),
                     "kind": "invention" if w in {v for v, _ in p.get("P61", [])} else "work"}
             art = info.get(paintings.get(w))
             if art and art["thumb"] and PD.search(art["licence"]) and (art["author"] or not needs_credit(art)):
