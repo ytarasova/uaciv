@@ -160,17 +160,21 @@ products), rank the sites and read "Read with care". A farm marker stands for it
 **Wildlife (28 November 2026).** Wetlands and a signature animal for every region:
 
 * **Ramsar wetlands**: the 25 largest of Ukraine's 50 Wetlands of International Importance, by official area, from the
-  Ramsar Sites Information Service. 15 of them lie in a reserve or park the map already shows (Tendrivska and
-  Yagorlytska Bays in the Black Sea reserve, the Kyliiske Mouth in the Danube reserve, three Polissia mires in the
-  Rivne reserve …): they are named in that wonder's tooltip. The other 10 are new habitat wonders, each with its own
-  description and drawing, from the Eastern Syvash (165,000 ha) and Karkinitska Bay in Crimea and Kherson to the
-  Azov spits and the Kuchuhury islands. Only points, names and areas are used: the service states no licence, so no
-  Ramsar boundary is shipped.
-* **Signature animals**: each of the 27 regions has the shortlisted species with the most openly licensed GBIF records
-  there from 1990 to 2021: the brown bear in Ivano-Frankivsk and Chernivtsi, Przewalski's horse in Kyiv Oblast (the
-  Chornobyl zone), the steppe marmot in Kharkiv, Luhansk and Donetsk, the great white pelican in Odesa and Kherson,
-  the harbour porpoise in Crimea and Zaporizhzhia, the common dolphin in Sevastopol, the grey wolf in Cherkasy and the
-  black stork in the other 15. The icon stands on suitable land in the region, never where an animal was recorded.
+  Ramsar Sites Information Service. 10 of them lie inside the OpenStreetMap boundary of a reserve or park the map
+  already shows (Tendrivska Bay in the Black Sea reserve, the Kyliiske Mouth in the Danube reserve, four Polissia
+  mires in the Rivne reserve …): they are named in that wonder's tooltip. The other 15 are new habitat wonders, each
+  described from its own Ramsar summary, from the Eastern Syvash (165,000 ha) and Karkinitska Bay in Crimea and
+  Kherson to the Azov spits, the Dniester delta and the Polissia floodplains. Only points, names and areas are used:
+  the service states no licence, so no Ramsar boundary is shipped.
+* **Signature animals**: each of the 27 regions shows the animal most typical of it, by open records 1990-2021: of
+  18 shortlisted species, the one whose openly licensed GBIF records are most concentrated in the region compared
+  with the country (with at least 10 records there). The brown bear in Ivano-Frankivsk, the lynx in Zakarpattia,
+  Przewalski's horse in Kyiv Oblast, the moose in Zhytomyr and Rivne, the common crane in Volyn, Poltava,
+  Dnipropetrovsk and Kirovohrad, the great bustard in Donetsk, Zaporizhzhia and Mykolaiv, the steppe marmot in
+  Kharkiv and Luhansk, the Dalmatian pelican in Odesa, the great white pelican in Kherson, the harbour porpoise in
+  Crimea, the common dolphin in Sevastopol, the sterlet in Chernihiv, Sumy and Chernivtsi, the grey wolf in Cherkasy
+  and the black stork in Lviv, Ternopil, Khmelnytskyi, Vinnytsia and Kyiv. The icon stands on suitable land in the
+  region, never where an animal was recorded.
 * Turn on **Wildlife** in the Map menu (on by default) for the icons; hover one for the animal, its records and its
   Red Data Book status. Click a region for its "Signature animal" line, or open the Land advisor's Wildlife section to
   compare regions and fly to one.
@@ -178,7 +182,7 @@ products), rank the sites and read "Read with care". A farm marker stands for it
 Engine: an optional `animals.json` any edition may ship (`docs/DATA_CONTRACTS.md`), drawn as its own map layer with a
 Wildlife switch, a Wildlife section in the region panel and the Land advisor; a wonder rule's own `kind_name` for its
 tooltip, a wonder's `metrics.ramsar`, and the Culture advisor's kind "Habitats" (biosphere reserves and Ramsar
-wetlands). A new kit icon, the **black stork**.
+wetlands). New kit icons: the **black stork**, the **moose**, the **great bustard** and the **common crane**.
 
 ## Rules
 
@@ -692,22 +696,27 @@ Built by `pipeline/ukraine_wildlife.py`: `add_ramsar` from `ukraine_layers.write
 2. The 25 largest by official area (`RAMSAR_TOP`): all 50 would crowd the Carpathians with sites of a few hectares
    (Black Bog 15 ha, Romania-Friendship Cave 0.13 ha), most of them inside the Carpathian reserve or a park already
    shown.
-3. A wetland inside a reserve or park another rule shows is named on that wonder (`metrics.ramsar`, the tooltip's
-   "Ramsar wetland: …") instead of drawn twice (`SAME_SITE`, matched by hand, each within 45 km of the wonder's
-   point): Central Syvash (Azov-Syvash park), Tendrivska and Yagorlytska Bays (Black Sea reserve), the Kyliiske Mouth
-   (Danube reserve), the Prypiat floodplains (Nobel park), the Dnipro delta (Lower Dnipro park), the Shatsk Lakes,
-   Molochnyi Lyman (Azov park), the Shagany-Alibei-Burnas lakes (Tuzly Lagoons), the northern Dniester Lyman and the
-   Dniester-Turunchuk area (Lower Dniester park), the Perebrody, Somyne and Syra Pohonia mires (Rivne reserve) and the
-   Stokhid floodplains (Prypiat-Stokhid park). 10 remain, ranked by area; each has a name in the national
-   transliteration, a motif (`coast` for bays and spits, `delta` for lakes, estuaries and mires) and a description
-   written here (`RAMSAR`).
+3. A wetland whose RSIS centroid lies inside the OpenStreetMap boundary (`boundary=protected_area`,
+   `leisure=nature_reserve` or `boundary=national_park` in the pinned 1 January 2022 extract) of a reserve or park
+   another rule shows is named on that wonder (`metrics.ramsar`, the tooltip's "Ramsar wetland: …") instead of drawn
+   twice. `SAME_SITE` names each pair with the boundary's OSM id, and the build checks the centroid is inside it:
+   Central Syvash (Azov-Syvash park), Tendrivska Bay (Black Sea reserve), the Kyliiske Mouth (Danube reserve), the
+   Dnipro delta (Lower Dnipro park), the Shatsk Lakes (Shatsk park), the Shagany-Alibei-Burnas lakes (Tuzly Lagoons)
+   and the Perebrody, Somyne, Syra Pohonia and Bile Lake mires (Rivne reserve). Near misses are wonders of their own:
+   Yahorlytska Bay (3 km outside the Black Sea reserve's boundary), the Prypiat floodplains (1.8 km outside
+   Prypiat-Stokhid), the Stokhid floodplains (17 km), Molochnyi Lyman (11 km outside the Azov park) and the northern
+   Dniester Lyman and Dniester-Turunchuk area (0.8 and 0.3 km outside the Lower Dniester park). 15 remain, ranked by
+   area; each has a name in the national transliteration, a motif (`coast` for bays, spits and lagoons, `delta` for
+   lakes, estuaries and floodplains) and a description written here from the facts of the site's own summary in the
+   Ramsar Sites Information Service (`https://rsis.ramsar.org/ris/<id>`, cited beside each entry of `RAMSAR`).
 
 **Signature animals** (`animals.json`).
 
-1. **The shortlist** (`SPECIES`): the 15 species with an art-kit animal icon: brown bear, lynx, wolf, European bison,
-   Przewalski's horse, Dalmatian and great white pelican, steppe marmot, black stork, bottlenose and common dolphin,
-   harbour porpoise, Russian sturgeon, beluga and sterlet. The saker falcon of the research shortlist has no icon and
-   is left out; the white stork is not shortlisted (it would win most regions as a village bird).
+1. **The shortlist** (`SPECIES`): 18 species the art kit can draw: brown bear, lynx, wolf, European bison,
+   Przewalski's horse, moose, Dalmatian and great white pelican, steppe marmot, great bustard, black stork, common
+   crane, bottlenose and common dolphin, harbour porpoise, Russian sturgeon, beluga and sterlet. The moose, the great
+   bustard and the common crane were added (with new icons) so that no species holds most regions. The saker falcon
+   has no icon and is left out; the white stork is left out on purpose (a village bird found everywhere).
 2. **Usable records**, counted by GBIF's occurrence API (`COUNT_PARAMS`): licence CC0 1.0 or CC BY 4.0 only (CC BY-NC
    and unlicensed records are dropped), with coordinates and no geospatial issue, recorded as present, from 1990 to
    2021 (the pre-war baseline; records from 2022 on are thin for steppe and sea species). They are located by GBIF's
@@ -715,26 +724,28 @@ Built by `pipeline/ukraine_wildlife.py`: `add_ramsar` from `ukraine_layers.write
    coded RU and are kept, Ukraine's internationally recognised borders apply (rule 1). Kyiv (`UKR.11_1`) and
    Sevastopol (`UKR.20_1`) are GBIF regions of their own and get their own animal. Each request asks for facets
    only (`limit=0`): no occurrence, no coordinate and no date is downloaded.
-3. **The rule** (`choose`): the species with the most usable records in the region, with at least 5
-   (`MIN_RECORDS`). **Tie rule**: when another species has at least half the leader's records (`CLOSE = 0.5`), the
-   close ones are compared by the share of their Ukrainian records the region holds, and the larger share wins (the
-   species most characteristic of the region). It decides Chernivtsi (brown bear, 102 records and 12% of Ukraine's,
-   over the black stork's 145 and 4%), Kherson (great white pelican 483 over the steppe marmot's 659), Kyiv Oblast
-   (Przewalski's horse 376 over the black stork's 230), Cherkasy (grey wolf 25 over the black stork's 20),
-   Zaporizhzhia (harbour porpoise 32 over the great white pelican's 62) and Sevastopol (common dolphin 26 over the
-   porpoise's 40).
+3. **The rule** (`choose`), for visitors "the animal most typical of the oblast, by open records 1990-2021": among
+   the species with at least 10 usable records in the region (`MIN_RECORDS`), the highest specialisation,
+   (the species' records in the region / its records in Ukraine) ÷ (all shortlisted records in the region / all
+   shortlisted records in Ukraine); ties by records. Every region has a candidate. The result: black stork 5 regions,
+   common crane 4, great bustard 3, sterlet 3, moose 2, steppe marmot 2, and one each for the brown bear, lynx, grey
+   wolf, Przewalski's horse, both pelicans, the harbour porpoise and the common dolphin. A rare species with few
+   records can win where they cluster (the sterlet in Chernivtsi, 19 records, over the brown bear's 102): that is
+   what "most typical" means here, and the record count is shown beside every animal.
 4. **Sensitivity.** No occurrence point is ever shown or shipped. Every animal is shown for its region: the icon goes
    on a hex of suitable land cover in the region (`HABITAT`: forest for the bear, lynx, wolf and bison, forest and
-   wetland for the black stork, grassland for Przewalski's horse, grassland and cropland for the marmot, wetland and
-   water for the pelicans, the coast for dolphins and the porpoise), the best-scoring hex with its neighbours from
-   the map's own Sentinel-2 cover, off city and wonder hexes, never at a record's location. The visitor text says
-   "shown for the oblast, not at a site". Species on the Red Data Book of Ukraine (GBIF checklist
-   bca0cf23-b459-4164-a552-9b90825ee255, CC0, 687 species: it has no regions and no categories, so only "listed"
-   is shown), sturgeons and colony-nesting birds (pelicans) are marked `sensitive`; raptors are not on the shortlist.
+   wetland for the black stork and the moose, grassland for Przewalski's horse, grassland and cropland for the marmot
+   and the bustard, wetland and water for the pelicans and the crane, the coast for dolphins and the porpoise, water
+   for the sturgeons), the best-scoring hex with its neighbours from the map's own Sentinel-2 cover, off city and
+   wonder hexes, never at a record's location. The visitor text says "shown for the oblast, not at a site". Species on
+   the Red Data Book of Ukraine (GBIF checklist bca0cf23-b459-4164-a552-9b90825ee255, CC0, 687 species: it has no
+   regions and no categories, so only "listed" is shown), sturgeons, cranes, bustards and colony-nesting birds
+   (pelicans) are marked `sensitive`; raptors are not on the shortlist.
 5. **Credits**: "GBIF.org occurrence data, CC0/CC BY datasets" under every animal; the Almanac's GBIF entry lists the
    datasets behind the shown species' counts with their keys, titles, publishers, licences and record counts
-   (`sources.json` `datasets`, from GBIF's registry). The Red Data Book checklist and the Ramsar service are cited as
-   their own sources.
+   (`sources.json` `datasets`, from GBIF's registry). GBIF filters by each record's own licence, so a dataset under a
+   stricter licence as a whole (iNaturalist's, CC BY-NC) adds only its CC0 and CC BY records, and says so. The Red
+   Data Book checklist and the Ramsar service are cited as their own sources.
 
 ## Left out, and why
 

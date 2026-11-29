@@ -825,15 +825,16 @@ switch, the region panel's Wildlife section and the Land advisor's Wildlife sect
   "vintage": "GBIF.org records from 1990 to 2021, retrieved 28 November 2026; …",
   "sources": ["gbif_occurrences", "gbif_redbook"],          // sources.json ids
   "credit": "GBIF.org occurrence data, CC0/CC BY datasets",  // printed under every animal
-  "rule": "Each region's animal is the one of 15 shortlisted species with the most GBIF records there …",  // for visitors
+  "rule": "The animal most typical of the oblast, by open records 1990-2021: …",  // for visitors
   "placement": "Shown for the oblast, not at a site: …",     // where the icon stands, printed with every animal
-  "years": [1990, 2021], "min_records": 5,
+  "years": [1990, 2021], "min_records": 10,
   "regions": {                                               // keyed by the region's abbr (world.json states)
     "IVF": {
       "species": "Ursus arctos", "name": "Brown bear",
       "icon": "brown_bear",                                  // the art kit's iconFor("animal", icon)
       "gbif_key": 2433433, "records": 503,                   // usable records in the region in `years`
       "share": 0.615,                                        // the region's share of the species' records in the country
+      "specialisation": 13.0,                                // that share ÷ the region's share of all shortlisted records
       "text": "Europe's largest land predator, …",           // one line, the project's own words
       "red_data_book": true, "sensitive": true, "sensitive_why": "listed in the Red Data Book of Ukraine",
       "cell": 5614, "x": 512.3, "y": 640.0,                  // the hex the icon stands on: its centre, never a record's place

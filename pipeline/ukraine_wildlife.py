@@ -247,9 +247,9 @@ SPECIES = [
      "A shy stork of old forest by rivers and bogs that nests high in big trees, far from the villages of the "
      "white stork."),
     (2440940, "Alces alces", "Moose", "moose", None, "forest_wetland",
-     "The largest deer, a browser of the alder and birch bogs of Polissia, back in numbers in the Chornobyl zone."),
+     "The largest deer, a browser of the wet alder and birch woods and bogs of Polissia."),
     (2474921, "Otis tarda", "Great bustard", "bustard", "a bustard", "steppe",
-     "One of the heaviest flying birds, a wary walker of open steppe and fields that winters in the south."),
+     "One of the heaviest flying birds, a wary walker of open steppe and wide fields in the south and east."),
     (2474950, "Grus grus", "Common crane", "crane", "a crane", "wetland",
      "The tall grey crane of the Polissia bogs, whose trumpeting flocks cross the country each spring and autumn."),
     (2440447, "Tursiops truncatus", "Bottlenose dolphin", "dolphin", None, "sea",
