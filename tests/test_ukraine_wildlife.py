@@ -95,7 +95,10 @@ class AnimalsTest(unittest.TestCase):
                 self.assertEqual((a["x"], a["y"]), (round(x, 1), round(y, 1)), "the icon stands at a hex centre")
                 self.assertEqual(self.world["owner"][a["cell"]], self.abbrs.index(abbr), "on its own region's land")
                 self.assertEqual(self.world["water"][a["cell"]], 0)
-                self.assertNotIn(a["cell"], city)
+                free = [c for c, o in enumerate(self.world["owner"]) if o == self.abbrs.index(abbr)
+                        and self.world["water"][c] == 0 and c not in city]
+                if free:  # a city region whose land is all city (Kyiv, Sevastopol) shares the city's hex
+                    self.assertNotIn(a["cell"], city)
         self.assertEqual(len({a["cell"] for a in self.doc["regions"].values()}), len(self.doc["regions"]))
         for path in DATA.glob("*.json"):
             text = path.read_text(encoding="utf-8")
@@ -120,7 +123,9 @@ class AnimalsTest(unittest.TestCase):
             self.assertIn("year=1990%2C2021", url)
         self.assertTrue(gbif["datasets"], "the datasets behind the counts are credited")
         for d in gbif["datasets"]:
-            self.assertIn(d["license"], ("CC0 1.0", "CC BY 4.0"))
+            # counted by each record's own licence: a dataset under a stricter licence adds only its open records
+            self.assertTrue(d["license"] in ("CC0 1.0", "CC BY 4.0")
+                            or d["license"].startswith("CC0 1.0 or CC BY 4.0 records only"), d["license"])
             self.assertTrue(d["title"] and d["publisher"] and d["records"] > 0)
             self.assertRegex(d["key"], r"^[0-9a-f-]{36}$")
         self.assertEqual(sources["gbif_redbook"]["license"], "CC0 1.0")

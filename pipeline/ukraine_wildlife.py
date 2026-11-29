@@ -19,6 +19,7 @@ docs/UKRAINE.md ("Wildlife") gives the method notes.
 from __future__ import annotations
 
 import json
+import re
 from urllib.parse import urlencode
 
 from .core.fetch import download
@@ -329,6 +330,19 @@ def habitat_cell(grid, owners, region, water, pct, habitat, taken):
     return best
 
 
+def records_licence(url):
+    """The licence of a dataset's counted records. GBIF filters by each record's own licence, so a dataset under a
+    stricter licence (iNaturalist's is CC BY-NC as a whole, its observations each carry their own) adds only its
+    CC0 and CC BY records."""
+    if "publicdomain/zero/1.0" in url:
+        return "CC0 1.0"
+    if "licenses/by/4.0" in url:
+        return "CC BY 4.0"
+    m = re.search(r"licenses/([a-z-]+)/(\d\.\d)", url)
+    whole = f"CC {m.group(1).upper()} {m.group(2)}" if m else "unstated"
+    return f"CC0 1.0 or CC BY 4.0 records only (the dataset as a whole: {whole})"
+
+
 def dataset_credits(source_dir, keys_records):
     """[{key, title, publisher, license, records}] for the datasets behind the shown counts, from GBIF's registry."""
     out = []
@@ -340,11 +354,8 @@ def dataset_credits(source_dir, keys_records):
         if org not in orgs:
             orgs[org] = json.loads(download(SOURCE_ID, GBIF + f"organization/{org}", f"gbif/organization_{org}.json",
                                             headers=HEADERS, expect_binary=True).read_text(encoding="utf-8"))["title"]
-        license = meta.get("license", "")
-        if not any(s in license for s in ("publicdomain/zero/1.0", "licenses/by/4.0")):
-            raise ValueError(f"GBIF dataset {key} is under {license!r}, not CC0 or CC BY 4.0")
         out.append({"key": key, "title": meta["title"].strip(), "publisher": orgs[org].strip(),
-                    "license": "CC0 1.0" if "zero" in license else "CC BY 4.0", "records": records,
+                    "license": records_licence(meta.get("license", "")), "records": records,
                     **({"doi": meta["doi"]} if meta.get("doi") else {})})
     return out
 
@@ -362,7 +373,9 @@ def animals_doc(source_dir, grid, owners, water, pct, states, taken):
             continue
         key, records = pick
         _, sci, common, icon, group, habitat, text = species[key]
-        cell = habitat_cell(grid, owners, k, water, pct, habitat, used)
+        # a city region (Kyiv, Sevastopol) whose land is all city: the best of its hexes, beside the city tile
+        cell = habitat_cell(grid, owners, k, water, pct, habitat, used) or habitat_cell(
+            grid, owners, k, water, pct, habitat, used - set(taken))
         if cell is None:
             raise ValueError(f"{st['abbr']}: no free land hex for {common}")
         used.add(cell)
