@@ -1,0 +1,706 @@
+# Great People: one line each, in this project's own words (pipeline/ukraine_people.py). qid, name, text.
+Q835	Mikhail Bulgakov	Novelist and playwright whose The Master and Margarita and The White Guard satirised and chronicled early Soviet life.
+Q6530	Stanisław Lem	Science fiction author of Solaris and The Cyberiad who also wrote philosophical essays on technology and the future.
+Q7531	Louise Nevelson	Sculptor known for monumental monochrome wall assemblages built from found wooden objects.
+Q18396	Nadija Hordijenko Andrianova	Writer and translator who worked in Esperanto, rendering literary works into the international language.
+Q18809	Anatoly Lunacharsky	Bolshevik who served as the first People's Commissar for Education, overseeing schooling and culture after 1917.
+Q33391	Leon Trotsky	Revolutionary who organised the October 1917 seizure of power and built the Red Army as commissar for war.
+Q42992	Golda Meir	Prime Minister of Israel from 1969 to 1974, earlier its foreign minister and labour minister.
+Q43718	Nikolai Gogol	Author of Dead Souls, The Government Inspector and Evenings on a Farm Near Dikanka, rich in satire and the grotesque.
+Q44496	Andréi Chikatilo	Serial killer convicted of more than fifty murders committed in the Rostov region between 1978 and 1990.
+Q46874	Bobbie Rosenfeld	Sprinter who won 4x100 m relay gold and 100 m silver at the 1928 Amsterdam Olympics, and also played ice hockey.
+Q47120	David Oistrakh	Violinist for whom Shostakovich and Khachaturian wrote concertos, also active as a conductor and teacher.
+Q47900	Nestor Makhno	Anarchist commander who led the Revolutionary Insurrectionary Army in southern Ukraine during the Civil War.
+Q48020	Sergey Sokolov	Marshal who served as defence minister from 1984 until his dismissal after Mathias Rust's 1987 Red Square landing.
+Q48037	P. K. Koshevoĭ	Marshal and twice Hero of the Soviet Union who commanded a rifle corps and armies in the Second World War.
+Q48053	Kirill Moskalenko	Marshal who commanded the 38th Army in the Second World War and later the Strategic Rocket Forces.
+Q48084	Andrey Yeryomenko	Marshal who commanded the Stalingrad Front during the defence of Stalingrad in 1942.
+Q49080	Isaak Babel	Short story writer whose Red Cavalry and Odessa Tales drew on the Civil War and Odessa's Moldavanka district.
+Q49086	Simon Wiesenthal	Holocaust survivor who spent decades tracking down Nazi war criminals and ran a documentation centre in Vienna.
+Q49481	Sergei Prokofiev	Composer of Peter and the Wolf, the ballet Romeo and Juliet and seven symphonies, also active as a pianist.
+Q49606	Yury Vlasov	Weightlifter who won Olympic heavyweight gold in Rome in 1960, later a writer and State Duma member.
+Q51715	Rachel Shalon	Civil engineer who was among the first women engineers in Mandatory Palestine and later taught at the Technion.
+Q52997	Otto Preminger	Film director and producer of Laura, Anatomy of a Murder and The Man with the Golden Arm.
+Q53454	John III Sobieski	King of Poland who led the allied army that relieved the Ottoman siege of Vienna in 1683.
+Q54022	Stanisław Leszczyński	Twice-elected King of Poland who later ruled the Duchy of Lorraine as father-in-law of Louis XV.
+Q55190	Sergei Bondarchuk	Film director and actor who made the Oscar-winning epic War and Peace as well as Waterloo.
+Q55198	Oleksandr Dovzhenko	Film director of Earth, Zvenyhora and Arsenal, key works of silent cinema.
+Q57310	Efim Bogoljubov	Chess grandmaster who twice challenged Alexander Alekhine for the world championship.
+Q58607	Daniel of Galicia	Prince of Galicia-Volhynia crowned King of Rus' in 1253, who founded the towns of Lviv and Kholm.
+Q59478	George Gamow	Physicist who explained alpha decay by quantum tunnelling and developed the hot big bang theory of the universe.
+Q60873	Rose Ausländer	Poet from Czernowitz who wrote mainly in German, with work shaped by the Holocaust and exile.
+Q60928	Vladimir II Monomakh	Grand Prince of Kyiv who wrote the Instruction for his children and restored unity among the Rus' princes.
+Q61971	Henryk Rzewuski	Novelist and journalist known for tales of the old gentry, notably the Memoirs of Soplica.
+Q62371	Viktor Knorre	Astronomer at the Berlin Observatory who discovered four asteroids and also played tournament chess.
+Q68537	Lyudmila Gurchenko	Actress and singer who rose to fame in the musical comedy Carnival Night and later starred in Station for Two.
+Q72988	Jakob Rosanes	Mathematician working in geometry who served as rector of the University of Breslau and was a strong chess player.
+Q78251	Dmytro Chyzhevsky	Slavist and philosopher who wrote histories of Ukrainian literature and taught at Harvard and Heidelberg.
+Q78509	Joseph Roth	Novelist and journalist whose The Radetzky March portrays the decline of the Habsburg monarchy.
+Q78846	Karl Emil Franzos	Writer of stories about Jewish life in Galicia and Bukovina, who first edited and published Buchner's Woyzeck.
+Q79170	Eugen Ehrlich	"Legal scholar at Czernowitz University who founded the sociology of law with his concept of ""living law""."
+Q79173	Eugenie Schwarzwald	Educator who ran a progressive girls' school in Vienna and hosted a salon for artists and writers.
+Q80440	Anna Akhmatova	Poet whose cycle Requiem mourned the victims of Stalin's terror.
+Q82925	Joseph Conrad	Novelist of Heart of Darkness, Lord Jim and Nostromo, written in English after a career at sea.
+Q82956	Wiktor Biegański	Actor, film director and screenwriter active in the silent cinema of interwar Warsaw.
+Q84233	Ludwig von Mises	Economist of the Austrian School, author of Human Action and critic of socialist economic calculation.
+Q84412	Wilhelm Reich	Psychoanalyst and student of Freud who wrote Character Analysis and later promoted a disputed theory of orgone energy.
+Q93711	Elisabeth Bergner	Stage and film actress of Weimar-era Berlin who later received an Oscar nomination for Escape Me Never.
+Q93909	Iosif Shklovsky	Astrophysicist who studied cosmic radio emission and co-wrote Intelligent Life in the Universe with Carl Sagan.
+Q97411	Henrik Galeen	Actor and director who wrote the screenplay of Nosferatu and directed The Student of Prague in 1926.
+Q111805	Arthur Văitoianu	Army general who briefly served as Prime Minister of Romania in 1919.
+Q111983	Joseph Ludwig Raabe	Mathematician in Zurich known for Raabe's test for the convergence of infinite series.
+Q112029	Aleksander Brückner	Slavist and literary historian who compiled an etymological dictionary of the Polish language.
+Q112171	Emanuel Feuermann	Cellist who taught in Berlin and recorded piano trios with Jascha Heifetz and Arthur Rubinstein.
+Q124890	Sviatoslav Richter	Pianist with a vast repertoire who founded the December Nights festival at the Pushkin Museum in Moscow.
+Q128894	Yitzhak Ben-Zvi	Second President of Israel, serving three terms, and a historian of Jewish communities in the Middle East.
+Q130376	Maria Zankovetska	Leading actress of the touring folk theatre troupes, named the first People's Artist of the Ukrainian SSR in 1922.
+Q130777	Kazimir Malevich	Painter who founded Suprematism and created the Black Square.
+Q133042	Shmuel Yosef Agnon	Hebrew novelist and short story writer who won the 1966 Nobel Prize in Literature.
+Q134958	Taras Shevchenko	Poet and painter whose collection Kobzar became the foundation of modern Ukrainian literature.
+Q138477	Larisa Shepitko	Film director of Wings and The Ascent, which won the Golden Bear in Berlin in 1977.
+Q139696	Fanny Kaplan	Revolutionary executed for the 1918 shooting that wounded Lenin.
+Q145065	Lyudmila Pavlichenko	Red Army sniper credited with 309 kills in the Second World War, who later toured the United States and Britain.
+Q148886	Bruno Schulz	Writer and graphic artist whose story collections include The Street of Crocodiles and Sanatorium Under the Sign of the Hourglass.
+Q152672	John Demjanjuk	Red Army soldier turned camp guard, convicted in Germany in 2011 as an accessory to murder at Sobibor.
+Q153178	Georges Charpak	Physicist who won the 1992 Nobel Prize for inventing the multiwire proportional chamber particle detector.
+Q153322	Alexander Pechersky	Red Army officer who led the 1943 prisoner uprising and mass escape from the Sobibor death camp.
+Q153905	Paul Celan	Poet writing in German whose Todesfuge is among the most widely read poems about the Holocaust.
+Q157280	Stepan Bandera	Leader of the radical faction of the Organisation of Ukrainian Nationalists, assassinated by a KGB agent in Munich.
+Q157642	Vladimir Arnold	Mathematician known for the Kolmogorov-Arnold-Moser theorem and work on dynamical systems and singularities.
+Q161858	Zinaida Serebryakova	Painter known for the self-portrait At the Dressing Table and scenes of peasant life.
+Q165419	Ivan Mazepa	Hetman of the Cossack Hetmanate who allied with Charles XII of Sweden against Peter I in 1708.
+Q167194	Samuel Mikunis	Leader of the Communist Party in Israel and Knesset member who signed the Declaration of Independence.
+Q168049	Збіґнєв Цибульський	Actor who starred as Maciek in Andrzej Wajda's Ashes and Diamonds.
+Q168119	Anastasia Baburova	Journalist and anarchist activist killed in Moscow in 2009 together with the lawyer Stanislav Markelov.
+Q168125	Zbigniew Messner	Economist who served as Prime Minister of the Polish People's Republic from 1985 to 1988.
+Q170356	Tadeusz Bór-Komorowski	Commander of the Home Army who led the Warsaw Uprising of 1944 and later served as prime minister in exile.
+Q170842	Sergei Korolev	Chief designer of the USSR's space programme, behind Sputnik and Yuri Gagarin's first crewed flight.
+Q172254	Élie Metchnikoff	Biologist who discovered phagocytosis and shared the 1908 Nobel Prize in Physiology or Medicine.
+Q172911	Ilya Repin	Painter of Barge Haulers on the Volga and Reply of the Zaporozhian Cossacks.
+Q175372	Rachel Yanait Ben-Zvi	Zionist activist and educator who founded a girls' agricultural farm in Jerusalem, wife of President Yitzhak Ben-Zvi.
+Q180633	Yevgeniya Sechenova	Sprinter who won the 100 m and 200 m titles at the 1946 European Championships in Oslo.
+Q181568	Ivan Aivazovsky	Marine painter of The Ninth Wave who produced thousands of seascapes.
+Q182292	Paul Muni	Actor who won the Academy Award for The Story of Louis Pasteur and starred in the 1932 Scarface.
+Q182417	Yuriy Kravchenko	Police general who served as interior minister and was found shot in 2005 during the Gongadze murder inquiry.
+Q184656	Nikolai Berdyaev	Religious philosopher of freedom and creativity, expelled from the country on the 1922 Philosophers' Ship.
+Q186185	Kliment Voroshilov	Marshal and long-serving defence commissar who later chaired the Presidium of the Supreme Soviet.
+Q188943	Yaroslav the Wise	Grand Prince of Kyiv who built St Sophia's Cathedral and issued the law code Ruska Pravda.
+Q189454	Helena Blavatsky	Occultist who co-founded the Theosophical Society and wrote Isis Unveiled and The Secret Doctrine.
+Q189732	Leonid Kravchuk	First President of independent Ukraine, who signed the Belovezha Accords dissolving the USSR in 1991.
+Q191123	Levi Eshkol	Third Prime Minister of Israel, in office during the Six-Day War of 1967.
+Q191702	Semyon Timoshenko	Marshal who served as People's Commissar for Defence in 1940–41 and commanded fronts in the Second World War.
+Q191957	Ignacy Jan Paderewski	Concert pianist and composer who became Prime Minister of Poland in 1919 and signed the Treaty of Versailles.
+Q194363	Vaslav Nijinsky	Ballet dancer and choreographer of the Ballets Russes who staged The Rite of Spring and The Afternoon of a Faun.
+Q203808	Bohdan Khmelnytsky	Hetman who led the Cossack uprising of 1648 and founded the Cossack Hetmanate.
+Q204338	Rodion Malinovsky	Marshal who commanded fronts in the Second World War and served as defence minister from 1957 to 1967.
+Q207459	Grigory Zinoviev	Bolshevik leader who headed the Comintern and was executed after the first Moscow show trial.
+Q207879	Andrej Aleksandroviç Zhdanov	Party secretary who led Leningrad during the siege and directed the postwar crackdown on the arts.
+Q208003	Nikolay Nekrasov	Poet whose epic Who Is Happy in Russia surveys peasant life, and longtime editor of the journal Sovremennik.
+Q208477	Moshe Sharett	Israel's first foreign minister and its second prime minister, from 1954 to 1955.
+Q212446	Igor Sikorsky	Aircraft designer who built the first four-engine airliner and the first mass-produced helicopter.
+Q212676	Symon Petliura	Head of the Directorate of the Ukrainian People's Republic and its army chief, assassinated in Paris in 1926.
+Q214108	Eduard Steuermann	Pianist and teacher in Schoenberg's circle who gave the premieres of many of his works.
+Q215705	Lazar Kaganovich	Politburo member and close associate of Stalin who oversaw the railways and the building of the Moscow Metro.
+Q219036	Zoltán Szügyi	Army officer awarded the Knight's Cross of the Iron Cross in the Second World War.
+Q221531	Stanisław Sosabowski	General who founded and commanded the 1st Independent Parachute Brigade at the Battle of Arnhem.
+Q230073	Anne of Kyiv	Daughter of Yaroslav the Wise who married Henry I of France and acted as regent for her son Philip I.
+Q232249	Tamara Press	Shot putter and discus thrower who won three Olympic gold medals in 1960 and 1964.
+Q232308	Selman Abraham Waksman	Microbiologist who discovered streptomycin and won the 1952 Nobel Prize in Physiology or Medicine.
+Q232972	Sonia Delaunay	Painter and designer who co-founded Orphism and applied abstract colour to textiles and fashion.
+Q234357	Stanisław Ulam	Mathematician who co-designed the Teller-Ulam hydrogen bomb and pioneered the Monte Carlo method.
+Q234795	Alla Nazimova	Stage and film actress who staged Ibsen on Broadway and produced and starred in the film Salome.
+Q235537	Angelica Balabanoff	Socialist activist and journalist who served as the first secretary of the Communist International.
+Q235708	Tamara Smirnova	Astronomer at the Crimean Astrophysical Observatory who discovered more than 130 asteroids and a periodic comet.
+Q235955	Clarice Lispector	Novelist and short story writer in Brazil, author of The Hour of the Star and The Passion According to G.H.
+Q238090	Sholem Aleichem	Yiddish humorist whose Tevye stories inspired the musical Fiddler on the Roof.
+Q240109	Anna Walentynowicz	Crane operator at the Gdansk shipyard whose 1980 dismissal sparked the strike that gave rise to Solidarity.
+Q241917	Faina Melnyk	Discus thrower who won Olympic gold at Munich in 1972 and set a series of world records.
+Q241995	Polina Astakhova	Artistic gymnast who won ten Olympic medals, including two golds on the uneven bars.
+Q242138	Nonna Mordyukova	Film actress known for The Commissar and Kin, who first rose to fame in The Young Guard.
+Q243267	Juliusz Słowacki	Romantic poet and dramatist, author of Kordian and Balladyna.
+Q245399	Zygmunt Szczęsny Feliński	Archbishop of Warsaw exiled to Yaroslavl after the 1863 uprising, canonised as a saint in 2009.
+Q246731	Theodosius Dobzhansky	Geneticist who helped forge the modern evolutionary synthesis with Genetics and the Origin of Species.
+Q247416	Ernő Szép	Poet, novelist and playwright in Budapest, known for his memoir of forced labour, The Smell of Humans.
+Q250465	Georgy Borisenko	Chess player who competed in USSR championships and later earned the correspondence grandmaster title.
+Q254173	Lyudmila Rudenko	Second women's world chess champion, holding the title from 1950 to 1953.
+Q255253	Marie Bashkirtseva	Painter who studied at the Academie Julian in Paris and kept a diary published after her early death.
+Q255809	Hürrem Sultan	Wife of Suleiman the Magnificent who wielded political influence and funded mosques and charities in Istanbul.
+Q261588	Galina Prozumenshchikova	Breaststroke swimmer who won the 200 m breaststroke at the 1964 Tokyo Olympics.
+Q262098	Vladimir Borovikovsky	Portrait painter in St Petersburg, known for his portrait of Maria Lopukhina.
+Q262376	Natalia Sedova	Revolutionary who ran the museums department of the Education Commissariat and shared Trotsky's exile.
+Q271853	Nikolai Ostrovsky	Novelist of How the Steel Was Tempered, written while blind and paralysed.
+Q273115	Anna Bilińska-Bohdanowicz	Portrait painter who trained in Paris and won a medal at the 1889 Exposition Universelle.
+Q274282	Helena Makowska	Stage and film actress who starred in silent films in Italy and Poland and also sang.
+Q275106	Yuri Dolgorukiy	Prince of Rostov-Suzdal traditionally credited with founding Moscow, later Grand Prince of Kyiv.
+Q279877	Josef Kotin	Tank designer who led the development of the KV and IS heavy tanks.
+Q280301	Igor Volk	Test pilot and cosmonaut who flew to the Salyut 7 station and trained to pilot the Buran shuttle.
+Q284230	Arthur Frank Burns	Economist who chaired the Federal Reserve from 1970 to 1978 and later served as ambassador to West Germany.
+Q290641	Tatyana Prorochenko	Sprinter who won Olympic gold in the 4x400 m relay at the 1980 Moscow Games.
+Q293156	Lyudmila Alexeyeva	Human rights activist who co-founded the Moscow Helsinki Group in 1976.
+Q294234	Trofim Lysenko	Agronomist whose rejection of genetics, backed by Stalin, led to the persecution of geneticists.
+Q294838	Vladimir Yashchenko	High jumper who set world records in 1977 and 1978 while still a teenager.
+Q295400	Karol Szymanowski	Composer of a Stabat Mater, the opera King Roger and the ballet Harnasie.
+Q295688	Edward Rydz-Śmigły	Marshal of Poland who commanded the armed forces during the invasion of 1939.
+Q295781	Mykola Pidhornyi	First Secretary of the Communist Party of Ukraine and later Chairman of the Presidium of the Supreme Soviet.
+Q297448	Anton Makarenko	Educator who ran colonies for homeless children and described his methods in The Pedagogical Poem.
+Q297945	Lee Strasberg	Acting teacher who directed the Actors Studio and popularised Method acting.
+Q298033	Lesya Ukrainka	Poet and dramatist whose verse drama The Forest Song draws on Volhynian folklore.
+Q304083	Leonid Stein	Chess grandmaster who won the USSR Championship three times.
+Q305781	Abba P. Lerner	Economist who developed functional finance and the Lerner index of market power.
+Q310139	Kazimierz Nowak	Traveller and photographer who crossed Africa from north to south and back by bicycle.
+Q311317	Isaac Stern	Violinist who led the campaign to save Carnegie Hall from demolition.
+Q312908	David Bronstein	Chess grandmaster who drew the 1951 world championship match against Mikhail Botvinnik.
+Q313767	Vasily Grossman	War correspondent and novelist of Life and Fate, an epic of the Battle of Stalingrad.
+Q315518	Nikolay Aleksandrovich Tikhonov	Metallurgical engineer who served as Chairman of the Council of Ministers of the USSR from 1980 to 1985.
+Q315847	Stepan Makarov	Admiral and oceanographer who designed the icebreaker Yermak and died at Port Arthur in 1904.
+Q316505	Dmytro Bortnianskyi	Composer of choral concertos who directed the Imperial Court Capella in St Petersburg.
+Q317033	Dimitri Tiomkin	Film composer who won Oscars for the scores of High Noon and The Old Man and the Sea.
+Q317890	Salo Flohr	Chess grandmaster who won many tournaments in the 1930s and was named official challenger to Alekhine in 1937.
+Q318330	Adolph Joffe	Revolutionary diplomat who led the talks at Brest-Litovsk and negotiated with Sun Yat-sen in China.
+Q319062	Baal Shem Tov	Rabbi and mystic who founded Hasidic Judaism in Podolia.
+Q319470	Ivan Kozhedub	Fighter pilot with 62 credited victories, the top-scoring Allied ace of the Second World War.
+Q319682	Louis B. Mayer	Film producer who co-founded Metro-Goldwyn-Mayer and ran the studio for decades.
+Q324493	Shvarn	Son of King Daniel of Galicia who ruled as Grand Duke of Lithuania.
+Q325993	Kazimierz Ajdukiewicz	Philosopher and logician of the Lwow-Warsaw school, known for introducing categorial grammar.
+Q326266	Irving Chernev	Chess player and writer whose books include Logical Chess: Move by Move.
+Q326499	Vladimir Dal	Lexicographer who compiled the Explanatory Dictionary of the Living Great Russian Language.
+Q327405	Gustaw Olizar	Poet, journalist and memoirist from a landowning family in Volhynia.
+Q329302	Sergei Izotov	Jet engine designer whose bureau created turboshaft engines for Mil and Kamov helicopters.
+Q329845	Avrom Ber Gotlober	Hebrew and Yiddish writer of the Haskalah who wrote poems, plays and memoirs.
+Q330024	Abraham Goldfaden	Poet and playwright who founded the first professional Yiddish theatre in Iasi in 1876.
+Q330752	Abraham Zapruder	Clothing manufacturer whose home movie captured the assassination of John F. Kennedy in Dallas.
+Q331067	Abram Ioffe	Physicist who studied semiconductors and founded the Physico-Technical Institute in Leningrad.
+Q331089	Abram Besicovitch	Mathematician at Cambridge known for the Besicovitch set and work on almost periodic functions.
+Q332462	Ivan Franko	Poet, novelist and scholar whose works include the poem Moses and the novel Zakhar Berkut.
+Q333218	Mamai	Golden Horde commander defeated by Dmitry Donskoy at the Battle of Kulikovo in 1380.
+Q333468	Robert Maxwell	Media proprietor who owned the Daily Mirror and Pergamon Press and sat as a Labour MP.
+Q335064	Vladimir Korolenko	Writer and journalist known for The Blind Musician and his campaigns against injustice.
+Q335495	Ismail Gaspıralı	Educator and publisher of the newspaper Terciman who led the Jadid movement for modern schooling among Turkic Muslims.
+Q336801	Lew Grade	Impresario and television executive behind ATV and ITC, whose productions included The Muppet Show and The Saint.
+Q336803	Hryhorii Skovoroda	Wandering philosopher, poet and teacher, author of philosophical dialogues and the verse cycle Garden of Divine Songs.
+Q342397	Valentin Glushko	Rocket engine designer whose RD-107 and RD-170 powered the R-7 and Energia, later chief designer of the Energia-Buran programme.
+Q355884	Josaphat Kuntsevych	Archbishop of Polotsk who promoted church union with Rome, killed by a mob in Vitebsk and later canonised as a martyr saint.
+Q355892	Mikhail Ostrogradsky	Mathematician known for the Ostrogradsky divergence theorem and work in mechanics, member of the St Petersburg Academy of Sciences.
+Q357815	Isaac Boleslavsky	Chess grandmaster who tied for first in the 1950 Candidates Tournament and developed influential Sicilian and King's Indian theory.
+Q359231	Bion of Borysthenes	Philosopher from the Olbia region who blended Cynic and Cyrenaic ideas in witty moral diatribes.
+Q359705	Hayim Nahman Bialik	Poet in Hebrew whose works, including In the City of Slaughter, made him a central figure of modern Hebrew literature.
+Q359717	Naftali Herz Imber	Poet who wrote Hatikvah, the poem that became the national anthem of Israel.
+Q360060	Leonid Kizim	Cosmonaut whose Soyuz T-15 crew was first to board Mir and the only one to travel between two space stations.
+Q360507	Mikhail Zoshchenko	Satirist whose short comic stories mocked everyday life in the USSR, condemned in the 1946 Zhdanov decree.
+Q361163	Yevgeny Khaldei	Photographer who took the picture of the Red Army flag being raised over the Reichstag in Berlin in 1945.
+Q361415	Mirosław Hermaszewski	First cosmonaut from Poland, who flew to the Salyut 6 station aboard Soyuz 30 in 1978.
+Q362919	František Kriegel	Physician and Communist politician who alone refused to sign the Moscow Protocol after the 1968 invasion of Czechoslovakia.
+Q364868	Gregor Piatigorsky	Cellist who led the cello section of the Berlin Philharmonic and later had a solo and teaching career in the United States.
+Q366524	Nikolai Ryzhkov	Chairman of the USSR Council of Ministers in the perestroika years who led relief work after the 1988 Armenian earthquake.
+Q366790	Moisei Uritsky	Bolshevik revolutionary who headed the Petrograd Cheka and whose assassination helped trigger the Red Terror.
+Q367109	Jan Potocki	Nobleman, traveller and ethnologist who wrote the novel The Manuscript Found in Saragossa in French.
+Q367635	Otto Struve	Astronomer who directed the Yerkes and McDonald observatories and studied stellar spectra and interstellar matter.
+Q370815	Sergey Gorshkov	Admiral who commanded the USSR Navy for almost thirty years and built it into an ocean-going force.
+Q379616	Leonid Kogan	Violinist who won the Queen Elisabeth Competition in Brussels in 1951 and became a leading soloist and teacher in Moscow.
+Q379724	Meñli I Giray	Khan of Crimea who allied with Moscow against the Golden Horde and accepted Ottoman overlordship.
+Q380000	Yury Olesha	Novelist best known for Envy and the children's fairy tale Three Fat Men.
+Q381397	Menachem Mendel Schneerson	Seventh Lubavitcher Rebbe who turned Chabad into a worldwide outreach movement from his base in Brooklyn.
+Q382150	Leonid Kadeniuk	First astronaut of independent Ukraine, who flew on the Space Shuttle Columbia mission STS-87 in 1997.
+Q389000	Ciprian Porumbescu	Composer of the operetta Crai nou and the Ballad for violin and orchestra, whose tune was later used for Albania's anthem.
+Q389153	Tykhon Zhylyakov	Orthodox bishop who headed the eparchy of Kremenchuk and Lubny.
+Q399969	Aharon Appelfeld	Holocaust survivor whose novels, such as Badenheim 1939, explore the fate of European Jews before and after the war.
+Q400122	Ahatanhel Krymsky	Orientalist and polyglot who was among the founders of the Academy of Sciences in Kyiv, also a poet and translator.
+Q407741	Yuri Knorozov	Linguist whose work in the 1950s laid the foundation for deciphering the Maya script.
+Q423160	Ludvík Ráža	Director and screenwriter of feature and television films.
+Q426509	Vasyl Stus	Poet and dissident who spent years in labour camps for his writing and died in the Perm-36 camp.
+Q427439	Sári Fedák	Operetta prima donna and actress, a star of the Budapest stage, who was briefly married to Ferenc Molnar.
+Q428378	Jacob Millman	Electrical engineer at Columbia University whose textbooks on electronics and microelectronics were used worldwide.
+Q432580	Peter, 1st Prince of Sayn-Wittgenstein-Ludwigsburg	Field marshal who defended the road to St Petersburg in 1812 and briefly commanded the allied armies in 1813.
+Q432977	Volodymyr Holubnychyy	Race walker who won Olympic gold over 20 km in 1960 and 1968.
+Q433150	Olha Khokhlova	Ballet dancer with the Ballets Russes who became Pablo Picasso's first wife and model.
+Q434409	Georgy Shonin	Cosmonaut who commanded Soyuz 6, which carried out the first welding experiments in space.
+Q434926	Anatoly Rybakov	Novelist best known for Children of the Arbat and the children's adventure The Dirk.
+Q435761	Aleksandr Medved	Freestyle wrestler who won Olympic gold at three consecutive Games and seven world titles.
+Q437550	Irina Kirichenko	Competitive cyclist who raced for the USSR national team.
+Q438848	Meir Dagan	Army general who served as Director of the Mossad from 2002 to 2011.
+Q439566	Demyan Bedny	Poet whose agitprop verse and fables made him a leading propagandist of the Bolshevik regime.
+Q440173	Yevgeniya Rudneva	Navigator in the Night Witches bomber regiment, killed on a combat mission and named Hero of the Soviet Union.
+Q443136	Maurycy Gottlieb	Painter and pupil of Jan Matejko, known for Jews Praying in the Synagogue on Yom Kippur.
+Q443199	Isaak Brodsky	Painter of official portraits of Lenin, including Lenin in Smolny, and director of the Academy of Arts in Leningrad.
+Q444566	Polina Osipenko	Military pilot who set world distance records and flew on the Rodina's nonstop record flight to the Far East in 1938.
+Q444979	Ivan Chernyakhovsky	Army general who commanded the 3rd Belorussian Front, one of the youngest front commanders of the Second World War.
+Q445647	Taisia Chenchik	High jumper who won bronze at the 1964 Tokyo Olympics.
+Q445781	Wiktor Kemula	Chemist who developed the hanging mercury drop electrode for polarography at Warsaw University.
+Q445857	Weegee	Press photographer known for stark night-time pictures of crime scenes and street life in New York.
+Q448143	Mikhail Artsybashev	Novelist whose provocative book Sanin sparked controversy over its themes of individualism and sex.
+Q449577	Vladimir Lyakhov	Cosmonaut who flew long missions to Salyut 6 and Salyut 7 and later to Mir.
+Q450008	Yevgenia Bosch	Bolshevik who led the People's Secretariat in Kharkiv, often seen as the first woman to head a modern government.
+Q453545	Els Aarne	Composer and teacher at the Tallinn Conservatory who wrote symphonies, concertos and choral works.
+Q454870	Gabriela Zapolska	Playwright and novelist best known for the satirical comedy The Morality of Mrs Dulska.
+Q455246	Ivan Kotliarevskyi	Author of Eneida, a burlesque of Virgil that was the first literary work in modern vernacular Ukrainian.
+Q455857	Chana Orloff	Sculptor of the School of Paris known for portrait busts and stylised figures of women and animals.
+Q455944	Erwin Chargaff	Biochemist who discovered Chargaff's rules on DNA base pairing, a key step toward the double helix.
+Q459023	Gavriil Musicescu	Composer and choral conductor who led the Iasi Conservatory and collected church and folk music.
+Q462207	Pavel Sudoplatov	Intelligence officer who organised the killing of Leon Trotsky and led wartime sabotage behind German lines.
+Q463412	Vladimir Gelfand	Red Army officer whose wartime diaries, published after his death, describe the Eastern Front and occupied Germany.
+Q463464	Mikhail Eisenstein	Architect and civil engineer who designed Art Nouveau buildings in Riga and was the father of Sergei Eisenstein.
+Q464211	Anatolii Bondarchuk	Hammer thrower who won Olympic gold in 1972 and later coached Yuriy Sedykh.
+Q465640	Aleksandr Ptushko	Director of animation and fantasy films such as The New Gulliver, The Stone Flower and Sadko.
+Q466155	Grigori Chukhrai	Film director of Ballad of a Soldier and The Forty-First, both honoured at Cannes.
+Q467182	Nachman of Breslov	Hasidic master and great-grandson of the Baal Shem Tov who founded the Breslov movement and told mystical tales.
+Q467914	Mykola Leontovych	Composer and choral conductor who wrote Shchedryk, known worldwide as Carol of the Bells.
+Q468094	Alexander Matrosov	Red Army private who blocked a German machine-gun embrasure with his body and was named Hero of the Soviet Union.
+Q469474	Ariel Durant	Co-author with her husband Will Durant of The Story of Civilization, whose tenth volume won a Pulitzer Prize.
+Q469742	Yaropolk II of Kyiv	Grand Prince of Kyiv and son of Vladimir Monomakh, whose reign saw the breakup of Kyivan Rus' accelerate.
+Q473551	Stanisław Ruziewicz	Mathematician of the Lwow school who worked in real analysis and set theory, killed in the massacre of Lwow professors.
+Q487453	Anatol Rapoport	Mathematical psychologist who wrote the tit-for-tat program that won Axelrod's iterated Prisoner's Dilemma tournament.
+Q487650	Anatoli Yatskov	Intelligence officer under diplomatic cover in New York who ran agents of the atomic espionage network in wartime.
+Q487946	Anatoly Lagetko	Boxer who competed in the amateur ring and later worked as a boxing trainer.
+Q488003	Anatoliy Skorokhod	Mathematician in probability theory known for the Skorokhod embedding and the Skorokhod space.
+Q488006	Anatoliy Solovyanenko	Operatic tenor and leading soloist of the Kyiv Opera, known for bel canto roles and Neapolitan songs.
+Q497100	Sviatoslav III of Kyiv	Prince of Chernigov and Grand Prince of Kyiv who appears in The Tale of Igor's Campaign with his 'golden word'.
+Q498426	Boris Verlinsky	Chess master who won the USSR championship in 1929 and was awarded the title of grandmaster for it.
+Q504378	Alexander Samsonov	General whose Second Army was encircled and destroyed by the Germans at Tannenberg at the start of the First World War.
+Q504426	Borys Liatoshynsky	Composer and Kyiv Conservatory professor whose symphonies and teaching shaped modernist music in Ukraine.
+Q506613	Нейгауз Генріх Густавович	Pianist and Moscow Conservatory professor who taught Sviatoslav Richter and Emil Gilels.
+Q508990	Jan Brzechwa	Children's poet and author of the Academy of Mr Kleks books, also a lawyer specialising in copyright.
+Q513502	István Dobó	Captain of Eger who led its defence against a large Ottoman army during the siege of 1552.
+Q515615	Andrzej Stanisław Załuski	Bishop of Krakow and Crown Chancellor who co-founded the Zaluski Library, one of Europe's first public libraries, with his brother.
+Q521048	Vladislav Shoot	Composer of chamber and orchestral music and a co-founder of the revived Association of Contemporary Music in Moscow.
+Q521410	Shaul Tchernichovsky	Poet and physician who wrote in Hebrew and translated the Iliad and the Odyssey.
+Q521431	Grigori Sokolnikov	People's Commissar of Finance who introduced the gold-backed chervonets and signed the Treaty of Brest-Litovsk.
+Q522864	André Simonyi	Footballer who moved from Hungary to play and later coach in France.
+Q523723	Volodymyr Scherbytsky	First Secretary of the Communist Party of Ukraine for 17 years and a member of the Politburo.
+Q528902	Genia Averbuch	Architect who designed Zina Dizengoff Square in Tel Aviv.
+Q532445	Vladimir Antonov-Ovseenko	Bolshevik who led the storming of the Winter Palace and arrested the Provisional Government.
+Q535894	Avhustyn Voloshyn	Priest and politician who led Carpatho-Ukraine and was its president when it declared independence.
+Q536155	Volodymyr Inozemtsev	Triple jumper who competed for the USSR and later Ukraine in international athletics.
+Q537854	Mark Bernes	Actor and singer whose songs, such as Dark Is the Night and Cranes, became popular classics.
+Q546694	Vitalii Masol	Prime Minister of Ukraine who headed the government both before and after independence.
+Q550785	Cyril Genik	Immigration agent who helped settle the first large waves of Galician farmers in western Canada.
+Q551630	Andriy Husin	Midfielder for Dynamo Kyiv and the national team who later turned to coaching.
+Q551652	Mihály Munkácsy	Painter of large realist canvases such as Christ before Pilate and The Condemned Cell.
+Q555633	Tadeusz Pankiewicz	Pharmacist who ran the only pharmacy inside the Krakow Ghetto, aided its inmates and was named Righteous Among the Nations.
+Q557355	Yevgeny Vuchetich	Sculptor of The Motherland Calls on Mamayev Kurgan and the Soldier-Liberator in Berlin's Treptower Park.
+Q558300	Nikolay Goryushkin	Army officer awarded the title Hero of the Soviet Union during the Second World War.
+Q559347	Oleksandr Ivchenko	Aircraft engine designer whose bureau in Zaporizhzhia produced the AI-20 and AI-24 turboprops.
+Q561332	Jerzy Kawalerowicz	Film director of Mother Joan of the Angels and Pharaoh, the latter nominated for an Oscar.
+Q561771	David Bergelson	Yiddish novelist and playwright, author of When All Is Said and Done, executed in the Night of the Murdered Poets.
+Q570859	Nikolai Chebotaryov	Mathematician who proved the Chebotarev density theorem in algebraic number theory.
+Q571420	Mikhail Dragomirov	General and military theorist who wrote on tactics and training and commanded the Kyiv Military District.
+Q573654	Vladimir Baranov-Rossiné	Avant-garde painter and sculptor who built the optophonic piano, an instrument combining light and sound.
+Q573860	Mikołaj Kruszewski	Linguist of the Kazan school who studied with Baudouin de Courtenay and shaped early phoneme theory.
+Q574033	Shevah Weiss	Political scientist who served as Speaker of the Knesset and later as ambassador to Poland.
+Q583103	Eugenio Pio Zolli	Chief rabbi of Rome during the German occupation who converted to Catholicism after the war.
+Q597623	Antoni Kępiński	Psychiatrist who studied former Auschwitz prisoners and developed the theory of information metabolism.
+Q599311	Oleksandr Beresch	Gymnast who won the all-around bronze medal at the 2000 Sydney Olympics.
+Q602217	Arkady Averchenko	Humorist who edited the satirical magazine Satirikon and wrote many comic short stories.
+Q603381	Nikolai Grinko	Character actor in Andrei Tarkovsky's films, including Andrei Rublev, Solaris and Stalker.
+Q605364	Aleksei Nikolaevich Bakh	Biochemist who studied oxidation in living cells and founded the Institute of Biochemistry in Moscow.
+Q622867	Mel Mermelstein	Auschwitz survivor and memoirist who won a lawsuit against deniers who had offered a reward for proof of the gas chambers.
+Q629960	Anatoliy Konkov	Midfielder for Dynamo Kyiv who won the 1975 Cup Winners' Cup and later coached.
+Q691410	Albin Dunajewski	Bishop of Krakow, made a cardinal, who also sat in the Galician Diet and the House of Lords in Vienna.
+Q694511	Oleg Velyky	Handball player who played in the German Bundesliga and for the Germany national team.
+Q696936	Jerzy Kuryłowicz	Linguist who backed the laryngeal theory by identifying in Hittite a consonant that Saussure had predicted.
+Q710920	Igor Shafarevich	Mathematician in number theory and algebraic geometry, known for the Shafarevich–Tate group, and a dissident writer.
+Q712444	Konstanty Ostrogski	Great Hetman of Lithuania who won the Battle of Orsha against Muscovite forces.
+Q712904	Ernest Pogosyants	Chess composer who published thousands of chess problems and endgame studies.
+Q713698	Vladimir Virchis	Heavyweight boxer who fought as a professional in the 1990s and 2000s.
+Q713943	Ivan Papanin	Polar explorer who led the first drifting ice station, North Pole-1, and was twice named Hero of the Soviet Union.
+Q714964	Artur Dmitriev	Pairs figure skater who won Olympic gold with two different partners, in 1992 and 1998.
+Q716293	Moshé Feldenkrais	Physicist and judoka who created the Feldenkrais Method of movement education.
+Q720022	Ber Borochov	Marxist theorist and linguist who founded Labor Zionism and helped build the Poale Zion party.
+Q722923	Matus Bisnovat	Designer of aircraft and air-to-air missiles, including the R-40 and R-60.
+Q723519	Nikolai Kibalchich	Narodnaya Volya revolutionary who made bombs for the assassination of Alexander II and sketched a rocket craft in his cell.
+Q726510	Haim Arlosoroff	Zionist leader who headed the Jewish Agency's political department and was murdered on a Tel Aviv beach.
+Q736380	Mark Kac	Mathematician known for the Feynman–Kac formula and the question 'Can one hear the shape of a drum?'.
+Q736463	Jerzy Janicki	Screenwriter and journalist known for the television series Polskie drogi and Dom.
+Q737713	Vladimir Smirnov	Fencer who won Olympic foil gold in 1980 and died after a broken blade pierced his mask in a bout in Rome.
+Q740269	Igor Sergeyev	Marshal who commanded the Strategic Rocket Forces and then served as Minister of Defence of Russia.
+Q762114	Michał Waszyński	Film director best known for The Dybbuk, who later worked as a producer in Spain and Italy.
+Q765165	Leonid Brezhnev	General Secretary of the Communist Party of the Soviet Union for 18 years, a period later called the Era of Stagnation.
+Q768953	József Grassy	Army officer convicted for his role in the 1942 Novi Sad raid and executed in Yugoslavia.
+Q769648	Ivan Poddubny	Wrestler who won the world professional Greco-Roman championship several times and toured circuses for decades.
+Q774761	Leonid Portenko	Ornithologist who studied the birds of the Arctic and the Chukotka region.
+Q777997	Arseny Tarkovsky	Poet and translator of Eastern verse whose poems feature in the films of his son Andrei Tarkovsky.
+Q782914	Vladimir Dudintsev	Novelist whose Not by Bread Alone became a symbol of the Khrushchev Thaw.
+Q786521	Volodymyr Ivasyuk	Songwriter whose Chervona Ruta became one of the most popular songs of 1970s pop music in Ukraine.
+Q791718	Yozhef Betsa	Footballer who won Olympic gold with the USSR team at Melbourne in 1956.
+Q795959	Endre György	Politician who served as Minister of Agriculture of Hungary and sat in its National Assembly.
+Q823935	Ludwig Martens	Engineer and revolutionary who tried to act as the first Bolshevik envoy to the United States.
+Q828580	Jack Garfein	Holocaust survivor who directed The Strange One and Something Wild and founded the Actors Studio West.
+Q853701	Anna Báthy	Opera soprano and recitalist who sang leading roles at the Budapest Opera.
+Q888207	Nikolai Linevich	General who led the capture of Beijing in the Boxer Rebellion and was commander-in-chief in Manchuria in 1905.
+Q891755	Yehuda Magidovitch	Architect who was Tel Aviv's first city engineer and designed many of its early eclectic buildings.
+Q893660	Boris Bazhanov	Secretary to Stalin and the Politburo who defected to the West in 1928 and wrote memoirs about it.
+Q893780	Boris Sidis	Psychologist known for his work on suggestion and hypnosis, and the father of William James Sidis.
+Q896998	Jenő Janovics	Theatre director in Kolozsvar who pioneered filmmaking in Transylvania.
+Q913414	David HaLevi Segal	Rabbi known as the Taz after his commentary Turei Zahav on the Shulchan Aruch.
+Q927269	Yukhym Zvyahilskyi	Mayor of Donetsk and acting Prime Minister of Ukraine who long managed the Zasyadko coal mine.
+Q927993	Vitold Fokin	First Prime Minister of Ukraine after independence, a mining engineer by training.
+Q933749	Mykola Kulish	Playwright whose Myna Mazailo and The People's Malakhy were staged by Les Kurbas, later shot at Sandarmokh.
+Q939749	Grisha Filipov	Communist economist and politician who chaired the Council of Ministers of Bulgaria.
+Q947698	Sholom Secunda	Composer for the Yiddish theatre in New York, best known for the song Bei Mir Bistu Shein.
+Q949025	Pavlo Chubynskyi	Ethnographer and poet who wrote the lyrics that became the national anthem of Ukraine.
+Q953387	Serhiy Zhuravlyov	Professional footballer who played in the top league of the USSR.
+Q955806	Nikolai Skoblin	White Army general who became an NKVD agent in Paris and helped abduct General Yevgeny Miller.
+Q958734	Myroslav Ivan Lubachivsky	Cardinal and Major Archbishop of the Ukrainian Greek Catholic Church who returned its seat to Lviv in 1991.
+Q959434	Victoria Kovalchuk	Painter and graphic artist who also published her own writing.
+Q963002	Jeremi Wiśniowiecki	Magnate and military commander who fought Khmelnytsky's Cossack uprising and defended Zbarazh.
+Q963055	Yuri Shaporin	Composer of the opera The Decembrists and the symphony-cantata On the Field of Kulikovo.
+Q964110	Yevgeny Zavoisky	Physicist who discovered electron paramagnetic resonance in 1944.
+Q964640	Viktor Chanov	Goalkeeper for Dynamo Kyiv who won the 1986 Cup Winners' Cup.
+Q967430	Maciej Rybiński	Last commander-in-chief of the insurgent army in the November Uprising.
+Q968139	Paul A. Baran	Marxist economist at Stanford, author of The Political Economy of Growth and co-author of Monopoly Capital.
+Q969248	Volodymyr Muntyan	Composer whose opera Almast laid the foundations of classical music in Armenia.
+Q969702	Alexander Spendiaryan	Dynamo Kyiv midfielder who won the 1975 Cup Winners' Cup and later coached clubs and national teams.
+Q974351	Maksym Pashayev	Footballer whose professional career was cut short by his death at the age of 20.
+Q975649	Véra Korène	Stage and film actress who became a societaire of the Comedie-Francaise.
+Q976110	Sofron Mudry	Greek Catholic bishop of Ivano-Frankivsk and church historian, earlier rector of the Pontifical College of St Josaphat in Rome.
+Q981151	Alexander Tairov	Theatre director who founded and led Moscow's Chamber (Kamerny) Theatre, known for stylised, synthetic productions.
+Q982187	Peretz Markish	Yiddish poet, novelist and playwright, a modernist leader executed with other Jewish Anti-Fascist Committee members.
+Q983248	Menachem Savidor	Businessman and politician who served as Speaker of the Knesset from 1981 to 1984.
+Q983254	Jacob Gordin	Playwright who brought realism to the Yiddish stage in New York with plays such as The Jewish King Lear.
+Q1028469	Корнель Макушинський	Novelist and children's writer known for the Billy-goat Matolek stories and the school novel Satan from the Seventh Grade.
+Q1046090	Boris Grekov	Historian of Kyivan Rus and the medieval Slavs who headed the Academy of Sciences' Institute of History.
+Q1049773	S. Lipschütz	Chess master who held the US chess championship in the 1890s.
+Q1058572	Sviatoslav I of Kyiv	Grand Prince of Kyiv who destroyed the Khazar Khaganate and campaigned against Bulgaria and Byzantium.
+Q1059277	Géza Kalocsay	Footballer who played for two national teams in the 1930s and later had a long coaching career.
+Q1072114	Nikolai Samokysh	Battle painter and illustrator known for dynamic horse and Cossack scenes, who also worked as a war correspondent.
+Q1153223	Pierre de Poletica	Diplomat who represented the Russian Empire as envoy to the United States in the early 1820s.
+Q1174743	Dovid Gofshteyn	Yiddish lyric poet and translator of the Kyiv Group, executed on the Night of the Murdered Poets.
+Q1185026	Vladimir Bill-Belotserkovsky	Playwright whose Civil War drama Storm became an early hit of the post-revolutionary stage.
+Q1188374	Oleksandr Sydorenko	Swimmer who won Olympic gold in the 400 m individual medley at the 1980 Moscow Games.
+Q1196043	Der Nister	Yiddish author of symbolist tales whose family saga The Family Mashber is his major work.
+Q1214122	Endre Nagy	Journalist and writer who pioneered literary cabaret in Budapest and directed theatres there.
+Q1226083	Matvei Petrovich Bronstein	Theoretical physicist who laid early foundations of quantum gravity before being executed in the Great Purge.
+Q1232630	Dmitry Chechulin	Architect of Moscow's Kotelnicheskaya Embankment high-rise and the White House government building, and the city's chief architect.
+Q1273537	Ephraim Moses Lilien	Art Nouveau illustrator and printmaker often called the first artist of Zionism, who also photographed Palestine.
+Q1333141	Evsei Liberman	Economist whose proposals on profit-based enterprise incentives inspired the 1965 Kosygin reform.
+Q1343925	Sholem Schwarzbard	Anarchist and Yiddish poet who killed Symon Petliura in Paris in 1926 and was acquitted at trial.
+Q1345193	Mykola Bazhan	Poet and translator of Rustaveli's The Knight in the Panther's Skin, and chief editor of the Ukrainian Soviet Encyclopedia.
+Q1347264	Richard Boleslawski	Moscow Art Theatre actor who taught the Stanislavski system in New York and directed Hollywood films such as Les Miserables.
+Q1349123	Ivan Skoropadsky	Hetman of the Zaporizhian Host elected after Mazepa joined Sweden, ruling under tightening control from Peter I.
+Q1351984	Shmelke of Nikolsburg	Hasidic rabbi and disciple of the Maggid of Mezeritch who served as chief rabbi of Moravia in Nikolsburg.
+Q1353816	Maksym Berezovsky	Composer of choral concertos such as Do Not Reject Me in My Old Age, and of the opera Demofoonte.
+Q1358162	Mykola Mikhnovsky	Lawyer and political thinker whose pamphlet Independent Ukraine called for full statehood.
+Q1358816	Nathan Altman	Avant-garde painter known for his portrait of Anna Akhmatova and for decorating Palace Square for the revolution's first anniversary.
+Q1359722	Mykhailo Drahomanov	Historian, folklorist and political thinker who advocated federalism and published the Geneva journal Hromada.
+Q1361147	Boris Lavrenyov	Writer known for the Civil War novella The Forty-First and the naval play Break-Up.
+Q1364775	Ivan Trush	Impressionist landscape painter of Lviv who also wrote art criticism and organised artists' societies.
+Q1368352	Yuri Budanov	Army colonel convicted of murdering a young woman in Chechnya during the Second Chechen War, later shot dead in Moscow.
+Q1368865	Andriy Fedchuk	Boxer who won light heavyweight bronze at the 2004 Athens Olympics.
+Q1372399	Yuriy Drohobych	Astronomer and physician who served as rector at Bologna and wrote Iudicium Pronosticon, an early printed prognostic.
+Q1374745	Józef Andrzej Załuski	Bishop of Kyiv who with his brother founded the Zaluski Library in Warsaw, one of Europe's first public libraries.
+Q1376484	Maksim Saburov	Planning chief and first deputy premier under Malenkov, removed after siding with the Anti-Party Group.
+Q1377656	Челпанов Георгій Іванович	Philosopher and psychologist who founded the Psychological Institute at Moscow University.
+Q1380536	Leo Motzkin	Zionist leader who championed Jewish minority rights at the Paris Peace Conference and led the Committee of Jewish Delegations.
+Q1392633	Natalya Meklin	Night bomber pilot of the Night Witches regiment who flew nearly 1,000 sorties and was made Hero of the Soviet Union.
+Q1397809	Svyatoslav Fyodorov	Eye surgeon who pioneered radial keratotomy and founded the Eye Microsurgery complex in Moscow.
+Q1399741	Yakov Chernikhov	Architect and graphic artist whose visionary books, such as Architectural Fantasies, shaped constructivist design.
+Q1406209	Les Kurbas	Theatre director who founded the Berezil theatre in Kharkiv and was shot at Sandarmokh in the purges.
+Q1437696	Mieczysław Wilczewski	Road cyclist who rode for Poland's national team in the 1950s.
+Q1438907	Yuri Yeliseyev	Footballer who won Olympic bronze with the USSR team at Munich in 1972, later a coach.
+Q1442389	Franciszek Jan Smolka	Lawyer and Galician politician who presided over the Reichsrat in Vienna and championed autonomy for Galicia.
+Q1532451	Yuri Ilyenko	Cinematographer of Shadows of Forgotten Ancestors and director of A Spring for the Thirsty and The White Bird with a Black Mark.
+Q1558656	Leo Ornstein	Pianist and composer of dissonant pieces like Wild Men's Dance, a pioneer of tone clusters in early modernist music.
+Q1605329	Hennadii Udovenko	Diplomat who served as foreign minister and was elected President of the UN General Assembly in 1997.
+Q1639391	Vsevolod Zaderatsky	Composer who wrote 24 Preludes and Fugues for piano while a prisoner in the Kolyma camps.
+Q1657802	Igors Rausis	Chess grandmaster banned after being caught using a phone in a toilet during a tournament in Strasbourg.
+Q1659498	Joseph Zaritsky	Painter who led the New Horizons group and pioneered lyrical abstraction in Israel.
+Q1667630	Steven Geray	Character actor in Hollywood films such as Gilda and Spellbound.
+Q1713896	Yuri Lisyansky	Naval explorer who commanded the sloop Neva in Krusenstern's circumnavigation; Lisianski Island in Hawaii bears his name.
+Q1737511	Kazimierz Dejmek	Director whose staging of Forefathers' Eve at the National Theatre in Warsaw was banned in 1968, later culture minister.
+Q1791545	Leonid Dimov	Poet of the oneiric movement in Bucharest, known for dreamlike, playful verse.
+Q1803666	Oleksandr Zinchenko	Journalist turned politician who headed the presidential secretariat under Yushchenko after the Orange Revolution.
+Q1818718	Leo Reuss	Stage actor who restarted his career by posing as a Tyrolean peasant in Vienna, which won him an MGM contract in Hollywood.
+Q1826458	Mykhaylo Fomenko	Dynamo Kyiv defender who won the 1975 Cup Winners' Cup and later coached the national team.
+Q1886531	Pavel Stolbov	Artistic gymnast who competed at the top level for the USSR team in the 1950s.
+Q1930285	Mikhail Bukinik	Cellist and composer who also worked as a music educator and critic.
+Q1968792	Vasili Pichul	Film director of Little Vera, a frank portrait of provincial family life during perestroika.
+Q1970934	Mikhail Herzenstein	Economist and Kadet deputy of the First Duma, killed by far-right terrorists after its dissolution.
+Q1972360	Semyon Uritsky	Komkor and head of Red Army military intelligence, executed during the purges.
+Q1976375	S. I. Vasyl'kovs'ky	Landscape painter of Kharkiv whose works depict the steppe, Cossack life and the region's past.
+Q1977284	Boris Goykhman	Water polo goalkeeper who won Olympic medals with the USSR team at Melbourne and Rome.
+Q1980296	Joseph Kobzon	Baritone singer of patriotic and lyrical songs for six decades, later a State Duma deputy.
+Q1988563	Mykola Hlushchenko	Post-impressionist landscape painter who also worked as an intelligence agent in Paris and Berlin.
+Q1990775	Ephraim Sklyansky	Trotsky's deputy on the Revolutionary Military Council during the Civil War, who drowned in a boating accident in the US.
+Q1992362	Gennadiy Popovich	Footballer whose career led into coaching after his playing days.
+Q1999257	Marko Bezruchko	Army general of the UNR who led the defence of Zamosc against Budyonny's cavalry in 1920.
+Q2023059	Rimma Kazakova	Poet and lyricist whose verse was widely set to popular songs, and a translator of poetry.
+Q2024256	Borys Hmyria	Bass of the Kyiv Opera known for roles such as Boris Godunov and for recordings of folk songs.
+Q2027832	Panas Myrnyi	Novelist best known for the realist novel Do Oxen Bellow When Their Mangers Are Full?, written with his brother Ivan Bilyk.
+Q2029001	Alexander Schlichter	Bolshevik economist who served as a people's commissar for food and agriculture and later headed agrarian research.
+Q2030798	Mykola Yunakiv	General and military theorist who headed the UNR army's general staff and served as its war minister.
+Q2031983	Vasyl Bobynsky	Lviv avant-garde poet who edited the magazine Vikna and promoted Esperanto.
+Q2033567	Julian Lublinski	Co-founder of the Society of United Slavs, a secret circle that joined the Decembrist movement.
+Q2036468	Maksym Bilyi	Midfielder for Zorya Luhansk whose career was cut short by a brain tumour.
+Q2037362	Ishtvan Sekech	Football player who later worked as a coach of several clubs.
+Q2037667	Andrii Malyshko	Poet whose verses became popular songs, notably the Song of the Towel (Pisnia pro rushnyk).
+Q2041207	Alla Horska	Monumental painter of the Sixtiers movement who co-created mosaic murals and defended jailed dissidents.
+Q2047274	Boris Slutsky	War-generation poet known for terse, conversational verse about the front and everyday life.
+Q2064190	Oleksandr Polovkov	Footballer who spent his career in professional club football.
+Q2069641	Igor Savchenko	Film director of Bohdan Khmelnytsky and Taras Shevchenko, and a teacher of directors at VGIK.
+Q2070393	Yekaterina Peshkova	Human rights activist and Gorky's first wife, who led the Political Red Cross aiding political prisoners.
+Q2079765	Israel Bar-Yehuda	Trade unionist and Ahdut HaAvoda politician who served as interior minister and later transport minister.
+Q2084848	Viacheslav Chornovil	Dissident journalist who compiled The Chornovil Papers and later led the People's Movement of Ukraine (Rukh).
+Q2089997	Mykola Vinhranovskyi	Poet of the Sixtiers who also acted in Dovzhenko's Poem of the Sea and directed films.
+Q2094426	Witold Maliszewski	Composer and teacher who founded the Odesa conservatory and taught Witold Lutoslawski in Warsaw.
+Q2142351	Waldemar Haffkine	Bacteriologist who developed the first vaccines against cholera and bubonic plague, testing them in India.
+Q2214922	Solomon Dubno	Hebrew poet and grammarian who worked with Moses Mendelssohn on the Biur Bible commentary.
+Q2215049	Solomon Rubin	Hebrew writer of the Haskalah who translated Spinoza's Ethics into Hebrew.
+Q2222708	Kira Zvorykina	Women's chess champion of the USSR who won the 1959 Candidates tournament and challenged for the world title.
+Q2225415	Sasha Blonder	Painter of the Krakow Group, later known in France as Andre Blondel.
+Q2249491	Valentyna Shevchenko	Chair of the Presidium of the Supreme Soviet of the Ukrainian SSR in the late 1980s, the republic's formal head of state.
+Q2264350	Dmitri Glinka	Fighter ace with some 50 victories, twice Hero of the Soviet Union, who flew Airacobras.
+Q2265813	Serhiy Atelkin	Striker for Shakhtar Donetsk who played for the national team in the 1990s.
+Q2267057	Theodosius of Kyiv	Monk who co-founded the Kyiv Pechersk Lavra and introduced the Studite monastic rule there.
+Q2268464	Sergei Pankejeff	Freud's patient known as the Wolf Man, whose case history became a classic of psychoanalysis.
+Q2291055	Fyodor Bredikhin	Astronomer who classified comet tails and directed the Pulkovo Observatory.
+Q2331679	Stanley Deser	Physicist who co-developed the ADM formalism of general relativity and co-founded supergravity.
+Q2332266	Mieczysław Jagielski	Deputy prime minister who signed the 1980 Gdansk Agreement with striking workers led by Lech Walesa.
+Q2343173	Barbara Sanguszko (née Dunin)	Poet and translator of the Enlightenment era who hosted a literary salon and supported charities.
+Q2347996	Mykhailo Kotsiubynskyi	Writer of Shadows of Forgotten Ancestors and Fata Morgana, a leading impressionist prose stylist.
+Q2386596	Diomid (Dzyuban)	Orthodox bishop of Anadyr and Chukotka, defrocked after denouncing church leadership for ecumenism.
+Q2388914	Wiktor Poliszczuk	Historian and political writer who researched OUN ideology and the Volhynia massacres.
+Q2390259	Abraham Firkovich	Karaite scholar who amassed a large collection of Hebrew manuscripts, now in the National Library of Russia.
+Q2391510	Grigori Shtern	Colonel general who commanded at Lake Khasan and Khalkhin Gol, and was executed in 1941.
+Q2414656	Volodymyr Kaplychnyi	Defender for CSKA Moscow and the USSR team who won bronze at the 1972 Olympics.
+Q2422261	Mykola Skrypnyk	Bolshevik leader who led Ukrainisation as education commissar and shot himself as the policy was reversed in 1933.
+Q2423547	Artyom Bezrodny	Midfielder who played in the top league for clubs including Spartak Moscow.
+Q2440428	Stanisław Szczęsny Potocki	Magnate who led the Targowica Confederation against the Constitution of 3 May and built the Sofiyivka park in Uman.
+Q2447379	Olena Pchilka	Writer, ethnographer and publisher of women's almanacs, and mother of Lesya Ukrainka.
+Q2456086	Baruch Kamin	Trade unionist who became a Mapai member of the Knesset.
+Q2469101	Bohdan Shershun	Defender who played for Dnipro and earned caps for the national team.
+Q2482633	Andrii Parubii	Commandant of the Maidan camp, secretary of the security council and later Chairman of the Verkhovna Rada.
+Q2493601	Mykola Kudrytsky	Midfielder of Dnipro Dnipropetrovsk who won league titles in the 1980s.
+Q2493856	Dmytro Dontsov	Political thinker and editor of the Literary-Scientific Herald whose writings shaped integral nationalism.
+Q2494143	Volodymyr Vynnychenko	Writer who headed the General Secretariat of the Central Rada and later the Directorate during the revolution.
+Q2496329	Mykola Livytskyi	President of the Ukrainian People's Republic in exile from 1967 to 1989, son of Andriy Livytskyi.
+Q2511067	Mark Krasnoselsky	Mathematician known for work in nonlinear functional analysis and the theory of hysteresis.
+Q2536221	Anatoli Polivoda	Basketball player who won Olympic gold at Munich in 1972 in the final against the United States.
+Q2561085	Maria Nikiforova	Anarchist otamansha who led a mounted Black Guard detachment in the Civil War.
+Q2566534	Franciszka Urszula Wiśniowiecka	Princess and the first known woman playwright writing in Polish, author of Comedies and Tragedies.
+Q2587802	Franciszek Salezy Potocki	Magnate and voivode of Kyiv, called the Little King of Rus for his vast estates.
+Q2603570	Alexander Tsiurupa	Bolshevik people's commissar for food, later head of Gosplan and Lenin's deputy in the Sovnarkom.
+Q2612832	Leo Mol	Sculptor known for the Shevchenko monument in Washington and the Leo Mol Sculpture Garden in Winnipeg.
+Q2620128	Yaroslav Stetsko	OUN-B leader who proclaimed the Act of 30 June 1941 in Lviv and later headed the Anti-Bolshevik Bloc of Nations.
+Q2623051	Semyon Vengerov	Literary historian who compiled a vast critical and biographical dictionary of writers and scholars.
+Q2623661	İslâm II Giray	Khan of Crimea in the 1580s, installed with Ottoman backing during a dynastic struggle.
+Q2623768	Oleg Koshevoy	Commissar of the Young Guard underground in Krasnodon and a hero of Fadeyev's novel about it.
+Q2625021	Aleksandr Salnikov	Basketball guard for Stroitel Kyiv who also played for the national team.
+Q2626131	Pyotr Konchalovsky	Painter and co-founder of the Jack of Diamonds group, known for still lifes and portraits influenced by Cezanne.
+Q2627421	Osip Aptekman	Narodnik revolutionary and physician, a member of Land and Liberty and Black Repartition.
+Q2628029	Pavlo Tychyna	Poet whose collection Clarinets of the Sun opened a new era in verse, later Chairman of the Verkhovna Rada.
+Q2630181	Alexander Bezborodko	Grand chancellor and Catherine II's foreign-policy secretary who helped negotiate the Treaty of Jassy.
+Q2635424	Anatoliy Kuksov	Footballer of Zorya Voroshilovgrad who won the 1972 league title.
+Q2638024	Gleb Wataghin	Physicist who founded the physics department at the University of Sao Paulo and studied cosmic rays.
+Q2639482	Maria Prymachenko	Folk painter whose fantastical beasts and flowers made her a leading figure of naive art.
+Q2641356	Aleksander Czekanowski	Geologist who explored Siberia's Lower Tunguska and Olenyok rivers while in exile.
+Q2655112	Arsenius	Metropolitan of Rostov who opposed Catherine II's secularisation of church land and died in prison.
+Q2655660	Louis Krasner	Violinist who commissioned and premiered Alban Berg's Violin Concerto and also premiered Schoenberg's.
+Q2655959	Igor Gamula	Footballer who later coached clubs including Rostov.
+Q2656793	Serhiy Zakarlyuka	Midfielder who turned to coaching once his playing career ended.
+Q2657001	Ivan Bahrianyi	Writer of The Hunters and the Hunted and The Garden of Gethsemane, who founded an emigre democratic party.
+Q2686748	Mykola Biliashivsky	Archaeologist and ethnographer who directed the Kyiv city museum and sat in the First State Duma.
+Q2704545	Volodymyr Troshkin	Dynamo Kyiv midfielder who won the 1975 Cup Winners' Cup and Olympic bronze in 1976.
+Q2707483	Viktor Matviyenko	Defender in the Dynamo Kyiv side that won a European trophy in the mid-1970s, later a coach.
+Q2741209	Téodor de Wyzewa	Critic who promoted Wagner and Symbolism in Paris and translated Tolstoy and other authors into French.
+Q2776885	Ze'ev Shefer	Labour movement activist and trade union organiser elected to the Knesset.
+Q2813717	Józef Tretiak	Literary historian at the Jagiellonian University who wrote on Mickiewicz and Skarga.
+Q2834936	Alfred Aberdam	Painter of the Artes avant-garde group in Lviv, later part of the School of Paris.
+Q2845633	Anatoly Polyansky	Architect who designed the modernist complex of the Artek children's camp in Crimea.
+Q2847499	André Charpak	Actor and director who worked on the Paris stage and in film and television.
+Q2856627	Konstantin Voskoboinik	Head of the Lokot self-government in the German-occupied Bryansk region, killed in a partisan raid.
+Q2891933	Batia Lishansky	Figurative sculptor who was among the early artists active in Mandate Palestine.
+Q2901498	Yehezkel Hen	Educator who became a member of the Knesset.
+Q2901704	Zvi Yehuda	Politician who represented his party in the Knesset.
+Q2902397	Isaac Kanev	Trade union leader who headed the Histadrut's health fund Kupat Holim and sat in the Knesset.
+Q2908256	Moshe Baram	Labour politician who served as minister of labour and welfare in the 1970s.
+Q2908900	Judah HeHasid	Preacher who led hundreds of followers from Europe to Jerusalem, where the Hurva Synagogue began as his group's site.
+Q2914700	Alexander Litovchenko	History painter of Muscovite court scenes, such as Tsar Alexei Mikhailovich Hunting with Falcons.
+Q2914779	Lev Shestakov	Fighter commander who led a squadron in the defence of Odesa and became Hero of the Soviet Union.
+Q2914832	Emmanuil Kazakevich	Writer of the war novella The Star and the novel Spring on the Oder, who began his career in Yiddish.
+Q2915432	Gershon Sirota	Cantor whose tenor recordings earned him the name 'Jewish Caruso', serving at Warsaw's Great Synagogue.
+Q2915777	Ya'ackov Ben-Dov	Photographer and newsreel maker who shot some of the earliest films in Palestine.
+Q2981246	Katarzyna Sobieska	Noblewoman, sister of King John III Sobieski and wife of Prince Michal Kazimierz Radziwill.
+Q2984651	Yuriy Venelin	Historian who studied the Bulgarians and whose work inspired the national revival in Bulgaria.
+Q2991025	Boris Gorbatov	Writer of the war novel The Unvanquished and the Donbas saga, also a frontline war correspondent.
+Q3148051	Yevgeniya Prokhorova	Record-setting sport pilot who commanded a women's fighter regiment and died in a crash on a combat mission.
+Q3156064	Ivan Baliuk	Military pilot who was made Hero of the Soviet Union for his wartime sorties.
+Q3173928	Jan Mirosław Peszke	Painter and lithographer of landscapes and portraits who worked in France.
+Q3294595	Oleksa Hryshchenko	Painter of the School of Paris known for colourful views of Istanbul and the Aegean.
+Q3305555	Vladimír Syrovátka	Canoeist who won gold in the C-2 1000 m at the 1936 Berlin Olympics.
+Q3341625	Nikolay Batyuk	Major general who commanded the 284th Rifle Division on Mamayev Kurgan at Stalingrad.
+Q3390739	Filofeĭ	Metropolitan of Tobolsk and Siberia who led missions converting the Khanty and Mansi peoples to Orthodoxy.
+Q3441060	Kazimierz Gzowski	Cavalry officer and show-jumping rider who competed in international equestrian events.
+Q3460875	Victor Yanukovych	Member of the Verkhovna Rada and rally driver, son of a president, who drowned when his car broke through Lake Baikal ice.
+Q3572906	Yuriy Moroz	Actor and film director best known for directing the detective TV series Kamenskaya.
+Q3646624	Lev Kiszka	Greek Catholic Metropolitan of Kyiv who convened the Synod of Zamość in 1720.
+Q3658254	Leonid Petrovsky	Lieutenant general who commanded the 63rd Rifle Corps and was killed breaking out of encirclement near Zhlobin in 1941.
+Q3709978	Vadim Arsenyevich Efremovich	Mathematician who introduced proximity spaces in topology and taught geometry at universities.
+Q3712323	Dmitry Ovsyaniko-Kulikovsky	Linguist and literary scholar who applied psychology to art and wrote a history of the Russian intelligentsia.
+Q3784945	Mary Bain	Chess player who won the US Women's Championship and was the first woman to represent the USA at a Women's World Championship.
+Q3847343	Vira Vovk	Poet, prose writer and translator who lived in Brazil and translated Portuguese-language works into Ukrainian.
+Q3869201	Mária Gulácsy	Foil fencer who won Olympic medals in the women's team event for Hungary.
+Q3888681	Mykhailo Petrenko	Romantic poet whose verse 'I look at the sky and think a thought' became a popular folk song.
+Q3920317	Hlieb Hliebaŭ	Stage and film actor of the Yanka Kupala Theatre in Minsk, named People's Artist of the USSR.
+Q4058168	Raisa Azarkh	Physician who practised medicine through the revolutionary era and the early decades of the USSR.
+Q4063218	Oleksiy Alchevsky	Banker and industrialist who founded commercial banks in Kharkiv and gave his name to the city of Alchevsk.
+Q4077715	Alekseĭ Petrovich Barannikov	Indologist and philologist who translated Tulsidas's Ramacharitamanas into Russian.
+Q4078084	Vasyl Barvinsky	Composer and pianist who led the Lviv conservatory before being sent to the Gulag, where many of his scores were destroyed.
+Q4079345	Gilfan Batarshin	Soldier who served in the Red Army during the Second World War.
+Q4097210	Nikolay Brusentsov	Computer designer who built Setun, the first ternary computer, at Moscow State University.
+Q4099328	Viktor Burakov	Sprinter who competed internationally in short-distance track events.
+Q4099391	Aleksander Burba	Chemist and metallurgist who worked as an engineer and inventor.
+Q4106882	Vasily Velichko	Poet and publicist who edited the newspaper Kavkaz in Tiflis and wrote on the peoples of the Caucasus.
+Q4111193	Mykola Vilinsky	Composer and teacher who taught composition at the Odesa conservatory.
+Q4132756	Menashe Halpern	Poet whose published verse forms his main legacy.
+Q4132837	Halshka Hulevychivna	Noblewoman who donated land in Kyiv's Podil for the Brotherhood school, forerunner of the Kyiv-Mohyla Academy.
+Q4135089	Polina Gelman	Navigator in the Night Witches bomber regiment who flew over 860 missions and was named Hero of the Soviet Union.
+Q4144802	Emil Gorovets	Pop singer who sang in Yiddish and Russian, popular in the 1960s before emigrating to New York.
+Q4147301	Michał Grabowski	Novelist and critic linked to the Ukrainian school of Polish Romanticism, writing on Cossack history.
+Q4148253	Kuzma Grebennik	Lieutenant general and deputy of the Supreme Soviet who commanded troops in the Second World War.
+Q4149806	Nikolai Gritsenko	Vakhtangov Theatre actor who played Karenin in the 1967 film Anna Karenina.
+Q4150230	Ulyana Gromova	Member of the Young Guard underground in Krasnodon, executed by the occupiers and named Hero of the Soviet Union.
+Q4152919	Daria Husiak	Courier for UPA commander Roman Shukhevych who later spent 25 years in prisons and labour camps.
+Q4153782	Mikhail Davydov	Oncologist and surgeon who headed the Blokhin cancer research centre in Moscow and the Academy of Medical Sciences.
+Q4155352	Volodymyr Dakhno	Animation director who created the Cossacks cartoon series at the Kyivnaukfilm studio.
+Q4157732	Nikolai Demchenko	Party and state official who was shot in the Great Purge.
+Q4158988	Abraham Borisovich Derman	Literary critic and historian of literature known for his studies of Anton Chekhov.
+Q4159211	Kateryna Desnytska	Nurse who cared for patients through the upheavals of the first half of the twentieth century.
+Q4161652	Anatoli Dimarov	Prose writer whose novel And There Will Be People portrays village life; he won the Shevchenko Prize.
+Q4162667	Kazimierz Dłuski	Physician who founded a tuberculosis sanatorium in Zakopane with his wife Bronisława, sister of Marie Curie.
+Q4167535	Yevhen Drahunov	Footballer who played in the top divisions of the USSR and Ukraine.
+Q4171102	Boris Durov	Film director best known for Pirates of the 20th Century, the USSR's top box-office hit of 1980.
+Q4172926	Yaroslav Yevdokimov	Baritone singer who became widely known for the hit song Fantazyor in the 1980s.
+Q4188522	Boris Zakhava	Theatre director and actor who headed the Shchukin Theatre School for over three decades.
+Q4189557	Звєрєв Григорій Олександрович	Red Army colonel who went over to the German side and commanded the 650th Division of Vlasov's army.
+Q4189896	Valentyn Zghursky	Economist who chaired the Kyiv city executive committee, serving as the capital's mayor from 1979 to 1990.
+Q4190540	Abraham Zelmanov	Mathematician and cosmologist who developed the theory of chronometric invariants in general relativity.
+Q4196052	Viktor Ivanov	Film director at the Dovzhenko studio known for the comedy Chasing Two Hares.
+Q4217556	Aleksey Katyshev	Screen actor whose career included numerous film roles.
+Q4218868	Dmitri Kedrin	Poet whose ballad The Architects retells the legend of the builders of St Basil's Cathedral.
+Q4224044	Mikhail Klokov	Botanist who described many plant species of Ukraine and also published poetry and literary criticism.
+Q4225202	Nataliya Kobrynska	Writer who founded a women's society in Stanislaviv and co-edited the feminist almanac Pershyi Vinok.
+Q4232862	Vladimir Korenev	Actor who played Ichthyander in the 1962 film Amphibian Man and later worked at the Stanislavsky theatre.
+Q4233431	Anatoly Kornukov	Air force general who later led Russia's Air Force and directed the 1983 shootdown of Korean Air Lines Flight 007.
+Q4235346	Victor Kostetskiy	Stage and screen actor who also taught drama.
+Q4235683	Yakov Kostyukovsky	Screenwriter who co-wrote Leonid Gaidai's comedies Operation Y, Kidnapping, Caucasian Style and The Diamond Arm.
+Q4240917	Viktor Krivulin	Poet of Leningrad's unofficial culture scene who co-founded the samizdat journal 37.
+Q4241419	Fedir Krychevsky	Painter of the triptych Life and a founder and rector of the Ukrainian Academy of Arts in Kyiv.
+Q4245310	Andriy Kuzmenko	Frontman of the rock band Skryabin, songwriter and TV presenter known by the stage name Kuzma.
+Q4249214	Olha Kusenko	Theatre and film actress who also taught acting.
+Q4254432	Yaropolk Lapshin	Film director at the Sverdlovsk studio whose films include Privalov's Millions.
+Q4256535	Ivan Levynskyi	Architect and builder whose Lviv firm designed and constructed many buildings in Galicia.
+Q4256794	Irina Levchenko	Wartime medic and tank officer, later a writer, named Hero of the Soviet Union for rescuing wounded soldiers.
+Q4267736	Leonid Lubennikov	Party official who sat as a deputy of the Supreme Soviet of the USSR.
+Q4268736	Mykola Lukash	Translator who rendered Faust, Don Quixote and The Decameron into Ukrainian, working in some twenty languages.
+Q4269002	Leonid Lukov	Film director whose works include A Great Life and Two Soldiers, with its song Dark Is the Night.
+Q4271915	Franciszek Ksawery Lubomirski	Prince of the Lubomirski family who served as a general under Catherine the Great.
+Q4279369	Vasily Malyshkin	Major general who after capture joined Vlasov's movement as a leading officer and was executed in 1946.
+Q4280118	Ivan Managarov	Colonel general who commanded the 53rd Army in the Second World War and became a Hero of the Soviet Union.
+Q4283439	Viktor Maryenko	Footballer who later spent many years coaching club teams.
+Q4285711	Mykola Makhynia	Footballer and coach active in club football from the 1930s onwards.
+Q4290523	Bernard Meninsky	Figurative painter and draughtsman who served as a war artist and taught drawing in London.
+Q4291334	Shemuel Mestechkin	Architect who designed many kibbutz buildings and settlements in Israel.
+Q4292458	Pavlo Meshyk	Security chief who headed Ukraine's Interior Ministry under Beria and was shot alongside him in 1953.
+Q4292478	Yuriy Meshkov	Lawyer and politician who served as the first and only President of Crimea in 1994–1995.
+Q4299150	Antin Mohylnytsky	Greek Catholic priest and poet who sat in the Galician Diet and the parliament in Vienna.
+Q4302872	Pavel Morozenko	Film and stage actor with a long list of screen roles.
+Q4316020	Anatoly Nedbaylo	Il-2 ground-attack pilot who was twice made Hero of the Soviet Union and wrote wartime memoirs.
+Q4316579	Zot Nekrasov	Metallurgist who headed the Institute of Ferrous Metallurgy in Dnipropetrovsk.
+Q4317718	Vsevolod Nestaiko	Children's author of Toreadors from Vasiukivka, a story placed on the IBBY Honour List.
+Q4329472	Raisa Obodovskaya	Track cyclist who became world champion in the women's individual pursuit.
+Q4340354	Grigory Okhay	Fighter pilot credited as a flying ace in the Korean War, flying MiG-15 jets.
+Q4371338	Miron Polyakin	Violinist trained by Leopold Auer who taught at the Leningrad and Moscow conservatories.
+Q4371971	Leonid Ponomarev	Physicist known for research on muon-catalysed nuclear fusion.
+Q4372653	Natalya Popova	Mathematician who devoted a long career to research.
+Q4376864	Zvi Preigerzon	Geologist and coal-processing specialist who secretly wrote Hebrew prose and was imprisoned in the Gulag.
+Q4394182	Oleksandr Rzhavskyy	Member of the Verkhovna Rada who ran for president in 1999.
+Q4400174	Jury Rupin	Photographer of the Kharkiv school, a member of the Vremya group, who also wrote.
+Q4411191	Sigrid Schauman	Modernist painter and art critic in Helsinki, sister of Eugen Schauman.
+Q4415121	Nikolai Semeyko	Il-2 ground-attack pilot twice made Hero of the Soviet Union, killed in action in the last months of the war.
+Q4418371	Lev Sibiryakov	Bass who sang at the Mariinsky Theatre and later taught voice.
+Q4455634	Igor Terentiev	Avant-garde poet of the Tiflis group 41 degrees who later staged experimental theatre in Leningrad.
+Q4463927	Nikolai Trofimov	Comic actor of the Tovstonogov theatre who played the ship's captain in The Diamond Arm.
+Q4519437	Georgi Shayduko	Yacht skipper known for ocean sailing.
+Q4523295	Vyacheslav Shestakov	Philosopher and art historian who wrote widely on the history of aesthetics.
+Q4529851	Yakov Edelschtein	Geologist and geographer who studied the geology and relief of Siberia.
+Q4530047	Maiden of Ludmir	Woman who led a Hasidic following as a rebbe in Volodymyr, later settling in Jerusalem.
+Q4829432	Avrahm Yarmolinsky	Slavist who headed the Slavonic Division of the New York Public Library and translated Russian literature.
+Q5202110	Czesław Bobrowski	Economist who led Poland's Central Planning Office and drafted its post-war Three-Year Plan.
+Q5361614	Andrzej Herder	Actor with a career on stage, in film and on television.
+Q5441093	Fedor Abramov	Geologist who spent his working life in earth-science research and fieldwork.
+Q5731097	Henryk Ludwik Lubomirski	Art collector and patron who founded the Lubomirski Museum within the Ossolineum in Lviv.
+Q6081141	Emerich Roth	Holocaust survivor and social worker who lectured for decades in Swedish schools against racism and wrote books.
+Q6151063	Tosia Malamud	Sculptor and painter who worked in Mexico, known for figurative sculpture.
+Q6310217	Juliusz Leo	Jurist and economist who served as mayor of Kraków from 1904 to 1918 and expanded it into Greater Kraków.
+Q6459203	Iwan Tur	Politician who sat as a deputy of the Supreme Soviet.
+Q6875247	Mischa Cotlar	Mathematician known for the Cotlar–Stein almost-orthogonality lemma, working in Argentina and Venezuela.
+Q7221819	Rosa Welt-Straus	Ophthalmologist who led the Union of Hebrew Women for Equal Rights in Mandate Palestine.
+Q7238798	Robert Lisovsky	Painter and graphic designer who also taught art.
+Q7680838	Tamara Tchinarova	Ballet dancer with the Ballets Russes companies who settled in Australia and later worked as a translator.
+Q8041237	Władysław Nehrebecki	Animator and director who created the cartoon series Bolek and Lolek.
+Q8061482	Yuri Brezhnev	Son of Leonid Brezhnev who served as first deputy minister of foreign trade of the USSR.
+Q8065536	Zalmen Zylbercweig	Compiler of the multivolume Lexicon of the Yiddish Theatre, also an actor and playwright.
+Q9176217	Bohdan Rubchak	Poet and critic of the New York Group who taught Slavic literatures at the University of Illinois at Chicago.
+Q9199151	Czesław Hernas	Literary historian and folklorist who researched Baroque literature at the University of Wrocław.
+Q9312619	Roman Selsky	Painter of the Lviv avant-garde group artes who taught at the city's applied arts institute.
+Q9355418	Tamara Wiszniewska	Stage and film actress who also worked as a translator.
+Q9369207	Václav Girsa	Surgeon who became a diplomat, representing Czechoslovakia in the interwar years.
+Q9371706	Valentyn Sapronov	Footballer who played at club level and later worked as a coach.
+Q9394495	Łucja Szewczyk	Religious sister who devoted her life to caring for the poor and sick.
+Q11768663	Margit Sielska-Reich	Painter and photographer in the Lviv artes group, wife of fellow painter Roman Selsky.
+Q11779815	Mieczysław Klimowicz	Literary historian of the Enlightenment period who served as rector of the University of Wrocław.
+Q11867954	Yuriy Kutenko	Decathlete who competed for the USSR in international athletics.
+Q12074246	Olha Ilkiv	Underground liaison for UPA commander Roman Shukhevych, captured in 1950, who later wrote poetry.
+Q12080301	Anatolii Bazylevych	Graphic artist known for his illustrations to Kotliarevsky's Eneida.
+Q12083577	Бойко Василь Сидорович	Literary scholar who worked in the interwar decades.
+Q12089816	Władysław Derdacki	Architect who designed public and residential buildings.
+Q12104812	Mykhailo Zhuk	Painter and graphic artist of the Art Nouveau style, a founding professor of the Ukrainian Academy of Arts.
+Q12104870	Oleksii Zhuravko	Member of the Verkhovna Rada from Kherson who sided with Russia after 2014 and was killed in Kherson.
+Q12106673	Mariya Zerova	Botanist and mycologist who studied the fungi of Ukraine.
+Q12113381	Olha Kosach-Kryvyniuk	Sister of Lesya Ukrainka who compiled a detailed chronicle of the poet's life and work.
+Q12118136	Pelaheia Lytvynova	Folklorist and ethnographer who recorded songs and customs of the Chernihiv region.
+Q12162960	Stefania Turkevych-Lukiianovych	Pianist and musicologist regarded as the first woman in Ukraine to compose symphonies and operas.
+Q12169957	Leonid Chernov	Poet and journalist who wrote verse and prose in the 1920s.
+Q12170857	Klim Churyumov	Astronomer who co-discovered comet Churyumov–Gerasimenko, target of the Rosetta mission, and wrote poems for children.
+Q12172791	Yakiv Shchoholiv	Romantic poet whose verse on Sloboda Ukraine was collected in Vorskla and Slobozhanshchyna.
+Q14526921	Nella Bielski	Novelist and actress in France who co-wrote plays with John Berger.
+Q14770921	Oksana Shachko	Co-founder of the protest movement FEMEN who later devoted herself to painting icons.
+Q15061239	Vitaliy Shalychev	Footballer who went on to coach after his playing days, born in the mining town of Chystiakove.
+Q15065146	Volodymyr Kostyantynovych Vysokovych	Microbiologist and epidemiologist who studied plague in Bombay and taught pathology in Kyiv.
+Q15065903	Ivan Dobrikov	Infantry captain and chief of staff of a rifle regiment, killed in 1943 and named Hero of the Soviet Union the next year.
+Q15730326	Maryna Doroshenko	Basketball player active in women's club competition.
+Q15813153	Ihor Kostenko	Journalist and Wikipedia editor killed during the Maidan protests, one of the Heavenly Hundred.
+Q16330524	Nikolaos Astrinidis	Composer, conductor and pianist who worked in Thessaloniki and taught music.
+Q16585132	Oleksiy Vakulenko	Wrestler who competed at the Olympic Games.
+Q16689387	Yevhen Yehorov	Graphic artist and painter who taught at a university.
+Q16699663	Dezső Zádor	Pianist and composer who also worked as an ethnographer collecting folk music.
+Q16708332	Мірза-Авак'янц Наталія Юстівна	Historian who carried out research in the interwar decades.
+Q16714004	Polina Raiko	Naive painter who covered the walls of her house in Oleshky with murals.
+Q16856001	Livia Rothkirchen	Historian and archivist at Yad Vashem who researched the Holocaust in Czechoslovakia.
+Q17488307	Aleksandr Zakharchenko	Separatist commander who led the self-proclaimed Donetsk People's Republic until his killing in a cafe bombing.
+Q18145426	Mykhailo Byelykh	Footballer and futsal player who later coached.
+Q18707243	Aleksandr Bednov	Commander of the Batman rapid-response unit in the self-proclaimed Luhansk People's Republic, killed in an ambush.
+Q19664920	Vadym Karatayev	Footballer who played in league football in Ukraine.
+Q21037364	Viktor Morgenstern	Film director whose career spanned several decades of cinema.
+Q24287824	Jenő Benda	Journalist, editor and lawyer who wrote fiction and took part in politics.
+Q26256074	Stepan Chubenko	Teenage footballer from Kramatorsk who was captured and shot by separatist fighters.
+Q28701450	Valeriy Chybineyev	Paratrooper sniper named Hero of Ukraine, killed defending the country in the full-scale war.
+Q29623065	Borys Yukhymovych Steklyar	Security officer who took part in operations against the UPA insurgency in western Ukraine.
+Q55974539	Kateryna Handziuk	Kherson anti-corruption activist and city official who died after an acid attack.
+Q56311985	Sergei Sergeevich Gorenko	Prosecutor general of the self-proclaimed Luhansk People's Republic, killed in a bomb attack.
+Q60152814	Édith Moskovic	Survivor of the Holocaust who settled in France and bore witness to its history.
+Q65198777	Denys Monastyrskyi	Lawyer and Minister of Internal Affairs who died in a helicopter crash in Brovary.
+Q65208027	Mykola Kravchenko	Historian and political scientist, an ideologue of the Azov movement, killed in action near Kyiv.
+Q107120907	Ida Segal	Army officer who served in the Second World War.
+Q109337139	Maks Levin	Photojournalist who documented the war in Donbas and was killed by Russian troops near Kyiv.
+Q111039016	Eduard Vahorovskyi	Serviceman of the Armed Forces of Ukraine who fell in the full-scale war.
+Q111040805	Vitalii Movchan	Young soldier who was killed in the first year of the full-scale war.
+Q111194822	Andrii Ivashko	Soldier who fought against the invasion and was killed in action.
+Q111218671	Inna Derusova	Combat medic killed at Okhtyrka, the first woman made Hero of Ukraine during the full-scale war.
+Q111305264	Victoria Roshchyna	Journalist who reported from occupied territories and died in Russian captivity.
+Q111433188	Vladlen Tatarsky	Military blogger who fought with separatist forces and was killed by a bomb in a St Petersburg cafe.
+Q111588744	Lyubov Panchenko	Painter and fashion designer of the Sixtiers circle who died of starvation after the occupation of Bucha.
+Q116907567	Oleg Chernomorets	Serviceman of the defence forces who fell in combat.
+Q121864680	Oleksii Mes	Fighter pilot, call sign Moonfish, who flew F-16s and died during a massive missile attack.
+Q125428271	Yuriy Lushchay	Historian and Wikipedia administrator who also wrote poetry and taught at a university.
+Q134767253	Vladyslav Gorai	Operatic tenor who performed leading roles on the opera stage.
+Q327195	Edgar de Wahl	Linguist and teacher who created Interlingue, also called Occidental, a constructed language for international use.
