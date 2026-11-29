@@ -100,7 +100,12 @@ export const tips = {
     const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
     // A rule says what it ranks by (wonders.json rules[].measure; Canada's: fiscal-year attendance and doctoral
     // students); without it, the U.S. rules (recreation visits, research spending, curated landmarks).
-    if (rule?.measure_name && mt[rule.measure] != null) {
+    if (rule?.ranked === false) {
+      // A rule whose measure only chose the sites (wonders.json rules[].ranked: false): no rank, and the measure only
+      // as a plain fact when the rule gives it a unit (rules[].measure_unit: "ha").
+      const v = rule.measure_unit ? mt[rule.measure] : null;
+      lines.push(`${esc(k)}${Number.isFinite(v) ? ` · ${int(v)} ${esc(rule.measure_unit)}` : ""}`);
+    } else if (rule?.measure_name && mt[rule.measure] != null) {
       // Any other measure a rule names (wonders.json rules[].measure, measure_name; Malaysia's: lecturers).
       // `measure_by` words the ranking when the unit alone reads badly ("#3 by area", "41,000 hectares").
       lines.push(`${esc(k)} · #${esc(x.rank)} by ${esc(rule.measure_by || rule.measure_name)}`);

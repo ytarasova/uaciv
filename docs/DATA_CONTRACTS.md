@@ -965,6 +965,9 @@ Further optional fields, any edition may use (the Ukrainian edition does):
   `rules[].tile`: the word for the rule in the Wonders tile ("54 monuments"). When any rule has a `tile`, the tile
   lists only the rules that have one.
 * `metrics.qid`: the wonder's Wikidata item; `metrics.region_rank`: a monument's rank within its region.
+* `rules[].ranked: false`: the rule's `measure` only chose its sites. The tooltip and the Culture advisor show no rank
+  and no measure, except as a plain fact when `rules[].measure_unit` is set (`"ha"`: "National nature park · 39,316
+  ha").
 * `rules[].kind_name`: the tooltip's word for the rule's wonders, in place of the kind's ("Ramsar wetland" rather than
   "Biosphere reserve").
 * `metrics.ramsar`: Ramsar wetlands that lie in this wonder's reserve or park (`[{id, name, area_ha}]`), named in its

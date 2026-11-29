@@ -103,7 +103,7 @@ export async function mount(ctx) {
   const ruleOf = (w) => won?.rules?.find((r) => r.id === w.rule);
   const bubbles = ctx.bubbles("wonders", {
     rMax: 9, minR: 9, alpha: 0.28,
-    tip: (b) => `<b>${esc(b.it.name)}</b><br>${esc(RULE_TITLE[b.it.rule] || ruleOf(b.it)?.title || b.it.kind)}${b.it.rank != null && !ruleOf(b.it)?.listed && !b.it.curated ? ` #${b.it.rank}` : ""}${metricText(b.it, ruleOf(b.it)) ? ` · ${esc(metricText(b.it, ruleOf(b.it)))}` : ""}${b.it.curated ? `<br><span class="sub">hand-picked, not ranked by data</span>` : ""}`,
+    tip: (b) => `<b>${esc(b.it.name)}</b><br>${esc(RULE_TITLE[b.it.rule] || ruleOf(b.it)?.title || b.it.kind)}${b.it.rank != null && !ruleOf(b.it)?.listed && !b.it.curated && ruleOf(b.it)?.ranked !== false ? ` #${b.it.rank}` : ""}${metricText(b.it, ruleOf(b.it)) ? ` · ${esc(metricText(b.it, ruleOf(b.it)))}` : ""}${b.it.curated && ruleOf(b.it)?.ranked !== false ? `<br><span class="sub">hand-picked, not ranked by data</span>` : ""}`,
     onHover: (b) => { for (const w of wonderBars) w.setHot(b ? b.key : null); },
     onClick: (b) => flyTo(b.it),
   });
@@ -128,9 +128,9 @@ export async function mount(ctx) {
         const host = mk("div");
         wHost.appendChild(host);
         // Canadian universities rank by doctoral students (no research spending by institution is published).
-        const val = (w) => (rule.measure_name && fin(w.metrics?.[rule.measure]) ? w.metrics[rule.measure] : w.kind === "university" ? w.metrics?.rd_usd ?? w.metrics?.doctoral : w.kind === "natural" ? w.metrics?.visits : w.metrics?.visits ?? null);
+        const val = (w) => (rule.ranked === false && !rule.measure_unit ? null : rule.measure_name && fin(w.metrics?.[rule.measure]) ? w.metrics[rule.measure] : w.kind === "university" ? w.metrics?.rd_usd ?? w.metrics?.doctoral : w.kind === "natural" ? w.metrics?.visits : w.metrics?.visits ?? null);
         wonderBars.push(barList(host, {
-          rank: !rule.curated && !rule.listed, compact: true, ariaLabel: RULE_TITLE[rule.id] || rule.title || rule.id,
+          rank: !rule.curated && !rule.listed && rule.ranked !== false, compact: true, ariaLabel: RULE_TITLE[rule.id] || rule.title || rule.id,
           // A serial property shared with other countries says which of its sites the map shows (metrics.component).
           rows: list.map((w) => ({ key: w.key, label: w.short || w.name, full: w.name, sub: [w.state, w.metrics?.component && `shown at ${w.metrics.component}`].filter(Boolean).join(" · "), value: val(w), text: metricText(w, rule), color: KIND[w.kind]?.color })),
           onHover: (r) => {
@@ -530,6 +530,8 @@ export async function mount(ctx) {
 
 function metricText(w, rule) {
   const m = w.metrics || {};
+  // a measure that only chose the sites is shown as a plain fact with its unit, or not at all (rules[].ranked: false)
+  if (rule?.ranked === false) return rule.measure_unit && fin(m[rule.measure]) ? `${count3(m[rule.measure])} ${rule.measure_unit}` : "";
   if (rule?.measure_name && fin(m[rule.measure])) return `${count3(m[rule.measure])} ${rule.measure_name}`; // wonders.json rules[].measure
   if (rule?.listed && m.inscribed) return `inscribed ${m.inscribed}`;
   if (rule?.listed && m.submitted) return `submitted ${m.submitted}`;
