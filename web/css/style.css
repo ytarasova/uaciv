@@ -245,6 +245,7 @@ kbd {
 }
 .tooltip b { color: var(--gold-bright); font-family: var(--serif); }
 .tooltip .muted { color: var(--ink-dim); }
+.tooltip .small { font-size: 10.5px; }
 .tooltip svg.icon { vertical-align: -2px !important; }
 
 /* ---------- city / state panel ---------- */

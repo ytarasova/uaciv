@@ -514,7 +514,10 @@ class WonderTooltipTest(unittest.TestCase):
     def test_tooltip_describes_the_wonder(self):
         tips = (ROOT / "web" / "js" / "ext" / "layers" / "tips.js").read_text(encoding="utf-8")
         self.assertIn("if (x.description) lines.push(esc(x.description));", tips)
-        self.assertIn("if (mt.component) lines.push(muted(`Shown at ${esc(mt.component)}`));", tips)
+        self.assertIn("if (mt.component) lines.push(small(`Shown at ${esc(mt.component)}`));", tips)
+        # The kind and list line sits small under the name, so the description leads.
+        self.assertIn("lines.push(small(`${esc(k)} · ${esc(rule.listed)}${yr}`));", tips)
+        self.assertIn(".tooltip .small { font-size: 10.5px; }", (ROOT / "web" / "css" / "style.css").read_text(encoding="utf-8"))
         layers = (ROOT / "web" / "js" / "ext" / "layers" / "layers.js").read_text(encoding="utf-8")
         for phrase in ("Drawn on the next hex", "stay visible", "true location"):
             self.assertNotIn(phrase, layers)

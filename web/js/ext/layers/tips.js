@@ -23,6 +23,8 @@ import { MODE_STYLE } from "../../render/art/improvements.js";
 import { recordsText } from "../../ui/wildlife.js";
 
 const muted = (s) => `<span class="muted">${s}</span>`;
+// a small grey line for the facts around a wonder (its kind, its list, where it is shown), so its description leads
+const small = (s) => `<span class="muted small">${s}</span>`;
 const num = (n, d = 1) => (n == null || !Number.isFinite(n) ? "–" : compact(n));
 const sign = (x) => (x > 0 ? "+" : x < 0 ? "−" : "±");
 
@@ -104,7 +106,7 @@ export const tips = {
       // A rule whose measure only chose the sites (wonders.json rules[].ranked: false): no rank, and the measure only
       // as a plain fact when the rule gives it a unit (rules[].measure_unit: "ha").
       const v = rule.measure_unit ? mt[rule.measure] : null;
-      lines.push(`${esc(k)}${Number.isFinite(v) ? ` · ${int(v)} ${esc(rule.measure_unit)}` : ""}`);
+      lines.push(small(`${esc(k)}${Number.isFinite(v) ? ` · ${int(v)} ${esc(rule.measure_unit)}` : ""}`));
     } else if (rule?.measure_name && mt[rule.measure] != null) {
       // Any other measure a rule names (wonders.json rules[].measure, measure_name; Malaysia's: lecturers).
       // `measure_by` words the ranking when the unit alone reads badly ("#3 by area", "41,000 hectares").
@@ -114,7 +116,7 @@ export const tips = {
       // A published list rather than a ranking (wonders.json rules[].listed, metrics.inscribed; a Tentative List
       // entry's metrics.submitted).
       const yr = mt.inscribed ? `, inscribed ${esc(mt.inscribed)}` : mt.submitted ? `, submitted ${esc(mt.submitted)}` : "";
-      lines.push(`${esc(k)} · ${esc(rule.listed)}${yr}`);
+      lines.push(small(`${esc(k)} · ${esc(rule.listed)}${yr}`));
     } else if (rule?.measure === "doctoral") {
       lines.push(`${esc(k)} · #${esc(x.rank)} by doctoral students`);
       lines.push(`<b>${int(mt.doctoral)}</b> doctoral students of ${int(mt.enrollment)} enrolled (${esc(mt.year)})`);
@@ -140,7 +142,7 @@ export const tips = {
     if (x.description) lines.push(esc(x.description));
     else if (rule?.label) lines.push(muted(esc(rule.label)));
     else if (rule?.text) lines.push(muted(esc(rule.text)));
-    if (mt.component) lines.push(muted(`Shown at ${esc(mt.component)}`));
+    if (mt.component) lines.push(small(`Shown at ${esc(mt.component)}`));
     // Ramsar wetlands inside this reserve or park (wonders.json metrics.ramsar)
     if (Array.isArray(mt.ramsar) && mt.ramsar.length) lines.push(muted(`Ramsar wetland${mt.ramsar.length > 1 ? "s" : ""}: ${mt.ramsar.map((r) => esc(r.name)).join(", ")}`));
     return lines.join("<br>");
