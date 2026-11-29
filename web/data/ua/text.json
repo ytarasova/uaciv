@@ -302,7 +302,7 @@
   "terms.gdp": "GRP",
   "almanac.figures_heading": "How the figures are counted",
   "credits": "UACiv is a fork of <a href=\"https://github.com/earthciv/earthciv\" target=\"_blank\">EarthCiv</a> (MIT), which grew from <a href=\"https://karpathy.ai/usaciv\" target=\"_blank\">usaciv</a> by Andrej Karpathy. Source: <a href=\"https://github.com/ytarasova/uaciv\" target=\"_blank\">github.com/ytarasova/uaciv</a>.",
-  "layers.toggle.wildlife": "Each oblast's signature animal from GBIF records, 1990-2021: shown for the oblast, not at a site",
+  "layers.toggle.wildlife": "Each oblast's signature animal",
   "wildlife.red_data_book": "Red Data Book of Ukraine",
   "advisor.land.wildlife_kicker": "A signature animal for each oblast"
 }

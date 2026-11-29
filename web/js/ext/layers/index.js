@@ -20,7 +20,7 @@ const TOGGLES = [
   { id: "military", file: "military", label: "Military", icon: "m-army", def: true, title: "DoD installations as forts, the largest ranges as restricted ground", layers: ["forts", "restricted", "plates"] },
   { id: "wonders", file: "wonders", label: "Wonders", icon: "w-landmark", def: true, title: "Most-visited parks, top research universities and curated landmarks", layers: ["wonders", "protected", "plates"] },
   // Signature animals (animals.json): one icon per region, on suitable land, never at a record's place.
-  { id: "wildlife", file: "animals", label: "Wildlife", icon: "w-park", def: true, title: "Each region's signature animal, shown for the region, not at a site", layers: ["animals"] },
+  { id: "wildlife", file: "animals", label: "Wildlife", icon: "w-park", def: true, title: "Each region's signature animal", layers: ["animals"] },
   { id: "trade", file: "trade", label: "Trade routes", icon: "t-trade", def: false, title: "The 40 largest freight flows between states (FAF5 estimates)", layers: ["trade"] },
 ];
 

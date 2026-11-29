@@ -147,8 +147,7 @@ export const tips = {
     const lines = [`<b>${esc(a.name)}</b> ${muted(`<i>${esc(a.species)}</i>`)}`, esc(txt("layers.animal_signature", { region }))];
     lines.push(esc(a.text));
     lines.push(`${esc(recordsText(doc, a))}${a.red_data_book ? ` · ${esc(txt("wildlife.red_data_book"))}` : ""}`);
-    if (doc.placement) lines.push(muted(esc(doc.placement)));
-    if (doc.credit) lines.push(muted(esc(doc.credit)));
+    // `placement` and `credit` (animals.json) are said once, in the Almanac and the Land advisor, not on every animal.
     return lines.join("<br>");
   },
   route(rt, m) {
