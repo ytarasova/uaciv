@@ -184,6 +184,24 @@ Wildlife switch, a Wildlife section in the region panel and the Land advisor; a 
 tooltip, a wonder's `metrics.ramsar`, and the Culture advisor's kind "Habitats" (biosphere reserves and Ramsar
 wetlands). New kit icons: the **black stork**, the **moose**, the **great bustard** and the **common crane**.
 
+**Great People (28 November 2026).** Each oblast's panel, each city's City View and the Culture advisor show the Great
+People born there: 447 people in all, five for each of the 27 regions and up to three for each of the 146 cities with
+anyone on record, by the number of Wikipedia language editions about them. Any era counts, from the princes of Kyivan
+Rus' to people killed in the full-scale war; Wikidata's nationality labels play no part, so Gogol, Malevich, Korolyov
+and Repin are Great People of Ukraine. Each has a medallion (a freely licensed portrait kept with the site, 348 of them,
+its author credited once in the advisor, or the class's icon), years, a class, one line in this project's words and up
+to two notable works or inventions. The Soviet nomenklatura, leaders of Russian proxy entities and people convicted of
+violent crimes are left out by rule (35 who would otherwise be listed; see "Great People"). Contested national figures
+(Khmelnytsky, Petliura, Makhno, Bandera and others) stay, each with a one-line note naming what is disputed.
+
+Engine: a new optional file, `people.json`, any edition may ship (`docs/DATA_CONTRACTS.md`); without it the panel
+section, the City View tab and the advisor section are not shown.
+
+**Using the Great People.** Click an oblast and scroll its panel to Great People; open a city's City View and its Great
+People tab for the people born inside the city's boundary and the rest of its region's five; or open the Culture
+advisor and pick a region; its "Picture credits" list names every portrait's author and licence, linking its
+Commons page.
+
 ## Rules
 
 These are the owner's rules; `tests/test_ukraine_edition.py` has one test class for each.
@@ -746,6 +764,50 @@ Built by `pipeline/ukraine_wildlife.py`: `add_ramsar` from `ukraine_layers.write
    (`sources.json` `datasets`, from GBIF's registry). GBIF filters by each record's own licence, so a dataset under a
    stricter licence as a whole (iNaturalist's, CC BY-NC) adds only its CC0 and CC BY records, and says so. The Red
    Data Book checklist and the Ramsar service are cited as their own sources.
+
+## Great People (`people.json`)
+
+Built by `pipeline/ukraine_people.py` from Wikidata (CC0) and Wikimedia Commons. The owner's rule:
+
+1. **Born on Ukrainian land, of any era.** A deceased person (Wikidata P570) whose birthplace (P19) lies inside a
+   region's OCHA polygon by its coordinates (P625). A birthplace without coordinates counts where its country (P17) is
+   Ukraine and its P131 chain reaches exactly one region (a handful of people; an open P131 query over all places times out on
+   the query service). A birthplace that is a country, a governorate of the Russian
+   Empire, a voivodeship, an uezd or a historical region is skipped: its coordinate is a centroid. Kyivan Rus' princes,
+   hetmans, and people Wikidata labels Russian or Soviet are Great People of Ukraine like anyone else: Wikidata's
+   nationality labels play no part.
+2. **Left out by rule.** The Soviet nomenklatura (offices, memberships or employers whose names are the CPSU's
+   Politburo, Orgburo or Central Committee, people's commissars and ministers of the USSR, the Presidium of the Supreme
+   Soviet of the USSR, the Cheka, OGPU, NKVD, NKGB, MGB, MVD or KGB: P39, P463, P108), leaders of Russian proxy
+   entities and occupation administrations (P39, P102, P463, P108) and people convicted of violent crimes (P1399),
+   plus a short hand list where Wikidata lacks the statement. Each person the rule leaves out who would otherwise be
+   on a list, with the statement it read, is in [UKRAINE_PEOPLE_EXCLUDED.md](UKRAINE_PEOPLE_EXCLUDED.md); `excluded`
+   counts them.
+3. **Contested national figures stay**, each with a one-line neutral note naming what is disputed (Khmelnytsky,
+   Petliura, Makhno, Bandera, Stetsko, Shukhevych, Dontsov, Samchuk; and Lysenko, for Lysenkoism, a note without that
+   protection). A national figure the data rules of rule 2 match is kept; the record says which.
+4. **Ranking**: the number of Wikipedia language editions about the person (sitelinks whose site is a Wikipedia), then
+   all sitelinks. Five per region; three per city, for each city in `cities.json` whose OCHA settlement polygon
+   (admin level 4, found through the gazetteer by KATOTTG code) holds the birthplace. Kyiv and Sevastopol are their
+   regions. A person with birthplaces in two regions is placed by the first, in the order of the places' item numbers.
+5. **Classes** (the art kit's ten): the earliest class word of the English description, else the majority of the
+   occupations (P106); then every listed person was read by hand and the wrong ones fixed (`CLASS_OVERRIDES`, each
+   with its reason).
+6. **Works**: up to two notable works (P800) or things the person discovered or invented (reverse P61), dated first,
+   then by sitelinks, with the year of publication, inception or discovery. A painting shows its picture only when
+   it is public domain (the painter died more than 70 years ago, or Commons tags it so).
+7. **Portraits**: the person's image (P18) from Commons, kept only under a free licence. The Almanac gives it as
+   "Public domain, CC0, CC BY or CC BY-SA, as each picture is credited" (GFDL and FAL would be accepted too; none is
+   used). A picture whose licence asks for credit and names no author is not used. Authors are credited once, in the
+   Culture advisor's picture credits. The 120-pixel thumbnails are downloaded by the build into `web/data/ua/people/`
+   (the page's CSP allows only its own images), never hot-linked. Without one, the medallion is the class's art-kit
+   icon.
+8. **Own words.** Every line (`pipeline/ukraine_people_texts.tsv`, at most 160 characters) is this project's, on
+   why the person is known; nothing is copied from Wikipedia.
+
+Every query result is a pinned download in `data/raw/ukraine/people/` (manifest entries with SHA-256), so a rebuild
+runs offline and writes the same file. Queries go at most one every ten seconds and wait out a 429 (too many
+requests); they send no Accept header (the URL asks for JSON), as the query service rate-limits that header heavily.
 
 ## Left out, and why
 
