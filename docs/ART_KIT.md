@@ -91,6 +91,9 @@ buildings from the OSM extract the roads pipeline downloads.
 
 ## Release notes
 
+- **Black stork** (`iconFor("animal", "black_stork")`): dark plumage, a white belly and a red bill and legs, for the
+  Ukraine edition's signature animals (the `stork` icon is the white stork).
+
 - **Steppe** (feather grass and a kurgan with a stone idol), for the steppe nature reserves of the Ukraine
   edition's wonders.
 
