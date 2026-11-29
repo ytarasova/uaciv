@@ -13,6 +13,7 @@ import { popSeries, rankCount, resourceValue, LAND } from "./model.js";
 import { citizensHtml, mountCitizens } from "./citizens.js";
 import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
 import { cultureHtml } from "../../ui/culture.js";
+import { cityPeople, peopleList, regionPeople } from "../../ui/people.js";
 import { declares, edition } from "../../app/edition.js";
 import { CURRENCY, LABEL_YEARS, NATION, TERMS, defaults, rich, txt } from "../../app/text.js";
 import { employedBase, employedYear, nationalUnemployment, popYear } from "../../app/years.js";
@@ -58,6 +59,7 @@ const TABS = [
   ["workforce", "Workforce", "y-production"],
   ["resources", "Resources", "resources"],
   ...(declares("culture") ? [["culture", "Culture", "y-culture"]] : []),
+  ...(declares("people") ? [["people", "Great People", "l-people"]] : []),
   ["compare", "Compare", "layers"],
 ];
 
@@ -349,6 +351,15 @@ function culture(m) {
   </section>`;
 }
 
+// --- Great People (people.json, filled when it arrives) -----------------------------------------------------------
+function people(m) {
+  return `
+  <section class="cv-sec" id="cv-people" data-sec="people" aria-labelledby="cv-h-people">
+    <h3 id="cv-h-people">${icon("l-people", "👤", { size: 15 })}${esc(txt("people.title"))}</h3>
+    <div data-people></div>
+  </section>`;
+}
+
 // --- compare -------------------------------------------------------------------------------------------------------
 // Each cell's formatter also gets the row and the nation.json year (a population counted in another year names it).
 const COMPARE = {
@@ -450,7 +461,7 @@ export function goToSection(el, id) {
 export function render(el, m, h) {
   el.classList.add("cv-dock");
   el.style.setProperty("--sc", css(m.stateRGB));
-  el.innerHTML = header(m) + citizens(m) + (declares("districts") ? districts(m) : "") + economy(m) + workforce(m) + resources(m) + (declares("culture") ? culture(m) : "") + compare(m) + footer(m);
+  el.innerHTML = header(m) + citizens(m) + (declares("districts") ? districts(m) : "") + economy(m) + workforce(m) + resources(m) + (declares("culture") ? culture(m) : "") + (declares("people") ? people(m) : "") + compare(m) + footer(m);
   el.scrollTop = 0;
 
   el.querySelector("[data-close]").onclick = () => h.onClose();
@@ -522,6 +533,20 @@ export function render(el, m, h) {
     const html = m.states.map((s) => cultureHtml(doc, s.abbr)).filter(Boolean);
     cuHost.innerHTML = html.join("") || `<p class="muted cv-note">No culture entries for this ${esc(AREA)}'s region.</p>`;
   }, () => { if (cuHost.isConnected) cuHost.innerHTML = ""; });
+
+  // The city's Great People, then its region's, arrive with people.json.
+  const gpHost = el.querySelector("[data-people]");
+  if (gpHost) Promise.resolve(h.loadData?.("people")).then((doc) => {
+    if (!gpHost.isConnected) return;
+    const own = cityPeople(doc, m.city.id);
+    const parts = [`<h4 class="gp-h">${esc(txt("people.city_title", { city: m.city.name }))}</h4>` +
+      (own.length ? peopleList(own) : `<p class="muted cv-note">${esc(txt("people.none"))}</p>`)];
+    for (const s of m.states) {
+      const list = regionPeople(doc, s.abbr).filter((p) => !own.includes(p));
+      if (list.length) parts.push(`<h4 class="gp-h">${esc(txt("people.region_title", { region: s.name }))}</h4>${peopleList(list)}`);
+    }
+    gpHost.innerHTML = parts.join("");
+  }, () => { if (gpHost.isConnected) gpHost.innerHTML = ""; });
 
   // Member counties arrive with counties.json (loaded once, on demand). The Canadian edition has no such list.
   const host = el.querySelector("[data-counties]");

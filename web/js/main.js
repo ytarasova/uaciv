@@ -46,7 +46,7 @@ async function loadJSON(name, optional = false) {
 
 // Optional data files (docs/DATA_CONTRACTS.md). Small map-layer files are fetched right after the first frame; the
 // others only when something asks for them (app.loadData(name)). A missing file (404) loads as null.
-const EAGER_DATA = ["infrastructure", "military", "wonders", "trade", "culture", "animals"];
+const EAGER_DATA = ["infrastructure", "military", "wonders", "trade", "culture", "animals", "people"];
 const DATA_NAME = /^[a-z0-9_-]+$/;
 
 // render/snapshot.js draws a whole view into any canvas; optional, with a local fallback.
@@ -593,7 +593,7 @@ async function main() {
   }
 
   const panelCtx = () => ({
-    w, nation, states, cities, culture: app.data.culture ?? null, animals: app.data.animals ?? null,
+    w, nation, states, cities, culture: app.data.culture ?? null, animals: app.data.animals ?? null, people: app.data.people ?? null,
     onClose: () => clearSelection(),
     onPedia: () => pedia.open("Yields"),
     onState: (idx) => selectState(idx, { fly: true }),
@@ -1395,9 +1395,9 @@ async function main() {
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
   window.__app = app;
-  // A region panel opened before culture.json or animals.json arrived (a #state= link) is redrawn with its section.
+  // A region panel opened before culture.json, animals.json or people.json arrived (a #state= link) is redrawn with its section.
   events.on("data", ({ name }) => {
-    if ((name === "culture" || name === "animals") && state.selectedState != null && !state.selectedCity) app.panels.state(state.selectedState, panelCtx());
+    if ((name === "culture" || name === "animals" || name === "people") && state.selectedState != null && !state.selectedCity) app.panels.state(state.selectedState, panelCtx());
   });
 
   // --- go --------------------------------------------------------------------------------------------------------

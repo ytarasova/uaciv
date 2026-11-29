@@ -63,7 +63,8 @@
     "districts",
     "citizens",
     "culture",
-    "animals"
+    "animals",
+    "people"
   ],
   "text": "text.json",
   "view": {

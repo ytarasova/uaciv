@@ -853,6 +853,54 @@ switch, the region panel's Wildlife section and the Land advisor's Wildlife sect
 * `sources.json` may give a source a `datasets` list (`key`, `title`, `publisher`, `license`, `records`, `doi`): the
   datasets behind aggregated counts, such as GBIF's.
 
+### people.json (eager)
+
+Great People: the people born in each region and city, of any era. Any edition may ship it; without it (not in
+`edition.json` `files`) the region panel's Great People section, the City View's Great People tab and the Culture
+advisor's Great People section are not shown. Built for Ukraine by `pipeline/ukraine_people.py` (docs/UKRAINE.md,
+"Great People").
+
+```jsonc
+{
+  "version": 1,
+  "vintage": "Wikidata and Wikimedia Commons, retrieved 28 November 2026.",
+  "sources": ["wikidata_people", "commons_people"],            // sources.json ids, cited in the advisor's footer
+  "rule": "Great People are … are left out.",                   // one or two plain sentences for visitors
+  "excluded": 21,                                               // people the rule leaves out who would otherwise be listed
+  "people": {                                                   // every listed person once, keyed by Wikidata id
+    "Q134958": {
+      "qid": "Q134958",
+      "name": "Taras Shevchenko", "name_uk": "Тарас Григорович Шевченко",
+      "born": 1814, "died": 1861,                               // years, or null when unknown or vaguer than a decade
+      "years": "1814–1861",                                     // as shown: "c. 978–1054", "?–1240"
+      "birthplace": "Moryntsi", "region": "CHK",                // the region (abbr) whose borders hold the birthplace
+      "class": "writer",                                        // writer | artist | musician | scientist | engineer |
+                                                                // general | statesman | merchant | prophet | athlete:
+                                                                // the art kit's iconFor("person", class)
+      "sitelinks": 110,                                         // Wikipedia language editions about the person: the rank
+      "text": "Poet and painter whose Kobzar …",                // one line, at most 160 characters, the project's own words
+      "note": "His legacy is disputed: …",                      // only for a contested figure: what is disputed
+      "portrait": {"file": "people/Q134958.jpg",                // a small JPEG kept with the edition (the page's CSP
+                   "url": "https://commons.wikimedia.org/wiki/File:…", // allows no other images), its Commons page,
+                   "licence": "Public domain", "author": null},  // licence, and author where the licence asks for credit
+      "works": [                                                // at most two
+        {"qid": "Q2603047", "name": "Kobzar", "year": 1840, "kind": "work",   // work | invention
+         "image": { /* as portrait; a painting's picture, public domain only */ }}
+      ]
+    }
+  },
+  "regions": {"CHK": ["Q134958", …]},                           // each region's list, best first (five in Ukraine)
+  "cities": {"ua-kyiv": ["Q130777", …]}                         // cities.json ids, best first (up to three)
+}
+```
+
+* Without a `portrait`, the medallion is the class's art-kit icon. A `file` is a path inside the edition's folder
+  (`people/<id>.jpg`); the page shows nothing else.
+* The cards carry no credits or method notes. The Culture advisor's Great People section says the `rule` once and
+  lists every picture's credit once ("Picture credits": name, author where there is one, licence, linking `url`).
+* Text pack keys: `people.title` ("Great People"), `people.region_title`, `people.city_title`, `people.none`,
+  `people.wikipedias_tip` (the name's tooltip), `people.credits`, `people.credits_note`.
+
 ### disasters.json (lazy)
 
 Built by `pipeline/build/disasters.py` from the sources `fema_declarations` (`pipeline/sources/openfema.py`) and

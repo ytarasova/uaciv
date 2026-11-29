@@ -35,7 +35,7 @@ from shapely.geometry import shape
 
 from . import build_world_outlines
 from . import ukraine_economy as economy
-from . import ukraine_cityview, ukraine_culture, ukraine_layers, ukraine_resources, ukraine_wildlife, ukraine_wonders
+from . import ukraine_cityview, ukraine_culture, ukraine_layers, ukraine_people, ukraine_resources, ukraine_wildlife, ukraine_wonders
 from .build.lenses import percentile_domain
 from .build.world import (
     COAST,
@@ -142,6 +142,7 @@ ukraine_wonders.register_inputs(source)
 ukraine_cityview.register_sources(source)
 ukraine_culture.register_inputs(source)
 ukraine_wildlife.register_inputs(source)
+ukraine_people.register_inputs(source)
 
 TO_MAP = Transformer.from_crs(4326, PROJ, always_xy=True)
 FROM_MAP = Transformer.from_crs(PROJ, 4326, always_xy=True)
@@ -478,6 +479,7 @@ def build(radius):
     taken = {c for p in places for c in p.get("footprint") or [p["cell"]]}
     taken |= {w["cell"] for w in json.loads((OUT / "wonders.json").read_text(encoding="utf-8"))["wonders"]}
     write("animals", ukraine_wildlife.animals_doc(SOURCE_DIR, grid, owners, metrics["water"], pct, states, taken))
+    ukraine_people.write_people(write, SOURCE_DIR, states, places, inside)
     published = [r for r, c in zip(state_data, regions) if c not in NO_DATA_SINCE_2014]
     nation_row = {**econ.nation(published, national - sum(pop_regions[c] - n for c, n in controlled.items())),
                   "population": national, "growth": economy.national_growth(series),
@@ -634,6 +636,7 @@ def write(name, data):
 def download_inputs(force):
     ukraine_cityview.fetch_buildings(SOURCE_ID, force)  # a query, not a download: cached like one
     ukraine_wildlife.fetch(force)  # GBIF and the Ramsar service, with their own client name
+    ukraine_people.fetch_inputs(force)  # Wikidata queries, sent with the project's User-Agent
     for _, files in INPUTS.values():
         for name, url in files.items():
             if name == ukraine_cityview.BUILDINGS_FILE or name in ukraine_wildlife.FILES:

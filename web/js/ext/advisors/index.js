@@ -34,7 +34,7 @@ const VIEWS = {
 export const ADVISORS = ROSTER.map((a) => ({ ...a, load: VIEWS[a.id] }));
 // The data files an advisor reports on: one whose files the edition's manifest declares none of has nothing to say,
 // and is left out of the council (an edition without military.json has no General).
-const NEEDS = { military: ["military"], commerce: ["trade", "infrastructure"], culture: ["wonders", "disasters", "culture"], energy: ["resources"] };
+const NEEDS = { military: ["military"], commerce: ["trade", "infrastructure"], culture: ["wonders", "disasters", "culture", "people"], energy: ["resources"] };
 // An edition's text pack can reword a blurb so it only promises what its data has ("advisor.<id>.blurb"; Canada: no
 // broadband or wellbeing figures, no defence spending by province, freight routes between provinces).
 const availableAdvisors = ADVISORS
@@ -69,7 +69,7 @@ export function install(app) {
   // Without its own wording, the Culture blurb promises only what the edition has: faith figures, disaster records.
   const culture = byId.get("culture");
   if (culture && !hasText("advisor.culture.blurb")) {
-    const parts = ["Wonders of the land", app.lensById?.has("faith") && "faith and wellbeing", declares("culture") && "each region's living traditions", declares("disasters") && "the disasters places endure"].filter(Boolean);
+    const parts = ["Wonders of the land", app.lensById?.has("faith") && "faith and wellbeing", declares("culture") && "each region's living traditions", declares("people") && "its Great People", declares("disasters") && "the disasters places endure"].filter(Boolean);
     culture.blurb = `${parts.length > 2 ? `${parts.slice(0, -1).join(", ")}, and ${parts.at(-1)}` : parts.join(" and ")}.`;
   }
   // The General's view follows military.json: personnel by duty state and spending (the U.S. files), or bases with
