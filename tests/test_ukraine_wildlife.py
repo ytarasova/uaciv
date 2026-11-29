@@ -42,7 +42,7 @@ def kit_animals():
 class AnimalsTest(unittest.TestCase):
     """One signature animal per region: counts only, CC0/CC BY records only, shown for the region, never at a site."""
 
-    FIELDS = {"species", "name", "icon", "gbif_key", "records", "share", "text", "red_data_book", "sensitive",
+    FIELDS = {"species", "name", "icon", "gbif_key", "records", "share", "specialisation", "text", "red_data_book", "sensitive",
               "sensitive_why", "cell", "x", "y", "credit"}
 
     @classmethod
@@ -61,6 +61,17 @@ class AnimalsTest(unittest.TestCase):
         self.assertEqual(self.doc["regions"]["KHA"]["name"], "Steppe marmot")
         self.assertEqual(self.doc["regions"]["KYO"]["name"], "Przewalski's horse")
         self.assertIn(self.doc["regions"]["CRI"]["icon"], ("dolphin",), "Crimea's records are counted as Ukraine's")
+
+    def test_the_animal_most_typical_of_each_region_with_variety(self):
+        from collections import Counter
+
+        per = Counter(a["name"] for a in self.doc["regions"].values())
+        self.assertLessEqual(max(per.values()), 6, per)
+        self.assertGreaterEqual(len(per), 12, per)
+        self.assertNotIn("White stork", per, "the village stork is left out of the shortlist")
+        for a in self.doc["regions"].values():
+            self.assertGreaterEqual(a["records"], 10)
+            self.assertGreater(a["specialisation"], 1, "more typical of the region than of the country")
 
     def test_every_entry_is_complete_and_plain(self):
         icons = kit_animals()
@@ -135,8 +146,9 @@ class AnimalsTest(unittest.TestCase):
         self.assertNotRegex(self.doc["rule"], JARGON)
         self.assertLessEqual(len(re.findall(r"[.!?](\s|$)", self.doc["rule"])), 2)
         self.assertIn("shown for the oblast, not at a site", self.doc["placement"].casefold())
-        self.assertEqual(constant("MIN_RECORDS"), 5)
-        self.assertEqual(constant("CLOSE"), 0.5)
+        self.assertTrue(self.doc["rule"].startswith("The animal most typical of the oblast, by open records 1990-2021"))
+        self.assertEqual(constant("MIN_RECORDS"), 10)
+        self.assertEqual(self.doc["min_records"], 10)
 
     def test_the_engine_shows_it_only_where_shipped(self):
         layers = (ROOT / "web" / "js" / "ext" / "layers" / "index.js").read_text(encoding="utf-8")
@@ -187,6 +199,10 @@ class RamsarTest(unittest.TestCase):
         syvash = next(w for w in self.rows if w["metrics"]["ramsar_id"] == 769)
         self.assertIn(syvash["state"], ("CRI", "KHE"), "Eastern Syvash is Ukraine's")
 
+    def test_every_description_cites_its_source(self):
+        for rid in constant("RAMSAR"):
+            self.assertRegex(SRC, rf"# https://rsis\.ramsar\.org/ris/{rid}\n\s+{rid}: \(", rid)
+
     def test_no_ramsar_boundary_is_shipped(self):
         for w in self.rows:
             self.assertIsNone(w["cells"])
@@ -202,8 +218,9 @@ class RamsarTest(unittest.TestCase):
     def test_a_wetland_already_shown_is_named_on_its_wonder(self):
         same = constant("SAME_SITE")
         by_id = {w["id"]: w for w in self.doc["wonders"]}
-        for rid, wid in same.items():
+        for rid, (wid, osm) in same.items():
             self.assertIn(rid, [r["id"] for r in by_id[wid]["metrics"]["ramsar"]], wid)
+            self.assertRegex(osm, r"^[rw]\d+$", "matched by the reserve's OpenStreetMap boundary")
         tips = (ROOT / "web" / "js" / "ext" / "layers" / "tips.js").read_text(encoding="utf-8")
         self.assertIn("const k = rule?.kind_name || WONDER_KINDS[x.kind]?.name", tips)
         self.assertIn("mt.ramsar", tips)

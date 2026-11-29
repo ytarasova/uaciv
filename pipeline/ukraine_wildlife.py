@@ -5,10 +5,12 @@ docs/UKRAINE.md ("Wildlife") gives the method notes.
 
 1. Ramsar wetlands: the RAMSAR_TOP largest of Ukraine's 50 Wetlands of International Importance by official area,
    from the Ramsar Sites Information Service's site centroids. Its licence is not stated, so only the points, names
-   and areas are read: no boundary is fetched or shipped. A site inside a reserve or park another rule already shows
-   is named on that wonder (`metrics.ramsar`) instead of becoming a second wonder (SAME_SITE).
-2. Signature animals: for each region, the shortlisted species (SPECIES) with the most usable GBIF records there in
-   1990-2021. Usable = CC0 or CC BY 4.0, with coordinates and no geospatial issue, present (not absence) records,
+   and areas are read: no Ramsar boundary is fetched or shipped. A site whose centroid lies inside the OpenStreetMap
+   boundary of a reserve or park another rule already shows is named on that wonder (`metrics.ramsar`) instead of
+   becoming a second wonder (SAME_SITE).
+2. Signature animals: for each region, the shortlisted species (SPECIES) most typical of it by usable GBIF records
+   in 1990-2021 (the highest specialisation, `choose`). Usable = CC0 or CC BY 4.0, with coordinates and no
+   geospatial issue, present (not absence) records,
    located by GBIF's GADM region (UKR.*), never by the country code, which keeps Crimea's records coded RU.
    Only counts are fetched (GBIF facets, limit=0): no occurrence and no coordinate is read or shipped.
 3. Sensitivity: every animal is shown for its region, on a hex of suitable land cover chosen from the map's own
@@ -34,57 +36,90 @@ RAMSAR_URL = ("https://rsis.ramsar.org/geoserver/wfs?service=WFS&version=2.0.0&r
               "&typeNames=ramsar_sdi:features_centroid_published&outputFormat=application/json"
               "&CQL_FILTER=iso3=%27UKR%27")
 RAMSAR_TOP = 25
-# Ramsar id -> the wonder that already shows the place (the reserve or park the wetland lies in).
+# Ramsar id -> (the wonder that already shows the place, the OpenStreetMap boundary of its reserve or park). The
+# site's RSIS centroid must lie inside that boundary (protected_areas, read from the pinned 1 January 2022 extract);
+# a site whose centroid does not is a wonder of its own. Checked 28 November 2026; near misses left as their own
+# wonders: Yagorlytska Bay (3 km outside the Black Sea reserve), the Prypiat floodplains (1.8 km outside
+# Prypiat-Stokhid), the Stokhid floodplains (17 km), Molochnyi Lyman (11 km outside the Azov park), the northern
+# Dniester Lyman and the Dniester-Turunchuk area (0.8 and 0.3 km outside the Lower Dniester park).
 SAME_SITE = {
-    115: "park-Q3743102",      # Central Syvash: the Syvash islands of the Azov-Syvash park
-    768: "reserve-Q864774",    # Tendrivska Bay: the Black Sea Biosphere Reserve
-    116: "reserve-Q864774",    # Yagorlytska Bay: the Black Sea Biosphere Reserve
-    113: "reserve-Q7277101",   # Kyliiske Mouth: the Danube Biosphere Reserve
-    776: "park-Q63284229",     # Prypiat River Floodplains: the Nobel park on the Prypiat
-    767: "park-Q25434630",     # Dnipro River Delta: the Lower Dnipro park
-    775: "park-Q1321012",      # Shatsk Lakes: the Shatsk park
-    770: "park-Q891589",       # Molochnyi Liman: the Azov park (Pryazovskyi)
-    763: "park-Q154678",       # Shagany-Alibei-Burnas: the Tuzly Lagoons park
-    765: "park-Q4318770",      # Northern Dniester Liman: the Lower Dniester park
-    764: "park-Q4318770",      # Dniester-Turunchuk Crossrivers Area: the Lower Dniester park
-    1402: "reserve-Q4395251",  # Perebrody Peatlands: a tract of the Rivne reserve
-    2275: "reserve-Q4395251",  # Somyne Swamps: a tract of the Rivne reserve
-    2274: "reserve-Q4395251",  # Syra Pogonia Bog: a tract of the Rivne reserve
-    777: "park-Q12132944",     # Stokhid River Floodplains: the Prypiat-Stokhid park
+    115: ("park-Q3743102", "r4856140"),      # Central Syvash: Azov-Syvash National Park
+    768: ("reserve-Q864774", "r9890402"),    # Tendrivska Bay: Black Sea Biosphere Reserve
+    113: ("reserve-Q7277101", "r4266845"),   # Kyliiske Mouth: Danube Biosphere Reserve
+    767: ("park-Q25434630", "r13547290"),    # Dnipro River Delta: Lower Dnipro (Nyzhniodniprovskyi) park
+    775: ("park-Q1321012", "r1993709"),      # Shatsk Lakes: Shatsk National Nature Park
+    763: ("park-Q154678", "w327842882"),     # Shagany-Alibei-Burnas Lakes System: Tuzly Lagoons park
+    1402: ("reserve-Q4395251", "r2665880"),  # Perebrody Peatlands: Rivne Nature Reserve
+    2275: ("reserve-Q4395251", "r2665880"),  # Somyne Swamps: Rivne Nature Reserve
+    2274: ("reserve-Q4395251", "r2665880"),  # Syra Pogonia Bog: Rivne Nature Reserve
+    2281: ("reserve-Q4395251", "r2665880"),  # Byle Lake and Koza Berezyna Mire: Rivne Nature Reserve
 }
-SAME_SITE_KM = 45  # a merged wetland's point must lie this close to the wonder it is named on
-# Ramsar id -> (name in the national transliteration, short name, motif, description in this project's words)
+PROTECTED_TAGS = (("boundary", "protected_area"), ("leisure", "nature_reserve"), ("boundary", "national_park"))
+# Ramsar id -> (name in the national transliteration, short name, motif, description in this project's words). Each
+# description rests on the site's own summary in the Ramsar Sites Information Service, at the URL in its comment
+# (facts only; RSIS's text is not copied).
 RAMSAR = {
+    # https://rsis.ramsar.org/ris/769
     769: ("Eastern Syvash", "Eastern Syvash", "coast",
-          "The eastern basin of the Syvash, the shallow salt lagoon behind the Arabat Spit between Crimea and the "
-          "mainland, where great flocks of waders and ducks stop on migration."),
+          "Part of the Syvash, the great shallow salt lagoon by the Sea of Azov: spits, islets and salt flats "
+          "ringed by steppe, where waterbirds and waders nest, moult and winter in internationally important "
+          "numbers."),
+    # https://rsis.ramsar.org/ris/114
     114: ("Karkinitska and Dzharylhatska Bays", "Karkinitska Bay", "coast",
-          "Shallow bays of the north-western Black Sea between the Kherson coast and northern Crimea, with "
-          "eelgrass meadows, sandy islands and the Dzharylhach spit, where swans moult and terns nest."),
+          "Shallow Black Sea bays with island spits, reed beds and wide underwater meadows around Dzharylhach, one "
+          "of Europe's largest uninhabited islands; up to 150,000 waterbirds pass through on migration."),
+    # https://rsis.ramsar.org/ris/116
+    116: ("Yahorlytska Bay", "Yahorlytska Bay", "coast",
+          "A Black Sea bay of islands, salt lakes and seasonal pools, one of the least disturbed wetlands of the "
+          "coast; where two flyways cross, whooper swans and other birds rest and winter."),
+    # https://rsis.ramsar.org/ris/776
+    776: ("Prypiat River Floodplains", "Prypiat floodplains", "delta",
+          "Channels, floodplain lakes, bogs, sand dunes and wet meadows of the Prypiat in Polissia, home to over "
+          "290 vertebrate species; one cross-border Ramsar site with the Stokhid and Belarus's Prostyr."),
+    # https://rsis.ramsar.org/ris/770
+    770: ("Molochnyi Lyman", "Molochnyi lyman", "coast",
+          "A brackish lagoon of the Sea of Azov, cut off from the sea in dry years, with shell islands, reed beds "
+          "and salt marshes where up to 23,000 waterfowl winter; scientists have studied it for over 80 years."),
+    # https://rsis.ramsar.org/ris/766
     766: ("Tylihulskyi Lyman", "Tylihul lyman", "delta",
-          "The long, narrow estuary of the Tylihul river between Odesa and Mykolaiv Oblasts, closed off from the "
-          "sea by a sand bar, with salt meadows and islands where water birds breed."),
+          "One of the cleanest lagoons on the north-western Black Sea coast, with islands, salt meadows and sandy "
+          "peninsulas; over a quarter of Europe's great white egrets winter here, by ancient Greek settlements."),
+    # https://rsis.ramsar.org/ris/765
+    765: ("Northern Part of the Dniester Lyman", "Dniester lyman", "delta",
+          "The Dniester delta, its side streams, floodplain lakes and the head of the Dniester estuary, with reed "
+          "thickets and floodplain forest; whiskered terns breed here and sturgeons pass upriver."),
+    # https://rsis.ramsar.org/ris/762
     762: ("Lake Sasyk", "Lake Sasyk", "delta",
-          "A large lagoon on the Danube side of Odesa Oblast, dammed off from the sea in the late 1970s to store "
-          "water for irrigation; herons and migrating ducks use its reed beds."),
+          "A former Black Sea lagoon north of the Danube delta, freshened through a canal from the Danube; its "
+          "marshes hold up to 35,000 birds at a time, red-breasted geese and white-tailed eagles among them."),
+    # https://rsis.ramsar.org/ris/760
     760: ("Lake Kuhurlui", "Lake Kuhurlui", "delta",
-          "The largest of the Danube's floodplain lakes, between Reni and Izmail, joined to the river by channels, "
-          "with reed beds where pelicans, cormorants and herons feed."),
+          "A shallow oxbow lake of the lower Danube that rises and falls with the river; it seldom freezes for "
+          "long, so over 20,000 ducks and geese winter here, with Dalmatian pelicans."),
+    # https://rsis.ramsar.org/ris/774
     774: ("Kryva Bay and Kryva Spit", "Kryva Spit", "coast",
-          "A sandy spit and the bay behind it on the Sea of Azov east of Mariupol, where terns and gulls nest on "
-          "the shell banks."),
+          "A shallow Azov bay framed by three sand-and-shell spits, with silt islands and lakes; it holds one of "
+          "the largest sandwich tern colonies in the Palearctic, up to 30,000 pairs."),
+    # https://rsis.ramsar.org/ris/773
     773: ("Bilosaraiska Bay and Bilosaraiska Spit", "Bilosaraiska Spit", "coast",
-          "A long spit of sand and shell on the Sea of Azov south-west of Mariupol, with salt marshes and a "
-          "shallow bay where water birds nest and rest on migration."),
+          "A sand-and-shell spit and the shallow Azov bay beside it, at most five metres deep and grown with "
+          "eelgrass, where thousands of ducks and geese winter, up to 5,000 of them smews."),
+    # https://rsis.ramsar.org/ris/764
+    764: ("Dniester-Turunchuk Crossrivers Area", "Dniester-Turunchuk", "delta",
+          "Floodplain lakes of the lower Dniester delta: islands of floodplain forest, deep lakes and reed beds "
+          "with almost 2,000 species of animals and plants, greylag geese and great white pelicans among them."),
+    # https://rsis.ramsar.org/ris/777
+    777: ("Stokhid River Floodplains", "Stokhid floodplains", "delta",
+          "144 km of the Stokhid down to the Prypiat: side channels, lakes, marshes, peat bogs and meadows flooded "
+          "each spring, one of the least touched floodplains of Polissia, used by some 31,000 waterbirds."),
+    # https://rsis.ramsar.org/ris/772
     772: ("Berda River Mouth, Berdianska Spit and Berdianska Bay", "Berdianska Spit", "coast",
-          "The mouth of the Berda, the long Berdiansk spit and the bay it shelters on the Sea of Azov, with salt "
-          "lakes, reed beds and nesting colonies of terns and gulls."),
-    2281: ("Bile Lake and Koza Berezyna Mire", "Bile Lake", "delta",
-           "A lake and a wide open mire of the Polissia lowland among pine forest, a breeding and resting ground "
-           "for marsh birds."),
+          "The Berda delta, the sand-and-shell Berdiansk spit with its islands and a shallow Azov bay; up to 46,000 "
+          "birds stop here in autumn, and a lighthouse about 160 years old stands at the spit's tip."),
+    # https://rsis.ramsar.org/ris/2282
     2282: ("Velyki and Mali Kuchuhury Archipelago", "Kuchuhury islands", "delta",
-           "Sandy islands of the upper Kakhovka Reservoir on the Dnipro south of Zaporizhzhia, with floodplain woods "
-           "and reed beds where herons and cormorants nest."),
+           "Sandbank islands and shallows of the upper Kakhovka Reservoir on the Lower Dnipro, where up to 30,000 "
+           "waterfowl gather in autumn; its dunes hold the largest stand of the endemic Centaurea konkae."),
 }
 
 
@@ -101,9 +136,34 @@ def ramsar_sites(source_dir):
     return sorted(out, key=lambda s: (-s[2], s[0]))
 
 
+def protected_areas(path, ids):
+    """{OSM id ("r123", "w456"): shapely geometry in lon/lat} of the protected areas `ids` in the OSM extract."""
+    import osmium
+    import shapely
+
+    wkb = osmium.geom.WKBFactory()
+    out = {}
+    for o in osmium.FileProcessor(str(path)).with_areas(osmium.filter.TagFilter(*PROTECTED_TAGS)).with_filter(
+            osmium.filter.TagFilter(*PROTECTED_TAGS)):
+        if not o.is_area():
+            continue
+        oid = ("w" if o.from_way() else "r") + str(o.orig_id())
+        if oid in ids:
+            out[oid] = shapely.from_wkb(wkb.create_multipolygon(o))
+    missing = set(ids) - set(out)
+    if missing:
+        raise ValueError(f"protected areas not in the OSM extract: {sorted(missing)}")
+    return out
+
+
 def add_ramsar(doc, source_dir, where, region_of):
     """Add the Ramsar rule to wonders.json `doc` (after the national parks), naming a wetland on the wonder that already
-    shows it (SAME_SITE) instead of adding it twice."""
+    shows it (SAME_SITE: its centroid inside that reserve's or park's OSM boundary) instead of adding it twice."""
+    import shapely
+
+    from .ukraine_layers import OSM_FILE
+
+    areas = protected_areas(source_dir / OSM_FILE, {osm for _, osm in SAME_SITE.values()})
     sites = ramsar_sites(source_dir)
     if len(sites) != 50:
         raise ValueError(f"RSIS lists {len(sites)} Ukrainian Ramsar sites, the rule text says 50")
@@ -112,11 +172,10 @@ def add_ramsar(doc, source_dir, where, region_of):
     rows = []
     for rid, official, area, lon, lat in top:
         if rid in SAME_SITE:
-            w = by_id[SAME_SITE[rid]]
-            at = where.place(lon, lat, settle=False)
-            gap = ((at["x"] - w["x"]) ** 2 + (at["y"] - w["y"]) ** 2) ** 0.5
-            if gap > SAME_SITE_KM:
-                raise ValueError(f"Ramsar {rid} {official} is {gap:.0f} km from {w['id']}")
+            wid, osm = SAME_SITE[rid]
+            if not areas[osm].contains(shapely.Point(lon, lat)):
+                raise ValueError(f"Ramsar {rid} {official}: its centroid is outside {osm}, the boundary of {wid}")
+            w = by_id[wid]
             w["metrics"].setdefault("ramsar", []).append({"id": rid, "name": official, "area_ha": round(area, 1)})
             continue
         if rid not in RAMSAR:
@@ -152,8 +211,7 @@ def add_ramsar(doc, source_dir, where, region_of):
 # ----------------------------------------------------------------------------------------- 2. animals
 GBIF = "https://api.gbif.org/v1/"
 YEARS = (1990, 2021)
-MIN_RECORDS = 5
-CLOSE = 0.5  # a runner-up with at least this share of the leader's records counts as close: see `choose`
+MIN_RECORDS = 10  # a species is a candidate in a region with at least this many usable records there
 CREDIT = "GBIF.org occurrence data, CC0/CC BY datasets"
 REDBOOK_DATASET = "bca0cf23-b459-4164-a552-9b90825ee255"  # Red Data Book of Ukraine, animals (GBIF checklist, CC0)
 REDBOOK_PAGES = (0, 1000)
@@ -165,7 +223,7 @@ GADM_REGION = {
     "UKR.19_1": "RIV", "UKR.20_1": "SEV", "UKR.21_1": "SUM", "UKR.22_1": "TER", "UKR.23_1": "ZAK", "UKR.24_1": "VIN",
     "UKR.25_1": "VOL", "UKR.26_1": "ZAP", "UKR.27_1": "ZHY",
 }
-# The shortlist: species with an art-kit animal icon (docs/ART_KIT.md). (GBIF backbone key, scientific name, common
+# The shortlist: species with an art-kit animal icon (docs/ART_KIT.md); the white stork is left out on purpose. (GBIF backbone key, scientific name, common
 # name, icon, group (a sensitive group, or None), habitat (HABITAT), one line in this project's words)
 SPECIES = [
     (2433433, "Ursus arctos", "Brown bear", "brown_bear", None, "forest",
@@ -188,6 +246,12 @@ SPECIES = [
     (2481909, "Ciconia nigra", "Black stork", "black_stork", None, "forest_wetland",
      "A shy stork of old forest by rivers and bogs that nests high in big trees, far from the villages of the "
      "white stork."),
+    (2440940, "Alces alces", "Moose", "moose", None, "forest_wetland",
+     "The largest deer, a browser of the alder and birch bogs of Polissia, back in numbers in the Chornobyl zone."),
+    (2474921, "Otis tarda", "Great bustard", "bustard", "a bustard", "steppe",
+     "One of the heaviest flying birds, a wary walker of open steppe and fields that winters in the south."),
+    (2474950, "Grus grus", "Common crane", "crane", "a crane", "wetland",
+     "The tall grey crane of the Polissia bogs, whose trumpeting flocks cross the country each spring and autumn."),
     (2440447, "Tursiops truncatus", "Bottlenose dolphin", "dolphin", None, "sea",
      "The large dolphin of the Black Sea's coastal waters, often seen off the Crimean shore."),
     (8324617, "Delphinus delphis", "Common dolphin", "dolphin", None, "sea",
@@ -247,7 +311,7 @@ def register_inputs(source):
     source("gbif_occurrences", "GBIF occurrence counts for Ukraine's signature animals", "GBIF.org",
            "https://www.gbif.org/", "CC0 1.0 and CC BY 4.0 datasets only", f"Records from {YEARS[0]} to {YEARS[1]}, "
            "retrieved {retrieved}", ["Signature animal of each region and its record count"],
-           f"How many records of 15 shortlisted species each region holds from {YEARS[0]} to {YEARS[1]}, counted "
+           f"How many records of {len(SPECIES)} shortlisted species each region holds from {YEARS[0]} to {YEARS[1]}, counted "
            "by GBIF's map of Ukraine's regions, from datasets under CC0 or CC BY 4.0 only. Only the counts are "
            "used: no sighting and no place of one is shown.", COUNT_FILES, datasets=DATASETS)
     source("gbif_redbook", "List of animal species included into the Red Data Book of Ukraine",
@@ -288,16 +352,21 @@ def red_data_book(source_dir):
 
 
 def choose(counts, abbr):
-    """The signature species of region `abbr`: the one with the most records (at least MIN_RECORDS). When another
-    has at least CLOSE of the leader's records, the closest ones are compared by the share of their Ukrainian
-    records the region holds, so the species most characteristic of the region wins. (key, records) or None."""
+    """The signature species of region `abbr`: the one most typical of it. Among the shortlisted species with at least
+    MIN_RECORDS records there, the highest specialisation
+
+        (the species' records in the region / its records in Ukraine)
+        / (all shortlisted records in the region / all shortlisted records in Ukraine),
+
+    ties broken by records, then by the lower GBIF key. (key, records, specialisation) or None."""
     national = {k: sum(v.values()) for k, v in counts.items()}
+    total = sum(national.values())
+    here_total = sum(v.get(abbr, 0) for v in counts.values())
     here = [(k, v[abbr]) for k, v in counts.items() if v.get(abbr, 0) >= MIN_RECORDS]
     if not here:
         return None
-    top = max(n for _, n in here)
-    close = [(k, n) for k, n in here if n >= CLOSE * top]
-    return max(close, key=lambda c: (c[1] / national[c[0]], c[1], -c[0]))
+    rated = [(k, n, (n / national[k]) / (here_total / total)) for k, n in here]
+    return max(rated, key=lambda c: (round(c[2], 9), c[1], -c[0]))
 
 
 # Land cover a species is placed on (world.json pct shares, 0-100): a score per hex. "sea" and "river" also count the
@@ -375,7 +444,7 @@ def animals_doc(source_dir, grid, owners, water, pct, states, taken):
         if pick is None:
             print(f"    animals: {st['abbr']} has no species with {MIN_RECORDS} records")
             continue
-        key, records = pick
+        key, records, special = pick
         _, sci, common, icon, group, habitat, text = species[key]
         # a city region (Kyiv, Sevastopol) whose land is all city: the best of its hexes, beside the city tile
         cell = habitat_cell(grid, owners, k, water, pct, habitat, used) or habitat_cell(
@@ -388,7 +457,7 @@ def animals_doc(source_dir, grid, owners, water, pct, states, taken):
         x, y = grid.center(*grid.col_row(cell))
         regions[st["abbr"]] = {
             "species": sci, "name": common, "icon": icon, "gbif_key": key, "records": records,
-            "share": round(records / sum(counts[key].values()), 3), "text": text,
+            "share": round(records / sum(counts[key].values()), 3), "specialisation": round(special, 1), "text": text,
             "red_data_book": listed, "sensitive": listed or group is not None,
             "sensitive_why": "listed in the Red Data Book of Ukraine" if listed else group,
             "cell": cell, "x": round(x, 1), "y": round(y, 1), "credit": CREDIT}
@@ -408,9 +477,9 @@ def animals_doc(source_dir, grid, owners, water, pct, states, taken):
                    f"9 March 2023",
         "sources": ["gbif_occurrences", "gbif_redbook"],
         "credit": CREDIT,
-        "rule": f"Each region's animal is the one of {len(SPECIES)} shortlisted species with the most GBIF records "
-                f"there from {YEARS[0]} to {YEARS[1]}, from openly licensed datasets. When two are close, the one "
-                f"more typical of the region wins.",
+        "rule": f"The animal most typical of the oblast, by open records {YEARS[0]}-{YEARS[1]}: of {len(SPECIES)} "
+                f"shortlisted species, the one whose GBIF records are most concentrated there compared with the "
+                f"country, among those with at least {MIN_RECORDS} records there.",
         "placement": "Shown for the oblast, not at a site: the icon stands on suitable land, never where an animal "
                      "was recorded.",
         "years": list(YEARS), "min_records": MIN_RECORDS,
