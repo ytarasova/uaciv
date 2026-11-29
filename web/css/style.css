@@ -764,3 +764,24 @@ a.cu-badge:hover, a.cu-badge:focus-visible { background: rgba(201, 164, 92, 0.18
 .cu-national { font-size: 11.5px; color: var(--ink-dim); margin: 6px 0 4px; line-height: 1.8; }
 .cu-nat-h { color: var(--ink); }
 .cu-chip { display: inline-flex; align-items: center; gap: 3px; margin-right: 6px; white-space: nowrap; }
+
+/* Great People (ui/people.js): region panel, City View and Culture advisor */
+.gp-list { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.gp-item { display: grid; grid-template-columns: 40px 1fr; gap: 9px; align-items: start; }
+.gp-medal { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; background: rgba(201, 164, 92, 0.14); box-shadow: 0 0 0 1.5px var(--gold, #c9a45c); }
+.gp-face { width: 40px; height: 40px; object-fit: cover; object-position: 50% 15%; display: block; }
+.gp-body { min-width: 0; font-size: 12px; line-height: 1.35; }
+.gp-name { font: normal 13px var(--serif); color: var(--gold-bright); }
+.gp-years { color: var(--ink-dim); font-size: 11px; white-space: nowrap; }
+.gp-badge { display: inline-block; margin-left: 2px; padding: 0 5px; border-radius: 8px; font-size: 10px; line-height: 15px; white-space: nowrap; border: 1px solid var(--line); color: var(--ink); }
+.gp-text { display: block; color: var(--ink); }
+.gp-note { display: block; margin-top: 2px; padding-left: 6px; border-left: 2px solid #b0793a; color: var(--ink-dim); font-style: italic; }
+.gp-works { list-style: none; margin: 3px 0 0; padding: 0; color: var(--ink-dim); font-size: 11.5px; }
+.gp-works li { display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+.gp-works li::before { content: "◆"; color: var(--gold, #c9a45c); font-size: 8px; }
+.gp-work-img { width: 30px; height: 30px; object-fit: cover; border-radius: 3px; flex: none; }
+.gp-credits { margin-top: 8px; font-size: 11px; color: var(--ink-dim); }
+.gp-credits summary { cursor: pointer; color: var(--ink); }
+.gp-credits ul { margin: 4px 0 0; padding-left: 16px; max-height: 220px; overflow: auto; }
+.gp-credits a { color: var(--ink-dim); }
+.gp-h { margin: 8px 0 2px; font: normal 12px var(--serif); color: var(--ink-dim); }

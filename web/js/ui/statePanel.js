@@ -6,6 +6,7 @@ import { popYear } from "../app/years.js";
 import { isCapital } from "../world.js";
 import { cultureHtml } from "./culture.js";
 import { animalHtml } from "./wildlife.js";
+import { regionPeopleHtml } from "./people.js";
 import { yieldGrid, amenities, censusGeography, hasGeography, industries, gdpRow, popLine, growthSpan, showPanel, yieldsTitle, censusTitle } from "./infoPanel.js";
 
 defaults({
@@ -16,6 +17,7 @@ defaults({
 /**
  * Opens the panel for state `idx` (index into world.json states / states.json).
  * ctx: {w, nation, states (states.json or null), cities, culture (culture.json or null), animals (animals.json or null),
+ *   people (people.json or null),
  *   onClose, onPedia, onCity(city)}
  */
 export function openStatePanel(idx, ctx) {
@@ -48,6 +50,7 @@ export function openStatePanel(idx, ctx) {
   const hasEcon = st.population != null || st.yields;
   const culture = cultureHtml(ctx.culture, abbr);
   const animal = animalHtml(ctx.animals, abbr);
+  const people = regionPeopleHtml(ctx.people, abbr);
   showPanel({
     kind: "state",
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
@@ -64,6 +67,7 @@ export function openStatePanel(idx, ctx) {
       { title: LABEL_YEARS ? `Biggest cities · ${esc(nation.year ?? "")}` : "Biggest cities", html: cityRows },
       culture && { title: esc(txt("culture.title")), html: culture },
       animal && { title: esc(txt("wildlife.title")), html: animal },
+      people && { title: esc(txt("people.title")), html: people },
     ],
     foot: rich("panel.region_foot", { count, vintage: nation.vintage ?? "", gdp_vintage: nation.gdp_vintage ?? "",
       population_vintage: nation.population_vintage ?? "", census_vintage: nation.census_vintage || nation.vintage || "",

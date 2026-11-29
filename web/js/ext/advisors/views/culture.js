@@ -7,6 +7,7 @@ import { barList, shareBar, histogram } from "../core/charts.js";
 import { createTable } from "../core/table.js";
 import { section, tiles, segmented, selectBox, mapPicker, sourcesHtml } from "../core/view.js";
 import { cultureList, nationalLine, cultureOf } from "../../../ui/culture.js";
+import { creditsHtml, peopleList, regionPeople } from "../../../ui/people.js";
 import { TERMS, defaults, rich, richText, textList, txt } from "../../../app/text.js";
 import { declares } from "../../../app/edition.js";
 
@@ -21,6 +22,8 @@ defaults({
   "advisor.culture.disasters_kicker": "",
   "advisor.culture.culture_title": "Regional culture",
   "advisor.culture.culture_kicker": "Intangible heritage by region",
+  "advisor.culture.people_title": "Great People",
+  "advisor.culture.people_kicker": "Born on this land, of any era",
 });
 import { rowsHighlight } from "../core/data.js";
 import { frameBox, focusPoint } from "../core/frame.js";
@@ -169,6 +172,26 @@ export async function mount(ctx) {
     drawCulture();
   }
 
+  // --- Great People (people.json) ----------------------------------------------------------------------------------
+  // Only where the edition ships it: each region's Great People, picked from a list.
+  const peopleDoc = declares("people") ? await app.loadData("people").catch(() => null) : null;
+  if (peopleDoc?.regions) {
+    const rows = (app.data.states || []).filter((s) => regionPeople(peopleDoc, s.abbr).length);
+    const sel = app.state.selectedState != null ? app.data.states?.[app.state.selectedState]?.abbr : null;
+    let region = rows.some((s) => s.abbr === sel) ? sel : rows[0]?.abbr;
+    const pBody = section(el, { title: txt("advisor.culture.people_title"), kicker: txt("advisor.culture.people_kicker"), note: esc(peopleDoc.rule || "") });
+    selectBox(pBody, {
+      label: TERMS.region.short || "Region", value: region,
+      options: rows.map((s) => ({ value: s.abbr, label: `${s.name} · ${regionPeople(peopleDoc, s.abbr)[0].name}` })),
+      onChange: (v) => { region = v; drawPeople(); },
+    });
+    const pHost = mk("div");
+    pBody.appendChild(pHost);
+    const drawPeople = () => { pHost.innerHTML = peopleList(regionPeople(peopleDoc, region)); };
+    drawPeople();
+    pBody.insertAdjacentHTML("beforeend", creditsHtml(peopleDoc));
+  }
+
   function flyTo(w) {
     if (!w) return;
     if (w.cells && w.cells.length > 2) {
@@ -260,7 +283,7 @@ export async function mount(ctx) {
     // the edition's caveats.
     const vars = { park_year: won?.national?.park_visits_year || "", rule: dis?.cdd?.rule || "", last_year: dis?.cdd?.last_event?.slice(0, 4) || "",
       faith_note: lensFaith?.note || "", amen_note: lensAmen?.note || "" };
-    srcEl.innerHTML = sourcesHtml(data, [...(won?.sources || []), ...(cultureDoc?.sources || []), ...textList("advisor.culture.sources"), ...(dis?.sources || textList("advisor.culture.disaster_sources"))],
+    srcEl.innerHTML = sourcesHtml(data, [...(won?.sources || []), ...(cultureDoc?.sources || []), ...(peopleDoc?.sources || []), ...textList("advisor.culture.sources"), ...(dis?.sources || textList("advisor.culture.disaster_sources"))],
       textList("advisor.culture.caveats").map((c) => richText(c, vars)));
   };
   drawSources(null);
