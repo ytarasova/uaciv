@@ -9,7 +9,9 @@ The owner's rule:
    play no part.
 2. Left out by rule (EXCLUDE_PATTERNS, HAND_EXCLUDED): the Soviet nomenklatura (Politburo and Central Committee of
    the CPSU, people's commissars and ministers of the USSR, Cheka, NKVD and KGB), leaders of Russian proxy entities
-   and occupation administrations, and people convicted of violent crimes. Each exclusion and its reason is written
+   and occupation administrations, people known for service in the Soviet armed forces (the Red Army, Soviet Army,
+   Navy and Air Force, Soviet partisans; cosmonauts stay, known for spaceflight), and people convicted of violent
+   crimes. Each exclusion and its reason is written
    to docs/UKRAINE_PEOPLE_EXCLUDED.md.
 3. Contested national figures stay, each with a one-line neutral note naming what is disputed (NOTES).
 4. Ranking: the number of Wikipedia language editions, then all sitelinks; the top 5 per region, the top 3 per city
@@ -352,6 +354,10 @@ SIDED_WITH_RUSSIA = re.compile(
     r"President of Crimea|Republic of Crimea \(Russia\)|pro-Russian|separatist|sided with Russia|defected to Russia|"
     r"Russian occupation|occupation authorit|Governor of Sevastopol|"
     r"Zaporozhye Oblast \(Russia\)|Kherson Oblast \(Russia\)", re.I)
+# Service in the Soviet armed forces (the owner's review: "remove all the red army stuff"): a military person (class
+# "general") whose English description names Soviet service. Cosmonauts (P106 astronaut) stay: they are known for
+# spaceflight.
+SOVIET_FORCES = re.compile(r"Soviet|Sovetsk|Red Army|partisan|Young Guard", re.I)
 # Convictions for violent crimes (P1399).
 VIOLENT = re.compile(r"murder|homicide|manslaughter|rape|assault|war crime|crimes? against humanity|genocide|"
                      r"terroris|robbery|banditry|kidnapping|torture|bodily (harm|injury)|killing", re.I)
@@ -366,6 +372,22 @@ HAND_EXCLUDED = {
     "Q294234": "Soviet nomenklatura: Deputy Chairman of the Supreme Soviet of the USSR (owner's review: Wikidata has no "
                "office statement for it)",
     "Q12104870": "sided with Russia: a Verkhovna Rada member who went over to Russia after 2014 (owner's review)",
+    # Soviet armed forces, by hand where the description does not say so (owner's review: no Red Army figures).
+    "Q15065903": "Soviet armed forces: a Red Army captain named Hero of the Soviet Union (by hand: no description)",
+    "Q740269": "Soviet armed forces: a Soviet Strategic Rocket Forces commander, later Russia's defence minister "
+               "(by hand)",  # Igor Sergeyev
+    "Q463412": "Soviet armed forces: known for his diaries as a Red Army officer (owner's review)",  # Gelfand
+    "Q361163": "Soviet armed forces: a Red Army and navy war photographer, known for the Reichstag flag picture "
+               "(owner's review)",  # Yevgeny Khaldei
+    "Q153322": "Soviet armed forces: a Red Army officer, known for the Sobibor uprising (owner's review)",  # Pechersky
+    "Q2914832": "Soviet armed forces: a Red Army scout known for his novels of Red Army scouts and the march to the Oder "
+                "(owner's review)",  # Emmanuil Kazakevich
+    "Q2029001": "Soviet nomenklatura: a People's Commissar of Soviet Russia and Soviet Ukraine (by hand: Wikidata "
+                "has no office statement)",  # Alexander Schlichter
+    "Q56311985": "Russian proxy entity: prosecutor general of the 'Luhansk People's Republic' (by hand: Wikidata has no "
+                 "office statement)",  # Sergei Gorenko
+    "Q713943": "Soviet nomenklatura: prosecutor and commandant of the Crimean Cheka in 1920 (by hand: Wikidata has no "
+               "office statement)",  # Ivan Papanin
 }
 
 
@@ -394,6 +416,9 @@ def exclusion(q, d):
                 return f"{why}: {label} ({prop})"
         if rx.search(desc):
             return f"{why}: \"{desc}\" (description)"
+    if (person_class(q, d)[0] == "general" and SOVIET_FORCES.search(desc)
+            and not any("astronaut" in label for _, label in d.get("P106", []))):
+        return f"Soviet armed forces: \"{desc}\" (description)"
     for v, label in d.get("P1399", []):
         if VIOLENT.search(label):
             return f"convicted of a violent crime: {label} (P1399)"
@@ -653,7 +678,8 @@ LABELS_RQ = """SELECT ?p ?k ?l WHERE { VALUES ?p { %s }
 RULE = ("Great People are deceased people born on the land of today's Ukraine, of any era, ranked by the number of "
         "Wikipedias in natural languages about them: five per region, three per city. Left out: Soviet party and "
         "security officials (members of the CPSU Central Committee among them), Nazi collaborators, people who sided "
-        "with Russia against Ukraine, leaders of Russian proxy entities and people convicted of violent crimes.")
+        "with Russia against Ukraine, leaders of Russian proxy entities, Red Army and other Soviet military figures, "
+        "and people convicted of violent crimes.")
 VINTAGE = "Wikidata and Wikimedia Commons, retrieved {retrieved}."
 INTERIM = HERE.parent / "data" / "interim"
 
@@ -781,7 +807,8 @@ def excluded_markdown(records, kept_contested, unit_names):
              "region's or city's list of Great People but is left out by the rule; the reason names the Wikidata "
              "statement it reads, or says the exclusion was made by hand. Left out: Soviet party, state and security "
              "officials (members of the CPSU Central Committee among them), Nazi collaborators, people who sided with "
-             "Russia against Ukraine, leaders of Russian proxy entities and people convicted of violent crimes.", "",
+             "Russia against Ukraine, leaders of Russian proxy entities, Red Army and other Soviet military figures, "
+             "and people convicted of violent crimes.", "",
              "| Person | Years | Wikipedias | Would be on | Reason |", "| --- | --- | --- | --- | --- |"]
     for q, name, years, wp, units, reason in sorted(records, key=lambda r: (-r[3], qnum(r[0]))):
         lines.append(f"| [{name}](https://www.wikidata.org/wiki/{q}) | {years} | {wp} | "

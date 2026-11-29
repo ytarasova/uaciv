@@ -1128,6 +1128,9 @@ class GreatPeopleTest(unittest.TestCase):
     # Moskalenko, Gorshkov); struck: Voskoboinik, Zvierev (Nazi collaboration), Zhuravko, Meshkov (sided with Russia).
     REVIEW_OUT = {"Q189732", "Q1345193", "Q204338", "Q48084", "Q48053", "Q370815",
                   "Q2856627", "Q4189557", "Q12104870", "Q4292478"}
+    # The owner's review: "remove all the red army stuff" (Pavlichenko, Kozhedub, Matrosov, Koshevoi, Pechersky,
+    # Khaldei, Gelfand, Oleg Koshevoy, Kazakevich).
+    RED_ARMY = {"Q145065", "Q319470", "Q468094", "Q48037", "Q153322", "Q361163", "Q463412", "Q2623768", "Q2914832"}
     CONSTRUCTED = ("eo", "io", "ia", "ie", "vo", "nov", "lfn", "jbo")
     # The owner's named contested figures: Bandera, Petliura, Makhno, Khmelnytsky.
     CONTESTED = {"Q157280", "Q212676", "Q47900", "Q203808"}
@@ -1173,7 +1176,11 @@ class GreatPeopleTest(unittest.TestCase):
     def test_no_excluded_person_appears(self):
         listed_excluded = set(re.findall(r"wikidata\.org/wiki/(Q\d+)\) \|", self.excluded_doc.split("## ")[0]))
         self.assertLessEqual(self.RECORDED, listed_excluded, "the owner's named exclusions are recorded with a reason")
-        self.assertFalse((listed_excluded | self.EXCLUDED | self.REVIEW_OUT) & self.listed)
+        self.assertFalse((listed_excluded | self.EXCLUDED | self.REVIEW_OUT | self.RED_ARMY) & self.listed)
+        self.assertLessEqual(self.RED_ARMY, listed_excluded, "each Red Army exclusion has a reason")
+        for q in self.listed:
+            self.assertNotRegex(self.people[q]["text"], r"Red Army|Hero of the Soviet Union|Soviet (Army|Air Force)",
+                                self.people[q]["name"])
         self.assertLessEqual(self.REVIEW_OUT, listed_excluded, "each of the owner's review exclusions has a reason")
         self.assertIn("members of the CPSU Central Committee", self.doc["rule"])
         self.assertIn("members of the CPSU Central Committee", self.excluded_doc)
