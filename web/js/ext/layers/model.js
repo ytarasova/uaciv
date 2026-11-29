@@ -87,7 +87,7 @@ export const SITE_RULES = {
   // a region's signature animal (animals.json): one per region, so it can show from the country view
   animal: {
     minRpx: () => 3,
-    size: (Rpx) => clamp(Rpx * 1.05, 15, 44),
+    size: (Rpx) => clamp(Rpx * 1.3, 21, 52),
   },
   wonder: {
     minRpx: () => 2.4,
