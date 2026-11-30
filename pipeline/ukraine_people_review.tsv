@@ -1,0 +1,334 @@
+# Great People: the owner's review (pipeline/ukraine_people.py). decision: out (left out), feature (shown in
+# place of a Soviet-era person), add (joins by rank), keep (no rule leaves them out), fix (years only).
+# region/city/birthplace place a person rule 1 cannot; years overrides the shown years.
+qid	name	decision	reason	region	city	birthplace	years	source
+Q18630	Mikołaj Sęp Szarzyński	add	other (Rus to Cossack era review)	LVI		Zymna Voda near Lviv	c. 1550–c. 1581	https://en.wikipedia.org/wiki/Mikołaj_Sęp_Szarzyński
+Q24334	Mykola Khvylovyi	feature	kept Ukrainian culture alive or worked for independence	SUM		Trostianets		https://en.wikipedia.org/wiki/Mykola_Khvylovy
+Q54041	Michał Korybut Wiśniowiecki	add	lithuanian_polish (Rus to Cossack era review)	LVI		Bilyi Kamin		https://en.wikipedia.org/wiki/Michał_Korybut_Wiśniowiecki
+Q63362	Danylo Apostol	feature	hetman (Rus to Cossack era review)	POL		Velyki Sorochyntsi		https://en.wikipedia.org/wiki/Danylo_Apostol
+Q78251	Dmytro Chyzhevsky	feature	Member of the Central Rada in 1917 who emigrated, taught at the Ukrainian Free University and wrote the history of Ukrainian literature and philosophy.					https://en.wikipedia.org/wiki/Dmytro_Chyzhevsky
+Q117559	Andrii Melnyk	feature	kept Ukrainian culture alive or worked for independence	LVI		Volia Iakubova		https://en.wikipedia.org/wiki/Andriy_Melnyk_(officer
+Q130376	Maria Zankovetska	feature	Ukrainian stage actress who in 1918 organized a Ukrainian people's troupe staging Ukrainian repertoire.					https://en.wikipedia.org/wiki/Maria_Zankovetska
+Q157280	Stepan Bandera	feature	Leader of the OUN-B, the radical faction of the Organisation of Ukrainian Nationalists, assassinated by a KGB agent in 1959.					https://en.wikipedia.org/wiki/Stepan_Bandera
+Q165419	Ivan Mazepa	feature	Hetman of the Cossack Hetmanate; hetmans are always featured.					https://en.wikipedia.org/wiki/Ivan_Mazepa
+Q181568	Ivan Aivazovsky	out	dropped in the owner's review					
+Q188943	Yaroslav the Wise	fix					c. 978–1054	https://en.wikipedia.org/wiki/Yaroslav_the_Wise
+Q195694	Yosyf Slipyi	feature	kept Ukrainian culture alive or worked for independence	TER		Zazdrist		https://en.wikipedia.org/wiki/Josyf_Slipyj
+Q203808	Bohdan Khmelnytsky	feature	Hetman of the Zaporozhian Host who led the 1648 uprising and created an independent Cossack state.				c. 1595–1657	https://en.wikipedia.org/wiki/Bohdan_Khmelnytsky
+Q211247	Lavrentiy Zyzaniy	add	church (Rus to Cossack era review)	LVI		Potelych; Tustan or Potelych		https://en.wikipedia.org/wiki/Lavrentij_Zizanij
+Q212676	Symon Petliura	feature	Head of the Directorate and supreme commander of the army of the Ukrainian People's Republic.					https://en.wikipedia.org/wiki/Symon_Petliura
+Q264173	Yevhen Konovalets	feature	kept Ukrainian culture alive or worked for independence	LVI		Zashkiv		https://en.wikipedia.org/wiki/Yevhen_Konovalets
+Q271853	Nikolai Ostrovsky	out	Socialist realist author of How the Steel Was Tempered, also a Komsomol district committee head, described as a leading author of Soviet anti-Ukrainian propaganda.					https://en.wikipedia.org/wiki/Nikolai_Ostrovsky
+Q275106	Yuri Dolgorukiy	fix					c. 1099–1157	https://en.wikipedia.org/wiki/Yuri_Dolgorukiy
+Q320935	Nestor the Chronicler	add	church (Rus to Cossack era review)	KYV		Kyiv	c. 1056–c. 1114	https://en.wikipedia.org/wiki/Nestor_the_Chronicler
+Q333218	Mamai	out	Golden Horde commander; dropped in the owner's review				c. 1325–1380	https://uk.wikipedia.org/wiki/Мамай_(темник)
+Q342397	Valentin Glushko	keep	rocket engine designer: scientists and engineers are never out (owner)					
+Q348899	Feofan Prokopovych	add	church (Rus to Cossack era review)	KYV		Kyiv		https://en.wikipedia.org/wiki/Theophan_Prokopovich
+Q355884	Josaphat Kuntsevych	fix					c. 1580–1623	https://en.wikipedia.org/wiki/Josaphat_Kuntsevych
+Q359231	Bion of Borysthenes	fix					c. 325 BC – c. 250 BC	https://en.wikipedia.org/wiki/Bion_of_Borysthenes
+Q373942	Petro Doroshenko	feature	hetman (Rus to Cossack era review)	CHK		Chyhyryn		https://en.wikipedia.org/wiki/Petro_Doroshenko
+Q400122	Ahatanhel Krymsky	feature	Ukrainian scholar whose works were banned from 1930, arrested by the NKVD in 1941 as an ideologist of Ukrainian nationalism and died in custody.					https://en.wikipedia.org/wiki/Ahatanhel_Krymsky
+Q426509	Vasyl Stus	feature	kept Ukrainian culture alive or worked for independence	VIN		Rakhnivka		https://en.wikipedia.org/wiki/Vasyl_Stus
+Q430980	Valerii Shevchuk	feature	kept Ukrainian culture alive or worked for independence	ZHY		Zhytomyr		https://uk.wikipedia.org/wiki/Шевчук_Валерій_Олександрович
+Q443199	Isaak Brodsky	out	Best known for official portraits of Lenin and Stalin, the first painter awarded the Order of Lenin, and appointed director of the All-Russian Academy of Arts in 1934.					https://en.wikipedia.org/wiki/Isaak_Brodsky
+Q453523	Stanisław Żółkiewski	add	lithuanian_polish (Rus to Cossack era review)	LVI		Turynka		https://en.wikipedia.org/wiki/Stanisław_Żółkiewski
+Q463766	Roman Shukhevych	feature	kept Ukrainian culture alive or worked for independence	LVI		Krakovets		https://en.wikipedia.org/wiki/Roman_Shukhevych
+Q467914	Mykola Leontovych	feature	Ukrainian national-school composer active in the Ukrainian People's Republic, murdered in 1921 by an undercover Cheka agent.					https://en.wikipedia.org/wiki/Mykola_Leontovych
+Q504426	Borys Liatoshynsky	feature	Ukrainian composer who never adopted socialist realism; his Second Symphony was banned and denounced by the party Central Committee in 1948 as anti-national formalism.					https://en.wikipedia.org/wiki/Borys_Lyatoshynsky
+Q510930	Andrii Livytskyi	feature	kept Ukrainian culture alive or worked for independence	CHK		Lipliave		https://en.wikipedia.org/wiki/Andriy_Livytskyi
+Q535894	Avhustyn Voloshyn	feature	President of Carpatho-Ukraine when it declared independence in 1939, arrested by the NKVD as a Ukrainian nationalist and died in Butyrka prison in 1945.					https://en.wikipedia.org/wiki/Avgustyn_Voloshyn
+Q557355	Yevgeny Vuchetich	out	Leading socialist realist sculptor of Stalinist classicism who made the Iron Felix Dzerzhinsky statue and portraits of Lenin and Stalin, five Stalin Prizes.					https://en.wikipedia.org/wiki/Yevgeny_Vuchetich
+Q557855	Oleh Olzhych	feature	kept Ukrainian culture alive or worked for independence	ZHY		Zhytomyr		https://en.wikipedia.org/wiki/Oleh_Olzhych
+Q561414	Ivan Vyhovsky	feature	hetman (Rus to Cossack era review)	ZHY		Vyhiv near Ovruch (or Hoholiv near Kyiv)	c. 1608–1664	https://en.wikipedia.org/wiki/Ivan_Vyhovsky
+Q662625	Serhii Yefremov	feature	kept Ukrainian culture alive or worked for independence	CHK		Palchyk		https://en.wikipedia.org/wiki/Serhiy_Yefremov
+Q688910	Sydir Holubovych	feature	kept Ukrainian culture alive or worked for independence	TER		Tovstenke		https://en.wikipedia.org/wiki/Sydir_Holubovych
+Q691471	Dmytro Pavlychko	feature	kept Ukrainian culture alive or worked for independence	IVF		Stopchativ		https://en.wikipedia.org/wiki/Dmytro_Pavlychko
+Q694239	Kost Levytskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Tysmenytsia		https://en.wikipedia.org/wiki/Kost_Levytsky
+Q695901	Yevhen Petrushevych	feature	kept Ukrainian culture alive or worked for independence	LVI		Busk		https://en.wikipedia.org/wiki/Yevhen_Petrushevych
+Q698984	Kyrylo Rozumovsky	feature	hetman (Rus to Cossack era review)	CHN		Lemeshi		https://en.wikipedia.org/wiki/Kirill_Razumovsky
+Q709154	Volodymyr Chekhivskyi	feature	kept Ukrainian culture alive or worked for independence	KYO		Horokhuvatka		https://en.wikipedia.org/wiki/Volodymyr_Chekhivskyi
+Q712444	Konstanty Ostrogski	feature	Held the title of grand hetman of Lithuania from 1497 until his death in 1530.				c. 1460–1530	https://en.wikipedia.org/wiki/Konstanty_Ostrogski
+Q722102	Ivan Rohach	feature	kept Ukrainian culture alive or worked for independence	ZAK		Velykyi Bereznyi		https://uk.wikipedia.org/wiki/Рогач_Іван_Андрійович
+Q743814	Mykhailo Khanenko	feature	hetman (Rus to Cossack era review)	CHK		Uman	c. 1620–1680	https://en.wikipedia.org/wiki/Mykhailo_Khanenko
+Q749594	Dmytro Kliachkivskyi	feature	kept Ukrainian culture alive or worked for independence	TER		Zbarazh		https://en.wikipedia.org/wiki/Dmytro_Klyachkivsky
+Q773490	Motrona Kochubei	add	other (Rus to Cossack era review)	POL		Poltava or Dykanka		https://en.wikipedia.org/wiki/Motrona_Kochubey
+Q786521	Volodymyr Ivasiuk	feature	kept Ukrainian culture alive or worked for independence	CHV		Kitsman		https://en.wikipedia.org/wiki/Volodymyr_Ivasiuk
+Q795070	Oleksa Hasyn	feature	kept Ukrainian culture alive or worked for independence	LVI		Koniukhiv		https://uk.wikipedia.org/wiki/Гасин_Олександр_Іванович
+Q798323	Szymon Szymonowic	add	other (Rus to Cossack era review)	LVI		Lviv		https://en.wikipedia.org/wiki/Szymon_Szymonowic
+Q894307	Borys Martos	feature	kept Ukrainian culture alive or worked for independence	POL		Hradyzk		https://en.wikipedia.org/wiki/Borys_Martos
+Q913414	David HaLevi Segal (Taz)	add	church (Rus to Cossack era review)	VOL		Volodymyr	c. 1586–1667	https://en.wikipedia.org/wiki/David_HaLevi_Segal
+Q922473	Mykola Plaviuk	feature	kept Ukrainian culture alive or worked for independence	IVF		Rusiv		https://en.wikipedia.org/wiki/Mykola_Plaviuk
+Q927269	Yukhym Zvyahilskyi	out	Elected in March 1990 as a CPSU member to the Verkhovna Rada of the Ukrainian SSR (1990 Supreme Soviet election); uk article also reports accusations of trading with the so-called DPR.					https://en.wikipedia.org/wiki/Yukhym_Zvyahilsky
+Q933749	Mykola Kulish	feature	kept Ukrainian culture alive or worked for independence	KHE		Chaplynka		https://en.wikipedia.org/wiki/Mykola_Kulish
+Q949887	Vsevolod Petriv	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://en.wikipedia.org/wiki/Vsevolod_Petriv
+Q958734	Myroslav Ivan Lubachivsky	feature	Head of the Ukrainian Greek Catholic Church in exile and diaspora bishop in Philadelphia who returned the church to Lviv in 1991.					https://en.wikipedia.org/wiki/Myroslav_Ivan_Lubachivsky
+Q970434	Ostafiy Dashkevych	add	cossack (Rus to Cossack era review)	ZHY		Ovruch	c. 1470–1536	https://en.wikipedia.org/wiki/Ostap_Dashkevych
+Q975347	Agapetus of Pechersk	add	church (Rus to Cossack era review)	KYV		Kyiv		https://en.wikipedia.org/wiki/Agapetus_of_the_Kiev_Caves
+Q980251	Dymytrii Tuptalo (Demetrius of Rostov)	add	church (Rus to Cossack era review)	KYO		Makariv		https://en.wikipedia.org/wiki/Demetrius_of_Rostov
+Q1058572	Sviatoslav I of Kyiv	fix					c. 943–972	https://en.wikipedia.org/wiki/Sviatoslav_I
+Q1100020	Yaroslav Starukh	feature	kept Ukrainian culture alive or worked for independence	TER		Zolota Sloboda		https://uk.wikipedia.org/wiki/Старух_Ярослав_Тимотейович
+Q1100392	Olha Basarab	feature	kept Ukrainian culture alive or worked for independence	IVF		Pidhoroddia		https://en.wikipedia.org/wiki/Olha_Basarab
+Q1232883	Dmytro Zahul	feature	kept Ukrainian culture alive or worked for independence	CHV		Miliieve		https://uk.wikipedia.org/wiki/Загул_Дмитро_Юрійович
+Q1284649	Oleksandr Shulhyn	feature	kept Ukrainian culture alive or worked for independence	POL		Sofyne		https://en.wikipedia.org/wiki/Oleksander_Shulhyn
+Q1306345	Petro Konashevych-Sahaidachny	feature	hetman (Rus to Cossack era review)	LVI		Kulchytsi (Przemyśl land)	c. 1582–1622	https://en.wikipedia.org/wiki/Petro_Konashevych-Sahaidachny
+Q1349123	Ivan Skoropadsky	feature	Hetman of the Zaporizhian Host; hetmans are always featured.				c. 1646–1722	https://en.wikipedia.org/wiki/Ivan_Skoropadsky
+Q1352483	Viacheslav Prokopovych	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://uk.wikipedia.org/wiki/Прокопович_В'ячеслав_Костянтинович
+Q1354678	Meletius Smotrytsky	add	church (Rus to Cossack era review)	KHM		Smotrych	c. 1577–1633	https://en.wikipedia.org/wiki/Meletius_Smotrytsky
+Q1358162	Mykola Mikhnovsky	feature	Independence activist, author of Independent Ukraine and an organiser of the Ukrainian People's Army.					https://en.wikipedia.org/wiki/Mykola_Mikhnovsky
+Q1372399	Yuriy Drohobych	fix					c. 1450–1494	https://en.wikipedia.org/wiki/Yuriy_Drohobych
+Q1373002	Ivan Vyshensky	add	church (Rus to Cossack era review)	LVI		Sudova Vyshnia	c. 1550–after 1620	https://en.wikipedia.org/wiki/Ivan_Vyshenskyi
+Q1375599	Valerian Pidmohylnyi	feature	kept Ukrainian culture alive or worked for independence	DNI		Pysarivka		https://en.wikipedia.org/wiki/Valerian_Pidmohylny
+Q1376494	Severyn Nalyvaiko	add	cossack (Rus to Cossack era review)	TER		Husiatyn; Ostroh or Husiatyn		https://en.wikipedia.org/wiki/Severyn_Nalyvaiko
+Q1376657	Pamvo Berynda	add	church (Rus to Cossack era review)	IVF		Yezupil (or Chaikovychi near Sambir)	c. 1560–1632	https://en.wikipedia.org/wiki/Pamvo_Berynda
+Q1388238	Mykola Zerov	feature	kept Ukrainian culture alive or worked for independence	POL		Zinkiv		https://en.wikipedia.org/wiki/Mykola_Zerov
+Q1389722	Mykola Dyletsky	add	other (Rus to Cossack era review)	KYV		Kyiv Voivodeship; probably Kyiv	c. 1630–after 1680	https://en.wikipedia.org/wiki/Mykola_Pavlovych_Dyletsky
+Q1391183	Mykhailo Tuhan-Baranovskyi	feature	kept Ukrainian culture alive or worked for independence	KHA		Solyanikivka		https://en.wikipedia.org/wiki/Mikhail_Tugan-Baranovsky
+Q1406209	Les Kurbas	feature	Berezil theatre founder arrested in the 1930s on fabricated nationalist charges and shot at Sandarmokh in 1937.					https://en.wikipedia.org/wiki/Les_Kurbas
+Q1532451	Yuri Ilyenko	feature	Ukrainian poetic-cinema director whose films A Spring for the Thirsty, Ivan Kupala Eve and The White Bird Marked with Black were banned by the Soviet authorities.					https://en.wikipedia.org/wiki/Yuri_Ilyenko
+Q1575096	Vsevolod Holubovych	feature	kept Ukrainian culture alive or worked for independence	KIR		Moldovka		https://en.wikipedia.org/wiki/Vsevolod_Holubovych
+Q1674772	Isaak Mazepa	feature	kept Ukrainian culture alive or worked for independence	CHN		Kostobobriv		https://en.wikipedia.org/wiki/Isaak_Mazepa
+Q1959225	Ivan Zolotarenko	feature	hetman (Rus to Cossack era review)	CHK		Korsun		https://en.wikipedia.org/wiki/Ivan_Zolotarenko
+Q1960454	Demian Mnohohrishny	feature	hetman (Rus to Cossack era review)	CHN		Korop		https://en.wikipedia.org/wiki/Demian_Mnohohrishny
+Q1963296	Samiilo Velychko	add	cossack (Rus to Cossack era review)	POL		Zhuky		https://en.wikipedia.org/wiki/Samiilo_Velychko
+Q1967492	Ivan Ohiienko (Metropolitan Ilarion)	feature	kept Ukrainian culture alive or worked for independence	ZHY		Brusyliv		https://en.wikipedia.org/wiki/Ilarion_Ohienko
+Q1969631	Mykola Kapustianskyi	feature	kept Ukrainian culture alive or worked for independence	DNI		Chumaky		https://en.wikipedia.org/wiki/Mykola_Kapustiansky
+Q1970954	Vasyl Symonenko	feature	kept Ukrainian culture alive or worked for independence	POL		Biivtsi		https://en.wikipedia.org/wiki/Vasyl_Symonenko
+Q1971930	Pavlo Polubotok	feature	hetman (Rus to Cossack era review)	CHN		Borzna (or family khutor Polubotivka, now Shramkivka)	c. 1660–1724	https://en.wikipedia.org/wiki/Pavlo_Polubotok
+Q1972307	Yaroslava Stetsko	feature	kept Ukrainian culture alive or worked for independence	TER		Romanivka		https://en.wikipedia.org/wiki/Slava_Stetsko
+Q1973353	Mykola Stsiborskyi	feature	kept Ukrainian culture alive or worked for independence	ZHY		Zhytomyr		https://en.wikipedia.org/wiki/Mykola_Stsiborskyi
+Q1974134	Serhii Ostapenko	feature	kept Ukrainian culture alive or worked for independence	ZHY		Troianiv		https://en.wikipedia.org/wiki/Serhiy_Ostapenko
+Q1979276	Ivan Dziuba	feature	kept Ukrainian culture alive or worked for independence	DON		Mykolaivka		https://en.wikipedia.org/wiki/Ivan_Dziuba
+Q1980296	Joseph Kobzon	out	Russian State Duma deputy who signed the 2014 letter backing Russia's annexation of Crimea and held a 'Hero of the Donetsk People's Republic' medal.					https://en.wikipedia.org/wiki/Joseph_Kobzon
+Q1984491	Vasyl Kuk	feature	kept Ukrainian culture alive or worked for independence	LVI		Krasne		https://en.wikipedia.org/wiki/Vasyl_Kuk
+Q1984768	Pavlo Pavliuk (But)	feature	hetman (Rus to Cossack era review)	LVI		Kulchytsi		https://en.wikipedia.org/wiki/Pavlo_Pavliuk
+Q1986289	Lev Rebet	feature	kept Ukrainian culture alive or worked for independence	LVI		Stryi		https://en.wikipedia.org/wiki/Lev_Rebet
+Q1990036	Józef Bartłomiej Zimorowic	add	other (Rus to Cossack era review)	LVI		Lviv		https://en.wikipedia.org/wiki/Józef_Bartłomiej_Zimorowic
+Q1996140	Levko Lukianenko	feature	kept Ukrainian culture alive or worked for independence	CHN		Khrypivka		https://en.wikipedia.org/wiki/Levko_Lukianenko
+Q1999257	Marko Bezruchko	feature	kept Ukrainian culture alive or worked for independence	ZAP		Tokmak		https://uk.wikipedia.org/wiki/Безручко_Марко_Данилович
+Q2010535	Martyn Pushkar	add	cossack (Rus to Cossack era review)	ZHY		Ovruch		https://en.wikipedia.org/wiki/Martyn_Pushkar
+Q2011374	Petro Bolbochan	feature	kept Ukrainian culture alive or worked for independence	CHV		Yarivka		https://en.wikipedia.org/wiki/Petro_Bolbochan
+Q2028239	Danylo Nechai	add	cossack (Rus to Cossack era review)	VIN		Bar		https://en.wikipedia.org/wiki/Danylo_Nechai
+Q2031983	Vasyl Bobynskyi	feature	kept Ukrainian culture alive or worked for independence	LVI		Sheptytskyi		https://uk.wikipedia.org/wiki/Бобинський_Василь_Петрович
+Q2037667	Andrii Malyshko	out	Deputy of the Supreme Soviet of the Ukrainian SSR (3rd to 6th convocations).					https://en.wikipedia.org/wiki/Andriy_Malyshko
+Q2041207	Alla Horska	feature	kept Ukrainian culture alive or worked for independence	CRI		Yalta		https://en.wikipedia.org/wiki/Alla_Horska
+Q2061443	Volodymyr Salskyi	feature	kept Ukrainian culture alive or worked for independence	RIV		Ostroh		https://en.wikipedia.org/wiki/Volodymyr_Salsky
+Q2063716	Lonhyn Tsehelskyi	feature	kept Ukrainian culture alive or worked for independence	LVI		Kamianka-Buzka		https://en.wikipedia.org/wiki/Lonhyn_Tsehelsky
+Q2064190	Oleksandr Polovkov	out	After Russia's war began he went over to the enemy side, played football under occupation and for the so-called LNR team.					https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B2%D0%BA%D0%BE%D0%B2_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87
+Q2064414	Mykola Lemyk	feature	kept Ukrainian culture alive or worked for independence	LVI		Zolochiv Raion		https://uk.wikipedia.org/wiki/Лемик_Микола_Семенович
+Q2066175	Ivan Sulyma	feature	hetman (Rus to Cossack era review)	CHN		Rohoshchi near Chernihiv		https://en.wikipedia.org/wiki/Ivan_Sulyma
+Q2073425	Adam Kysil	add	lithuanian_polish (Rus to Cossack era review)	VOL		Nyzkynychi		https://en.wikipedia.org/wiki/Adam_Kisiel
+Q2078337	Myron Tarnavskyi	feature	kept Ukrainian culture alive or worked for independence	LVI		Baryliv		https://en.wikipedia.org/wiki/Myron_Tarnavsky
+Q2084848	Viacheslav Chornovil	feature	Dissident journalist and political prisoner who compiled The Chornovil Papers and later led Rukh.					https://en.wikipedia.org/wiki/Viacheslav_Chornovil
+Q2089997	Mykola Vinhranovskyi	feature	Member of the Sixtiers who in 1962 went to Khrushchev with Dziuba and Drach as a representative of the Ukrainian intelligentsia.					https://en.wikipedia.org/wiki/Mykola_Vinhranovsky
+Q2267057	Theodosius of Kyiv	fix					c. 1009–1074	https://en.wikipedia.org/wiki/Theodosius_of_Kiev
+Q2335884	Nil Khasevych	feature	kept Ukrainian culture alive or worked for independence	RIV		Diuksin		https://en.wikipedia.org/wiki/Nil_Khasevych
+Q2338609	Mykhail Semenko	feature	kept Ukrainian culture alive or worked for independence	POL		Kibintsi		https://en.wikipedia.org/wiki/Mykhail_Semenko
+Q2339292	Dmytro Hrytsai	feature	kept Ukrainian culture alive or worked for independence	LVI		Verkhnii Dorozhiv		https://en.wikipedia.org/wiki/Dmytro_Hrytsai
+Q2344364	Vasyl Bandera	feature	kept Ukrainian culture alive or worked for independence	IVF		Staryi Uhryniv		https://uk.wikipedia.org/wiki/Бандера_Василь_Андрійович
+Q2345669	Oleksandr Barvinskyi	feature	kept Ukrainian culture alive or worked for independence	TER		Shliakhtyntsi		https://en.wikipedia.org/wiki/Oleksander_Barvinsky
+Q2347270	Iryna Kalynets	feature	kept Ukrainian culture alive or worked for independence	LVI		Lviv		https://uk.wikipedia.org/wiki/Стасів-Калинець_Ірина_Онуфріївна
+Q2360951	Ivan Samoilovych	feature	hetman (Rus to Cossack era review)	ZHY		Khodorkiv near Skvyra	c. 1630–1690	https://en.wikipedia.org/wiki/Ivan_Samoylovych
+Q2362271	Kasiyan Sakovych	add	church (Rus to Cossack era review)	LVI		Potelych	c. 1578–1647	https://en.wikipedia.org/wiki/Cassian_Sakowicz
+Q2376882	Oleksandr Hrekov	feature	kept Ukrainian culture alive or worked for independence	SUM		Hlukhiv		https://en.wikipedia.org/wiki/Oleksander_Hrekiv
+Q2377176	Stepan Vytvytskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Uhornyky		https://en.wikipedia.org/wiki/Stepan_Vytvytskyi
+Q2382738	Tymish Khmelnytsky	add	cossack (Rus to Cossack era review)	CHK		Subotiv		https://en.wikipedia.org/wiki/Tymofiy_Khmelnytsky
+Q2404340	Ihor Kalynets	feature	kept Ukrainian culture alive or worked for independence	LVI		Khodoriv		https://uk.wikipedia.org/wiki/Калинець_Ігор_Миронович
+Q2447379	Olena Pchilka	feature	Ukrainian writer and publisher who campaigned against Russification and was arrested in Hadiach for anti-Bolshevik speeches.					https://uk.wikipedia.org/wiki/%D0%9E%D0%BB%D0%B5%D0%BD%D0%B0_%D0%9F%D1%87%D1%96%D0%BB%D0%BA%D0%B0
+Q2454822	Ivan Mykolaichuk	feature	kept Ukrainian culture alive or worked for independence	CHV		Chortoryia		https://en.wikipedia.org/wiki/Ivan_Mykolaichuk
+Q2477108	Petro Hryhorenko	feature	kept Ukrainian culture alive or worked for independence	ZAP		Borysivka		https://en.wikipedia.org/wiki/Petro_Grigorenko
+Q2479677	Anthony of Kyiv	add	church (Rus to Cossack era review)	CHN		Liubech	c. 983–1073	https://en.wikipedia.org/wiki/Anthony_of_Kiev
+Q2482633	Andrii Parubii	feature	Took part in pro-Ukrainian independence activism in the late 1980s and was elected to the Lviv Oblast Council in 1990, later Rada chairman.					https://en.wikipedia.org/wiki/Andriy_Parubiy
+Q2493856	Dmytro Dontsov	feature	Nationalist ideologue who advocated Ukraine's separation from Russia, was regarded as the spiritual father of the UVO and OUN, and wrote for the OUN-B émigré press.					https://en.wikipedia.org/wiki/Dmytro_Dontsov
+Q2494143	Volodymyr Vynnychenko	feature	Headed the General Secretariat of the Central Rada and the Directorate of the Ukrainian People's Republic.					https://en.wikipedia.org/wiki/Volodymyr_Vynnychenko
+Q2496329	Mykola Livytskyi	feature	Prime minister (1957-1967) and president (1967-1989) of the Ukrainian People's Republic in exile.					https://en.wikipedia.org/wiki/Mykola_Livytskyi
+Q2497107	Igor Sviatoslavych	add	rus (Rus to Cossack era review)	CHN		Novhorod-Siverskyi		https://en.wikipedia.org/wiki/Igor_Svyatoslavich
+Q2497414	Oleksa Hirnyk	feature	kept Ukrainian culture alive or worked for independence	IVF		Bohorodchany		https://en.wikipedia.org/wiki/Oleksa_Hirnyk
+Q2499411	Semen Paliy	add	cossack (Rus to Cossack era review)	CHN		Borzna	c. 1640–1710	https://en.wikipedia.org/wiki/Semen_Paliy
+Q2592547	Hnat Khotkevych	feature	kept Ukrainian culture alive or worked for independence	KHA		Kharkiv		https://en.wikipedia.org/wiki/Hnat_Khotkevych
+Q2600472	Andrii Bandera	feature	kept Ukrainian culture alive or worked for independence	LVI		Stryi		https://en.wikipedia.org/wiki/Andriy_Bandera
+Q2607629	Borys Antonenko-Davydovych	feature	kept Ukrainian culture alive or worked for independence	SUM		Zasullia		https://en.wikipedia.org/wiki/Borys_Antonenko-Davydovych
+Q2612832	Leo Mol	feature	Ukrainian Canadian émigré sculptor who made the Shevchenko monument in Washington.					https://en.wikipedia.org/wiki/Leo_Mol
+Q2620128	Yaroslav Stetsko	feature	Leader of OUN(b) who headed the government declared by the Act of 30 June 1941 and later the Anti-Bolshevik Bloc of Nations.					https://en.wikipedia.org/wiki/Yaroslav_Stetsko
+Q2625011	Yurii Khmelnytsky	feature	hetman (Rus to Cossack era review)	CHK		Subotiv / Chyhyryn	c. 1641–1685	https://en.wikipedia.org/wiki/Yurii_Khmelnytsky
+Q2628029	Pavlo Tychyna	out	Chaired the Supreme Soviet of the Ukrainian SSR (1953-59), was Ukrainian SSR education minister and a USSR Supreme Soviet deputy, and wrote Stalin-praising verse.					https://en.wikipedia.org/wiki/Pavlo_Tychyna
+Q2631374	Ostap Vyshnia	feature	kept Ukrainian culture alive or worked for independence	SUM		Chechva		https://en.wikipedia.org/wiki/Ostap_Vyshnia
+Q2632284	Ivan Drach	feature	kept Ukrainian culture alive or worked for independence	KYO		Telizhyntsi		https://en.wikipedia.org/wiki/Ivan_Drach
+Q2653133	Stefan Yavorsky	add	church (Rus to Cossack era review)	LVI		Yavoriv		https://en.wikipedia.org/wiki/Stefan_Yavorsky
+Q2657001	Ivan Bahrianyi	feature	Arrested in 1932 for 'counter-revolutionary' poems and sent to camps; in exile founded the URDP and acted as Deputy President of the UNR in exile.					https://en.wikipedia.org/wiki/Ivan_Bahrianyi
+Q2673314	Jakub Sobieski	add	lithuanian_polish (Rus to Cossack era review)	LVI		Zhovkva		https://en.wikipedia.org/wiki/Jakub_Sobieski
+Q2686702	Yurii Lypa	feature	kept Ukrainian culture alive or worked for independence	ODE		Odesa		https://uk.wikipedia.org/wiki/Липа_Юрій_Іванович
+Q2686748	Mykola Biliashivsky	feature	Member of the Ukrainian Central Rada and author of the UNR's first law on protecting historical and cultural monuments (1918).					https://uk.wikipedia.org/wiki/%D0%91%D1%96%D0%BB%D1%8F%D1%88%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%A4%D0%B5%D0%B4%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%87
+Q2753467	Ivan Lypa	feature	kept Ukrainian culture alive or worked for independence	CRI		Kerch		https://en.wikipedia.org/wiki/Ivan_Lypa
+Q2855885	Petro Fedun-Poltava	feature	kept Ukrainian culture alive or worked for independence	LVI		Shnyriv		https://en.wikipedia.org/wiki/Petro_Fedun
+Q2889116	Serhii Kachynskyi	feature	kept Ukrainian culture alive or worked for independence	VOL		Piddubtsi		https://uk.wikipedia.org/wiki/Качинський_Сергій
+Q2902857	Valerii Marchenko	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://en.wikipedia.org/wiki/Valeriy_Marchenko
+Q2908900	Judah HeHasid	fix					c. 1660–1700	https://en.wikipedia.org/wiki/Judah_HeHasid_(Jerusalem)
+Q2991025	Boris Gorbatov	out	Deputy of the Supreme Soviet of the RSFSR, 2nd convocation.					https://uk.wikipedia.org/wiki/%D0%93%D0%BE%D1%80%D0%B1%D0%B0%D1%82%D0%BE%D0%B2_%D0%91%D0%BE%D1%80%D0%B8%D1%81_%D0%9B%D0%B5%D0%BE%D0%BD%D1%82%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87
+Q2993794	Dmytro Vyshnevetsky (Baida)	feature	hetman (Rus to Cossack era review)	TER		Vyshnivets		https://en.wikipedia.org/wiki/Dmytro_Vyshnevetsky
+Q3091540	Mykhailo Horyn	feature	kept Ukrainian culture alive or worked for independence	LVI		Kniselo		https://en.wikipedia.org/wiki/Mykhailo_Horyn
+Q3141760	Hryhorii Epik	feature	kept Ukrainian culture alive or worked for independence	DNI		Dnipro		https://en.wikipedia.org/wiki/Hryhorii_Epik
+Q3269794	Halshka Ostrozka	add	lithuanian_polish (Rus to Cossack era review)	RIV		Ostroh castle		https://en.wikipedia.org/wiki/Elizaveta_Ostrogska
+Q3294595	Oleksa Hryshchenko	feature	Ukrainian émigré painter in Paris whose works in Lviv were destroyed as 'bourgeois formalism' and whose collection was kept for a free Ukraine.					https://en.wikipedia.org/wiki/Alexis_Gritchenko
+Q3460875	Victor Yanukovych	out	Ukrainian Wikipedia calls him a pro-Russian politician and lists him among Ukrainian collaborators with Russia since 2014, sanctioned over the Russian-Ukrainian war and buried in occupied Sevastopol.					https://uk.wikipedia.org/wiki/%D0%AF%D0%BD%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D1%87_%D0%92%D1%96%D0%BA%D1%82%D0%BE%D1%80_%D0%92%D1%96%D0%BA%D1%82%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+Q3700056	Yuliian Vassyian	feature	kept Ukrainian culture alive or worked for independence	LVI		Kolodentsi		https://uk.wikipedia.org/wiki/Вассиян_Юліян_Іванович
+Q3820829	Herasym Smotrytsky	add	church (Rus to Cossack era review)	KHM		Smotrych		https://uk.wikipedia.org/wiki/Смотрицький_Герасим_Данилович
+Q3847343	Vira Vovk	feature	Émigré Ukrainian-language poet and translator in Brazil who kept Ukrainian literature alive in the diaspora.					https://en.wikipedia.org/wiki/Vira_Vovk
+Q3847375	Mykola Rudenko	feature	kept Ukrainian culture alive or worked for independence	LUH		Yuriivka		https://en.wikipedia.org/wiki/Mykola_Rudenko
+Q3848779	Myroslav Irchan	feature	kept Ukrainian culture alive or worked for independence	IVF		Kolomyia Raion		https://en.wikipedia.org/wiki/Myroslav_Irchan
+Q3890314	Hryhir Tiutiunnyk	feature	kept Ukrainian culture alive or worked for independence	POL		Shilivka		https://en.wikipedia.org/wiki/Hryhir_Tiutiunnyk
+Q3892924	Maik Yohansen	feature	kept Ukrainian culture alive or worked for independence	KHA		Kharkiv		https://en.wikipedia.org/wiki/Maik_Yohansen
+Q3920317	Hlieb Hliebaŭ	out	Deputy of the Supreme Soviet of the USSR, 6th convocation (1962-1966).					https://uk.wikipedia.org/wiki/%D0%93%D0%BB%D1%94%D0%B1%D0%BE%D0%B2_%D0%93%D0%BB%D1%96%D0%B1_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87
+Q4065957	Opanas Andriievskyi	feature	kept Ukrainian culture alive or worked for independence	CHK		Uman County		https://uk.wikipedia.org/wiki/Андрієвський_Опанас_Михайлович
+Q4067429	Dmytro Antonovych	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://uk.wikipedia.org/wiki/Антонович_Дмитро_Володимирович
+Q4074958	Yurii Badzio	feature	kept Ukrainian culture alive or worked for independence	ZAK		Kopinivci		https://en.wikipedia.org/wiki/Yuriy_Badzyo
+Q4075390	Tykhin Baybuza	feature	hetman (Rus to Cossack era review)	CHK		Cherkasy		https://en.wikipedia.org/wiki/Tykhin_Baybuza
+Q4077869	Yaroslav Baranovskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Temyrivtsi		https://uk.wikipedia.org/wiki/Барановський_Ярослав_Володимирович
+Q4084087	Oles Berdnyk	feature	kept Ukrainian culture alive or worked for independence	MYK		Vavylove		https://en.wikipedia.org/wiki/Oles_Berdnyk
+Q4090507	Mykhailo Boichuk	feature	kept Ukrainian culture alive or worked for independence	TER		Romanivka		https://en.wikipedia.org/wiki/Mykhailo_Boychuk
+Q4112439	Dmytro Vitovskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Medukha		https://en.wikipedia.org/wiki/Dmytro_Vitovsky
+Q4113007	Patriarch Volodymyr (Vasyl Romaniuk)	feature	kept Ukrainian culture alive or worked for independence	IVF		Khymchyn		https://en.wikipedia.org/wiki/Volodymyr_Romaniuk
+Q4125738	Marko Voronyi	feature	kept Ukrainian culture alive or worked for independence	CHN		Chernihiv		https://uk.wikipedia.org/wiki/Вороний_Марко_Миколайович
+Q4132915	Yakiv Halchevskyi	feature	kept Ukrainian culture alive or worked for independence	VIN		Malynivka		https://uk.wikipedia.org/wiki/Гальчевський_Яків_Васильович
+Q4140213	Semen Hluzman	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://en.wikipedia.org/wiki/Semyon_Gluzman
+Q4141053	Ostap Hohol	feature	hetman (Rus to Cossack era review)	KHM		Hoholi		https://uk.wikipedia.org/wiki/Остап_Гоголь
+Q4142274	Olifer Holub	feature	hetman (Rus to Cossack era review)	CHK		Stebliv	c. 1540s–1628	https://uk.wikipedia.org/wiki/Оліфер_Голуб
+Q4152919	Daria Husiak	feature	OUN activist and courier of UPA commander Roman Shukhevych, later imprisoned for 25 years.					https://uk.wikipedia.org/wiki/%D0%93%D1%83%D1%81%D1%8F%D0%BA_%D0%94%D0%B0%D1%80%D1%96%D1%8F_%D0%AE%D1%80%D1%96%D1%97%D0%B2%D0%BD%D0%B0
+Q4183754	Oleksandr Zahrodskyi	feature	kept Ukrainian culture alive or worked for independence	CHK		Zelenkiv		https://uk.wikipedia.org/wiki/Загродський_Олександр_Олександрович
+Q4187190	Viktor Zaretskyi	feature	kept Ukrainian culture alive or worked for independence	SUM		Bilopillia		https://uk.wikipedia.org/wiki/Зарецький_Віктор_Іванович
+Q4187490	Kateryna Zarytska	feature	kept Ukrainian culture alive or worked for independence	IVF		Kolomyia		https://en.wikipedia.org/wiki/Kateryna_Zarytska
+Q4189896	Valentyn Zghursky	out	Head of the executive committee of the Kyiv City Council (Soviet mayor) 1979-1990 and deputy of the Supreme Soviet of the USSR 1979-1989.					https://en.wikipedia.org/wiki/Valentyn_Zghursky
+Q4223746	Ivan Klymiv	feature	kept Ukrainian culture alive or worked for independence	LVI		Silets		https://uk.wikipedia.org/wiki/Климів_Іван_Степанович
+Q4225423	Ivan Kovalenko	feature	kept Ukrainian culture alive or worked for independence	KYO		Letski		https://uk.wikipedia.org/wiki/Коваленко_Іван_Юхимович
+Q4228165	Mykhailo Kolodzinskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Potochyshche		https://en.wikipedia.org/wiki/Mykhailo_Kolodzinsky
+Q4236900	Hryhorii Kochur	feature	kept Ukrainian culture alive or worked for independence	CHN		Feskivka		https://en.wikipedia.org/wiki/Hryhorii_Kochur
+Q4241419	Fedir Krychevsky	feature	Co-founder (1917) and rector of the Ukrainian State Academy of Arts, arrested by the NKVD, stripped of his titles and exiled to Irpin where he died.					https://en.wikipedia.org/wiki/Fedir_Krychevsky
+Q4249214	Olha Kusenko	out	Deputy of the Supreme Soviet of the Ukrainian SSR, 6th to 8th convocations (1963-1975).					https://en.wikipedia.org/wiki/Olga_Kusenko
+Q4258509	Stepan Lenkavskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Uhornyky		https://en.wikipedia.org/wiki/Stepan_Lenkavskyi
+Q4261440	Yakiv Lyzohub	feature	hetman (Rus to Cossack era review)	CHK		Helmiaziv		https://en.wikipedia.org/wiki/Yakiv_Lyzohub
+Q4265448	Mykhailo Lozynskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Babin-Zarichnii		https://uk.wikipedia.org/wiki/Лозинський_Михайло_Михайлович
+Q4267396	Oleksandr Lototskyi	feature	kept Ukrainian culture alive or worked for independence	VIN		Bronnitsia		https://en.wikipedia.org/wiki/Oleksander_Lototsky
+Q4268736	Mykola Lukash	feature	Translator expelled from the Writers' Union after offering to serve Ivan Dziuba's prison term in his place.					https://en.wikipedia.org/wiki/Mykola_Lukash
+Q4271599	Mykola Liubynskyi	feature	kept Ukrainian culture alive or worked for independence	KHM		Strikhivtsi		https://en.wikipedia.org/wiki/Mykola_Liubynsky
+Q4296201	Myroslava Sopilka	feature	kept Ukrainian culture alive or worked for independence	LVI		Vynnyky		https://uk.wikipedia.org/wiki/Мирослава_Сопілка
+Q4302838	Valentyn Moroz	feature	kept Ukrainian culture alive or worked for independence	VOL		Kholoniv		https://en.wikipedia.org/wiki/Valentyn_Moroz
+Q4316937	Yurii Nemyrych	add	lithuanian_polish (Rus to Cossack era review)	ZHY		Ovruch; Ovruch or Cherniakhiv		https://en.wikipedia.org/wiki/Jerzy_Niemirycz
+Q4329162	Illia Oberyshyn	feature	kept Ukrainian culture alive or worked for independence	IVF		Potik		https://en.wikipedia.org/wiki/Ilya_Oberyshyn
+Q4333665	Oles Dosvitnii	feature	kept Ukrainian culture alive or worked for independence	KHA		Vovchansk		https://uk.wikipedia.org/wiki/Олесь_Досвітній
+Q4337677	Oleksandr Osetskyi	feature	kept Ukrainian culture alive or worked for independence	TER		Kremenets		https://en.wikipedia.org/wiki/Oleksander_Osetsky
+Q4339172	Yakiv Ostrianyn	feature	hetman (Rus to Cossack era review)	CHN		Oster		https://en.wikipedia.org/wiki/Yakiv_Ostryanyn
+Q4339212	Leonid Osyka	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://uk.wikipedia.org/wiki/Осика_Леонід_Михайлович
+Q4352153	Ivan Habrusevych	feature	kept Ukrainian culture alive or worked for independence	TER		Vilkhovets		https://uk.wikipedia.org/wiki/Габрусевич_Іван_Северинович
+Q4373501	Mykola Porsh	feature	kept Ukrainian culture alive or worked for independence	POL		Lubny		https://en.wikipedia.org/wiki/Mykola_Porsh
+Q4380843	Yevhen Proniuk	feature	kept Ukrainian culture alive or worked for independence	IVF		Khomiakivka		https://uk.wikipedia.org/wiki/Пронюк_Євген_Васильович
+Q4399819	Bohdan Ruzhynsky	feature	hetman (Rus to Cossack era review)	ZHY		Ruzhyn		https://uk.wikipedia.org/wiki/Богдан_Ружинський
+Q4410192	Yevhen Sverstiuk	feature	kept Ukrainian culture alive or worked for independence	VOL		Siltse		https://en.wikipedia.org/wiki/Yevhen_Sverstiuk
+Q4410349	Ivan Svitlychnyi	feature	kept Ukrainian culture alive or worked for independence	LUH		Polovynkyne		https://en.wikipedia.org/wiki/Ivan_Svitlychnyi
+Q4415632	Liudmyla Semykina	feature	kept Ukrainian culture alive or worked for independence	ODE		Odesa		https://en.wikipedia.org/wiki/Liudmyla_Semykina
+Q4416152	Omelian Senyk	feature	kept Ukrainian culture alive or worked for independence	LVI		Yavoriv		https://uk.wikipedia.org/wiki/Сеник_Омелян
+Q4419974	Myroslav Symchych	feature	kept Ukrainian culture alive or worked for independence	IVF		Vyzhniy Bereziv		https://uk.wikipedia.org/wiki/Симчич_Мирослав_Васильович
+Q4425416	Helii Sniehirov	feature	kept Ukrainian culture alive or worked for independence	KHA		Kharkiv		https://uk.wikipedia.org/wiki/Снєгірьов_Гелій_Іванович
+Q4427550	Ivan Sokulskyi	feature	kept Ukrainian culture alive or worked for independence	DNI		Synelnykove Raion		https://en.wikipedia.org/wiki/Ivan_Sokulskyi
+Q4441358	Volodymyr Stakhiv	feature	kept Ukrainian culture alive or worked for independence	TER		Bzovytsia		https://en.wikipedia.org/wiki/Volodymyr_Stakhiv
+Q4442545	Ivan Steshenko	feature	kept Ukrainian culture alive or worked for independence	POL		Poltava		https://en.wikipedia.org/wiki/Ivan_Steshenko
+Q4451376	Les Taniuk	feature	kept Ukrainian culture alive or worked for independence	KYO		Zhukyn		https://en.wikipedia.org/wiki/Les_Tanyuk
+Q4458479	Oleksa Tykhyi	feature	kept Ukrainian culture alive or worked for independence	DON		Izhevka		https://en.wikipedia.org/wiki/Oleksii_Tykhy
+Q4467764	Vasyl Tiutiunnyk	feature	kept Ukrainian culture alive or worked for independence	POL		Khorol County		https://uk.wikipedia.org/wiki/Тютюнник_Василь_Никифорович
+Q4483994	Pavlo Fylypovych	feature	kept Ukrainian culture alive or worked for independence	CHK		Kaitanivka		https://uk.wikipedia.org/wiki/Филипович_Павло_Петрович
+Q4498340	Stepan Khmara	feature	kept Ukrainian culture alive or worked for independence	LVI		Bob'iatyn		https://en.wikipedia.org/wiki/Stepan_Khmara
+Q4508092	Mykola Chebotariv	feature	kept Ukrainian culture alive or worked for independence	POL		Poltava		https://uk.wikipedia.org/wiki/Чеботарів_Микола_Юхимович
+Q4514432	Mykola Cherniavskyi	feature	kept Ukrainian culture alive or worked for independence	DON		Shakhove		https://uk.wikipedia.org/wiki/Чернявський_Микола_Федорович
+Q4528122	Yurii Shukhevych	feature	kept Ukrainian culture alive or worked for independence	LVI		Ohliadiv		https://en.wikipedia.org/wiki/Yurii_Shukhevych
+Q4536067	Matvii Yavorskyi	feature	kept Ukrainian culture alive or worked for independence	LVI		Korchiv		https://uk.wikipedia.org/wiki/Яворський_Матвій_Іванович
+Q5221441	Danylo Shumuk	feature	kept Ukrainian culture alive or worked for independence	VOL		Boremschyna		https://en.wikipedia.org/wiki/Danylo_Shumuk
+Q5441100	Fedir Shvets	feature	kept Ukrainian culture alive or worked for independence	CHK		Zhabotyn		https://en.wikipedia.org/wiki/Fedir_Shvets
+Q6459203	Iwan Tur	out	Party official: first secretary of several Communist Party regional committees, secretary of the Belarusian party Central Committee and USSR Supreme Soviet deputy (1940-50).					https://uk.wikipedia.org/wiki/%D0%A2%D1%83%D1%80_%D0%86%D0%B2%D0%B0%D0%BD_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+Q6947545	Mykhailo Yalovyi	feature	kept Ukrainian culture alive or worked for independence	KHA		Dar-Nadezhda		https://en.wikipedia.org/wiki/Mykhailo_Yalovy
+Q6957877	Nadiia Svitlychna	feature	kept Ukrainian culture alive or worked for independence	LUH		Polovynkyne		https://en.wikipedia.org/wiki/Nadiya_Svitlychna
+Q7238798	Robert Lisovsky	feature	Ukrainian graphic artist who designed the OUN emblem, headed the Association of Ukrainians in Great Britain and died in emigration.					https://en.wikipedia.org/wiki/Robert_Lisovskyi
+Q7254516	Mykhailo Kozoris	feature	kept Ukrainian culture alive or worked for independence	IVF		Kalush		https://uk.wikipedia.org/wiki/Козоріс_Михайло_Кирович
+Q7917067	Vasyl Verkhovynets	feature	kept Ukrainian culture alive or worked for independence	IVF		Staryi Mizun		https://uk.wikipedia.org/wiki/Верховинець_Василь_Миколайович
+Q8049468	Yaroslav Lesiv	feature	kept Ukrainian culture alive or worked for independence	IVF		Luzhky		https://en.wikipedia.org/wiki/Yaroslav_Lesiv
+Q8069204	Zenon Kossak	feature	kept Ukrainian culture alive or worked for independence	LVI		Drohobych		https://en.wikipedia.org/wiki/Zenon_Kossak
+Q9208024	Dmytro Maivskyi	feature	kept Ukrainian culture alive or worked for independence	LVI		Reklinets		https://uk.wikipedia.org/wiki/Маївський_Дмитро_Іванович
+Q9294499	Hryhorii Kosynka	feature	kept Ukrainian culture alive or worked for independence	KYO		Shcherbanivka		https://en.wikipedia.org/wiki/Hryhorii_Kosynka
+Q9345683	Stepan Stebelskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Golin'		https://uk.wikipedia.org/wiki/Стебельський_Степан
+Q9371454	Vasyl Bilas	feature	kept Ukrainian culture alive or worked for independence	LVI		Truskavets		https://uk.wikipedia.org/wiki/Білас_Василь_Дмитрович
+Q9371467	Vasyl Halasa	feature	kept Ukrainian culture alive or worked for independence	TER		Bilokrynytsia		https://uk.wikipedia.org/wiki/Галаса_Василь_Михайлович
+Q9377958	Volodymyr Yaniv	feature	kept Ukrainian culture alive or worked for independence	LVI		Lviv		https://en.wikipedia.org/wiki/Volodymyr_Yaniv
+Q9377993	Volodymyr Tymchii	feature	kept Ukrainian culture alive or worked for independence	LVI		Grabovets'		https://uk.wikipedia.org/wiki/Тимчій_Володимир_Іванович
+Q9394219	Leonid Stupnytskyi	feature	kept Ukrainian culture alive or worked for independence	ZHY		Popilnia Raion		https://uk.wikipedia.org/wiki/Ступницький_Леонід_Венедиктович
+Q11019070	Oleh Shtul-Zhdanovych	feature	kept Ukrainian culture alive or worked for independence	ZHY		Lopatichi		https://uk.wikipedia.org/wiki/Штуль-Жданович_Олег_Данилович
+Q11694344	Dmytro Danylyshyn	feature	kept Ukrainian culture alive or worked for independence	LVI		Truskavets		https://uk.wikipedia.org/wiki/Данилишин_Дмитро_Теодорович
+Q11694347	Dmytro Myron-Orlyk	feature	kept Ukrainian culture alive or worked for independence	TER		Rai		https://uk.wikipedia.org/wiki/Дмитро_Мирон
+Q11714006	Iryna Senyk	feature	kept Ukrainian culture alive or worked for independence	LVI		Lviv		https://en.wikipedia.org/wiki/Iryna_Senyk
+Q11714411	Ivan Hrynokh	feature	kept Ukrainian culture alive or worked for independence	LVI		Pavliv, Radekhiv Raion		https://uk.wikipedia.org/wiki/Гриньох_Іван_Михайлович
+Q11714451	Ivan Mitrynha	feature	kept Ukrainian culture alive or worked for independence	TER		Petrykiv		https://uk.wikipedia.org/wiki/Мітринга_Іван-Тадей
+Q11787551	Mykola Arsenych-Berezovskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Nyzhnii Bereziv		https://uk.wikipedia.org/wiki/Арсенич-Березовський_Микола_Васильович
+Q11787569	Mykola Klymyshyn	feature	kept Ukrainian culture alive or worked for independence	IVF		Mostyshche		https://uk.wikipedia.org/wiki/Климишин_Микола_Дмитрович
+Q11801415	Oleksa Slisarenko	feature	kept Ukrainian culture alive or worked for independence	KHA		Kanivtsevyi		https://uk.wikipedia.org/wiki/Слісаренко_Олекса_Андрійович
+Q11801493	Oleksandr Lutskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Bodnariv		https://uk.wikipedia.org/wiki/Луцький_Олександр_Андрійович
+Q12074246	Olha Ilkiv	feature	OUN member and UPA signaller who was arrested in 1950 and refused to repent, later active in KUN and OUN in independent Ukraine.					https://en.wikipedia.org/wiki/Olha_Ilkiv
+Q12074303	Yaroslav Iliasevych	feature	kept Ukrainian culture alive or worked for independence	LVI		Artasiv		https://uk.wikipedia.org/wiki/Ілясевич_Ярослав_Михайлович
+Q12081574	Yosyp Bezpalko	feature	kept Ukrainian culture alive or worked for independence	CHV		Chernivtsi		https://en.wikipedia.org/wiki/Yosyp_Bezpalko
+Q12087734	Petro Vanchenko	feature	kept Ukrainian culture alive or worked for independence	POL		Zhuki		https://uk.wikipedia.org/wiki/Ванченко-Івашенко_Петро_Захарович
+Q12093543	Oleh Vitovych	feature	kept Ukrainian culture alive or worked for independence	TER		Kremenets		https://uk.wikipedia.org/wiki/Вітович_Олег_Васильович
+Q12095816	Yosyp Hermaize	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://uk.wikipedia.org/wiki/Гермайзе_Йосип_Юрійович
+Q12102770	Petro Duzhyi	feature	kept Ukrainian culture alive or worked for independence	LVI		Kariv		https://uk.wikipedia.org/wiki/Дужий_Петро_Атанасійович
+Q12103042	Osyp Diakiv-Hornovyi	feature	kept Ukrainian culture alive or worked for independence	TER		Olesyne		https://uk.wikipedia.org/wiki/Дяків_Осип_Васильович
+Q12104074	Fedir Ernst	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://en.wikipedia.org/wiki/Fedir_Ernst
+Q12104843	Oleksandr Zhukovskyi	feature	kept Ukrainian culture alive or worked for independence	KIR		Iosipivka		https://uk.wikipedia.org/wiki/Жуківський_Олександр_Тимофійович
+Q12105377	Ruslan Zaichenko	feature	kept Ukrainian culture alive or worked for independence	VIN		Bar		https://uk.wikipedia.org/wiki/Зайченко_Руслан_Петрович
+Q12105584	Opanas Zalyvakha	feature	kept Ukrainian culture alive or worked for independence	KHA		Husynka		https://en.wikipedia.org/wiki/Opanas_Zalyvakha
+Q12108500	Sviatoslav Karavanskyi	feature	kept Ukrainian culture alive or worked for independence	ODE		Odesa		https://en.wikipedia.org/wiki/Sviatoslav_Karavanskyi
+Q12108809	Dmytro Karpenko	feature	kept Ukrainian culture alive or worked for independence	POL		Revivka		https://uk.wikipedia.org/wiki/Дмитро_Карпенко
+Q12109338	Dmytro Kvetsko	feature	kept Ukrainian culture alive or worked for independence	IVF		Sloboda-Bolekhivska		https://uk.wikipedia.org/wiki/Квецко_Дмитро_Миколайович
+Q12113381	Olha Kosach-Kryvyniuk	feature	Prosvita activist who preserved the Kosach family and Lesya Ukrainka archive, fleeing west in 1943 after her husband was arrested in the SVU case.					https://uk.wikipedia.org/wiki/%D0%9A%D0%BE%D1%81%D0%B0%D1%87-%D0%9A%D1%80%D0%B8%D0%B2%D0%B8%D0%BD%D1%8E%D0%BA_%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0_%D0%9F%D0%B5%D1%82%D1%80%D1%96%D0%B2%D0%BD%D0%B0
+Q12113892	Mykhailyna Kotsiubynska	feature	kept Ukrainian culture alive or worked for independence	VIN		Vinnytsia		https://en.wikipedia.org/wiki/Mykhailyna_Kotsiubynska
+Q12114095	Roman Kravchuk	feature	kept Ukrainian culture alive or worked for independence	LVI		Kamianka-Buzka		https://uk.wikipedia.org/wiki/Кравчук_Роман_Миколайович
+Q12114347	Zenovii Krasivskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Vytvytsia		https://en.wikipedia.org/wiki/Zenovii_Krasivskyi
+Q12115143	Ivan Krushelnytskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Rohatyn		https://uk.wikipedia.org/wiki/Крушельницький_Іван_Антонович
+Q12115148	Taras Krushelnytskyi	feature	kept Ukrainian culture alive or worked for independence	IVF		Kolomyia		https://uk.wikipedia.org/wiki/Крушельницький_Тарас_Антонович
+Q12117386	Modest Levytskyi	feature	kept Ukrainian culture alive or worked for independence	KHM		Vykhylivka		https://uk.wikipedia.org/wiki/Левицький_Модест_Пилипович
+Q12118113	Yurii Lytvyn	feature	kept Ukrainian culture alive or worked for independence	KYO		Ksaverivka		https://uk.wikipedia.org/wiki/Литвин_Юрій_Тимонович
+Q12118896	Anatolii Lupynis	feature	kept Ukrainian culture alive or worked for independence	DON		Novooleksandrivka		https://uk.wikipedia.org/wiki/Лупиніс_Анатолій_Іванович
+Q12119858	Vasyl Lisovyi	feature	kept Ukrainian culture alive or worked for independence	KYO		Stari Bezradychi		https://en.wikipedia.org/wiki/Vasyl_Lisovyi
+Q12120520	Andrii Makarenko	feature	kept Ukrainian culture alive or worked for independence	POL		Hadiach		https://uk.wikipedia.org/wiki/Макаренко_Андрій_Гаврилович
+Q12120526	Mykola Makarenko	feature	kept Ukrainian culture alive or worked for independence	SUM		Moskalivka		https://uk.wikipedia.org/wiki/Макаренко_Микола_Омелянович
+Q12122510	Taras Melnychuk	feature	kept Ukrainian culture alive or worked for independence	IVF		Utoropi		https://uk.wikipedia.org/wiki/Мельничук_Тарас_Юрійович
+Q12123167	Oksana Meshko	feature	kept Ukrainian culture alive or worked for independence	POL		Stari Sanzhary		https://en.wikipedia.org/wiki/Oksana_Meshko
+Q12128954	Halyna Dydyk	feature	kept Ukrainian culture alive or worked for independence	TER		Shybalyn		https://uk.wikipedia.org/wiki/Дидик_Галина_Томівна
+Q12133999	Stepan Novytskyi	feature	kept Ukrainian culture alive or worked for independence	TER		Ternopil		https://uk.wikipedia.org/wiki/Новицький_Степан_Михайлович
+Q12135099	Vasyl Ovsiienko	feature	kept Ukrainian culture alive or worked for independence	ZHY		Stavky		https://uk.wikipedia.org/wiki/Овсієнко_Василь_Васильович
+Q12136505	Mykhailo Osadchyi	feature	kept Ukrainian culture alive or worked for independence	SUM		Kurmani		https://en.wikipedia.org/wiki/Mykhaylo_Osadchy
+Q12136900	Valentyn Otamanovskyi	feature	kept Ukrainian culture alive or worked for independence	CHK		Velyka Yablunivka		https://uk.wikipedia.org/wiki/Отамановський_Валентин_Дмитрович
+Q12137432	Ivan Padalka	feature	kept Ukrainian culture alive or worked for independence	CHK		Zhornoklovy		https://en.wikipedia.org/wiki/Ivan_Padalka
+Q12139236	Atena Pashko	feature	kept Ukrainian culture alive or worked for independence	LVI		Bystrytsia		https://en.wikipedia.org/wiki/Atena_Pashko
+Q12140927	Paraska Plytka-Horytsvit	feature	kept Ukrainian culture alive or worked for independence	IVF		Bistrets'		https://en.wikipedia.org/wiki/Paraska_Plytka-Horytsvit
+Q12142181	Valerian Polishchuk	feature	kept Ukrainian culture alive or worked for independence	RIV		Bil'che		https://en.wikipedia.org/wiki/Valerian_Polishchuk
+Q12142190	Klym Polishchuk	feature	kept Ukrainian culture alive or worked for independence	ZHY		Krasnopil		https://uk.wikipedia.org/wiki/Поліщук_Клим_Лаврентійович
+Q12148527	Petro Rozumnyi	feature	kept Ukrainian culture alive or worked for independence	DNI		Mahdalynivka Raion		https://en.wikipedia.org/wiki/Petro_Rozumnyi
+Q12150058	Yakiv Savchenko	feature	kept Ukrainian culture alive or worked for independence	POL		Lokhvytsia Raion		https://uk.wikipedia.org/wiki/Савченко_Яків_Григорович
+Q12151212	Volodymyr Svidzinskyi	feature	kept Ukrainian culture alive or worked for independence	VIN		Maianiv		https://uk.wikipedia.org/wiki/Свідзінський_Володимир_Юхимович
+Q12151494	Vasyl Sedliar	feature	kept Ukrainian culture alive or worked for independence	POL		Khrystivka		https://en.wikipedia.org/wiki/Vasily_Sedlyar
+Q12153533	Mykhailo Slabchenko	feature	kept Ukrainian culture alive or worked for independence	ODE		Nerubaiske		https://uk.wikipedia.org/wiki/Слабченко_Михайло_Єлисейович
+Q12153553	Maksym Slavynskyi	feature	kept Ukrainian culture alive or worked for independence	KYO		Stavyshche		https://en.wikipedia.org/wiki/Maksym_Slavinsky
+Q12158250	Nina Strokata	feature	kept Ukrainian culture alive or worked for independence	ODE		Odesa		https://en.wikipedia.org/wiki/Nina_Strokata_Karavanska
+Q12159557	Petro Sichko	feature	kept Ukrainian culture alive or worked for independence	IVF		Vytvytsia		https://uk.wikipedia.org/wiki/Січко_Петро_Васильович
+Q12160691	Yosyp Terelia	feature	kept Ukrainian culture alive or worked for independence	ZAK		Kelechin		https://uk.wikipedia.org/wiki/Тереля_Йосип
+Q12162960	Stefania Turkevych-Lukiianovych	feature	Ukrainian composer from Lviv who emigrated and whose works were banned by the Soviet authorities.					https://en.wikipedia.org/wiki/Stefania_Turkewich
+Q12166590	Mykola Filianskyi	feature	kept Ukrainian culture alive or worked for independence	POL		Popivka		https://uk.wikipedia.org/wiki/Філянський_Микола_Григорович
+Q12167508	Mykola Kholodnyi	feature	kept Ukrainian culture alive or worked for independence	CHN		Korop Raion		https://uk.wikipedia.org/wiki/Холодний_Микола_Костянтинович
+Q12170005	Veronika Cherniakhivska	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://en.wikipedia.org/wiki/Veronika_Chernyakhivska
+Q12170899	Vasyl Chuchupak	feature	kept Ukrainian culture alive or worked for independence	CHK		Melnyky		https://en.wikipedia.org/wiki/Vasyl_Chuchupak
+Q12170935	Stefaniia Shabatura	feature	kept Ukrainian culture alive or worked for independence	TER		Ivane-Zolote		https://en.wikipedia.org/wiki/Stefaniia_Shabatura
+Q12171081	Mykola Shapoval	feature	kept Ukrainian culture alive or worked for independence	DON		Serebrianka		https://en.wikipedia.org/wiki/Mykola_Shapoval
+Q13424568	Mykhailo Drai-Khmara	feature	kept Ukrainian culture alive or worked for independence	CHK		Mali Kanivtsi		https://en.wikipedia.org/wiki/Mykhailo_Drai-Khmara
+Q16019081	Ivan Hel	feature	kept Ukrainian culture alive or worked for independence	LVI		Klitsko		https://uk.wikipedia.org/wiki/Гель_Іван_Андрійович
+Q16708332	Nataliia Mirza-Avakiants	feature	"Ukrainian historian of the Hetmanate accused of a ""nationalist past"", dismissed in 1936, arrested in 1938 and executed."					https://uk.wikipedia.org/wiki/%D0%9C%D1%96%D1%80%D0%B7%D0%B0-%D0%90%D0%B2%D0%B0%D0%BA%27%D1%8F%D0%BD%D1%86_%D0%9D%D0%B0%D1%82%D0%B0%D0%BB%D1%96%D1%8F_%D0%AE%D1%81%D1%82%D1%96%D0%B2%D0%BD%D0%B0
+Q22137803	Borys Pylypenko	feature	kept Ukrainian culture alive or worked for independence	CHN		Chernihiv		https://uk.wikipedia.org/wiki/Пилипенко_Борис_Кузьмович
+Q23912885	Svitlana Kyrychenko	feature	kept Ukrainian culture alive or worked for independence	KYV		Kyiv		https://en.wikipedia.org/wiki/Svitlana_Kyrychenko
+Q25439042	Mykola Karpiuk	feature	kept Ukrainian culture alive or worked for independence	RIV		Velykyi Zhytyn		https://en.wikipedia.org/wiki/Mykola_Karpyuk
+Q25442343	Mykhailo Melnyk	feature	kept Ukrainian culture alive or worked for independence	VIN		Ordyntsi		https://en.wikipedia.org/wiki/Mykhailo_Melnyk
+Q44059152	Andrii Herhert	feature	kept Ukrainian culture alive or worked for independence	LVI		Mykolaiv		https://uk.wikipedia.org/wiki/Гергерт_Андрій_Валерійович
+Q108312226	Oleksandr Dobrovolskyi	feature	kept Ukrainian culture alive or worked for independence	DON		Bylbasivka		https://uk.wikipedia.org/wiki/Добровольський_Олександр_Борисович
+Q111588744	Lyubov Panchenko	feature	Belonged to the Sixtiers who revived Ukrainian culture during the Khrushchev Thaw.					https://en.wikipedia.org/wiki/Lyubov_Panchenko

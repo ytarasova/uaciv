@@ -14,6 +14,7 @@ The owner's rules (docs/UKRAINE.md, "Rules"), one test class each:
 pipeline/ukraine_economy.py is standard library only, so its rules are tested here without the build group.
 """
 
+import csv
 import json
 import re
 import tempfile
@@ -1226,6 +1227,21 @@ class GreatPeopleTest(unittest.TestCase):
                     self.assertIn(w["kind"], {"work", "invention"})
                 self.assertLessEqual(len(p.get("works", [])), 2)
         self.assertEqual(len(set(texts)), len(texts), "every person has their own line")
+
+    def test_the_owners_review_is_applied(self):
+        """ukraine_people_review.tsv: out stays out, featured people are listed, Glushko (an engineer) is back, and a
+        featured person never takes a scientist's place."""
+        path = ROOT / "pipeline" / "ukraine_people_review.tsv"
+        with path.open(encoding="utf-8", newline="") as f:
+            review = {r["qid"]: r for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t")}
+        for q, r in review.items():
+            if r["decision"] == "out":
+                self.assertNotIn(q, self.listed, r["name"])
+        featured = {q for q, r in review.items() if r["decision"] == "feature"}
+        self.assertGreaterEqual(len(featured & self.listed), 90)
+        self.assertIn("Q342397", self.listed, "Glushko: scientists and engineers are never out")
+        self.assertIn("Q170842", self.listed, "Korolev, a scientist, keeps his place")
+        self.assertEqual(self.people["Q2267057"]["years"], "c. 1009–1074", "the review's years for Theodosius")
 
     def test_contested_figures_are_kept_with_a_note(self):
         self.assertLessEqual(self.CONTESTED, self.listed)
