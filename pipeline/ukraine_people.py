@@ -14,6 +14,10 @@ The owner's rule:
    crimes. Each exclusion and its reason is written
    to docs/UKRAINE_PEOPLE_EXCLUDED.md.
 3. Contested national figures stay, each with a one-line neutral note naming what is disputed (NOTES).
+   The owner's review (ukraine_people_review.tsv) comes first: `out` leaves a person out; `feature` (people who kept
+   Ukrainian culture alive or worked for independence, and the hetmans) puts a person outranked off a list in place
+   of its lowest-ranked Soviet-era person who is not featured, a scientist, an engineer or a national figure; `add`
+   and `feature` place by hand a person rule 1 cannot; `keep` overrides rule 2; `years` overrides the shown years.
 4. Ranking: the number of Wikipedia language editions, then all sitelinks; the top 5 per region, the top 3 per city
    (birthplace inside the settlement's OCHA admin-4 polygon; Kyiv and Sevastopol are their regions).
 5. Class: the earliest class word of the English description, else the majority of the occupations (P106), then
@@ -55,6 +59,7 @@ DIR = "people"  # under data/raw/ukraine/
 OUT_IMG = WEB / "data" / "ua" / "people"
 HERE = Path(__file__).resolve().parent
 TEXTS = HERE / "ukraine_people_texts.tsv"
+REVIEW = HERE / "ukraine_people_review.tsv"
 EXCLUDED_DOC = HERE.parent / "docs" / "UKRAINE_PEOPLE_EXCLUDED.md"
 HEADERS = {"User-Agent": "UACiv-pipeline/1.0"}  # format=json is in the URL (an Accept header is rate-limited)
 SPARQL = "https://query.wikidata.org/sparql?format=json&query="
@@ -391,8 +396,13 @@ HAND_EXCLUDED = {
 }
 
 
-def exclusion(q, d):
+def exclusion(q, d, review=None):
     """The reason `q` is left out (rule 2), or None."""
+    r = (review or {}).get(q)
+    if r and r["decision"] in ("feature", "keep"):  # the owner's featured and kept people are never left out by a rule
+        return None
+    if r and r["decision"] == "out":
+        return f"{r['reason']} (owner's review)"
     if q in HAND_EXCLUDED:
         return HAND_EXCLUDED[q]
     for prop, what in (("P39", "held"), ("P463", "was a member of"), ("P108", "worked for")):
@@ -686,7 +696,7 @@ INTERIM = HERE.parent / "data" / "interim"
 
 def labels(source_dir, ids):
     out = defaultdict(dict)
-    for r in batched_query(source_dir, "labels", LABELS_RQ, ids, 600):
+    for r in batched_query(source_dir, "labels", LABELS_RQ, ids, 300):
         out[qid(r["p"])][r["k"]] = r["l"]
     return out
 
@@ -697,8 +707,11 @@ def name_of(d):
     return name and re.sub(r"\bKiev(an)?\b", lambda m: "Kyivan" if m.group(1) else "Kyiv", name)
 
 
-def unit_lists(pools, size, excluded):
-    """{unit: shown qids} and {unit: excluded qids ranked above the unit's last shown person}."""
+def unit_lists(pools, size, excluded, featured=frozenset(), soviet_era=lambda q: False):
+    """{unit: shown qids} and {unit: excluded qids ranked above the unit's last shown person}.
+
+    A featured person (the owner's review) outranked off the list takes the place of the lowest-ranked person of the
+    Soviet era who is not featured (`soviet_era`); people of other eras keep their places."""
     shown, left_out = {}, {}
     for unit, qs in pools.items():
         picked, skipped = [], []
@@ -706,24 +719,67 @@ def unit_lists(pools, size, excluded):
             if len(picked) == size:
                 break
             (skipped if q in excluded else picked).append(q)
+        for f in [q for q in qs if q in featured and q not in excluded and q not in picked]:
+            victims = [q for q in picked if q not in featured and soviet_era(q)]
+            if not victims:
+                break
+            picked[picked.index(victims[-1])] = f
+        picked.sort(key=qs.index)
         shown[unit], left_out[unit] = picked, skipped
     return shown, left_out
 
 
+def read_review():
+    """{qid: row} from ukraine_people_review.tsv: the owner's decisions (out, feature, add, keep, fix) with reason and
+    source, a birthplace by hand (region, city, birthplace) for a person rule 1 does not place, and shown years."""
+    if not REVIEW.exists():
+        return {}
+    with REVIEW.open(encoding="utf-8", newline="") as f:
+        rows_ = [r for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t")]
+    return {r["qid"]: r for r in rows_}
+
+
+SITELINKS_RQ = """SELECT ?p ?sl (COUNT(DISTINCT ?a) AS ?wp) WHERE { VALUES ?p { %s } ?p wikibase:sitelinks ?sl .
+  OPTIONAL { ?a schema:about ?p ; schema:isPartOf ?site . NATURAL_WP } } GROUP BY ?p ?sl""".replace("NATURAL_WP",
+                                                                                                 NATURAL_WP)
+
+
+def soviet_era(d):
+    """Lived in the Soviet era: died after 1917 and born before 1991 (rule 2's featured places)."""
+    b, dd = year(d.get("P569", []))[0], year(d.get("P570", []))[0]
+    return b is not None and dd is not None and dd > 1917 and b < 1991
+
+
 def people_doc(source_dir, inside, abbrs, cities):
     born = birthplaces(source_dir, inside, abbrs, cities)
+    review = read_review()
+    featured = {q for q, r in review.items() if r["decision"] == "feature"}
+    extra = sorted((q for q, r in review.items() if r["decision"] in ("feature", "add") and q not in born and r["region"]),
+                   key=qnum)
+    counts = {qid(r["p"]): (int(r["wp"]), int(r["sl"])) for r in batched_query(source_dir, "sitelinks", SITELINKS_RQ,
+                                                                               extra, 250)} if extra else {}
+    for q in extra:  # featured or added people rule 1 does not place: placed by hand (the review)
+        region = review[q]["region"]
+        born[q] = {"region": region, "city": review[q].get("city") or next(
+            (c for c, r in CITY_REGION.items() if r == region), None), "place": None,
+            "place_label": review[q].get("birthplace"), "wp": counts.get(q, (0, 0))[0], "sl": counts.get(q, (0, 0))[1]}
     ordered = sorted(born, key=lambda q: rank_key(q, born))
     regions = {a: [q for q in ordered if born[q]["region"] == a] for a in abbrs}
     city_ids = [c["id"] for c in cities]
     city_pools = {c: [q for q in ordered if born[q]["city"] == c] for c in city_ids}
     short = {q for qs in regions.values() for q in qs[:SHORT_REGION]} | \
-            {q for qs in city_pools.values() for q in qs[:SHORT_CITY]}
+            {q for qs in city_pools.values() for q in qs[:SHORT_CITY]} | (featured & set(born))
     d = details(source_dir, short)
-    reasons = {q: r for q in short if (r := exclusion(q, d[q]))}
-    kept_contested = {q: r for q, r in reasons.items() if q in NATIONAL_FIGURES}  # rule 3 keeps them, with a note
-    excluded = {q: r for q, r in reasons.items() if q not in NATIONAL_FIGURES}
-    shown_r, out_r = unit_lists(regions, PER_REGION, excluded)
-    shown_c, out_c = unit_lists(city_pools, PER_CITY, excluded)
+    reasons = {q: r for q in short if (r := exclusion(q, d[q], review))}
+    owner_out = {q for q, r in review.items() if r["decision"] == "out"}  # the owner's review overrides rule 3
+    kept_contested = {q: r for q, r in reasons.items() if q in NATIONAL_FIGURES and q not in owner_out}  # with a note
+    excluded = {q: r for q, r in reasons.items() if q not in NATIONAL_FIGURES or q in owner_out}
+    # a featured person takes a Soviet-era place, never a scientist's or engineer's (the owner: "keep them") nor a
+    # national figure's (rule 3)
+    era = lambda q: (soviet_era(d[q]) and q not in NATIONAL_FIGURES  # noqa: E731
+                     and person_class(q, d[q])[0] not in ("scientist", "engineer"))
+    shown_r, out_r = unit_lists(regions, PER_REGION, excluded, featured, era)
+    shown_c, out_c = unit_lists(city_pools, PER_CITY, excluded, featured, era)
     for unit, qs in {**shown_r, **shown_c}.items():
         pool = regions.get(unit) or city_pools.get(unit) or []
         size = PER_REGION if unit in regions else PER_CITY
@@ -735,7 +791,10 @@ def people_doc(source_dir, inside, abbrs, cities):
 
     # Works and place names are read for the whole shortlist, so a change in who is left out needs no new query.
     wd = works_details(source_dir, {v for q in short for v, _ in d[q].get("P800", []) + d[q].get("P61", [])})
-    place_names = labels(source_dir, {born[q]["place"] for q in short})
+    for q in extra:  # a hand-placed person's birthplace item, when Wikidata gives one (P19)
+        if d[q].get("P19"):
+            born[q]["place"] = d[q]["P19"][0][0]
+    place_names = labels(source_dir, {born[q]["place"] for q in short} - {None})
     texts = read_texts()
     portraits = {q: commons_name(d[q]["P18"][0][0]) for q in listed if d[q].get("P18")}
     works = {q: pick_works(d[q], wd) for q in listed}
@@ -749,7 +808,7 @@ def people_doc(source_dir, inside, abbrs, cities):
         cls, how = person_class(q, p)
         b, dd = year(p.get("P569", [])), year(p.get("P570", []))
         row = {"qid": q, "name": NAMES.get(q) or name_of(p), "name_uk": p.get("label_uk"), "born": b[0], "died": dd[0],
-               "years": years_text(b, dd), "birthplace": name_of(place_names.get(born[q]["place"], {})),
+               "years": review.get(q, {}).get("years") or years_text(b, dd), "birthplace": name_of(place_names.get(born[q]["place"], {})) or born[q].get("place_label"),
                "region": born[q]["region"],
                "class": cls, "sitelinks": born[q]["wp"], "text": texts.get(q)}
         if not row["text"]:
